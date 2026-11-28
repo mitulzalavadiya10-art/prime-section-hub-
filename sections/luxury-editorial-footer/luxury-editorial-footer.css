@@ -1,0 +1,340 @@
+/* Prime Section Hub - Luxury Editorial Footer CSS */
+
+.lef-footer {
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+  background-color: var(--lef-bg-color, #f4f4f4);
+  color: var(--lef-text-color, #333333);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  overflow: hidden;
+}
+
+.lef-container {
+  width: 100%;
+  max-width: var(--lef-container-max-width, 1400px);
+  margin: 0 auto;
+  padding: 60px 24px 40px 24px;
+  box-sizing: border-box;
+}
+
+/* 5-Column Grid Layout */
+.lef-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.6fr 1fr 1fr;
+  gap: 32px;
+  align-items: start;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.lef-col {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+.lef-col-heading {
+  font-family: var(--font-heading-family, var(--heading-font-family, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif)) !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 2px !important;
+  color: var(--lef-heading-color, #111111) !important;
+  margin: 0 0 20px 0 !important;
+  line-height: 1.2 !important;
+}
+
+.lef-menu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lef-menu-item {
+  margin: 0;
+  padding: 0;
+}
+
+.lef-menu-link {
+  font-size: 12px;
+  color: var(--lef-text-color, #444444);
+  text-decoration: none;
+  transition: color 0.2s ease, text-decoration 0.2s ease;
+  line-height: 1.5;
+}
+
+.lef-menu-link:hover,
+.lef-menu-link.active-link {
+  color: var(--lef-link-hover-color, #000000);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.lef-text-line {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--lef-text-color, #444444);
+  margin: 0 0 6px 0;
+  opacity: 0.85;
+}
+
+/* Center Brand & Newsletter Column */
+.lef-center-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0 12px;
+}
+
+.lef-brand-wrap {
+  margin-bottom: 16px;
+}
+
+.lef-logo-img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.lef-logo-text {
+  font-family: var(--font-heading-family, var(--heading-font-family, serif, -apple-system)) !important;
+  font-size: 24px !important;
+  font-weight: 400 !important;
+  letter-spacing: 4px !important;
+  text-transform: uppercase !important;
+  color: var(--lef-heading-color, #111111) !important;
+  margin: 0 !important;
+}
+
+.lef-newsletter-sub {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--lef-heading-color, #111111);
+  margin-bottom: 14px;
+}
+
+.lef-newsletter-form {
+  position: relative;
+  width: 100%;
+  max-width: 320px;
+  margin-bottom: 20px;
+}
+
+.lef-newsletter-input-wrap {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.lef-newsletter-input {
+  width: 100%;
+  height: 42px;
+  padding: 0 40px 0 16px;
+  background-color: var(--lef-input-bg, #f4f4f4);
+  border: 1px solid var(--lef-input-border, #cccccc);
+  font-size: 12px;
+  color: var(--lef-text-color, #222222);
+  box-sizing: border-box;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.lef-newsletter-input:focus {
+  border-color: #111111;
+}
+
+.lef-newsletter-btn {
+  position: absolute;
+  right: 0;
+  top: 0;
+  height: 100%;
+  width: 40px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--lef-heading-color, #111111);
+  transition: opacity 0.2s ease;
+}
+
+.lef-newsletter-btn:hover {
+  opacity: 0.7;
+}
+
+.lef-social-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 4px;
+}
+
+.lef-social-link {
+  color: var(--lef-text-color, #333333);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+.lef-social-link:hover {
+  opacity: 0.6;
+}
+
+.lef-social-link svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+
+/* Bottom Bar Sub-Footer */
+.lef-bottom-bar {
+  width: 100%;
+  border-top: 1px solid var(--lef-border-color, #e2e2e2);
+  padding: 20px 24px;
+  box-sizing: border-box;
+}
+
+.lef-bottom-container {
+  max-width: var(--lef-container-max-width, 1400px);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  box-sizing: border-box;
+}
+
+.lef-copyright {
+  font-size: 11px;
+  color: var(--lef-text-color, #666666);
+  opacity: 0.85;
+}
+
+.lef-selectors {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.lef-select-box {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.lef-select-box select {
+  appearance: none;
+  background: transparent;
+  border: 1px solid var(--lef-input-border, #cccccc);
+  padding: 6px 28px 6px 12px;
+  font-size: 11px;
+  color: var(--lef-text-color, #333333);
+  cursor: pointer;
+  outline: none;
+}
+
+.lef-select-box svg {
+  position: absolute;
+  right: 8px;
+  pointer-events: none;
+  width: 10px;
+  height: 10px;
+}
+
+.lef-payments {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.lef-payment-icon {
+  height: 20px;
+  width: auto;
+  display: flex;
+  align-items: center;
+}
+
+.lef-payment-icon svg {
+  height: 20px;
+  width: 32px;
+}
+
+/* Back To Top Floating Button */
+.lef-back-to-top {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: var(--lef-btt-bg, #333333);
+  color: var(--lef-btt-color, #ffffff);
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 99;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.lef-back-to-top.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.lef-back-to-top:hover {
+  transform: translateY(-4px);
+}
+
+.lef-back-to-top svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+@media (max-width: 1100px) {
+  .lef-grid {
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 28px;
+  }
+  .lef-center-col {
+    grid-column: span 3;
+    order: -1;
+    margin-bottom: 24px;
+  }
+}
+
+@media (max-width: 768px) {
+  .lef-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .lef-center-col {
+    grid-column: span 2;
+  }
+
+  .lef-bottom-container {
+    flex-direction: column;
+    text-align: center;
+    gap: 16px;
+  }
+}

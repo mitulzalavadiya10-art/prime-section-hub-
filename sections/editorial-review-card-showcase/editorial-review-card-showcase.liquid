@@ -1,0 +1,390 @@
+{%- comment -%} Section: ASI - Review Cards #1 | ID: editorial-review-card-showcase {%- endcomment -%}
+{%- comment -%}
+  Editorial Review Card Showcase Section
+  Split 2-column testimonial slider featuring lifestyle media background, floating product card with quick-add button, rating stars, quote typography, author avatar, and pagination dots.
+{%- endcomment -%}
+
+<div class="erc-section erc-section-{{ section.id }} {% if section.settings.full_width %}erc-full-width{% endif %}" id="erc-{{ section.id }}"
+     data-autoplay="{{ section.settings.autoplay | json }}"
+     data-autoplay-speed="{{ section.settings.autoplay_speed | default: 5 }}"
+     style="
+       --erc-bg-color: {{ section.settings.bg_color | default: '#ffffff' }};
+       --erc-max-width: {{ section.settings.max_width | default: 1320 }}px;
+       --erc-padding-top: {{ section.settings.padding_top | default: 60 }}px;
+       --erc-padding-bottom: {{ section.settings.padding_bottom | default: 60 }}px;
+     ">
+  <div class="erc-container">
+    
+    {%- comment -%} Header Area {%- endcomment -%}
+    {%- if section.settings.subtitle != blank or section.settings.heading != blank -%}
+      <div class="erc-header">
+        {%- if section.settings.subtitle != blank -%}
+          <span class="erc-header-subtitle">{{ section.settings.subtitle | escape }}</span>
+        {%- endif -%}
+        {%- if section.settings.heading != blank -%}
+          <h2 class="erc-header-title">{{ section.settings.heading | escape }}</h2>
+        {%- endif -%}
+      </div>
+      <div class="erc-header-divider"></div>
+    {%- endif -%}
+
+    {%- comment -%} Testimonial Review Track / Slides {%- endcomment -%}
+    <div class="erc-slider-outer">
+      <div class="erc-slides-track">
+        
+        {%- if section.blocks.size > 0 -%}
+          {%- for block in section.blocks -%}
+            {%- assign prod = block.settings.product -%}
+            {%- assign lifestyle_img = block.settings.lifestyle_image -%}
+            {%- assign author_img = block.settings.author_avatar -%}
+            {%- assign rating = block.settings.rating | default: 5 -%}
+
+            <div class="erc-slide {% if forloop.first %}active{% endif %}" data-index="{{ forloop.index0 }}" {{ block.shopify_attributes }}>
+              <div class="erc-grid">
+                
+                {%- comment -%} Left Column: Lifestyle Image & Floating Product Card {%- endcomment -%}
+                <div class="erc-left-col">
+                  <div class="erc-lifestyle-media">
+                    {%- if lifestyle_img != blank -%}
+                      <img src="{{ lifestyle_img | image_url: width: 1200 }}" alt="{{ block.settings.author_name | default: 'Customer Review' | escape }}" class="erc-lifestyle-img" loading="lazy">
+                    {%- else -%}
+                      {{ 'lifestyle-1' | placeholder_svg_tag: 'erc-lifestyle-img erc-placeholder-svg' }}
+                    {%- endif -%}
+
+                    {%- comment -%} Overlapping Floating Product Card {%- endcomment -%}
+                    <div class="erc-product-card">
+                      <div class="erc-product-media-wrap">
+                        {%- if prod != blank and prod.featured_image != blank -%}
+                          <img src="{{ prod.featured_image | image_url: width: 600 }}" alt="{{ prod.title | escape }}" class="erc-product-img" loading="lazy">
+                        {%- elsif block.settings.product_image_override != blank -%}
+                          <img src="{{ block.settings.product_image_override | image_url: width: 600 }}" alt="{{ block.settings.card_title_override | escape }}" class="erc-product-img" loading="lazy">
+                        {%- else -%}
+                          {{ 'product-1' | placeholder_svg_tag: 'erc-product-img erc-placeholder-svg' }}
+                        {%- endif -%}
+
+                        {%- comment -%} Quick Add / Shop Button {%- endcomment -%}
+                        <a href="{{ prod.url | default: '#' }}" class="erc-card-quick-add" aria-label="View Product">
+                          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18M16 10a4 4 0 01-8 0"></path>
+                          </svg>
+                        </a>
+                      </div>
+
+                      <div class="erc-product-info">
+                        <a href="{{ prod.url | default: '#' }}" class="erc-product-title">
+                          {{ block.settings.card_title_override | default: prod.title | default: 'Contour Link Hoops' | escape }}
+                        </a>
+                        <span class="erc-product-price">
+                          {%- if prod != blank -%}
+                            {{ prod.price | money }}
+                          {%- else -%}
+                            {{ block.settings.card_price_override | default: '$156.00' | escape }}
+                          {%- endif -%}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {%- comment -%} Right Column: Rating, Quote, Author Avatar & Dots {%- endcomment -%}
+                <div class="erc-right-col">
+                  <div class="erc-review-content">
+                    
+                    {%- comment -%} Rating Score & Stars {%- endcomment -%}
+                    <div class="erc-rating-wrap">
+                      <span class="erc-rating-score">{{ rating }}/5</span>
+                      <div class="erc-rating-stars">
+                        {%- for i in (1..5) -%}
+                          {%- if i <= rating -%}
+                            <span class="erc-star filled">★</span>
+                          {%- else -%}
+                            <span class="erc-star empty">☆</span>
+                          {%- endif -%}
+                        {%- endfor -%}
+                      </div>
+                    </div>
+
+                    {%- comment -%} Quote Text {%- endcomment -%}
+                    {%- if block.settings.quote != blank -%}
+                      <blockquote class="erc-quote">
+                        “{{ block.settings.quote | escape }}”
+                      </blockquote>
+                    {%- endif -%}
+
+                    {%- comment -%} Author Avatar & Name Details {%- endcomment -%}
+                    <div class="erc-author-block">
+                      {%- if author_img != blank -%}
+                        <img src="{{ author_img | image_url: width: 120 }}" alt="{{ block.settings.author_name | escape }}" class="erc-author-avatar">
+                      {%- endif -%}
+                      <div class="erc-author-meta">
+                        {%- if block.settings.author_name != blank -%}
+                          <h4 class="erc-author-name">{{ block.settings.author_name | escape }}</h4>
+                        {%- endif -%}
+                        {%- if block.settings.author_role != blank -%}
+                          <span class="erc-author-role">{{ block.settings.author_role | escape }}</span>
+                        {%- endif -%}
+                      </div>
+                    </div>
+
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          {%- endfor -%}
+        {%- else -%}
+          {%- comment -%} Fallback review slide {%- endcomment -%}
+          <div class="erc-slide active" data-index="0">
+            <div class="erc-grid">
+              <div class="erc-left-col">
+                <div class="erc-lifestyle-media">
+                  {{ 'lifestyle-1' | placeholder_svg_tag: 'erc-lifestyle-img erc-placeholder-svg' }}
+                  <div class="erc-product-card">
+                    <div class="erc-product-media-wrap">
+                      {{ 'product-1' | placeholder_svg_tag: 'erc-product-img erc-placeholder-svg' }}
+                      <a href="#" class="erc-card-quick-add" aria-label="View Product">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                          <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18M16 10a4 4 0 01-8 0"></path>
+                        </svg>
+                      </a>
+                    </div>
+                    <div class="erc-product-info">
+                      <a href="#" class="erc-product-title">Contour Link Hoops</a>
+                      <span class="erc-product-price">$156.00</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="erc-right-col">
+                <div class="erc-review-content">
+                  <div class="erc-rating-wrap">
+                    <span class="erc-rating-score">4/5</span>
+                    <div class="erc-rating-stars">
+                      <span class="erc-star filled">★</span>
+                      <span class="erc-star filled">★</span>
+                      <span class="erc-star filled">★</span>
+                      <span class="erc-star filled">★</span>
+                      <span class="erc-star empty">☆</span>
+                    </div>
+                  </div>
+                  <blockquote class="erc-quote">
+                    “Beautiful craftsmanship and very comfortable to wear daily. The ring feels refined, lightweight, and catches light perfectly without feeling too flashy.”
+                  </blockquote>
+                  <div class="erc-author-block">
+                    <div class="erc-author-meta">
+                      <h4 class="erc-author-name">Lisa Ash</h4>
+                      <span class="erc-author-role">Blogger</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        {%- endif -%}
+
+      </div>
+
+      {%- comment -%} Carousel Dots Pagination {%- endcomment -%}
+      {%- assign slide_count = section.blocks.size -%}
+      {%- if slide_count > 1 -%}
+        <div class="erc-dots-nav">
+          {%- for block in section.blocks -%}
+            <button class="erc-dot {% if forloop.first %}active{% endif %}" data-slide="{{ forloop.index0 }}" aria-label="Go to review {{ forloop.index }}"></button>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "ASI - Review Cards #1",
+  "target": "section",
+  "stylesheet": "editorial-review-card-showcase.css",
+  "javascript": "editorial-review-card-showcase.js",
+  "available_if": "{{ app.metafields.purchases.editorial_review_card_showcase }}",
+  "settings": [
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Header Subtitle / Category",
+      "default": "Reviews"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Header Main Title",
+      "default": "What Customers Love"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "Enable Autoplay",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "autoplay_speed",
+      "min": 3,
+      "max": 10,
+      "step": 1,
+      "unit": "s",
+      "label": "Autoplay Speed",
+      "default": 5
+    },
+    {
+      "type": "header",
+      "content": "Section Layout & Spacing"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Enable Edge-To-Edge Full Width",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "min": 1000,
+      "max": 1600,
+      "step": 40,
+      "unit": "px",
+      "label": "Container Max Width",
+      "default": 1320
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Top Padding",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom Padding",
+      "default": 60
+    }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Customer Review",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Featured Product"
+        },
+        {
+          "type": "image_picker",
+          "id": "lifestyle_image",
+          "label": "Left Lifestyle Image",
+          "info": "1000 x 1000px (1:1) recommended"
+        },
+        {
+          "type": "range",
+          "id": "rating",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "label": "Star Rating (1-5)",
+          "default": 4
+        },
+        {
+          "type": "textarea",
+          "id": "quote",
+          "label": "Review Quote Text",
+          "default": "Beautiful craftsmanship and very comfortable to wear daily. The ring feels refined, lightweight, and catches light perfectly without feeling too flashy."
+        },
+        {
+          "type": "image_picker",
+          "id": "author_avatar",
+          "label": "Customer Avatar Photo",
+          "info": "200 x 200px (1:1) recommended"
+        },
+        {
+          "type": "text",
+          "id": "author_name",
+          "label": "Author Name",
+          "default": "Lisa Ash"
+        },
+        {
+          "type": "text",
+          "id": "author_role",
+          "label": "Author Title / Role",
+          "default": "Blogger"
+        },
+        {
+          "type": "header",
+          "content": "Product Card Overrides (Optional)"
+        },
+        {
+          "type": "image_picker",
+          "id": "product_image_override",
+          "label": "Custom Product Image Override",
+          "info": "1000 x 1000px (1:1) recommended"
+        },
+        {
+          "type": "text",
+          "id": "card_title_override",
+          "label": "Custom Title Override",
+          "default": "Contour Link Hoops"
+        },
+        {
+          "type": "text",
+          "id": "card_price_override",
+          "label": "Custom Price Override",
+          "default": "$156.00"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "ASI - Review Cards #1",
+      "category": "Reviews",
+      "blocks": [
+        {
+          "type": "review",
+          "settings": {
+            "rating": 4,
+            "quote": "Beautiful craftsmanship and very comfortable to wear daily. The ring feels refined, lightweight, and catches light perfectly without feeling too flashy.",
+            "author_name": "Lisa Ash",
+            "author_role": "Blogger",
+            "card_title_override": "Contour Link Hoops",
+            "card_price_override": "$156.00"
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "quote": "Unbelievable quality and customer care! The gold finish is rich and timeless. Will definitely purchase again.",
+            "author_name": "Sarah Jenkins",
+            "author_role": "Verified Buyer",
+            "card_title_override": "Eternity Solitaire Ring",
+            "card_price_override": "$280.00"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

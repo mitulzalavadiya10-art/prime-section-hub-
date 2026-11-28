@@ -1,0 +1,326 @@
+@import url('https://fonts.googleapis.com/css2?family=Italiana&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap');
+
+.e3dl-section {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  height: var(--e3dl-height, 100vh);
+  min-height: 650px;
+  overflow: hidden;
+  background-color: var(--e3dl-bg-color, #0d0e10);
+  color: var(--e3dl-text-color, #ffffff);
+  padding-top: var(--e3dl-pt, 0px);
+  padding-bottom: var(--e3dl-pb, 0px);
+  box-sizing: border-box;
+  z-index: 1;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* ──────────────── FULL-BLEED AMBIENT BACKGROUND ──────────────── */
+.e3dl-bg-container {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.e3dl-bg-overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(13, 14, 16, 0.35) 0%, rgba(13, 14, 16, 0.85) 100%);
+  z-index: 2;
+}
+
+.e3dl-bg-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.9s cubic-bezier(0.25, 1, 0.3, 1), visibility 0.9s;
+  z-index: 1;
+}
+
+.e3dl-bg-slide.e3dl-bg-active {
+  opacity: 1;
+  visibility: visible;
+  z-index: 2;
+}
+
+.e3dl-bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: var(--e3dl-bg-img-opacity, 0.85);
+  filter: blur(var(--e3dl-bg-blur, 2px)) brightness(0.85);
+  transform: scale(1.04);
+  transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.e3dl-bg-placeholder {
+  width: 100%;
+  height: 100%;
+  background: #1c1e22;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.e3dl-bg-placeholder-svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.35;
+  filter: blur(3px);
+}
+
+/* ──────────────── LEFT & RIGHT EDITORIAL SIDEBARS ──────────────── */
+.e3dl-left-col {
+  position: absolute;
+  left: 56px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 25;
+  pointer-events: none;
+}
+
+.e3dl-heading {
+  font-family: 'Italiana', 'Playfair Display', 'Didot', 'Bodoni MT', Georgia, serif;
+  font-size: 38px;
+  font-weight: 400;
+  letter-spacing: -0.5px;
+  margin: 0;
+  color: var(--e3dl-text-color, #ffffff);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+  line-height: 1;
+}
+
+.e3dl-right-col {
+  position: absolute;
+  right: 56px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 25;
+}
+
+.e3dl-discover-link {
+  color: var(--e3dl-text-color, #ffffff);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+}
+
+.e3dl-discover-link:hover {
+  opacity: 0.8;
+  transform: translateX(3px);
+}
+
+.e3dl-bullet {
+  font-size: 14px;
+  line-height: 1;
+}
+
+/* ──────────────── CENTER 3D CYLINDER CAROUSEL VIEWPORT ──────────────── */
+.e3dl-viewport {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1200px;
+  z-index: 15;
+  user-select: none;
+  overflow: hidden;
+}
+
+/* Up / Down Navigation Buttons (Pill Outline) */
+.e3dl-nav-btn {
+  position: absolute;
+  top: 50%;
+  width: 36px;
+  height: 60px;
+  border-radius: 30px;
+  border: 1.2px solid rgba(255, 255, 255, 0.35);
+  background: rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 35;
+  transition: background 0.3s ease, border-color 0.3s ease, transform 0.3s cubic-bezier(0.25, 1, 0.3, 1);
+  outline: none;
+  padding: 0;
+}
+
+.e3dl-prev {
+  left: calc(50% - (var(--e3dl-card-width, 360px) / 2) - 56px);
+  transform: translateY(-50%);
+}
+
+.e3dl-next {
+  right: calc(50% - (var(--e3dl-card-width, 360px) / 2) - 56px);
+  transform: translateY(-50%);
+}
+
+.e3dl-nav-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.85);
+}
+
+.e3dl-prev:hover {
+  transform: translateY(-50%) scale(1.06);
+}
+
+.e3dl-next:hover {
+  transform: translateY(-50%) scale(1.06);
+}
+
+/* 3D Track & Cards */
+.e3dl-track {
+  position: relative;
+  width: var(--e3dl-card-width, 360px);
+  height: var(--e3dl-card-height, 520px);
+  transform-style: preserve-3d;
+}
+
+.e3dl-card {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.65), 0 4px 18px rgba(0, 0, 0, 0.4);
+  transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), filter 0.75s ease;
+  backface-visibility: hidden;
+  background: #16171a;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.e3dl-card-link {
+  display: block;
+  width: 100%;
+  height: 100%;
+  text-decoration: none;
+  color: inherit;
+  position: relative;
+}
+
+.e3dl-img-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: #1a1c20;
+}
+
+.e3dl-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.e3dl-card-placeholder {
+  width: 100%;
+  height: 100%;
+  background-color: #24262b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.e3dl-card-placeholder-svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.65;
+  fill: #60646c;
+}
+
+.e3dl-card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.65) 0%, rgba(0, 0, 0, 0) 45%);
+  pointer-events: none;
+}
+
+.e3dl-card-caption {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #ffffff;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+  pointer-events: none;
+  letter-spacing: 0.3px;
+}
+
+.e3dl-caption-bullet {
+  font-size: 14px;
+  line-height: 1;
+}
+
+/* Responsive Media Queries */
+@media (max-width: 1100px) {
+  .e3dl-left-col {
+    top: 36px;
+    left: 28px;
+    transform: none;
+  }
+  .e3dl-right-col {
+    top: 36px;
+    right: 28px;
+    transform: none;
+  }
+  .e3dl-prev {
+    left: 20px;
+  }
+  .e3dl-next {
+    right: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .e3dl-section {
+    height: 100vh;
+    min-height: 540px;
+  }
+  .e3dl-track {
+    width: 240px;
+    height: 360px;
+  }
+  .e3dl-heading {
+    font-size: 24px;
+  }
+  .e3dl-left-col {
+    top: 24px;
+    left: 20px;
+    transform: none;
+  }
+  .e3dl-right-col {
+    top: 24px;
+    right: 20px;
+    transform: none;
+  }
+  .e3dl-discover-link {
+    font-size: 12px;
+  }
+  .e3dl-nav-btn {
+    display: none;
+  }
+}
+

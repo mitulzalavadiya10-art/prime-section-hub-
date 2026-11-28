@@ -1,0 +1,493 @@
+{%- comment -%} Section: ASI - Trend Report #1 | ID: trend-report-slider {%- endcomment -%}
+{% comment %}
+  Prime Section Hub - Trend Report Slider
+  Clean image-grid trend showcase slider with block-based cards, bottom-centered overlay content, and outline buttons.
+{% endcomment %}
+
+{%- style -%}
+  #trs-{{ section.id }} {
+    --trs-bg: {{ section.settings.bg_color }};
+    --trs-heading-color: {{ section.settings.heading_color }};
+    --trs-subtitle-color: {{ section.settings.subtitle_color }};
+    --trs-card-title-color: {{ section.settings.card_title_color }};
+    --trs-card-desc-color: {{ section.settings.card_desc_color }};
+    --trs-btn-border-color: {{ section.settings.btn_border_color }};
+    --trs-btn-text-color: {{ section.settings.btn_text_color }};
+    --trs-btn-bg-hover: {{ section.settings.btn_bg_hover }};
+    --trs-btn-text-hover: {{ section.settings.btn_text_hover }};
+    --trs-overlay-gradient: {{ section.settings.overlay_gradient_color }};
+    --trs-heading-size-d: {{ section.settings.heading_size_desktop }}px;
+    --trs-heading-size-m: {{ section.settings.heading_size_mobile }}px;
+    --trs-subtitle-size: {{ section.settings.subtitle_size }}px;
+    --trs-card-title-size: {{ section.settings.card_title_size }}px;
+    --trs-card-desc-size: {{ section.settings.card_desc_size }}px;
+    --trs-gap: {{ section.settings.card_gap }}px;
+    --trs-cols-d: {{ section.settings.cols_desktop }};
+    --trs-cols-m: {{ section.settings.cols_mobile }};
+    --trs-pt: {{ section.settings.padding_top }}px;
+    --trs-pb: {{ section.settings.padding_bottom }}px;
+    --trs-arrow-bg: {{ section.settings.arrow_bg_color }};
+    --trs-arrow-icon: {{ section.settings.arrow_icon_color }};
+    --trs-img-radius: {{ section.settings.image_radius }}px;
+    --trs-container: {{ section.settings.container_width }}px;
+    --trs-side-pad: {{ section.settings.side_padding }}px;
+    --trs-side-pad-m: {{ section.settings.side_padding_mobile }}px;
+    --trs-aspect-ratio: {{ section.settings.aspect_ratio }};
+  }
+{%- endstyle -%}
+
+<div class="trs-wrapper" id="trs-{{ section.id }}">
+  <div class="trs-inner">
+    {%- if section.settings.heading != blank or section.settings.subtitle != blank -%}
+      <div class="trs-header trs-header--{{ section.settings.header_alignment }}">
+        {%- if section.settings.heading != blank -%}
+          <h2 class="trs-heading">{{ section.settings.heading | escape }}</h2>
+        {%- endif -%}
+        {%- if section.settings.subtitle != blank -%}
+          <p class="trs-subtitle">{{ section.settings.subtitle | escape }}</p>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    <div class="trs-slider-wrap">
+      <button class="trs-arrow trs-arrow-prev" aria-label="Previous trends">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </button>
+
+      <div class="trs-track" id="TrsTrack-{{ section.id }}">
+        {%- if section.blocks.size > 0 -%}
+          {%- for block in section.blocks -%}
+            <div class="trs-card" {{ block.shopify_attributes }}>
+              <div class="trs-card-img-wrap">
+                {%- if block.settings.image != blank -%}
+                  <img
+                    src="{{ block.settings.image | image_url: width: 1000 }}"
+                    alt="{{ block.settings.title | default: 'Trend Report' | escape }}"
+                    width="500"
+                    height="667"
+                    loading="lazy"
+                    class="trs-card-img"
+                  >
+                {%- else -%}
+                  <div class="trs-card-placeholder">
+                    {%- assign p_num = forloop.index | modulo: 6 -%}
+                    {%- if p_num == 0 -%}{%- assign p_num = 1 -%}{%- endif -%}
+                    {{ 'collection-' | append: p_num | placeholder_svg_tag: 'trs-placeholder-svg' }}
+                  </div>
+                {%- endif -%}
+                
+                <div class="trs-card-overlay">
+                  <div class="trs-card-content">
+                    {%- if block.settings.badge != blank -%}
+                      <span class="trs-card-badge">{{ block.settings.badge | escape }}</span>
+                    {%- endif -%}
+                    {%- if block.settings.title != blank -%}
+                      <h3 class="trs-card-title">{{ block.settings.title | escape }}</h3>
+                    {%- endif -%}
+                    {%- if block.settings.desc != blank -%}
+                      <p class="trs-card-desc">{{ block.settings.desc | escape }}</p>
+                    {%- endif -%}
+                    {%- if block.settings.btn_label != blank -%}
+                      <a href="{{ block.settings.link | default: '#' }}" class="trs-card-btn">{{ block.settings.btn_label | escape }}</a>
+                    {%- endif -%}
+                  </div>
+                </div>
+              </div>
+            </div>
+          {%- endfor -%}
+        {%- else -%}
+          {%- for i in (1..3) -%}
+            <div class="trs-card">
+              <div class="trs-card-img-wrap">
+                <div class="trs-card-placeholder">
+                  {{ 'collection-' | append: i | placeholder_svg_tag: 'trs-placeholder-svg' }}
+                </div>
+                
+                <div class="trs-card-overlay">
+                  <div class="trs-card-content">
+                    <span class="trs-card-badge">TREND 0{{ i }}</span>
+                    <h3 class="trs-card-title">Editorial Trend 0{{ i }}</h3>
+                    <p class="trs-card-desc">Discover our curated seasonal collection styled with timeless craftsmanship.</p>
+                    <a href="#" class="trs-card-btn">Shop Trend</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          {%- endfor -%}
+        {%- endif -%}
+      </div>
+
+      <button class="trs-arrow trs-arrow-next" aria-label="Next trends">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "ASI - Trend Report #1",
+  "tag": "section",
+  "class": "section-trend-report-slider",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section Header"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "2026 Trend Report"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "This year's must-have trends combine classic traditions with artistic expressions to feel both timeless and personal."
+    },
+    {
+      "type": "select",
+      "id": "header_alignment",
+      "label": "Header Alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "range",
+      "id": "heading_size_desktop",
+      "min": 18,
+      "max": 72,
+      "step": 2,
+      "unit": "px",
+      "label": "Heading Size (Desktop)",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "heading_size_mobile",
+      "min": 16,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "label": "Heading Size (Mobile)",
+      "default": 26
+    },
+    {
+      "type": "range",
+      "id": "subtitle_size",
+      "min": 10,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Subtitle Size",
+      "default": 15
+    },
+    {
+      "type": "header",
+      "content": "Card Typography & Controls"
+    },
+    {
+      "type": "range",
+      "id": "card_title_size",
+      "min": 14,
+      "max": 36,
+      "step": 1,
+      "unit": "px",
+      "label": "Card Title Size",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "card_desc_size",
+      "min": 10,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Card Description Size",
+      "default": 14
+    },
+    {
+      "type": "header",
+      "content": "Layout Settings"
+    },
+    {
+      "type": "range",
+      "id": "cols_desktop",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "label": "Desktop Columns",
+      "default": 3
+    },
+    {
+      "type": "range",
+      "id": "cols_mobile",
+      "min": 1,
+      "max": 3,
+      "step": 1,
+      "label": "Mobile Columns",
+      "default": 1
+    },
+    {
+      "type": "range",
+      "id": "card_gap",
+      "min": 4,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "label": "Card Gap",
+      "default": 20
+    },
+    {
+      "type": "select",
+      "id": "aspect_ratio",
+      "label": "Image Aspect Ratio",
+      "default": "3/4",
+      "options": [
+        {
+          "value": "1/1",
+          "label": "Square (1:1)"
+        },
+        {
+          "value": "3/4",
+          "label": "Portrait (3:4)"
+        },
+        {
+          "value": "2/3",
+          "label": "Tall Portrait (2:3)"
+        },
+        {
+          "value": "16/9",
+          "label": "Landscape (16:9)"
+        }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "image_radius",
+      "min": 0,
+      "max": 32,
+      "step": 2,
+      "unit": "px",
+      "label": "Image Corner Radius",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "container_width",
+      "min": 800,
+      "max": 1800,
+      "step": 50,
+      "unit": "px",
+      "label": "Container Width",
+      "default": 1400
+    },
+    {
+      "type": "range",
+      "id": "side_padding",
+      "min": 0,
+      "max": 60,
+      "step": 4,
+      "unit": "px",
+      "label": "Desktop Side Padding",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "side_padding_mobile",
+      "min": 0,
+      "max": 40,
+      "step": 4,
+      "unit": "px",
+      "label": "Mobile Side Padding",
+      "default": 16
+    },
+    {
+      "type": "header",
+      "content": "Color Controls"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Section Background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Color",
+      "default": "#111111"
+    },
+    {
+      "type": "color",
+      "id": "subtitle_color",
+      "label": "Subtitle Color",
+      "default": "#666666"
+    },
+    {
+      "type": "color",
+      "id": "card_title_color",
+      "label": "Card Title Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "card_desc_color",
+      "label": "Card Description Color",
+      "default": "#f3f4f6"
+    },
+    {
+      "type": "color",
+      "id": "btn_border_color",
+      "label": "Button Border Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "btn_text_color",
+      "label": "Button Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "btn_bg_hover",
+      "label": "Button Background Hover",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "btn_text_hover",
+      "label": "Button Text Hover",
+      "default": "#111111"
+    },
+    {
+      "type": "color",
+      "id": "arrow_bg_color",
+      "label": "Arrow Background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "arrow_icon_color",
+      "label": "Arrow Icon Color",
+      "default": "#111111"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 60
+    }
+  ],
+  "blocks": [
+    {
+      "type": "trend_card",
+      "name": "Trend Card",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Card Image",
+          "info": "900 x 1200px (3:4) recommended"
+        },
+        {
+          "type": "text",
+          "id": "badge",
+          "label": "Badge Text (Optional)",
+          "default": "TREND 01"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Card Title",
+          "default": "Sculptural Gold"
+        },
+        {
+          "type": "textarea",
+          "id": "desc",
+          "label": "Card Description",
+          "default": "Fluid organic shapes and bold silhouettes designed for everyday elegance."
+        },
+        {
+          "type": "text",
+          "id": "btn_label",
+          "label": "Button Label",
+          "default": "Shop Trend"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Button Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "ASI - Trend Report #1",
+      "category": "Products",
+      "blocks": [
+        {
+          "type": "trend_card",
+          "settings": {
+            "badge": "TREND 01",
+            "title": "Sculptural Gold",
+            "desc": "Fluid organic shapes and bold silhouettes designed for everyday elegance.",
+            "btn_label": "Shop Trend"
+          }
+        },
+        {
+          "type": "trend_card",
+          "settings": {
+            "badge": "TREND 02",
+            "title": "Statement Gemstones",
+            "desc": "Vibrant natural stones cut to catch the light from every editorial angle.",
+            "btn_label": "Shop Trend"
+          }
+        },
+        {
+          "type": "trend_card",
+          "settings": {
+            "badge": "TREND 03",
+            "title": "Layered Chains",
+            "desc": "Versatile link combinations crafted to elevate your personal style stack.",
+            "btn_label": "Shop Trend"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

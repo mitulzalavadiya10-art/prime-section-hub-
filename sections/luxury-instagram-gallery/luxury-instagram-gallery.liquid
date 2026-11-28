@@ -1,0 +1,397 @@
+{%- comment -%} Section: ASI - Insta Feed #1 | ID: luxury-instagram-gallery {%- endcomment -%}
+{% comment %}
+  Prime Section Hub — Luxury Instagram Gallery
+  Single-row horizontal slider / gallery track with dynamic cards per screen settings for desktop and mobile.
+{% endcomment %}
+
+{%- assign overlay_decimal = section.settings.overlay_opacity | divided_by: 100.0 -%}
+
+<div
+  class="lig-section"
+  id="lig-{{ section.id }}"
+  style="
+    --lig-bg: {{ section.settings.bg_color }};
+    --lig-eyebrow-color: {{ section.settings.eyebrow_color }};
+    --lig-handle-color: {{ section.settings.handle_color }};
+    --lig-handle-hover: {{ section.settings.handle_hover_color }};
+    --lig-overlay-bg: rgba(0, 0, 0, {{ overlay_decimal }});
+    --lig-cols: {{ section.settings.columns_desktop }};
+    --lig-mobile-cols: {{ section.settings.mobile_columns_visible | default: 1 }};
+    --lig-aspect-ratio: {{ section.settings.aspect_ratio }};
+    --lig-gap: {{ section.settings.grid_gap }}px;
+    --lig-radius: {{ section.settings.border_radius }}px;
+    --lig-max-w: {{ section.settings.container_width }}px;
+    --lig-pt: {{ section.settings.padding_top }}px;
+    --lig-pb: {{ section.settings.padding_bottom }}px;
+  "
+>
+  {% comment %} ─── Header & Nav Controls ─── {% endcomment %}
+  <div class="lig-header-wrap">
+    {%- if section.settings.eyebrow != blank or section.settings.handle != blank -%}
+      <div class="lig-header">
+        {%- if section.settings.eyebrow != blank -%}
+          <span class="lig-eyebrow">{{ section.settings.eyebrow | escape }}</span>
+        {%- endif -%}
+
+        {%- if section.settings.handle != blank -%}
+          {%- if section.settings.instagram_url != blank -%}
+            <a
+              href="{{ section.settings.instagram_url }}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="lig-handle-link"
+            >
+              {{ section.settings.handle | escape }}
+            </a>
+          {%- else -%}
+            <h2 class="lig-handle-link" style="cursor: default;">
+              {{ section.settings.handle | escape }}
+            </h2>
+          {%- endif -%}
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    {%- if section.settings.show_nav_arrows -%}
+      <div class="lig-nav-controls">
+        <button type="button" class="lig-nav-btn lig-nav-prev" aria-label="Previous Photos">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"/>
+          </svg>
+        </button>
+        <button type="button" class="lig-nav-btn lig-nav-next" aria-label="Next Photos">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"/>
+          </svg>
+        </button>
+      </div>
+    {%- endif -%}
+  </div>
+
+  {% comment %} ─── Gallery Grid / Single-Row Horizontal Slider Track ─── {% endcomment %}
+  {% assign m_cols_slug = section.settings.mobile_columns_visible | replace: '.', '-' | default: '1' %}
+  <div class="lig-grid lig-grid--{{ section.settings.mobile_layout | default: 'scroll' }} lig-grid--m-cols-{{ m_cols_slug }}{% if section.settings.full_width %} lig-grid--full-width{% endif %}">
+    {%- if section.blocks.size > 0 -%}
+      {%- for block in section.blocks -%}
+        <div class="lig-card" {{ block.shopify_attributes }}>
+          {%- if block.settings.link != blank -%}
+            <a href="{{ block.settings.link }}" class="lig-card-link" aria-label="Instagram Post">
+          {%- else -%}
+            <div class="lig-card-link">
+          {%- endif -%}
+
+            {%- if block.settings.image != blank -%}
+              {{ block.settings.image | image_url: width: 900 | image_tag:
+                loading: 'lazy',
+                class: 'lig-img',
+                sizes: '(max-width: 640px) 80vw, (max-width: 1024px) 33vw, 20vw',
+                widths: '300, 450, 600, 750, 900'
+              }}
+            {%- else -%}
+              {% capture lig_ph %}{% cycle 'lifestyle-1', 'lifestyle-2', 'collection-1', 'collection-2', 'product-1' %}{% endcapture %}
+              <div class="lig-placeholder-svg">
+                {{ lig_ph | placeholder_svg_tag: 'lig-img lig-placeholder-img' }}
+              </div>
+            {%- endif -%}
+
+            {%- if section.settings.show_instagram_icon -%}
+              <div class="lig-overlay">
+                <div class="lig-icon-wrap">
+                  <svg class="lig-icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                  </svg>
+                </div>
+                {%- if block.settings.caption != blank -%}
+                  <span class="lig-caption">{{ block.settings.caption | escape }}</span>
+                {%- endif -%}
+              </div>
+            {%- endif -%}
+
+          {%- if block.settings.link != blank -%}
+            </a>
+          {%- else -%}
+            </div>
+          {%- endif -%}
+        </div>
+      {%- endfor -%}
+    {%- else -%}
+      {%- for i in (1..5) -%}
+        <div class="lig-card">
+          <div class="lig-card-link">
+            {% capture lig_ph %}{% cycle 'lifestyle-1', 'lifestyle-2', 'collection-1', 'collection-2', 'product-1' %}{% endcapture %}
+            <div class="lig-placeholder-svg">
+              {{ lig_ph | placeholder_svg_tag: 'lig-img lig-placeholder-img' }}
+            </div>
+            {%- if section.settings.show_instagram_icon -%}
+              <div class="lig-overlay">
+                <div class="lig-icon-wrap">
+                  <svg class="lig-icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                  </svg>
+                </div>
+              </div>
+            {%- endif -%}
+          </div>
+        </div>
+      {%- endfor -%}
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "ASI - Insta Feed #1",
+  "tag": "section",
+  "class": "section-luxury-instagram-gallery",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section Header"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow Text",
+      "default": "JOIN US"
+    },
+    {
+      "type": "text",
+      "id": "handle",
+      "label": "Brand / Instagram Handle",
+      "default": "@STRASS"
+    },
+    {
+      "type": "url",
+      "id": "instagram_url",
+      "label": "Instagram Profile URL",
+      "info": "Links header handle to your social profile"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_nav_arrows",
+      "label": "Show Navigation Arrows",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Grid & Slider Settings"
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "min": 3,
+      "max": 8,
+      "step": 1,
+      "label": "Photos Visible on Desktop",
+      "default": 5
+    },
+    {
+      "type": "select",
+      "id": "mobile_layout",
+      "label": "Mobile Cards Layout",
+      "options": [
+        {
+          "value": "scroll",
+          "label": "Single-Row Touch Slider"
+        },
+        {
+          "value": "grid",
+          "label": "Grid Layout"
+        }
+      ],
+      "default": "scroll"
+    },
+    {
+      "type": "select",
+      "id": "mobile_columns_visible",
+      "label": "Mobile View Photos Per Screen",
+      "options": [
+        {
+          "value": "1",
+          "label": "1 Photo per Screen (100% Full Width)"
+        },
+        {
+          "value": "1.5",
+          "label": "1.5 Photos per Screen (Peek Carousel)"
+        },
+        {
+          "value": "2",
+          "label": "2 Photos per Screen (Side-by-Side)"
+        }
+      ],
+      "default": "1"
+    },
+    {
+      "type": "select",
+      "id": "aspect_ratio",
+      "label": "Image Aspect Ratio",
+      "options": [
+        {
+          "value": "1 / 1",
+          "label": "Square (1:1)"
+        },
+        {
+          "value": "4 / 5",
+          "label": "Portrait (4:5)"
+        },
+        {
+          "value": "3 / 4",
+          "label": "Classic Portrait (3:4)"
+        }
+      ],
+      "default": "1 / 1"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Full Width Edge-to-Edge",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_instagram_icon",
+      "label": "Show Instagram Hover Icon",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "eyebrow_color",
+      "label": "Eyebrow Text Color",
+      "default": "#64748b"
+    },
+    {
+      "type": "color",
+      "id": "handle_color",
+      "label": "Handle Text Color",
+      "default": "#1e293b"
+    },
+    {
+      "type": "color",
+      "id": "handle_hover_color",
+      "label": "Handle Hover Color",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "unit": "%",
+      "label": "Hover Overlay Opacity",
+      "default": 30
+    },
+    {
+      "type": "header",
+      "content": "Layout & Spacing"
+    },
+    {
+      "type": "range",
+      "id": "container_width",
+      "min": 1000,
+      "max": 1600,
+      "step": 20,
+      "unit": "px",
+      "label": "Max Container Width",
+      "default": 1440
+    },
+    {
+      "type": "range",
+      "id": "grid_gap",
+      "min": 0,
+      "max": 32,
+      "step": 4,
+      "unit": "px",
+      "label": "Grid Gap",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "border_radius",
+      "min": 0,
+      "max": 24,
+      "step": 2,
+      "unit": "px",
+      "label": "Card Corner Radius",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 140,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 140,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 80
+    }
+  ],
+  "blocks": [
+    {
+      "type": "instagram_post",
+      "name": "Instagram Photo",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Post Photo",
+          "info": "1000 x 1000px (1:1) recommended"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Post / Product URL"
+        },
+        {
+          "type": "text",
+          "id": "caption",
+          "label": "Hover Caption (Optional)"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "ASI - Insta Feed #1",
+      "category": "Gallery",
+      "blocks": [
+        {
+          "type": "instagram_post"
+        },
+        {
+          "type": "instagram_post"
+        },
+        {
+          "type": "instagram_post"
+        },
+        {
+          "type": "instagram_post"
+        },
+        {
+          "type": "instagram_post"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

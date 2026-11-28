@@ -1,0 +1,770 @@
+{%- comment -%} Section: ASI - Jewel Hero #1 | ID: trending-jewellery-hero {%- endcomment -%}
+{%- comment -%}
+  Prime Section Hub - Trending Jewellery Hero
+  A full-width luxury editorial banner section pairing left-aligned typography with high-resolution lifestyle photography.
+  Supports full-width edge-to-edge layout, merchant image uploads, button customization, and dynamic text alignment.
+{%- endcomment -%}
+
+{%- style -%}
+.tjh-section-{{ section.id }} {
+  padding-top: {{ section.settings.padding_top }}px;
+  padding-bottom: {{ section.settings.padding_bottom }}px;
+  background-color: {{ section.settings.bg_color }};
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.tjh-container-{{ section.id }} {
+  {% if section.settings.enable_full_width %}
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+  {% else %}
+    max-width: {{ section.settings.container_max_width }}px;
+    margin: 0 auto;
+    padding: 0 32px;
+  {% endif %}
+  box-sizing: border-box;
+}
+
+.tjh-grid-{{ section.id }} {
+  display: grid;
+  grid-template-columns: {{ section.settings.column_ratio }};
+  align-items: center;
+  gap: {{ section.settings.grid_gap }}px;
+  width: 100%;
+  min-height: {{ section.settings.min_height }}px;
+  background-color: {{ section.settings.banner_bg_color }};
+  box-sizing: border-box;
+}
+
+/* Layout Positions */
+{% if section.settings.layout_order == 'image_left' %}
+  .tjh-text-col-{{ section.id }} { order: 2; }
+  .tjh-image-col-{{ section.id }} { order: 1; }
+{% else %}
+  .tjh-text-col-{{ section.id }} { order: 1; }
+  .tjh-image-col-{{ section.id }} { order: 2; }
+{% endif %}
+
+/* Text Column */
+.tjh-text-col-{{ section.id }} {
+  display: flex;
+  flex-direction: column;
+  text-align: {{ section.settings.text_alignment }};
+  box-sizing: border-box;
+  padding: {{ section.settings.text_padding_v }}px {{ section.settings.text_padding_h }}px;
+  {% if section.settings.text_alignment == 'center' %}
+    align-items: center;
+  {% elsif section.settings.text_alignment == 'right' %}
+    align-items: flex-end;
+  {% else %}
+    align-items: flex-start;
+  {% endif %}
+}
+
+.tjh-eyebrow-{{ section.id }} {
+  display: inline-block;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  font-size: {{ section.settings.eyebrow_font_size }}px !important;
+  font-weight: 600 !important;
+  text-transform: uppercase !important;
+  letter-spacing: {{ section.settings.eyebrow_letter_spacing }}px !important;
+  color: {{ section.settings.eyebrow_color }} !important;
+  margin-bottom: 12px !important;
+  line-height: 1.2 !important;
+}
+
+.tjh-heading-{{ section.id }} {
+  font-family: var(--font-heading-family, var(--heading-font-family, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif)) !important;
+  font-size: clamp(22px, 3.5vw, {{ section.settings.heading_font_size }}px) !important;
+  font-weight: {{ section.settings.heading_font_weight }} !important;
+  text-transform: {{ section.settings.heading_text_transform }} !important;
+  letter-spacing: {{ section.settings.heading_letter_spacing }}px !important;
+  color: {{ section.settings.heading_color }} !important;
+  margin: 0 0 14px 0 !important;
+  line-height: 1.25 !important;
+}
+
+.tjh-description-{{ section.id }} {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  font-size: {{ section.settings.description_font_size }}px !important;
+  color: {{ section.settings.description_color }} !important;
+  margin: 0 0 28px 0 !important;
+  line-height: 1.65 !important;
+  max-width: {{ section.settings.description_max_width }}px;
+  opacity: 0.85;
+}
+
+.tjh-btn-wrap-{{ section.id }} {
+  display: flex;
+  margin-top: 4px;
+}
+
+.tjh-button-{{ section.id }} {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: {{ section.settings.btn_padding_v }}px {{ section.settings.btn_padding_h }}px;
+  background-color: {{ section.settings.btn_bg_color }};
+  color: {{ section.settings.btn_text_color }};
+  border: 1px solid {{ section.settings.btn_border_color }};
+  border-radius: {{ section.settings.btn_border_radius }}px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  font-size: {{ section.settings.btn_font_size }}px !important;
+  font-weight: 600 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 2px !important;
+  text-decoration: none;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  box-sizing: border-box;
+}
+
+.tjh-button-{{ section.id }}:hover {
+  background-color: {{ section.settings.btn_hover_bg_color }};
+  color: {{ section.settings.btn_hover_text_color }};
+  border-color: {{ section.settings.btn_hover_border_color }};
+}
+
+/* Image Column */
+.tjh-image-col-{{ section.id }} {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 380px;
+  overflow: hidden;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tjh-image-wrap-{{ section.id }} {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tjh-img-primary-{{ section.id }},
+.tjh-img-secondary-{{ section.id }} {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: {{ section.settings.image_fit }};
+  object-position: center;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease;
+  display: block;
+}
+
+.tjh-img-secondary-{{ section.id }} {
+  opacity: 0;
+  z-index: 2;
+}
+
+.tjh-image-wrap-{{ section.id }}:hover .tjh-img-primary-{{ section.id }} {
+  transform: scale(1.04);
+}
+
+.tjh-image-wrap-{{ section.id }}:hover .tjh-img-secondary-{{ section.id }} {
+  opacity: 1;
+  transform: scale(1.04);
+}
+
+.tjh-placeholder-svg-{{ section.id }} {
+  width: 100%;
+  height: 100%;
+  min-height: 380px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: {{ section.settings.banner_bg_color }};
+}
+
+.tjh-placeholder-svg-{{ section.id }} svg {
+  width: 50%;
+  height: 50%;
+  opacity: 0.25;
+}
+
+@media (max-width: 900px) {
+  .tjh-section-{{ section.id }} {
+    padding-top: {{ section.settings.padding_top_mobile }}px;
+    padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+  }
+
+  .tjh-grid-{{ section.id }} {
+    grid-template-columns: 1fr !important;
+    min-height: auto !important;
+  }
+
+  .tjh-text-col-{{ section.id }} {
+    order: 2 !important;
+    padding: 36px 24px !important;
+    text-align: center !important;
+    align-items: center !important;
+  }
+
+  .tjh-image-col-{{ section.id }} {
+    order: 1 !important;
+    min-height: 320px !important;
+  }
+
+  .tjh-heading-{{ section.id }} {
+    font-size: {{ section.settings.heading_font_size_mobile }}px !important;
+  }
+
+  .tjh-description-{{ section.id }} {
+    font-size: {{ section.settings.description_font_size_mobile }}px !important;
+  }
+
+  .tjh-btn-wrap-{{ section.id }} {
+    justify-content: center !important;
+  }
+}
+{%- endstyle -%}
+
+<div class="tjh-section tjh-section-{{ section.id }}" id="tjh-section-{{ section.id }}">
+  <div class="tjh-container-{{ section.id }}">
+    
+    <div class="tjh-grid-{{ section.id }}">
+      
+      <!-- Text Content Column -->
+      <div class="tjh-text-col-{{ section.id }}">
+        {% if section.settings.eyebrow != blank %}
+          <div class="tjh-eyebrow-{{ section.id }}">{{ section.settings.eyebrow }}</div>
+        {% endif %}
+
+        {% if section.settings.heading != blank %}
+          <h2 class="tjh-heading-{{ section.id }}">{{ section.settings.heading }}</h2>
+        {% endif %}
+
+        {% if section.settings.description != blank %}
+          <div class="tjh-description-{{ section.id }}">
+            {{ section.settings.description }}
+          </div>
+        {% endif %}
+
+        {% if section.settings.button_text != blank %}
+          <div class="tjh-btn-wrap-{{ section.id }}">
+            <a href="{{ section.settings.button_link | default: '#' }}" class="tjh-button-{{ section.id }}">
+              {{ section.settings.button_text }}
+            </a>
+          </div>
+        {% endif %}
+      </div>
+
+      <!-- Image Column -->
+      <div class="tjh-image-col-{{ section.id }}">
+        <div class="tjh-image-wrap-{{ section.id }}">
+          {% if section.settings.custom_image != blank %}
+            <img 
+              src="{{ section.settings.custom_image | image_url: width: 1200 }}" 
+              alt="{{ section.settings.heading | default: 'Jewellery Hero' | escape }}" 
+              class="tjh-img-primary-{{ section.id }}" 
+              loading="lazy" 
+            />
+            {% if section.settings.custom_hover_image != blank %}
+              <img 
+                src="{{ section.settings.custom_hover_image | image_url: width: 1200 }}" 
+                alt="{{ section.settings.heading | default: 'Jewellery Hover' | escape }}" 
+                class="tjh-img-secondary-{{ section.id }}" 
+                loading="lazy" 
+              />
+            {% endif %}
+          {% else %}
+            <div class="tjh-placeholder-svg-{{ section.id }}">
+              {{ 'lifestyle-1' | placeholder_svg_tag }}
+            </div>
+          {% endif %}
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "ASI - Jewel Hero #1",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Layout Settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_full_width",
+      "label": "Enable Edge-To-Edge Full Width",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "layout_order",
+      "label": "Section Layout Order",
+      "options": [
+        {
+          "value": "text_left",
+          "label": "Text Left / Image Right"
+        },
+        {
+          "value": "image_left",
+          "label": "Image Left / Text Right"
+        }
+      ],
+      "default": "text_left"
+    },
+    {
+      "type": "select",
+      "id": "column_ratio",
+      "label": "Desktop Column Ratio",
+      "options": [
+        {
+          "value": "1fr 1fr",
+          "label": "50% / 50% Equal"
+        },
+        {
+          "value": "45% 55%",
+          "label": "45% Text / 55% Image"
+        },
+        {
+          "value": "40% 60%",
+          "label": "40% Text / 60% Image"
+        },
+        {
+          "value": "55% 45%",
+          "label": "55% Text / 45% Image"
+        }
+      ],
+      "default": "1fr 1fr"
+    },
+    {
+      "type": "select",
+      "id": "text_alignment",
+      "label": "Text Alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "range",
+      "id": "min_height",
+      "min": 300,
+      "max": 700,
+      "step": 50,
+      "unit": "px",
+      "default": 500,
+      "label": "Banner Minimum Height"
+    },
+    {
+      "type": "range",
+      "id": "grid_gap",
+      "min": 0,
+      "max": 80,
+      "step": 10,
+      "unit": "px",
+      "default": 0,
+      "label": "Gap Between Columns"
+    },
+    {
+      "type": "header",
+      "content": "Text Content & Typography"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow Text"
+    },
+    {
+      "type": "range",
+      "id": "eyebrow_font_size",
+      "min": 9,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "default": 11,
+      "label": "Eyebrow Font Size"
+    },
+    {
+      "type": "range",
+      "id": "eyebrow_letter_spacing",
+      "min": 0,
+      "max": 6,
+      "step": 0.5,
+      "unit": "px",
+      "default": 2.5,
+      "label": "Eyebrow Letter Spacing"
+    },
+    {
+      "type": "color",
+      "id": "eyebrow_color",
+      "label": "Eyebrow Color",
+      "default": "#666666"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Main Heading Text",
+      "default": "TRENDING JEWELLERY ITEMS"
+    },
+    {
+      "type": "range",
+      "id": "heading_font_size",
+      "min": 20,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 28,
+      "label": "Heading Font Size (Desktop)"
+    },
+    {
+      "type": "range",
+      "id": "heading_font_size_mobile",
+      "min": 18,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 22,
+      "label": "Heading Font Size (Mobile)"
+    },
+    {
+      "type": "select",
+      "id": "heading_font_weight",
+      "label": "Heading Font Weight",
+      "options": [
+        {
+          "value": "400",
+          "label": "Regular"
+        },
+        {
+          "value": "500",
+          "label": "Medium"
+        },
+        {
+          "value": "600",
+          "label": "Semi Bold"
+        },
+        {
+          "value": "700",
+          "label": "Bold"
+        }
+      ],
+      "default": "400"
+    },
+    {
+      "type": "select",
+      "id": "heading_text_transform",
+      "label": "Heading Text Transform",
+      "options": [
+        {
+          "value": "none",
+          "label": "Normal"
+        },
+        {
+          "value": "uppercase",
+          "label": "UPPERCASE"
+        },
+        {
+          "value": "capitalize",
+          "label": "Title Case"
+        }
+      ],
+      "default": "uppercase"
+    },
+    {
+      "type": "range",
+      "id": "heading_letter_spacing",
+      "min": 0,
+      "max": 6,
+      "step": 0.5,
+      "unit": "px",
+      "default": 1.5,
+      "label": "Heading Letter Spacing"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Color",
+      "default": "#111111"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description Text",
+      "default": "Lorem ipsum dolor sit amet, consectetur donec sodales sed nibh id vehicula."
+    },
+    {
+      "type": "range",
+      "id": "description_font_size",
+      "min": 12,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "default": 14,
+      "label": "Description Font Size (Desktop)"
+    },
+    {
+      "type": "range",
+      "id": "description_font_size_mobile",
+      "min": 11,
+      "max": 16,
+      "step": 1,
+      "unit": "px",
+      "default": 13,
+      "label": "Description Font Size (Mobile)"
+    },
+    {
+      "type": "range",
+      "id": "description_max_width",
+      "min": 300,
+      "max": 700,
+      "step": 20,
+      "unit": "px",
+      "default": 480,
+      "label": "Description Max Width"
+    },
+    {
+      "type": "color",
+      "id": "description_color",
+      "label": "Description Text Color",
+      "default": "#555555"
+    },
+    {
+      "type": "range",
+      "id": "text_padding_v",
+      "min": 10,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "default": 50,
+      "label": "Text Padding Vertical"
+    },
+    {
+      "type": "range",
+      "id": "text_padding_h",
+      "min": 10,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "default": 60,
+      "label": "Text Padding Horizontal"
+    },
+    {
+      "type": "header",
+      "content": "Call-To-Action Button"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Label",
+      "default": "SHOP NOW"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link URL"
+    },
+    {
+      "type": "range",
+      "id": "btn_font_size",
+      "min": 10,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "default": 12,
+      "label": "Button Font Size"
+    },
+    {
+      "type": "range",
+      "id": "btn_padding_v",
+      "min": 8,
+      "max": 24,
+      "step": 2,
+      "unit": "px",
+      "default": 14,
+      "label": "Button Padding Vertical"
+    },
+    {
+      "type": "range",
+      "id": "btn_padding_h",
+      "min": 16,
+      "max": 60,
+      "step": 4,
+      "unit": "px",
+      "default": 36,
+      "label": "Button Padding Horizontal"
+    },
+    {
+      "type": "range",
+      "id": "btn_border_radius",
+      "min": 0,
+      "max": 30,
+      "step": 2,
+      "unit": "px",
+      "default": 0,
+      "label": "Button Border Radius"
+    },
+    {
+      "type": "color",
+      "id": "btn_bg_color",
+      "label": "Button Background Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "btn_text_color",
+      "label": "Button Text Color",
+      "default": "#111111"
+    },
+    {
+      "type": "color",
+      "id": "btn_border_color",
+      "label": "Button Border Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "btn_hover_bg_color",
+      "label": "Button Hover Background",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "btn_hover_text_color",
+      "label": "Button Hover Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "btn_hover_border_color",
+      "label": "Button Hover Border Color",
+      "default": "#000000"
+    },
+    {
+      "type": "header",
+      "content": "Image Upload & Styling"
+    },
+    {
+      "type": "image_picker",
+      "id": "custom_image",
+      "label": "Primary Banner Image",
+      "info": "1920 x 1080px (16:9) recommended"
+    },
+    {
+      "type": "image_picker",
+      "id": "custom_hover_image",
+      "label": "Secondary Hover Image (Optional)",
+      "info": "1920 x 1080px (16:9) recommended"
+    },
+    {
+      "type": "select",
+      "id": "image_fit",
+      "label": "Image Fit Style",
+      "options": [
+        {
+          "value": "cover",
+          "label": "Cover"
+        },
+        {
+          "value": "contain",
+          "label": "Contain"
+        }
+      ],
+      "default": "cover"
+    },
+    {
+      "type": "header",
+      "content": "Section Colors & Outer Spacing"
+    },
+    {
+      "type": "color",
+      "id": "banner_bg_color",
+      "label": "Banner Background Color",
+      "default": "#f4f4f4"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Section Outer Background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "container_max_width",
+      "min": 1000,
+      "max": 1800,
+      "step": 50,
+      "unit": "px",
+      "default": 1400,
+      "label": "Container Max Width (When Full Width Disabled)"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "default": 0,
+      "label": "Desktop Padding Top"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "default": 0,
+      "label": "Desktop Padding Bottom"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "min": 0,
+      "max": 60,
+      "step": 5,
+      "unit": "px",
+      "default": 0,
+      "label": "Mobile Padding Top"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "min": 0,
+      "max": 60,
+      "step": 5,
+      "unit": "px",
+      "default": 0,
+      "label": "Mobile Padding Bottom"
+    }
+  ],
+  "presets": [
+    {
+      "name": "ASI - Jewel Hero #1",
+      "category": "Banners"
+    }
+  ]
+}
+{% endschema %}

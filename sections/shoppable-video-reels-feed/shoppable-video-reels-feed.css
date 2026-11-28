@@ -1,0 +1,366 @@
+/* Shoppable Video Reels Feed CSS */
+.svrf-section {
+  width: 100%;
+  background-color: var(--svrf-bg, #ffffff);
+  color: var(--svrf-text, #111827);
+  padding-top: var(--svrf-padding-top, 60px);
+  padding-bottom: var(--svrf-padding-bottom, 60px);
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.svrf-container {
+  max-width: var(--svrf-max-width, 1400px);
+  margin: 0 auto;
+  padding: 0 24px;
+  box-sizing: border-box;
+}
+
+.svrf-full-width .svrf-container {
+  max-width: 100%;
+  padding-left: clamp(16px, 3vw, 40px);
+  padding-right: clamp(16px, 3vw, 40px);
+}
+
+/* Header */
+.svrf-header {
+  text-align: var(--svrf-header-align, center);
+  margin-bottom: 36px;
+}
+
+.svrf-heading {
+  font-size: clamp(28px, 3.5vw, 44px);
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0 0 8px;
+  color: var(--svrf-text, #111827);
+}
+
+.svrf-subheading {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--svrf-subtext, #6b7280);
+  margin: 0;
+  letter-spacing: 0.02em;
+}
+
+/* Carousel & Grid Layout */
+.svrf-track-wrapper {
+  position: relative;
+  width: 100%;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.svrf-grid {
+  display: flex;
+  gap: var(--svrf-gap, 16px);
+  align-items: center;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE 10+ */
+  padding-top: 8px;
+  padding-bottom: 16px;
+  cursor: grab;
+}
+
+.svrf-grid:active {
+  cursor: grabbing;
+}
+
+.svrf-grid::-webkit-scrollbar {
+  display: none; /* Chrome/Safari */
+}
+
+/* Card - Spotlight Depth Physics (Default 5 Columns per Screen) */
+.svrf-card {
+  flex: 0 0 calc((100% - (var(--svrf-gap, 16px) * (var(--svrf-cols-desktop, 5) - 1))) / var(--svrf-cols-desktop, 5));
+  width: calc((100% - (var(--svrf-gap, 16px) * (var(--svrf-cols-desktop, 5) - 1))) / var(--svrf-cols-desktop, 5));
+  min-width: 0;
+  position: relative;
+  aspect-ratio: 9 / 16;
+  border-radius: var(--svrf-radius, 16px);
+  overflow: hidden;
+  background-color: #111111;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+  cursor: pointer;
+  transform: translateZ(0) scale(0.97);
+  opacity: 0.93;
+  transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.4s ease, box-shadow 0.4s ease;
+}
+
+@media (max-width: 991px) {
+  .svrf-card {
+    flex: 0 0 clamp(200px, 40vw, 260px);
+    width: clamp(200px, 40vw, 260px);
+    min-width: 200px;
+    transform: translateZ(0) scale(1);
+    opacity: 1;
+  }
+}
+
+/* Active Hover & Playing Spotlight Focus */
+.svrf-card:hover,
+.svrf-card.is-playing {
+  transform: translateZ(0) scale(1.04) translateY(-8px);
+  opacity: 1;
+  z-index: 5;
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.3);
+}
+
+/* Media (Poster & Video) */
+.svrf-media-wrap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.svrf-poster-img,
+.svrf-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.svrf-video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.svrf-card.is-playing .svrf-video {
+  opacity: 1;
+}
+
+.svrf-poster-img.placeholder-svg {
+  background-color: #222222;
+  fill: #666666;
+}
+
+/* Dark Gradient Overlay for Readability */
+.svrf-overlay-gradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.2) 0%,
+    rgba(0, 0, 0, 0) 40%,
+    rgba(0, 0, 0, 0.85) 100%
+  );
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Play Icon Overlay (Center) */
+.svrf-play-btn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(1);
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 3;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  pointer-events: none;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.svrf-play-btn svg {
+  width: 22px;
+  height: 22px;
+  fill: #ffffff;
+  margin-left: 3px;
+}
+
+.svrf-card.is-playing .svrf-play-btn {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.7);
+}
+
+/* Top-Left Sound / Mute Button */
+.svrf-sound-btn {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  z-index: 4;
+  cursor: pointer;
+  opacity: 0;
+  transform: scale(0.85);
+  transition: opacity 0.3s ease, transform 0.3s ease, background 0.2s ease;
+}
+
+.svrf-card:hover .svrf-sound-btn,
+.svrf-card.is-playing .svrf-sound-btn {
+  opacity: 1;
+  transform: scale(1);
+}
+
+@media (hover: none), (max-width: 768px) {
+  .svrf-sound-btn {
+    opacity: 1 !important;
+    transform: scale(1) !important;
+  }
+}
+
+.svrf-sound-btn:hover {
+  background: rgba(0, 0, 0, 0.88);
+  transform: scale(1.08);
+}
+
+.svrf-sound-btn svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+
+/* Floating Bottom Product Pill */
+.svrf-product-pill {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  right: 14px;
+  background: rgba(0, 0, 0, 0.82);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 14px;
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  z-index: 4;
+  text-decoration: none;
+  color: #ffffff;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  transition: background 0.3s ease, transform 0.3s ease, border-color 0.3s ease;
+}
+
+.svrf-product-pill:hover {
+  background: rgba(0, 0, 0, 0.92);
+  border-color: rgba(255, 255, 255, 0.4);
+  transform: translateY(-2px);
+}
+
+.svrf-product-thumb {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  object-fit: cover;
+  background-color: #ffffff;
+  flex-shrink: 0;
+  padding: 2px;
+  box-sizing: border-box;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.18);
+}
+
+.svrf-product-thumb.placeholder-svg {
+  fill: #999999;
+}
+
+.svrf-product-info {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  flex-grow: 1;
+}
+
+.svrf-product-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-bottom: 3px;
+  letter-spacing: 0.01em;
+}
+
+.svrf-product-price {
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+/* Mobile Responsive Optimization (Touch Swipe Snap Carousel) */
+@media (max-width: 768px) {
+  .svrf-section {
+    padding-top: 36px;
+    padding-bottom: 36px;
+  }
+
+  .svrf-container {
+    padding: 0 16px;
+  }
+
+  .svrf-full-width .svrf-container {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .svrf-track-wrapper {
+    padding: 0;
+  }
+
+  .svrf-grid {
+    padding: 8px 0 16px;
+    gap: 14px;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .svrf-card {
+    flex: 0 0 76vw !important;
+    max-width: 300px;
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+    transform: none !important;
+    opacity: 1 !important;
+    aspect-ratio: 9 / 16;
+  }
+
+  .svrf-product-pill {
+    bottom: 10px;
+    left: 10px;
+    right: 10px;
+    padding: 6px 10px;
+    gap: 10px;
+    border-radius: 12px;
+  }
+
+  .svrf-product-thumb {
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
+  }
+
+  .svrf-product-title {
+    font-size: 12.5px;
+    margin-bottom: 1px;
+  }
+
+  .svrf-product-price {
+    font-size: 11px;
+  }
+}

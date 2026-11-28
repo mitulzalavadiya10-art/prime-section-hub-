@@ -1,0 +1,359 @@
+/* Spa Beauty Service Showcase CSS */
+.sbss-section {
+  width: 100%;
+  background-color: var(--sbss-bg, #ffffff);
+  padding-top: var(--sbss-padding-top, 80px);
+  padding-bottom: var(--sbss-padding-bottom, 80px);
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.sbss-container {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 24px;
+  box-sizing: border-box;
+}
+
+.sbss-full-width .sbss-container {
+  max-width: 100%;
+  padding-left: clamp(20px, 4vw, 60px);
+  padding-right: clamp(20px, 4vw, 60px);
+}
+
+.sbss-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(40px, 5vw, 72px);
+  align-items: center;
+}
+
+/* --- Left Content Column --- */
+.sbss-content-col {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.sbss-content-inner {
+  max-width: 580px;
+}
+
+.sbss-eyebrow {
+  display: inline-block;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--sbss-accent, #c8793b);
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.sbss-heading {
+  font-family: "Playfair Display", "Didot", "Georgia", serif;
+  font-size: clamp(32px, 3.8vw, 46px);
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--sbss-heading-color, #111111);
+  margin: 0 0 20px 0;
+  letter-spacing: -0.01em;
+}
+
+.sbss-description {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--sbss-desc-color, #555555);
+  margin: 0 0 32px 0;
+}
+
+/* 2x2 Feature Highlights Grid */
+.sbss-features-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px 24px;
+  margin-bottom: 40px;
+}
+
+.sbss-feature-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: #222222;
+}
+
+.sbss-check-icon {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1.5px solid var(--sbss-accent, #c8793b);
+  color: var(--sbss-accent, #c8793b);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* CTA Action Bar */
+.sbss-action-bar {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+
+.sbss-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background-color: var(--sbss-btn-bg, #1c1c1c);
+  color: var(--sbss-btn-text, #ffffff);
+  padding: 14px 32px;
+  border-radius: 30px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+}
+
+.sbss-btn:hover {
+  background-color: #333333;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
+}
+
+.sbss-btn svg {
+  transition: transform 0.3s ease;
+}
+
+.sbss-btn:hover svg {
+  transform: translate(2px, -2px);
+}
+
+/* Phone Contact Widget */
+.sbss-phone-badge {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sbss-phone-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(0, 0, 0, 0.12);
+  color: var(--sbss-accent, #c8793b);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.3s ease, background-color 0.3s ease;
+}
+
+.sbss-phone-badge:hover .sbss-phone-icon {
+  border-color: var(--sbss-accent, #c8793b);
+  background-color: rgba(200, 121, 59, 0.06);
+}
+
+.sbss-phone-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.sbss-phone-label {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #777777;
+  line-height: 1.2;
+}
+
+.sbss-phone-num {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #111111;
+  text-decoration: none;
+  line-height: 1.3;
+}
+
+/* --- Right Side 3-Image Asymmetric Mosaic --- */
+.sbss-visual-col {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.sbss-mosaic-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 580px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.sbss-mosaic-top {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.sbss-frame {
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+  background-color: #f6f1ea;
+}
+
+.sbss-frame-top-left {
+  aspect-ratio: 1 / 1.15;
+  border-radius: 180px 0 16px 16px;
+}
+
+.sbss-frame-top-right {
+  aspect-ratio: 1 / 1.15;
+  border-radius: 0 180px 16px 16px;
+}
+
+.sbss-frame-bottom {
+  width: 100%;
+  aspect-ratio: 2.2 / 1;
+  border-radius: 16px;
+}
+
+.sbss-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.7s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.sbss-frame:hover .sbss-img {
+  transform: scale(1.04);
+}
+
+.sbss-placeholder-wrapper {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f4eae0;
+}
+
+.sbss-placeholder-svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* --- Center Floating Circular Rotating Badge --- */
+.sbss-badge-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+  pointer-events: none;
+}
+
+.sbss-badge-circle {
+  position: relative;
+  width: 135px;
+  height: 135px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+.sbss-badge-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  animation: sbssSpinBadge 15s linear infinite;
+  transform-origin: center center;
+}
+
+@keyframes sbssSpinBadge {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.sbss-badge-emblem {
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: #f7f9f5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+}
+
+.sbss-badge-custom-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+}
+
+/* --- Responsive Layout --- */
+@media (max-width: 991px) {
+  .sbss-grid {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+
+  .sbss-content-inner {
+    max-width: 100%;
+  }
+
+  .sbss-mosaic-wrapper {
+    max-width: 520px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 575px) {
+  .sbss-section {
+    padding-top: 50px;
+    padding-bottom: 50px;
+  }
+
+  .sbss-features-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .sbss-badge-circle {
+    width: 100px;
+    height: 100px;
+  }
+
+  .sbss-badge-emblem {
+    width: 32px;
+    height: 32px;
+  }
+
+  .sbss-badge-emblem svg {
+    width: 16px;
+    height: 16px;
+  }
+}

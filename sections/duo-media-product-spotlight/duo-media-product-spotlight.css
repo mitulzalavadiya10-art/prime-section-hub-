@@ -1,0 +1,579 @@
+/* ── DUO MEDIA SPOTLIGHT BENTO STYLESHEET ── */
+.dmps-section-wrap {
+  width: 100%;
+  display: block;
+  box-sizing: border-box;
+  background-color: var(--bg-color, #f6f6f6);
+  padding-top: var(--padding-top, 48px);
+  padding-bottom: var(--padding-bottom, 48px);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: #111111;
+}
+
+.dmps-container {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 0 20px;
+  box-sizing: border-box;
+}
+
+.dmps-container-full {
+  max-width: 1800px;
+  margin: 0 auto;
+  padding: 0 32px;
+  box-sizing: border-box;
+}
+
+.dmps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  align-items: stretch;
+}
+
+@media (max-width: 1024px) {
+  .dmps-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .dmps-product-card-bento {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 768px) {
+  .dmps-grid {
+    grid-template-columns: 1fr;
+  }
+  .dmps-product-card-bento {
+    grid-column: span 1;
+  }
+}
+
+/* ── MEDIA CARDS ── */
+.dmps-media-card {
+  position: relative;
+  background-color: #ffffff;
+  border-radius: var(--border-radius, 20px);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 540px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+  transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.3s ease;
+}
+
+.dmps-media-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+}
+
+.dmps-media-element {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: var(--img-fit, contain);
+  object-position: var(--img-pos, center center);
+  transition: transform 0.5s ease;
+  padding: 6px;
+  box-sizing: border-box;
+}
+
+.dmps-media-card:hover .dmps-media-element {
+  transform: scale(1.03);
+}
+
+.dmps-media-badge {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 5;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(8px);
+  padding: 6px 14px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: #111;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.dmps-media-placeholder-card {
+  width: 100%;
+  height: 100%;
+  min-height: 520px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #eaeaea;
+  border-radius: var(--border-radius, 20px);
+  padding: 40px;
+  box-sizing: border-box;
+}
+
+.dmps-placeholder-svg {
+  width: 75%;
+  height: auto;
+  max-height: 75%;
+  opacity: 0.65;
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.04));
+}
+
+/* ── MODULAR BENTO PRODUCT CARD (RIGHT COLUMN) ── */
+.dmps-product-card-bento {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  justify-content: space-between;
+}
+
+/* Bento Box Container */
+.dmps-bento-box {
+  background-color: var(--bento-bg-color, #f8f8f8);
+  border-radius: 16px;
+  padding: 22px 24px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.dmps-bento-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+@media (max-width: 480px) {
+  .dmps-bento-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 1. Header Box */
+.dmps-box-header {
+  padding: 24px 26px;
+}
+
+.dmps-vendor {
+  font-size: 12px;
+  font-weight: 700;
+  color: #777777;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.dmps-title {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: #111111;
+  margin: 0 0 10px 0;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+
+.dmps-price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.dmps-price-current {
+  font-size: 20px;
+  font-weight: 700;
+  color: #111111;
+}
+
+.dmps-price-compare {
+  font-size: 15px;
+  font-weight: 500;
+  color: #999999;
+  text-decoration: line-through;
+}
+
+.dmps-divider {
+  width: 100%;
+  height: 1px;
+  background-color: #e5e5e5;
+  margin: 12px 0 14px 0;
+}
+
+.dmps-description {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: #666666;
+}
+
+/* 2. Color & Size Boxes */
+.dmps-box-color,
+.dmps-box-size {
+  padding: 18px 20px;
+}
+
+.dmps-option-label {
+  font-size: 13px;
+  color: #333333;
+  margin-bottom: 10px;
+  display: block;
+}
+
+.dmps-swatch-list,
+.dmps-size-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.dmps-swatch-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1.5px solid #d5d5d5;
+  background: transparent;
+  padding: 2.5px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.dmps-swatch-btn.is-active,
+.dmps-swatch-btn:hover {
+  border-color: #111111;
+  transform: scale(1.06);
+}
+
+.dmps-swatch-dot {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  display: block;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.dmps-size-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.dmps-size-header .dmps-option-label {
+  margin-bottom: 0;
+}
+
+.dmps-size-chart-trigger {
+  background: none;
+  border: none;
+  font-size: 12px;
+  font-weight: 500;
+  color: #111;
+  text-decoration: underline;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+}
+
+.dmps-size-chart-trigger svg {
+  width: 13px;
+  height: 13px;
+}
+
+.dmps-size-pill {
+  min-width: 40px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 50%;
+  border: 1px solid #d8d8d8;
+  background: #ffffff;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #111111;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dmps-size-pill.is-active,
+.dmps-size-pill:hover {
+  background: #111111;
+  color: #ffffff;
+  border-color: #111111;
+}
+
+/* 3. Stock Urgency Box */
+.dmps-box-stock {
+  padding: 16px 22px;
+}
+
+.dmps-stock-text {
+  font-size: 13px;
+  color: #333333;
+  margin-bottom: 8px;
+
+}
+
+.dmps-stock-bar-track {
+  width: 100%;
+  height: 6px;
+  background-color: #e2e2e2;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.dmps-stock-bar-fill {
+  height: 100%;
+  background-color: #111111;
+  border-radius: 3px;
+  transition: width 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* 4. Actions Box (Quantity + Add to Cart + Buy Now) */
+.dmps-box-actions {
+  padding: 20px 22px;
+}
+
+.dmps-add-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dmps-action-row {
+  display: flex;
+  gap: 10px;
+}
+
+.dmps-qty-picker {
+  display: inline-flex;
+  align-items: center;
+  background: #e8e8e8;
+  border-radius: 30px;
+  padding: 3px 6px;
+  height: 48px;
+}
+
+.dmps-qty-btn {
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: transparent;
+  font-size: 16px;
+  font-weight: 600;
+  color: #111;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: background 0.2s ease;
+}
+
+.dmps-qty-btn:hover {
+  background: #d8d8d8;
+}
+
+.dmps-qty-input {
+  width: 32px;
+  height: auto;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  border: none !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  outline: none !important;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 700;
+  color: #111;
+  -webkit-appearance: none;
+  appearance: none;
+  -moz-appearance: textfield;
+}
+
+.dmps-qty-input::-webkit-outer-spin-button,
+.dmps-qty-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  appearance: none;
+  margin: 0;
+}
+
+.dmps-btn-add-cart {
+  flex: 1;
+  height: 48px;
+  background: #1a1a1a;
+  color: #ffffff;
+  border: none;
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dmps-btn-add-cart:hover {
+  background: #000000;
+  transform: translateY(-2px);
+}
+
+.dmps-btn-buy-now {
+  width: 100%;
+  height: 48px;
+  background: #1a1a1a;
+  color: #ffffff;
+  border: none;
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.dmps-btn-buy-now:hover {
+  background: #000000;
+  transform: translateY(-2px);
+}
+
+/* 5. Footer Share & Support Box */
+.dmps-box-footer {
+  padding: 14px 22px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.dmps-share-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dmps-share-label {
+  color: #777;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.dmps-share-icons {
+  display: flex;
+  gap: 6px;
+}
+
+.dmps-share-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #e8e8e8;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #333;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.dmps-share-btn:hover {
+  background: #111;
+  color: #fff;
+}
+
+.dmps-share-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+.dmps-help-link {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #333;
+  text-decoration: underline;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.dmps-help-link svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* ── SIZE CHART MODAL ── */
+.dmps-modal-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  background: rgba(0,0,0,0.5);
+  backdrop-filter: blur(4px);
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.dmps-modal-backdrop.is-open {
+  display: flex;
+}
+
+.dmps-modal-card {
+  position: relative;
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 32px;
+  max-width: 520px;
+  width: 100%;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+}
+
+.dmps-modal-close {
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  color: #666;
+}
+
+.dmps-modal-title {
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0 0 16px 0;
+}
+
+.dmps-size-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.dmps-size-table th,
+.dmps-size-table td {
+  padding: 10px 14px;
+  border-bottom: 1px solid #eeeeee;
+  text-align: left;
+}
+
+.dmps-size-table th {
+  background: #f8f8f8;
+  font-weight: 600;
+}

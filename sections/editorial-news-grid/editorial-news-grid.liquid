@@ -1,0 +1,890 @@
+{%- comment -%} Section: ASI - Editorial News #1 | ID: editorial-news-grid {%- endcomment -%}
+{%- comment -%}
+  Prime Section Hub - Editorial News Grid (Latest News)
+  A luxury 3-column editorial news & blog grid matching high-end jewelry brand journal sections.
+  Supports merchant custom image uploads, secondary hover image swap, Shopify blog/article pickers, and title underline styling.
+{%- endcomment -%}
+
+{%- style -%}
+.eng-section-{{ section.id }} {
+  padding-top: {{ section.settings.padding_top }}px;
+  padding-bottom: {{ section.settings.padding_bottom }}px;
+  background-color: {{ section.settings.bg_color }};
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.eng-container-{{ section.id }} {
+  max-width: {{ section.settings.container_max_width }}px;
+  margin: 0 auto;
+  padding: 0 24px;
+  box-sizing: border-box;
+}
+
+.eng-header-{{ section.id }} {
+  text-align: {{ section.settings.heading_alignment }};
+  margin-bottom: {{ section.settings.heading_margin_bottom }}px;
+}
+
+.eng-eyebrow-{{ section.id }} {
+  display: inline-block;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  font-size: {{ section.settings.eyebrow_font_size }}px !important;
+  font-weight: 600 !important;
+  text-transform: uppercase !important;
+  letter-spacing: {{ section.settings.eyebrow_letter_spacing }}px !important;
+  color: {{ section.settings.eyebrow_color }} !important;
+  margin-bottom: 8px !important;
+  line-height: 1.2 !important;
+}
+
+.eng-heading-{{ section.id }} {
+  font-family: var(--font-heading-family, var(--heading-font-family, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif)) !important;
+  font-size: clamp(20px, 3vw, {{ section.settings.heading_font_size }}px) !important;
+  font-weight: {{ section.settings.heading_font_weight }} !important;
+  text-transform: {{ section.settings.heading_text_transform }} !important;
+  letter-spacing: {{ section.settings.heading_letter_spacing }}px !important;
+  color: {{ section.settings.heading_color }} !important;
+  margin: 0 0 10px 0 !important;
+  line-height: 1.2 !important;
+}
+
+.eng-subheading-{{ section.id }} {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  font-size: {{ section.settings.subheading_font_size }}px !important;
+  color: {{ section.settings.subheading_color }} !important;
+  margin: 0 !important;
+  line-height: 1.5 !important;
+  opacity: 0.85;
+}
+
+/* Grid Layout */
+.eng-grid-{{ section.id }} {
+  display: grid;
+  grid-template-columns: repeat({{ section.settings.columns_desktop }}, 1fr);
+  gap: {{ section.settings.grid_gap }}px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Article Card */
+.eng-card-{{ section.id }} {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  box-sizing: border-box;
+  background: transparent;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.eng-image-wrap-{{ section.id }} {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  box-sizing: border-box;
+  background-color: {{ section.settings.card_bg_color }};
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: {{ section.settings.card_border_radius }}px;
+  {% if section.settings.aspect_ratio == 'square' %}
+    aspect-ratio: 1 / 1;
+  {% elsif section.settings.aspect_ratio == 'portrait' %}
+    aspect-ratio: 4 / 5;
+  {% elsif section.settings.aspect_ratio == 'landscape' %}
+    aspect-ratio: 16 / 10;
+  {% else %}
+    min-height: 260px;
+  {% endif %}
+}
+
+.eng-img-primary-{{ section.id }},
+.eng-img-secondary-{{ section.id }} {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: {{ section.settings.image_fit }};
+  object-position: center;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease;
+  display: block;
+}
+
+.eng-img-secondary-{{ section.id }} {
+  opacity: 0;
+  z-index: 2;
+}
+
+.eng-card-{{ section.id }}:hover .eng-img-primary-{{ section.id }} {
+  transform: scale(1.05);
+}
+
+.eng-card-{{ section.id }}:hover .eng-img-secondary-{{ section.id }} {
+  opacity: 1;
+  transform: scale(1.05);
+}
+
+.eng-placeholder-{{ section.id }} {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: {{ section.settings.card_bg_color }};
+}
+
+.eng-placeholder-{{ section.id }} svg {
+  width: 60%;
+  height: 60%;
+  opacity: 0.25;
+}
+
+/* Card Content Info */
+.eng-info-{{ section.id }} {
+  padding-top: 16px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+}
+
+.eng-meta-{{ section.id }} {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 1.5px !important;
+  color: {{ section.settings.meta_color }} !important;
+  margin-bottom: 6px !important;
+  opacity: 0.75;
+}
+
+.eng-title-wrap-{{ section.id }} {
+  margin: 0 0 8px 0 !important;
+}
+
+.eng-title-{{ section.id }} {
+  font-family: var(--font-heading-family, var(--heading-font-family, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif)) !important;
+  font-size: {{ section.settings.article_title_font_size }}px !important;
+  font-weight: {{ section.settings.article_title_font_weight }} !important;
+  text-transform: {{ section.settings.article_title_text_transform }} !important;
+  letter-spacing: {{ section.settings.article_title_letter_spacing }}px !important;
+  color: {{ section.settings.article_title_color }} !important;
+  margin: 0 !important;
+  line-height: 1.35 !important;
+  transition: opacity 0.2s ease;
+}
+
+.eng-card-{{ section.id }}:hover .eng-title-{{ section.id }} {
+  opacity: 0.75;
+}
+
+.eng-excerpt-{{ section.id }} {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  font-size: {{ section.settings.excerpt_font_size }}px !important;
+  color: {{ section.settings.excerpt_color }} !important;
+  margin: 0 !important;
+  line-height: 1.6 !important;
+  opacity: 0.85;
+}
+
+@media (max-width: 1024px) {
+  .eng-grid-{{ section.id }} {
+    grid-template-columns: repeat({{ section.settings.columns_tablet }}, 1fr);
+    gap: {{ section.settings.grid_gap_mobile }}px;
+  }
+}
+
+@media (max-width: 768px) {
+  .eng-section-{{ section.id }} {
+    padding-top: {{ section.settings.padding_top_mobile }}px;
+    padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+  }
+
+  .eng-container-{{ section.id }} {
+    padding: 0 16px;
+  }
+
+  .eng-grid-{{ section.id }} {
+    grid-template-columns: repeat({{ section.settings.columns_mobile }}, 1fr);
+    gap: {{ section.settings.grid_gap_mobile }}px;
+  }
+
+  .eng-title-{{ section.id }} {
+    font-size: {{ section.settings.article_title_font_size_mobile }}px !important;
+  }
+
+  .eng-excerpt-{{ section.id }} {
+    font-size: {{ section.settings.excerpt_font_size_mobile }}px !important;
+  }
+}
+{%- endstyle -%}
+
+<div class="eng-section-{{ section.id }}" id="eng-section-{{ section.id }}">
+  <div class="eng-container-{{ section.id }}">
+    
+    <!-- Section Header -->
+    {% if section.settings.heading != blank or section.settings.eyebrow != blank or section.settings.subheading != blank %}
+      <div class="eng-header-{{ section.id }}">
+        {% if section.settings.eyebrow != blank %}
+          <div class="eng-eyebrow-{{ section.id }}">{{ section.settings.eyebrow }}</div>
+        {% endif %}
+
+        {% if section.settings.heading != blank %}
+          <h2 class="eng-heading-{{ section.id }}">{{ section.settings.heading }}</h2>
+        {% endif %}
+
+        {% if section.settings.subheading != blank %}
+          <p class="eng-subheading-{{ section.id }}">{{ section.settings.subheading }}</p>
+        {% endif %}
+      </div>
+    {% endif %}
+
+    <!-- Article News Cards Grid -->
+    <div class="eng-grid-{{ section.id }}">
+      {% if section.blocks.size > 0 %}
+        {% for block in section.blocks %}
+          {% assign card_article = block.settings.article %}
+          {% assign card_title = block.settings.custom_title | default: card_article.title %}
+          {% assign card_excerpt = block.settings.custom_excerpt | default: card_article.excerpt_or_content | strip_html | truncatewords: 25 %}
+          {% assign card_date = block.settings.custom_date %}
+          {% assign card_link = block.settings.custom_link | default: card_article.url | default: '#' %}
+
+          <a href="{{ card_link }}" class="eng-card-{{ section.id }}" {{ block.shopify_attributes }}>
+            <div class="eng-image-wrap-{{ section.id }}">
+              
+              <!-- Images: Merchant Uploaded Image OR Shopify Article Image -->
+              {% if block.settings.custom_image != blank %}
+                <img 
+                  src="{{ block.settings.custom_image | image_url: width: 800 }}" 
+                  alt="{{ card_title | default: 'Article' | escape }}" 
+                  class="eng-img-primary-{{ section.id }}" 
+                  loading="lazy" 
+                />
+                {% if block.settings.custom_hover_image != blank %}
+                  <img 
+                    src="{{ block.settings.custom_hover_image | image_url: width: 800 }}" 
+                    alt="{{ card_title | default: 'Article Hover' | escape }}" 
+                    class="eng-img-secondary-{{ section.id }}" 
+                    loading="lazy" 
+                  />
+                {% endif %}
+              {% elsif card_article != blank and card_article.image != blank %}
+                <img 
+                  src="{{ card_article.image | image_url: width: 800 }}" 
+                  alt="{{ card_title | escape }}" 
+                  class="eng-img-primary-{{ section.id }}" 
+                  loading="lazy" 
+                />
+              {% else %}
+                <div class="eng-placeholder-{{ section.id }}">
+                  {% capture placeholder_svg_name %}{% cycle 'lifestyle-1', 'lifestyle-2', 'collection-1' %}{% endcapture %}
+                  {{ placeholder_svg_name | placeholder_svg_tag }}
+                </div>
+              {% endif %}
+            </div>
+
+            <div class="eng-info-{{ section.id }}">
+              {% if card_date != blank %}
+                <div class="eng-meta-{{ section.id }}">{{ card_date }}</div>
+              {% elsif card_article != blank %}
+                <div class="eng-meta-{{ section.id }}">{{ card_article.published_at | date: "%B %d, %Y" }}</div>
+              {% endif %}
+
+              <div class="eng-title-wrap-{{ section.id }}">
+                <h3 
+                  class="eng-title-{{ section.id }}" 
+                  {% if block.settings.underline_title %}style="text-decoration: underline; text-underline-offset: 4px;"{% endif %}
+                >
+                  {{ card_title | default: 'EDITORIAL ARTICLE TITLE' }}
+                </h3>
+              </div>
+
+              {% if card_excerpt != blank %}
+                <p class="eng-excerpt-{{ section.id }}">
+                  {{ card_excerpt }}
+                </p>
+              {% endif %}
+            </div>
+          </a>
+        {% endfor %}
+      {% else %}
+        <!-- Default Fallback Cards -->
+        {% assign default_articles = "LAUNCHING A NEW COLLECTION THIS WEEK!:Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation...:true,MAY’S MOST-LOVED / BESTSELLERS:Sagittis orci egestas ut eros et nisl sagittis vestibulum. Nullam nulla eros, ultricies sit amet, nonummy id, imperdiet feugiat, pede. Sed lectus. Donec mollis hendrerit risus. Phasellus...:false,WHAT I WORE: WEEKLY ROUND UP:Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Amet purus gravida quis blandit turpis cursus in....:false" | split: "," %}
+        {% for def in default_articles %}
+          {% assign def_parts = def | split: ":" %}
+          {% assign def_title = def_parts[0] %}
+          {% assign def_excerpt = def_parts[1] %}
+          {% assign def_underline = def_parts[2] %}
+          <div class="eng-card-{{ section.id }}">
+            <div class="eng-image-wrap-{{ section.id }}">
+              <div class="eng-placeholder-{{ section.id }}">
+                {% capture placeholder_svg_name %}{% cycle 'lifestyle-1', 'lifestyle-2', 'collection-1' %}{% endcapture %}
+                {{ placeholder_svg_name | placeholder_svg_tag }}
+              </div>
+            </div>
+            <div class="eng-info-{{ section.id }}">
+              <div class="eng-title-wrap-{{ section.id }}">
+                <h3 class="eng-title-{{ section.id }}" {% if def_underline == 'true' %}style="text-decoration: underline; text-underline-offset: 4px;"{% endif %}>{{ def_title }}</h3>
+              </div>
+              <p class="eng-excerpt-{{ section.id }}">{{ def_excerpt }}</p>
+            </div>
+          </div>
+        {% endfor %}
+      {% endif %}
+    </div>
+
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "ASI - Editorial News #1",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section Header"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading Text",
+      "default": "LATEST NEWS"
+    },
+    {
+      "type": "select",
+      "id": "heading_alignment",
+      "label": "Heading Alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "range",
+      "id": "heading_font_size",
+      "min": 18,
+      "max": 54,
+      "step": 2,
+      "unit": "px",
+      "default": 26,
+      "label": "Heading Font Size"
+    },
+    {
+      "type": "select",
+      "id": "heading_font_weight",
+      "label": "Heading Font Weight",
+      "options": [
+        {
+          "value": "400",
+          "label": "Regular"
+        },
+        {
+          "value": "500",
+          "label": "Medium"
+        },
+        {
+          "value": "600",
+          "label": "Semi Bold"
+        },
+        {
+          "value": "700",
+          "label": "Bold"
+        }
+      ],
+      "default": "400"
+    },
+    {
+      "type": "select",
+      "id": "heading_text_transform",
+      "label": "Heading Text Transform",
+      "options": [
+        {
+          "value": "none",
+          "label": "Normal"
+        },
+        {
+          "value": "uppercase",
+          "label": "UPPERCASE"
+        },
+        {
+          "value": "capitalize",
+          "label": "Title Case"
+        }
+      ],
+      "default": "uppercase"
+    },
+    {
+      "type": "range",
+      "id": "heading_letter_spacing",
+      "min": 0,
+      "max": 6,
+      "step": 0.5,
+      "unit": "px",
+      "default": 2,
+      "label": "Heading Letter Spacing"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Color",
+      "default": "#111111"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow Subheading Text"
+    },
+    {
+      "type": "range",
+      "id": "eyebrow_font_size",
+      "min": 9,
+      "max": 16,
+      "step": 1,
+      "unit": "px",
+      "default": 11,
+      "label": "Eyebrow Font Size"
+    },
+    {
+      "type": "range",
+      "id": "eyebrow_letter_spacing",
+      "min": 0,
+      "max": 6,
+      "step": 0.5,
+      "unit": "px",
+      "default": 2,
+      "label": "Eyebrow Letter Spacing"
+    },
+    {
+      "type": "color",
+      "id": "eyebrow_color",
+      "label": "Eyebrow Color",
+      "default": "#666666"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading Text"
+    },
+    {
+      "type": "range",
+      "id": "subheading_font_size",
+      "min": 12,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "default": 14,
+      "label": "Subheading Font Size"
+    },
+    {
+      "type": "color",
+      "id": "subheading_color",
+      "label": "Subheading Color",
+      "default": "#666666"
+    },
+    {
+      "type": "range",
+      "id": "heading_margin_bottom",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "unit": "px",
+      "default": 40,
+      "label": "Header Margin Bottom"
+    },
+    {
+      "type": "header",
+      "content": "Grid Layout & Cards"
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "default": 3,
+      "label": "Columns on Desktop"
+    },
+    {
+      "type": "range",
+      "id": "columns_tablet",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "default": 3,
+      "label": "Columns on Tablet"
+    },
+    {
+      "type": "range",
+      "id": "columns_mobile",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "default": 1,
+      "label": "Columns on Mobile"
+    },
+    {
+      "type": "range",
+      "id": "grid_gap",
+      "min": 12,
+      "max": 48,
+      "step": 4,
+      "unit": "px",
+      "default": 28,
+      "label": "Grid Gap (Desktop)"
+    },
+    {
+      "type": "range",
+      "id": "grid_gap_mobile",
+      "min": 8,
+      "max": 32,
+      "step": 2,
+      "unit": "px",
+      "default": 16,
+      "label": "Grid Gap (Mobile)"
+    },
+    {
+      "type": "select",
+      "id": "aspect_ratio",
+      "label": "Article Image Aspect Ratio",
+      "options": [
+        {
+          "value": "landscape",
+          "label": "Landscape (16:10)"
+        },
+        {
+          "value": "square",
+          "label": "Square (1:1)"
+        },
+        {
+          "value": "portrait",
+          "label": "Portrait (4:5)"
+        },
+        {
+          "value": "natural",
+          "label": "Natural"
+        }
+      ],
+      "default": "landscape"
+    },
+    {
+      "type": "select",
+      "id": "image_fit",
+      "label": "Image Fit Style",
+      "options": [
+        {
+          "value": "cover",
+          "label": "Cover"
+        },
+        {
+          "value": "contain",
+          "label": "Contain"
+        }
+      ],
+      "default": "cover"
+    },
+    {
+      "type": "color",
+      "id": "card_bg_color",
+      "label": "Card Image Background Color",
+      "default": "#f4f4f4"
+    },
+    {
+      "type": "range",
+      "id": "card_border_radius",
+      "min": 0,
+      "max": 20,
+      "step": 2,
+      "unit": "px",
+      "default": 0,
+      "label": "Card Border Radius"
+    },
+    {
+      "type": "header",
+      "content": "Article Typography & Colors"
+    },
+    {
+      "type": "range",
+      "id": "article_title_font_size",
+      "min": 10,
+      "max": 22,
+      "step": 1,
+      "unit": "px",
+      "default": 13,
+      "label": "Article Title Font Size (Desktop)"
+    },
+    {
+      "type": "range",
+      "id": "article_title_font_size_mobile",
+      "min": 10,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "default": 12,
+      "label": "Article Title Font Size (Mobile)"
+    },
+    {
+      "type": "select",
+      "id": "article_title_font_weight",
+      "label": "Article Title Font Weight",
+      "options": [
+        {
+          "value": "400",
+          "label": "Regular"
+        },
+        {
+          "value": "500",
+          "label": "Medium"
+        },
+        {
+          "value": "600",
+          "label": "Semi Bold"
+        },
+        {
+          "value": "700",
+          "label": "Bold"
+        }
+      ],
+      "default": "500"
+    },
+    {
+      "type": "select",
+      "id": "article_title_text_transform",
+      "label": "Article Title Text Transform",
+      "options": [
+        {
+          "value": "none",
+          "label": "Normal"
+        },
+        {
+          "value": "uppercase",
+          "label": "UPPERCASE"
+        },
+        {
+          "value": "capitalize",
+          "label": "Title Case"
+        }
+      ],
+      "default": "uppercase"
+    },
+    {
+      "type": "range",
+      "id": "article_title_letter_spacing",
+      "min": 0,
+      "max": 4,
+      "step": 0.5,
+      "unit": "px",
+      "default": 1,
+      "label": "Article Title Letter Spacing"
+    },
+    {
+      "type": "color",
+      "id": "article_title_color",
+      "label": "Article Title Color",
+      "default": "#222222"
+    },
+    {
+      "type": "range",
+      "id": "excerpt_font_size",
+      "min": 11,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "default": 13,
+      "label": "Excerpt Font Size (Desktop)"
+    },
+    {
+      "type": "range",
+      "id": "excerpt_font_size_mobile",
+      "min": 10,
+      "max": 16,
+      "step": 1,
+      "unit": "px",
+      "default": 12,
+      "label": "Excerpt Font Size (Mobile)"
+    },
+    {
+      "type": "color",
+      "id": "excerpt_color",
+      "label": "Excerpt Text Color",
+      "default": "#666666"
+    },
+    {
+      "type": "color",
+      "id": "meta_color",
+      "label": "Date / Author Meta Color",
+      "default": "#888888"
+    },
+    {
+      "type": "header",
+      "content": "Section Container & Spacing"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Section Background Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "container_max_width",
+      "min": 1000,
+      "max": 1800,
+      "step": 50,
+      "unit": "px",
+      "default": 1400,
+      "label": "Container Max Width"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 10,
+      "max": 120,
+      "step": 5,
+      "unit": "px",
+      "default": 50,
+      "label": "Desktop Padding Top"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 10,
+      "max": 120,
+      "step": 5,
+      "unit": "px",
+      "default": 50,
+      "label": "Desktop Padding Bottom"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "min": 10,
+      "max": 80,
+      "step": 5,
+      "unit": "px",
+      "default": 35,
+      "label": "Mobile Padding Top"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "min": 10,
+      "max": 80,
+      "step": 5,
+      "unit": "px",
+      "default": 35,
+      "label": "Mobile Padding Bottom"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "article_card",
+      "name": "News Article",
+      "settings": [
+        {
+          "type": "header",
+          "content": "Shopify Blog Article (Optional)"
+        },
+        {
+          "type": "article",
+          "id": "article",
+          "label": "Select Shopify Article"
+        },
+        {
+          "type": "header",
+          "content": "Custom Article Image Upload"
+        },
+        {
+          "type": "image_picker",
+          "id": "custom_image",
+          "label": "Primary Article Image",
+          "info": "1000 x 1000px (1:1) recommended"
+        },
+        {
+          "type": "image_picker",
+          "id": "custom_hover_image",
+          "label": "Secondary Hover Image (Optional)",
+          "info": "1000 x 1000px (1:1) recommended"
+        },
+        {
+          "type": "header",
+          "content": "Custom Details"
+        },
+        {
+          "type": "text",
+          "id": "custom_title",
+          "label": "Article Title",
+          "default": "LAUNCHING A NEW COLLECTION THIS WEEK!"
+        },
+        {
+          "type": "checkbox",
+          "id": "underline_title",
+          "label": "Underline Title",
+          "default": false
+        },
+        {
+          "type": "textarea",
+          "id": "custom_excerpt",
+          "label": "Excerpt / Description Paragraph",
+          "default": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
+        },
+        {
+          "type": "text",
+          "id": "custom_date",
+          "label": "Publish Date / Category (e.g. May 18, 2026)"
+        },
+        {
+          "type": "url",
+          "id": "custom_link",
+          "label": "Article URL Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "ASI - Editorial News #1",
+      "category": "Blog",
+      "blocks": [
+        {
+          "type": "article_card",
+          "settings": {
+            "custom_title": "LAUNCHING A NEW COLLECTION THIS WEEK!",
+            "underline_title": true,
+            "custom_excerpt": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation..."
+          }
+        },
+        {
+          "type": "article_card",
+          "settings": {
+            "custom_title": "MAY’S MOST-LOVED / BESTSELLERS",
+            "underline_title": false,
+            "custom_excerpt": "Sagittis orci egestas ut eros et nisl sagittis vestibulum. Nullam nulla eros, ultricies sit amet, nonummy id, imperdiet feugiat, pede. Sed lectus. Donec mollis hendrerit risus. Phasellus..."
+          }
+        },
+        {
+          "type": "article_card",
+          "settings": {
+            "custom_title": "WHAT I WORE: WEEKLY ROUND UP",
+            "underline_title": false,
+            "custom_excerpt": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Amet purus gravida quis blandit turpis cursus in...."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

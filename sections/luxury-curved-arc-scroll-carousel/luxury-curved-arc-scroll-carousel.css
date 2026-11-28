@@ -1,0 +1,222 @@
+/* ── Luxury Curved Arc Scroll Carousel CSS ── */
+.cas-section {
+  width: 100%;
+  background-color: var(--cas-bg, #ffffff);
+  padding-top: var(--cas-pad-top, 60px);
+  padding-bottom: var(--cas-pad-bottom, 60px);
+  box-sizing: border-box;
+  position: relative;
+  z-index: 1;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.cas-container {
+  width: 100%;
+  max-width: var(--cas-max-w, 1350px);
+  margin: 0 auto;
+  padding: 0 24px;
+  box-sizing: border-box;
+  text-align: center;
+  transition: max-width 0.4s ease, padding 0.4s ease;
+}
+
+.cas-container.cas-container--full-width {
+  max-width: 100% !important;
+  padding-left: clamp(16px, 3vw, 48px);
+  padding-right: clamp(16px, 3vw, 48px);
+}
+
+/* ── Section Header ── */
+.cas-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 48px;
+  text-align: center;
+}
+
+.cas-heading {
+  font-family: inherit;
+  font-size: clamp(28px, 3.5vw, 44px);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: var(--cas-text-color, #000000);
+  margin: 0;
+  line-height: 1.2;
+}
+
+.cas-subheading {
+  font-family: inherit;
+  font-size: clamp(20px, 2.5vw, 30px);
+  font-style: italic;
+  font-weight: 300;
+  color: var(--cas-text-color, #000000);
+  opacity: 0.85;
+  margin: 0;
+}
+
+/* ── Arc Stage & Wheel Track ── */
+.cas-arc-stage {
+  position: relative;
+  width: 100%;
+  height: clamp(380px, 46vh, 500px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+}
+
+.cas-arc-stage:active {
+  cursor: grabbing;
+}
+
+.cas-wheel-track {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-style: preserve-3d;
+  perspective: 1000px;
+}
+
+/* ── Dynamic Sized Arc Cards ── */
+.cas-card {
+  position: absolute;
+  width: var(--cas-card-w, 210px);
+  aspect-ratio: 1 / 1.05;
+  transform-origin: 50% 50%;
+  will-change: transform, opacity;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.08);
+  border-radius: 16px;
+  background-color: #ffffff;
+  transition: box-shadow 0.3s ease, width 0.3s ease;
+}
+
+.cas-card:hover {
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.14);
+}
+
+.cas-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.cas-media-wrap {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  background-color: #f7f6f2;
+}
+
+.cas-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 16px;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cas-card:hover .cas-img {
+  transform: scale(1.04);
+}
+
+.cas-placeholder {
+  padding: 30px;
+  box-sizing: border-box;
+  opacity: 0.6;
+}
+
+/* ── Instagram Handle Overlay Pill ── */
+.cas-handle-pill {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background: rgba(0, 0, 0, 0.42);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-radius: 20px;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  z-index: 5;
+  pointer-events: none;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.cas-insta-icon {
+  flex-shrink: 0;
+  stroke: #ffffff;
+}
+
+.cas-username {
+  line-height: 1;
+}
+
+.cas-card-link {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+}
+
+/* ── Mobile Responsive ── */
+@media screen and (max-width: 768px) {
+  .cas-section {
+    padding-top: calc(var(--sbc-pad-top, 60px) * 0.7);
+    padding-bottom: calc(var(--sbc-pad-bottom, 60px) * 0.7);
+  }
+
+  .cas-container {
+    padding: 0 16px;
+  }
+
+  .cas-header {
+    margin-bottom: 32px;
+  }
+
+  .cas-heading {
+    font-size: 24px;
+  }
+
+  .cas-subheading {
+    font-size: 18px;
+  }
+
+  .cas-arc-stage {
+    height: 360px;
+  }
+
+  .cas-card {
+    width: var(--cas-card-w-mob, 160px);
+    border-radius: 14px;
+  }
+
+  .cas-card-inner {
+    border-radius: 14px;
+  }
+
+  .cas-handle-pill {
+    bottom: 10px;
+    left: 10px;
+    padding: 4px 10px;
+    font-size: 11px;
+  }
+}

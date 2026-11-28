@@ -1,0 +1,204 @@
+{%- comment -%} Section: ASI - Star Rating #1 | ID: loved-by-customers {%- endcomment -%}
+
+
+<div class="lbc-wrap" style="
+  --padding-mobile-top: {{ block.settings.padding_mobile_top }}px;
+  --padding-mobile-bottom: {{ block.settings.padding_mobile_bottom }}px;
+  --padding-desktop-top: {{ block.settings.padding_desktop_top }}px;
+  --padding-desktop-bottom: {{ block.settings.padding_desktop_bottom }}px;
+  --container-width: {{ block.settings.container_width }}px;
+" {{ block.shopify_attributes }}>
+  <div class="lbc-container">
+    {%- if block.settings.heading != blank -%}
+      <div class="lbc-header">
+        <h2 class="lbc-title">{{ block.settings.heading | escape }}</h2>
+      </div>
+    {%- endif -%}
+    <div class="lbc-grid">
+      <div class="lbc-image-wrapper">
+        {%- if block.settings.image != blank -%}
+          {{ block.settings.image | image_url: width: 1200 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 40vw, 100vw', widths: '375, 550, 750, 1100, 1200' }}
+        {%- else -%}
+          {{ 'collection-1' | placeholder_svg_tag: 'placeholder-svg' }}
+        {%- endif -%}
+      </div>
+      <div class="lbc-reviews-wrapper">
+        <div class="lbc-review-item">
+          {%- if block.settings.title_1 != blank -%}
+            <h3 class="lbc-review-heading">{{ block.settings.title_1 | escape }}</h3>
+          {%- endif -%}
+          {%- if block.settings.review_text_1 != blank -%}
+            <div class="lbc-review-text">{{ block.settings.review_text_1 }}</div>
+          {%- endif -%}
+          <div class="lbc-author-meta">
+            {%- if block.settings.author_name_1 != blank -%}
+              <span class="lbc-author-name">{{ block.settings.author_name_1 | escape }}</span>
+            {%- endif -%}
+            {%- if block.settings.author_role_1 != blank -%}
+              <span class="lbc-author-role">{{ block.settings.author_role_1 | escape }}</span>
+            {%- endif -%}
+          </div>
+        </div>
+        <div class="lbc-review-item">
+          {%- if block.settings.title_2 != blank -%}
+            <h3 class="lbc-review-heading">{{ block.settings.title_2 | escape }}</h3>
+          {%- endif -%}
+          {%- if block.settings.review_text_2 != blank -%}
+            <div class="lbc-review-text">{{ block.settings.review_text_2 }}</div>
+          {%- endif -%}
+          <div class="lbc-author-meta">
+            {%- if block.settings.author_name_2 != blank -%}
+              <span class="lbc-author-name">{{ block.settings.author_name_2 | escape }}</span>
+            {%- endif -%}
+            {%- if block.settings.author_role_2 != blank -%}
+              <span class="lbc-author-role">{{ block.settings.author_role_2 | escape }}</span>
+            {%- endif -%}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "ASI - Star Rating #1",
+  "target": "section",
+  "stylesheet": "loved-by-customers.css",
+  "available_if": "{{ app.metafields.purchases.loved_by_customers }}",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Section Heading",
+      "default": "LOVED BY CUSTOMERS"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Left Featured Image",
+      "info": "1200 x 800px (3:2) recommended"
+    },
+    {
+      "type": "range",
+      "id": "container_width",
+      "min": 1000,
+      "max": 1600,
+      "step": 50,
+      "unit": "px",
+      "label": "Maximum Container Width",
+      "default": 1400
+    },
+    {
+      "type": "header",
+      "content": "Review 1"
+    },
+    {
+      "type": "text",
+      "id": "title_1",
+      "label": "Review Title",
+      "default": "LOVE IT!"
+    },
+    {
+      "type": "richtext",
+      "id": "review_text_1",
+      "label": "Review Text",
+      "default": "<p>The fit is amazing, and the quality is even better than I expected. I get compliments every time I wear it!</p>"
+    },
+    {
+      "type": "text",
+      "id": "author_name_1",
+      "label": "Author Name",
+      "default": "Emily Carter"
+    },
+    {
+      "type": "text",
+      "id": "author_role_1",
+      "label": "Author Role",
+      "default": "Verified Buyer"
+    },
+    {
+      "type": "header",
+      "content": "Review 2"
+    },
+    {
+      "type": "text",
+      "id": "title_2",
+      "label": "Review Title",
+      "default": "HIGHLY RECOMMEND!"
+    },
+    {
+      "type": "richtext",
+      "id": "review_text_2",
+      "label": "Review Text",
+      "default": "<p>Best purchase I've made this year. Absolutely love it!</p>"
+    },
+    {
+      "type": "text",
+      "id": "author_name_2",
+      "label": "Author Name",
+      "default": "Alina Kera"
+    },
+    {
+      "type": "text",
+      "id": "author_role_2",
+      "label": "Author Role",
+      "default": "Verified Buyer"
+    },
+    {
+      "type": "header",
+      "content": "Desktop Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_desktop_top",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "label": "Top Padding",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_desktop_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom Padding",
+      "default": 60
+    },
+    {
+      "type": "header",
+      "content": "Mobile Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_mobile_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Top Padding",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_mobile_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom Padding",
+      "default": 40
+    }
+  ],
+  "presets": [
+    {
+      "name": "ASI - Star Rating #1",
+      "category": "Custom Sections"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,378 @@
+/* Beauty Essentials Accordion CSS */
+.bea-section {
+  width: 100%;
+  background-color: var(--bea-bg, #faf7f2);
+  padding-top: var(--bea-padding-top, 80px);
+  padding-bottom: var(--bea-padding-bottom, 80px);
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.bea-container {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 24px;
+  box-sizing: border-box;
+}
+
+.bea-full-width .bea-container {
+  max-width: 100%;
+  padding-left: clamp(20px, 4vw, 60px);
+  padding-right: clamp(20px, 4vw, 60px);
+}
+
+/* 2-Column Split Grid */
+.bea-grid {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 48px;
+  width: 100%;
+}
+
+/* --- Left Column --- */
+.bea-left-col {
+  flex: 0 0 46%;
+  max-width: 580px;
+}
+
+.bea-left-header {
+  margin-bottom: 28px;
+}
+
+.bea-main-heading {
+  font-family: "Playfair Display", "Didot", "Georgia", serif;
+  font-size: clamp(32px, 3.2vw, 48px);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--bea-heading-color, #111111);
+  margin: 0 0 16px 0;
+}
+
+.bea-main-desc {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--bea-desc-color, #666666);
+  margin: 0;
+  max-width: 500px;
+}
+
+.bea-media-frame {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--bea-card-radius, 16px);
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.06);
+  background-color: #f4f4f4;
+}
+
+.bea-media-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.bea-placeholder-wrapper {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bea-placeholder-svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Circular Rotating Text Play Badge */
+.bea-circular-play-badge {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+  width: 136px;
+  height: 136px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  outline: none;
+  cursor: pointer;
+  box-shadow: none;
+}
+
+.bea-static-play {
+  cursor: default;
+}
+
+.bea-badge-spin-svg {
+  width: 136px;
+  height: 136px;
+  animation: beaSpin 16s linear infinite;
+  overflow: visible;
+}
+
+.bea-circular-play-badge:hover .bea-badge-spin-svg {
+  animation-duration: 9s;
+}
+
+@keyframes beaSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.bea-badge-spin-text {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  fill: var(--bea-spin-text-color, #ffffff);
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+.bea-center-play-circle {
+  position: absolute;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background-color: var(--bea-play-bg, #ffffff);
+  color: var(--bea-play-icon-color, #111111);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.3s ease;
+}
+
+.bea-circular-play-badge:hover .bea-center-play-circle {
+  transform: scale(1.12);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+.bea-center-play-circle svg {
+  margin-left: 2px;
+}
+
+/* --- Right Column (Accordion List) --- */
+.bea-right-col {
+  flex: 0 0 50%;
+  max-width: 640px;
+}
+
+.bea-accordion-wrapper {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.bea-accordion-item {
+  border-bottom: 1px solid var(--bea-border-color, #eee6dc);
+  transition: border-color 0.3s ease;
+}
+
+.bea-accordion-header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px 0;
+  background: none;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  text-align: left;
+}
+
+.bea-acc-title {
+  font-family: "Playfair Display", "Georgia", -apple-system, sans-serif;
+  font-style: italic;
+  font-size: clamp(20px, 1.8vw, 24px);
+  font-weight: 700;
+  color: var(--bea-heading-color, #111111);
+  transition: color 0.3s ease;
+}
+
+.bea-acc-chevron {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--bea-heading-color, #111111);
+  transition: transform 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.bea-accordion-item.is-active .bea-acc-chevron {
+  transform: rotate(180deg);
+}
+
+/* Accordion Body Expandable */
+.bea-accordion-body {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-height 0.45s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.35s ease;
+}
+
+.bea-accordion-item.is-active .bea-accordion-body {
+  max-height: 480px;
+  opacity: 1;
+}
+
+.bea-acc-body-content {
+  display: flex;
+  align-items: flex-start;
+  gap: 28px;
+  padding-bottom: 28px;
+}
+
+.bea-acc-text-side {
+  flex: 1;
+}
+
+.bea-acc-desc {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--bea-desc-color, #666666);
+  margin: 0 0 20px 0;
+}
+
+.bea-acc-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1.5px solid var(--bea-accent-color, #111111);
+  color: var(--bea-accent-color, #111111);
+  padding: 9px 22px;
+  border-radius: 30px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.bea-acc-btn:hover {
+  background-color: var(--bea-accent-color, #111111);
+  color: #ffffff;
+}
+
+.bea-acc-btn svg {
+  transition: transform 0.3s ease;
+}
+
+.bea-acc-btn:hover svg {
+  transform: translate(2px, -2px);
+}
+
+/* Right Media Side (Portrait Visual Card) */
+.bea-acc-media-side {
+  flex: 0 0 170px;
+  width: 170px;
+  aspect-ratio: 3 / 4;
+  border-radius: var(--bea-card-radius, 16px);
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  background-color: #f4f4f4;
+}
+
+.bea-portrait-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.bea-portrait-placeholder {
+  width: 100%;
+  height: 100%;
+}
+
+/* Video Modal Styling */
+.bea-video-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.bea-video-modal.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.bea-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.75);
+}
+
+.bea-modal-dialog {
+  position: relative;
+  z-index: 2;
+  width: 90%;
+  max-width: 900px;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.bea-modal-close-btn {
+  position: absolute;
+  top: -40px;
+  right: 0;
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 32px;
+  cursor: pointer;
+}
+
+.bea-video-container iframe,
+.bea-video-container video {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+/* --- Mobile Responsive Layout --- */
+@media (max-width: 900px) {
+  .bea-grid {
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  .bea-left-col,
+  .bea-right-col {
+    flex: 0 0 100%;
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .bea-acc-body-content {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .bea-acc-media-side {
+    width: 100%;
+    flex: 0 0 auto;
+    aspect-ratio: 16 / 9;
+  }
+}

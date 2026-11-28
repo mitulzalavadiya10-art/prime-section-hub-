@@ -1,0 +1,421 @@
+{%- comment -%} Section: ASI - Editorial Blog #1 | ID: luxury-editorial-blog-slider {%- endcomment -%}
+{% comment %}
+  Luxury Editorial Blog Slider Section
+  Prime Section Hub
+  A luxury 3-column editorial journal & blog showcase with block-based dynamic article cards, image upload controls, author meta, and slider controls.
+{% endcomment %}
+
+<div
+  class="lebs-section lebs-section-{{ section.id }}"
+  id="lebs-section-{{ section.id }}"
+  style="
+    --lebs-bg: {{ section.settings.bg_color }};
+    --lebs-pad-top: {{ section.settings.padding_top }}px;
+    --lebs-pad-bottom: {{ section.settings.padding_bottom }}px;
+    --lebs-max-w: {{ section.settings.max_width }}px;
+    --lebs-title-color: {{ section.settings.title_color }};
+    --lebs-accent-color: {{ section.settings.accent_color }};
+    --lebs-card-radius: {{ section.settings.card_border_radius }}px;
+  "
+>
+  <div class="lebs-container">
+    {% comment %} Header {% endcomment %}
+    <div class="lebs-header">
+      {% if section.settings.subheading != blank %}
+        <span class="lebs-subheading">{{ section.settings.subheading }}</span>
+      {% endif %}
+      {% if section.settings.heading != blank %}
+        <h2 class="lebs-heading">{{ section.settings.heading }}</h2>
+      {% endif %}
+      {% if section.settings.description != blank %}
+        <p class="lebs-description">{{ section.settings.description }}</p>
+      {% endif %}
+    </div>
+
+    {% comment %} Blog Articles Track {% endcomment %}
+    <div class="lebs-track-wrap">
+      <div class="lebs-track lebs-track--{{ section.settings.mobile_layout | default: 'scroll' }}">
+        {% if section.blocks.size > 0 %}
+          {% comment %} Render Custom Dynamic Article Blocks {% endcomment %}
+          {% for block in section.blocks %}
+            {% if block.type == 'article_block' %}
+              <article class="lebs-card" {{ block.shopify_attributes }}>
+                <a href="{{ block.settings.link | default: '#' }}" class="lebs-card-media-link">
+                  <div class="lebs-card-media">
+                    {% if block.settings.image != blank %}
+                      <img
+                        src="{{ block.settings.image | image_url: width: 800 }}"
+                        alt="{{ block.settings.title | default: 'Blog Article' | escape }}"
+                        loading="lazy"
+                        class="lebs-media-img"
+                      >
+                    {% else %}
+                      {% capture lebs_ph %}{% cycle 'lifestyle-1', 'lifestyle-2', 'collection-1' %}{% endcapture %}
+                      {{ lebs_ph | placeholder_svg_tag: 'lebs-media-img lebs-placeholder-svg' }}
+                    {% endif %}
+                  </div>
+                </a>
+
+                <div class="lebs-card-body">
+                  <div class="lebs-card-meta">
+                    <span class="lebs-meta-author">Post By <span class="lebs-author-name">{{ block.settings.author | default: 'Support' }}</span></span>
+                    <span class="lebs-meta-sep">/</span>
+                    <time class="lebs-meta-date">
+                      {{ block.settings.date | default: 'MAR, 18 2026' }}
+                    </time>
+                    {% if block.settings.comments_count != blank %}
+                      <span class="lebs-meta-sep">/</span>
+                      <span class="lebs-meta-comments">{{ block.settings.comments_count }}</span>
+                    {% endif %}
+                  </div>
+
+                  {% if block.settings.title != blank %}
+                    <h3 class="lebs-card-title">
+                      <a href="{{ block.settings.link | default: '#' }}">{{ block.settings.title }}</a>
+                    </h3>
+                  {% endif %}
+
+                  {% if block.settings.excerpt != blank %}
+                    <p class="lebs-card-excerpt">
+                      {{ block.settings.excerpt }}
+                    </p>
+                  {% endif %}
+                </div>
+              </article>
+            {% endif %}
+          {% endfor %}
+        {% else %}
+          {% comment %} Render Store Blog Category Articles if Blog Selected {% endcomment %}
+          {%- assign blog = section.settings.blog -%}
+          {%- assign limit = section.settings.post_limit | default: 6 -%}
+
+          {% if blog != blank and blog.articles_count > 0 %}
+            {% for article in blog.articles limit: limit %}
+              <article class="lebs-card">
+                <a href="{{ article.url }}" class="lebs-card-media-link">
+                  <div class="lebs-card-media">
+                    {% if article.image != blank %}
+                      <img
+                        src="{{ article.image | image_url: width: 800 }}"
+                        alt="{{ article.title | escape }}"
+                        loading="lazy"
+                        class="lebs-media-img"
+                      >
+                    {% else %}
+                      {% capture lebs_ph %}{% cycle 'lifestyle-1', 'lifestyle-2', 'collection-1' %}{% endcapture %}
+                      {{ lebs_ph | placeholder_svg_tag: 'lebs-media-img lebs-placeholder-svg' }}
+                    {% endif %}
+                  </div>
+                </a>
+
+                <div class="lebs-card-body">
+                  <div class="lebs-card-meta">
+                    <span class="lebs-meta-author">Post By <span class="lebs-author-name">{{ article.author | default: 'Support' }}</span></span>
+                    <span class="lebs-meta-sep">/</span>
+                    <time class="lebs-meta-date" datetime="{{ article.published_at | date: '%Y-%m-%d' }}">
+                      {{ article.published_at | date: '%b, %d %Y' | upcase }}
+                    </time>
+                    {% if section.settings.show_comments %}
+                      <span class="lebs-meta-sep">/</span>
+                      <span class="lebs-meta-comments">{{ article.comments_count | default: 0 }} Comment{% if article.comments_count != 1 %}s{% endif %}</span>
+                    {% endif %}
+                  </div>
+
+                  <h3 class="lebs-card-title">
+                    <a href="{{ article.url }}">{{ article.title }}</a>
+                  </h3>
+
+                  {% if section.settings.show_excerpt %}
+                    <p class="lebs-card-excerpt">
+                      {% if article.excerpt != blank %}
+                        {{ article.excerpt | strip_html | truncatewords: 22 }}
+                      {% else %}
+                        {{ article.content | strip_html | truncatewords: 22 }}
+                      {% endif %}
+                    </p>
+                  {% endif %}
+                </div>
+              </article>
+            {% endfor %}
+          {% else %}
+            {% comment %} Fallback Articles with Valid Shopify Placeholder SVGs {% endcomment %}
+            {% assign mock_titles = "Outsmart Today's Downpour With These 14 Rainy Day–Proof Outfits,Effortless Looks for Cool Mornings & Warm Afternoons,How to Build a Timeless Wardrobe With Fewer Pieces" | split: "," %}
+            {% assign mock_excerpts = "Stay stylish even when the forecast turns grey. Discover easy-to-wear outfits designed to keep you dry, comfortable all day.,From lightweight layers to versatile essentials, these styling tips help you transition seamlessly through changing,Learn how to invest in quality staples that mix, match, and last — creating outfits you'll love season after season." | split: "," %}
+
+            {% for idx in (0..2) %}
+              {% assign ph_num = idx | plus: 1 %}
+              <article class="lebs-card">
+                <a href="#" class="lebs-card-media-link">
+                  <div class="lebs-card-media">
+                    {% if ph_num == 1 %}
+                      {{ 'lifestyle-1' | placeholder_svg_tag: 'lebs-media-img lebs-placeholder-svg' }}
+                    {% elsif ph_num == 2 %}
+                      {{ 'lifestyle-2' | placeholder_svg_tag: 'lebs-media-img lebs-placeholder-svg' }}
+                    {% else %}
+                      {{ 'collection-1' | placeholder_svg_tag: 'lebs-media-img lebs-placeholder-svg' }}
+                    {% endif %}
+                  </div>
+                </a>
+
+                <div class="lebs-card-body">
+                  <div class="lebs-card-meta">
+                    <span class="lebs-meta-author">Post By <span class="lebs-author-name">Support</span></span>
+                    <span class="lebs-meta-sep">/</span>
+                    <time class="lebs-meta-date">MAR, 18 2026</time>
+                    <span class="lebs-meta-sep">/</span>
+                    <span class="lebs-meta-comments">0 Comment</span>
+                  </div>
+
+                  <h3 class="lebs-card-title">
+                    <a href="#">{{ mock_titles[idx] }}</a>
+                  </h3>
+
+                  <p class="lebs-card-excerpt">
+                    {{ mock_excerpts[idx] }}
+                  </p>
+                </div>
+              </article>
+            {% endfor %}
+          {% endif %}
+        {% endif %}
+      </div>
+    </div>
+
+    {% comment %} Pagination Dots Nav Bar {% endcomment %}
+    <div class="lebs-dots-nav">
+      <button type="button" class="lebs-dot lebs-dot--active" aria-label="Go to slide 1"></button>
+      <button type="button" class="lebs-dot" aria-label="Go to slide 2"></button>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "ASI - Editorial Blog #1",
+  "tag": "section",
+  "class": "section-editorial-blog-slider",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Header & Typography"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Our Blog"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "From Our Blog"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description Paragraph",
+      "default": "Eget ac donec odio pharetra pulvinar elit luctus sit morbi placerat justo odio"
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "Heading Color",
+      "default": "#98651e"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Author & Meta Accent",
+      "default": "#98651e"
+    },
+    {
+      "type": "header",
+      "content": "Store Blog Category (Optional Fallback)"
+    },
+    {
+      "type": "blog",
+      "id": "blog",
+      "label": "Blog Category"
+    },
+    {
+      "type": "range",
+      "id": "post_limit",
+      "label": "Posts to Show",
+      "min": 3,
+      "max": 12,
+      "step": 3,
+      "default": 6
+    },
+    {
+      "type": "checkbox",
+      "id": "show_excerpt",
+      "label": "Show Article Excerpt",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_comments",
+      "label": "Show Comments Count",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Layout & Spacing"
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "label": "Container Max Width",
+      "min": 1000,
+      "max": 1600,
+      "step": 50,
+      "unit": "px",
+      "default": 1400
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Section Background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "card_border_radius",
+      "label": "Image Border Radius",
+      "min": 0,
+      "max": 24,
+      "step": 2,
+      "unit": "px",
+      "default": 4
+    },
+    {
+      "type": "header",
+      "content": "Mobile Layout Settings"
+    },
+    {
+      "type": "select",
+      "id": "mobile_layout",
+      "label": "Mobile Cards Layout",
+      "options": [
+        {
+          "value": "scroll",
+          "label": "Horizontal Touch Carousel"
+        },
+        {
+          "value": "grid",
+          "label": "Stacked Vertical List"
+        }
+      ],
+      "default": "scroll"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding Top",
+      "min": 0,
+      "max": 120,
+      "step": 5,
+      "unit": "px",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding Bottom",
+      "min": 0,
+      "max": 120,
+      "step": 5,
+      "unit": "px",
+      "default": 60
+    }
+  ],
+  "blocks": [
+    {
+      "type": "article_block",
+      "name": "Blog Article",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Article Featured Image",
+          "info": "1200 x 750px (16:10) recommended"
+        },
+        {
+          "type": "text",
+          "id": "author",
+          "label": "Author Name",
+          "default": "Support"
+        },
+        {
+          "type": "text",
+          "id": "date",
+          "label": "Publish Date",
+          "default": "MAR, 18 2026"
+        },
+        {
+          "type": "text",
+          "id": "comments_count",
+          "label": "Comments Count Text",
+          "default": "0 Comment"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Article Title",
+          "default": "Outsmart Today's Downpour With These 14 Rainy Day–Proof Outfits"
+        },
+        {
+          "type": "textarea",
+          "id": "excerpt",
+          "label": "Article Excerpt",
+          "default": "Stay stylish even when the forecast turns grey. Discover easy-to-wear outfits designed to keep you dry, comfortable all day."
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Article Link URL"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "ASI - Editorial Blog #1",
+      "category": "Blog",
+      "blocks": [
+        {
+          "type": "article_block",
+          "settings": {
+            "author": "Support",
+            "date": "MAR, 18 2026",
+            "comments_count": "0 Comment",
+            "title": "Outsmart Today's Downpour With These 14 Rainy Day–Proof Outfits",
+            "excerpt": "Stay stylish even when the forecast turns grey. Discover easy-to-wear outfits designed to keep you dry, comfortable all day."
+          }
+        },
+        {
+          "type": "article_block",
+          "settings": {
+            "author": "Support",
+            "date": "MAR, 18 2026",
+            "comments_count": "0 Comment",
+            "title": "Effortless Looks for Cool Mornings & Warm Afternoons",
+            "excerpt": "From lightweight layers to versatile essentials, these styling tips help you transition seamlessly through changing seasons."
+          }
+        },
+        {
+          "type": "article_block",
+          "settings": {
+            "author": "Support",
+            "date": "MAR, 18 2026",
+            "comments_count": "0 Comment",
+            "title": "How to Build a Timeless Wardrobe With Fewer Pieces",
+            "excerpt": "Learn how to invest in quality staples that mix, match, and last — creating outfits you'll love season after season."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

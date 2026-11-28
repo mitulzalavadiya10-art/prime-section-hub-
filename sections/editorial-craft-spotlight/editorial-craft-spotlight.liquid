@@ -1,0 +1,441 @@
+{%- comment -%} Section: ASI - Editori Craft #1 | ID: editorial-craft-spotlight {%- endcomment -%}
+{%- comment -%}
+  Editorial Craft Spotlight Section
+  Asymmetric split hero layout featuring editorial serif typography, floating rotating circular text badge, and floating CTA button.
+{%- endcomment -%}
+
+<div class="ecs-section ecs-section-{{ section.id }} {% if section.settings.full_width %}ecs-full-width{% endif %}" id="ecs-{{ section.id }}"
+     style="
+       --ecs-bg-color: {{ section.settings.bg_color | default: '#f4f4f6' }};
+       --ecs-max-width: {{ section.settings.max_width | default: 1320 }}px;
+       --ecs-padding-top: {{ section.settings.padding_top | default: 60 }}px;
+       --ecs-padding-bottom: {{ section.settings.padding_bottom | default: 60 }}px;
+       --ecs-stamp-speed: {{ section.settings.stamp_speed | default: 20 }}s;
+     ">
+  <div class="ecs-container">
+    <div class="ecs-grid ecs-media-{{ section.settings.media_position | default: 'right' }}">
+      
+      {%- comment -%} Left Column: Text & Content Blocks {%- endcomment -%}
+      <div class="ecs-content-col">
+        <div class="ecs-content-inner">
+          {%- for block in section.blocks -%}
+            {%- case block.type -%}
+              
+              {%- when 'subtitle' -%}
+                {%- if block.settings.text != blank -%}
+                  <span class="ecs-subtitle" {{ block.shopify_attributes }}
+                        style="
+                          --ecs-sub-color: {{ block.settings.color | default: '#888888' }};
+                          --ecs-sub-size: {{ block.settings.font_size | default: 13 }}px;
+                        ">
+                    {{ block.settings.text | escape }}
+                  </span>
+                {%- endif -%}
+
+              {%- when 'heading' -%}
+                {%- if block.settings.heading != blank -%}
+                  <h1 class="ecs-heading" {{ block.shopify_attributes }}
+                      style="
+                        --ecs-heading-color: {{ block.settings.color | default: '#111111' }};
+                        --ecs-heading-size-desktop: {{ block.settings.font_size_desktop | default: 48 }}px;
+                        --ecs-heading-size-mobile: {{ block.settings.font_size_mobile | default: 32 }}px;
+                      ">
+                    {{ block.settings.heading }}
+                  </h1>
+                {%- endif -%}
+
+              {%- when 'description' -%}
+                {%- if block.settings.text != blank -%}
+                  <p class="ecs-description" {{ block.shopify_attributes }}
+                     style="
+                       --ecs-desc-color: {{ block.settings.color | default: '#444444' }};
+                       --ecs-desc-size: {{ block.settings.font_size | default: 15 }}px;
+                     ">
+                    {{ block.settings.text }}
+                  </p>
+                {%- endif -%}
+
+              {%- when 'button' -%}
+                {%- if block.settings.button_label != blank -%}
+                  <div class="ecs-btn-wrap" {{ block.shopify_attributes }}>
+                    <a href="{{ block.settings.button_link | default: '#' }}" class="ecs-btn"
+                       style="
+                         --ecs-btn-bg: {{ block.settings.btn_bg_color | default: '#000000' }};
+                         --ecs-btn-color: {{ block.settings.btn_text_color | default: '#ffffff' }};
+                       ">
+                      {%- if block.settings.icon_style == 'plus' -%}
+                        <span class="ecs-btn-icon">+</span>
+                      {%- elsif block.settings.icon_style == 'arrow' -%}
+                        <span class="ecs-btn-icon">→</span>
+                      {%- endif -%}
+                      <span>{{ block.settings.button_label | escape }}</span>
+                    </a>
+                  </div>
+                {%- endif -%}
+
+            {%- endcase -%}
+          {%- endfor -%}
+        </div>
+      </div>
+
+      {%- comment -%} Right Column: Media Image & Rotating Stamp {%- endcomment -%}
+      <div class="ecs-media-col">
+        <div class="ecs-media-wrap">
+          {%- assign img_desktop = section.settings.image_desktop -%}
+          {%- assign img_mobile = section.settings.image_mobile | default: img_desktop -%}
+
+          {%- if img_desktop != blank -%}
+            <picture>
+              {%- if img_mobile != blank -%}
+                <source media="(max-width: 749px)" srcset="{{ img_mobile | image_url: width: 1000 }}">
+              {%- endif -%}
+              <img src="{{ img_desktop | image_url: width: 1600 }}" alt="{{ section.settings.stamp_text | escape }}" class="ecs-image" loading="lazy">
+            </picture>
+          {%- else -%}
+            {{ 'lifestyle-1' | placeholder_svg_tag: 'ecs-image ecs-placeholder-svg' }}
+          {%- endif -%}
+
+          {%- comment -%} Rotating Circular Text Stamp Badge {%- endcomment -%}
+          {%- if section.settings.show_stamp -%}
+            <div class="ecs-stamp-badge">
+              <svg viewBox="0 0 160 160" width="160" height="160" class="ecs-stamp-svg">
+                <path id="ecs-circle-path-{{ section.id }}" d="M 80, 80 m -60, 0 a 60,60 0 1,1 120,0 a 60,60 0 1,1 -120,0" fill="none" />
+                <text font-size="11.5" font-weight="600" letter-spacing="2" fill="{{ section.settings.stamp_color | default: '#111111' }}">
+                  <textPath href="#ecs-circle-path-{{ section.id }}" startOffset="0%">
+                    {{ section.settings.stamp_text | default: 'INSPIRING INNOVATION • INSPIRING INNOVATION •' }}
+                  </textPath>
+                </text>
+              </svg>
+            </div>
+          {%- endif -%}
+
+          {%- comment -%} Floating CTA Button Badge (Bottom Right) {%- endcomment -%}
+          {%- if section.settings.show_floating_cta and section.settings.floating_cta_label != blank -%}
+            <div class="ecs-floating-cta-wrap">
+              <a href="{{ section.settings.floating_cta_link | default: '#' }}" class="ecs-floating-btn">
+                <span class="ecs-floating-icon">+</span>
+                <span>{{ section.settings.floating_cta_label | escape }}</span>
+              </a>
+            </div>
+          {%- endif -%}
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "ASI - Editori Craft #1",
+  "target": "section",
+  "stylesheet": "editorial-craft-spotlight.css",
+  "javascript": "editorial-craft-spotlight.js",
+  "available_if": "{{ app.metafields.purchases.editorial_craft_spotlight }}",
+  "settings": [
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Canvas Color",
+      "default": "#F4F4F6"
+    },
+    {
+      "type": "select",
+      "id": "media_position",
+      "label": "Media Column Placement",
+      "options": [
+        {
+          "value": "right",
+          "label": "Right Media, Left Text"
+        },
+        {
+          "value": "left",
+          "label": "Left Media, Right Text"
+        }
+      ],
+      "default": "right"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_desktop",
+      "label": "Desktop Featured Image",
+      "info": "1200 x 900px (4:3) recommended"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mobile",
+      "label": "Mobile Featured Image",
+      "info": "800 x 1200px (2:3) recommended"
+    },
+    {
+      "type": "header",
+      "content": "Rotating Circular Text Stamp Badge"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_stamp",
+      "label": "Show Rotating Stamp Badge",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "stamp_text",
+      "label": "Stamp Circular Text",
+      "default": "INSPIRING INNOVATION • INSPIRING INNOVATION •"
+    },
+    {
+      "type": "color",
+      "id": "stamp_color",
+      "label": "Stamp Text Color",
+      "default": "#111111"
+    },
+    {
+      "type": "range",
+      "id": "stamp_speed",
+      "min": 5,
+      "max": 40,
+      "step": 5,
+      "unit": "s",
+      "label": "Rotation Speed",
+      "default": 20
+    },
+    {
+      "type": "header",
+      "content": "Floating Image CTA Button"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_floating_cta",
+      "label": "Show Floating Bottom-Right Button",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "floating_cta_label",
+      "label": "Floating Button Label",
+      "default": "View products"
+    },
+    {
+      "type": "url",
+      "id": "floating_cta_link",
+      "label": "Floating Button Link"
+    },
+    {
+      "type": "header",
+      "content": "Section Layout & Spacing"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Enable Edge-To-Edge Full Width",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "min": 1000,
+      "max": 1600,
+      "step": 40,
+      "unit": "px",
+      "label": "Container Max Width",
+      "default": 1320
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Top Padding",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom Padding",
+      "default": 64
+    }
+  ],
+  "blocks": [
+    {
+      "type": "subtitle",
+      "name": "Subtitle / Category",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Subtitle Text",
+          "default": "Handcrafted fine jewellery"
+        },
+        {
+          "type": "color",
+          "id": "color",
+          "label": "Text Color",
+          "default": "#71717A"
+        },
+        {
+          "type": "range",
+          "id": "font_size",
+          "min": 11,
+          "max": 20,
+          "step": 1,
+          "unit": "px",
+          "label": "Font Size",
+          "default": 13
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "name": "Display Heading",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "textarea",
+          "id": "heading",
+          "label": "Heading Text",
+          "default": "We shape jewellery designed to honor emotion, form, and detail"
+        },
+        {
+          "type": "color",
+          "id": "color",
+          "label": "Heading Color",
+          "default": "#18181B"
+        },
+        {
+          "type": "range",
+          "id": "font_size_desktop",
+          "min": 28,
+          "max": 72,
+          "step": 2,
+          "unit": "px",
+          "label": "Desktop Font Size",
+          "default": 48
+        },
+        {
+          "type": "range",
+          "id": "font_size_mobile",
+          "min": 20,
+          "max": 40,
+          "step": 2,
+          "unit": "px",
+          "label": "Mobile Font Size",
+          "default": 32
+        }
+      ]
+    },
+    {
+      "type": "description",
+      "name": "Description Paragraph",
+      "limit": 2,
+      "settings": [
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Description Text",
+          "default": "Since 2016, we've designed iconic fine jewellery in 18K gold and sterling silver for everyday rituals and ceremony."
+        },
+        {
+          "type": "color",
+          "id": "color",
+          "label": "Text Color",
+          "default": "#3F3F46"
+        },
+        {
+          "type": "range",
+          "id": "font_size",
+          "min": 12,
+          "max": 22,
+          "step": 1,
+          "unit": "px",
+          "label": "Font Size",
+          "default": 15
+        }
+      ]
+    },
+    {
+      "type": "button",
+      "name": "CTA Button",
+      "limit": 2,
+      "settings": [
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Button Label",
+          "default": "View products"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "Button Link"
+        },
+        {
+          "type": "select",
+          "id": "icon_style",
+          "label": "Prefix Icon",
+          "options": [
+            {
+              "value": "plus",
+              "label": "Plus Sign (+)"
+            },
+            {
+              "value": "arrow",
+              "label": "Right Arrow (→)"
+            },
+            {
+              "value": "none",
+              "label": "None"
+            }
+          ],
+          "default": "plus"
+        },
+        {
+          "type": "color",
+          "id": "btn_bg_color",
+          "label": "Button Background Color",
+          "default": "#000000"
+        },
+        {
+          "type": "color",
+          "id": "btn_text_color",
+          "label": "Button Text Color",
+          "default": "#FFFFFF"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "ASI - Editori Craft #1",
+      "category": "Custom Sections",
+      "blocks": [
+        {
+          "type": "subtitle",
+          "settings": {
+            "text": "Handcrafted fine jewellery"
+          }
+        },
+        {
+          "type": "heading",
+          "settings": {
+            "heading": "We shape jewellery designed to honor emotion, form, and detail"
+          }
+        },
+        {
+          "type": "description",
+          "settings": {
+            "text": "Since 2016, we've designed iconic fine jewellery in 18K gold and sterling silver for everyday rituals and ceremony."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

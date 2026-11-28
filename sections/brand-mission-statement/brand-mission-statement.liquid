@@ -1,0 +1,686 @@
+{%- comment -%} Section: ASI - Brand Goal #1 | ID: brand-mission-statement {%- endcomment -%}
+{%- comment -%}
+  Brand Goal & Mission Statement Section
+  Clean, high-end editorial banner with eyebrow, ring icon/illustration (with Shopify placeholder fallback), and headline statement.
+  Supports Left, Center, and Right alignment.
+{%- endcomment -%}
+
+{%- style -%}
+.bms-section-{{ section.id }} {
+  padding-top: {{ section.settings.padding_top }}px;
+  padding-bottom: {{ section.settings.padding_bottom }}px;
+  background-color: {{ section.settings.bg_color }};
+  color: {{ section.settings.text_color }};
+  font-family: var(--font-body-family, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
+  position: relative;
+  overflow: hidden;
+}
+
+.bms-container-{{ section.id }} {
+  max-width: {{ section.settings.container_width }}px;
+  margin: 0 auto;
+  padding: 0 {{ section.settings.container_padding }}px;
+  box-sizing: border-box;
+}
+
+@media (max-width: 768px) {
+  .bms-container-{{ section.id }} {
+    padding: 0 {{ section.settings.mobile_container_padding }}px;
+  }
+}
+
+.bms-content-wrap-{{ section.id }} {
+  display: flex;
+  flex-direction: column;
+  align-items: {%- case section.settings.content_alignment -%}
+    {%- when 'left' -%} flex-start
+    {%- when 'right' -%} flex-end
+    {%- else -%} center
+  {%- endcase -%};
+  text-align: {{ section.settings.content_alignment }};
+  max-width: {{ section.settings.content_max_width }}px;
+  margin: {%- case section.settings.content_alignment -%}
+    {%- when 'left' -%} 0 auto 0 0
+    {%- when 'right' -%} 0 0 0 auto
+    {%- else -%} 0 auto
+  {%- endcase -%};
+}
+
+/* Eyebrow Top Label */
+.bms-eyebrow-{{ section.id }} {
+  font-size: {{ section.settings.eyebrow_font_size }}px;
+  font-weight: {{ section.settings.eyebrow_font_weight }};
+  letter-spacing: {{ section.settings.eyebrow_letter_spacing }}px;
+  text-transform: {{ section.settings.eyebrow_transform }};
+  color: {{ section.settings.eyebrow_color }};
+  margin-bottom: {{ section.settings.eyebrow_margin_bottom }}px;
+  line-height: 1.3;
+}
+
+/* Icon / Emblem Wrapper */
+.bms-icon-wrap-{{ section.id }} {
+  margin-bottom: {{ section.settings.icon_margin_bottom }}px;
+  display: flex;
+  align-items: center;
+  justify-content: {%- case section.settings.content_alignment -%}
+    {%- when 'left' -%} flex-start
+    {%- when 'right' -%} flex-end
+    {%- else -%} center
+  {%- endcase -%};
+  line-height: 1;
+}
+
+.bms-icon-wrap-{{ section.id }} img,
+.bms-icon-wrap-{{ section.id }} svg {
+  width: {{ section.settings.icon_size }}px;
+  height: auto;
+  max-height: {{ section.settings.icon_size | plus: 20 }}px;
+  object-fit: contain;
+  display: block;
+  color: {{ section.settings.icon_color }};
+}
+
+.bms-icon-wrap-{{ section.id }} .shopify-placeholder-svg {
+  width: {{ section.settings.icon_size }}px;
+  height: {{ section.settings.icon_size }}px;
+  background-color: transparent;
+  border-radius: 4px;
+}
+
+/* Main Heading Statement */
+.bms-heading-{{ section.id }} {
+  font-family: var(--font-heading-family, var(--heading-font-family, inherit));
+  font-size: clamp(20px, 3.4vw, {{ section.settings.heading_font_size }}px);
+  font-weight: {{ section.settings.heading_font_weight }};
+  line-height: {{ section.settings.heading_line_height }};
+  letter-spacing: {{ section.settings.heading_letter_spacing }}px;
+  text-transform: {{ section.settings.heading_transform }};
+  color: {{ section.settings.heading_color }};
+  margin: 0;
+}
+
+/* Optional Subtitle / Paragraph */
+{% if section.settings.subtitle != blank %}
+.bms-subtitle-{{ section.id }} {
+  font-size: {{ section.settings.subtitle_font_size }}px;
+  line-height: 1.6;
+  color: {{ section.settings.subtitle_color }};
+  margin-top: {{ section.settings.subtitle_margin_top }}px;
+  margin-bottom: 0;
+  opacity: 0.85;
+}
+{% endif %}
+
+/* Optional CTA Button */
+{% if section.settings.button_label != blank %}
+.bms-button-wrap-{{ section.id }} {
+  margin-top: {{ section.settings.button_margin_top }}px;
+}
+
+.bms-btn-{{ section.id }} {
+  display: inline-block;
+  padding: 12px 32px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: {{ section.settings.button_border_radius }}px;
+  background-color: {{ section.settings.button_bg_color }};
+  color: {{ section.settings.button_text_color }};
+  border: 1px solid {{ section.settings.button_border_color }};
+  transition: all 0.25s ease;
+}
+
+.bms-btn-{{ section.id }}:hover {
+  background-color: {{ section.settings.button_hover_bg_color }};
+  color: {{ section.settings.button_hover_text_color }};
+  border-color: {{ section.settings.button_hover_bg_color }};
+}
+{% endif %}
+{%- endstyle -%}
+
+<div class="bms-section-{{ section.id }}">
+  <div class="bms-container-{{ section.id }}">
+    <div class="bms-content-wrap-{{ section.id }}">
+
+      {%- comment -%} Eyebrow Top Label (e.g. OUR GOAL) {%- endcomment -%}
+      {%- if section.settings.eyebrow != blank -%}
+        <div class="bms-eyebrow-{{ section.id }}">{{ section.settings.eyebrow }}</div>
+      {%- endif -%}
+
+      {%- comment -%} Icon / Ring Illustration / Placeholder Image {%- endcomment -%}
+      {%- if section.settings.show_icon -%}
+        <div class="bms-icon-wrap-{{ section.id }}">
+          {%- if section.settings.custom_icon_image != blank -%}
+            {{ section.settings.custom_icon_image | image_url: width: 300 | image_tag: loading: 'lazy', alt: section.settings.heading | escape }}
+          {%- elsif section.settings.icon_type == 'ring' -%}
+            {%- comment -%} Crisp Hand-crafted Line Art Ring Illustration matching screenshot {%- endcomment -%}
+            <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <ellipse cx="50" cy="58" rx="27" ry="29" stroke="currentColor" stroke-width="1.6" />
+              <ellipse cx="50" cy="58" rx="21" ry="23" stroke="currentColor" stroke-width="1.2" />
+              <path d="M37 32 C37 32 40 26 50 26 C60 26 63 32 63 32" stroke="currentColor" stroke-width="1.6" />
+              <rect x="44" y="21" width="12" height="7" rx="1" stroke="currentColor" stroke-width="1.4" />
+              <circle cx="50" cy="24.5" r="1.5" fill="currentColor" stroke="none" />
+            </svg>
+          {%- elsif section.settings.icon_type == 'diamond' -%}
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 3h12l4 6-10 12L2 9l4-6z"></path>
+              <path d="M11 3L8 9l4 12 4-12-3-6"></path>
+              <path d="M2 9h20"></path>
+            </svg>
+          {%- elsif section.settings.icon_type == 'star' -%}
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+          {%- elsif section.settings.icon_type == 'placeholder' -%}
+            {{ 'image' | placeholder_svg_tag: 'shopify-placeholder-svg' }}
+          {%- else -%}
+            <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <ellipse cx="50" cy="58" rx="27" ry="29" stroke="currentColor" stroke-width="1.6" />
+              <ellipse cx="50" cy="58" rx="21" ry="23" stroke="currentColor" stroke-width="1.2" />
+              <path d="M37 32 C37 32 40 26 50 26 C60 26 63 32 63 32" stroke="currentColor" stroke-width="1.6" />
+              <rect x="44" y="21" width="12" height="7" rx="1" stroke="currentColor" stroke-width="1.4" />
+              <circle cx="50" cy="24.5" r="1.5" fill="currentColor" stroke="none" />
+            </svg>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+
+      {%- comment -%} Main Headline Statement {%- endcomment -%}
+      {%- if section.settings.heading != blank -%}
+        <h2 class="bms-heading-{{ section.id }}">{{ section.settings.heading }}</h2>
+      {%- endif -%}
+
+      {%- comment -%} Optional Subtitle {%- endcomment -%}
+      {%- if section.settings.subtitle != blank -%}
+        <div class="bms-subtitle-{{ section.id }}">{{ section.settings.subtitle }}</div>
+      {%- endif -%}
+
+      {%- comment -%} Optional Button {%- endcomment -%}
+      {%- if section.settings.button_label != blank -%}
+        <div class="bms-button-wrap-{{ section.id }}">
+          <a href="{{ section.settings.button_link | default: '#' }}" class="bms-btn-{{ section.id }}">
+            {{ section.settings.button_label }}
+          </a>
+        </div>
+      {%- endif -%}
+
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "ASI - Brand Goal #1",
+  "tag": "section",
+  "class": "section-brand-mission-statement",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Alignment & Layout"
+    },
+    {
+      "type": "select",
+      "id": "content_alignment",
+      "label": "Content Alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "range",
+      "id": "content_max_width",
+      "min": 400,
+      "max": 1200,
+      "step": 20,
+      "unit": "px",
+      "default": 820,
+      "label": "Content Maximum Width"
+    },
+    {
+      "type": "header",
+      "content": "Eyebrow / Sub-Label"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow Text",
+      "default": "OUR GOAL"
+    },
+    {
+      "type": "range",
+      "id": "eyebrow_font_size",
+      "min": 10,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "default": 12,
+      "label": "Eyebrow Font Size"
+    },
+    {
+      "type": "select",
+      "id": "eyebrow_font_weight",
+      "label": "Eyebrow Font Weight",
+      "options": [
+        {
+          "value": "400",
+          "label": "Regular"
+        },
+        {
+          "value": "500",
+          "label": "Medium"
+        },
+        {
+          "value": "600",
+          "label": "Semi-Bold"
+        },
+        {
+          "value": "700",
+          "label": "Bold"
+        }
+      ],
+      "default": "600"
+    },
+    {
+      "type": "range",
+      "id": "eyebrow_letter_spacing",
+      "min": 0,
+      "max": 8,
+      "step": 0.5,
+      "unit": "px",
+      "default": 2.5,
+      "label": "Eyebrow Letter Spacing"
+    },
+    {
+      "type": "select",
+      "id": "eyebrow_transform",
+      "label": "Eyebrow Text Transform",
+      "options": [
+        {
+          "value": "uppercase",
+          "label": "UPPERCASE"
+        },
+        {
+          "value": "capitalize",
+          "label": "Capitalize"
+        },
+        {
+          "value": "none",
+          "label": "None"
+        }
+      ],
+      "default": "uppercase"
+    },
+    {
+      "type": "range",
+      "id": "eyebrow_margin_bottom",
+      "min": 4,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 18,
+      "label": "Eyebrow Bottom Spacing"
+    },
+    {
+      "type": "color",
+      "id": "eyebrow_color",
+      "label": "Eyebrow Color",
+      "default": "#777777"
+    },
+    {
+      "type": "header",
+      "content": "Icon / Emblem"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_icon",
+      "label": "Show Icon / Emblem",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "icon_type",
+      "label": "Built-in Icon Type",
+      "options": [
+        {
+          "value": "ring",
+          "label": "Jewelry Ring (As in Screenshot)"
+        },
+        {
+          "value": "diamond",
+          "label": "Diamond"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "placeholder",
+          "label": "Shopify Image Placeholder"
+        }
+      ],
+      "default": "ring"
+    },
+    {
+      "type": "image_picker",
+      "id": "custom_icon_image",
+      "label": "Or Upload Custom Image / SVG",
+      "info": "120 x 120px (SVG or transparent PNG) recommended. If left empty, the built-in icon or placeholder will be used"
+    },
+    {
+      "type": "range",
+      "id": "icon_size",
+      "min": 24,
+      "max": 140,
+      "step": 2,
+      "unit": "px",
+      "default": 54,
+      "label": "Icon Size"
+    },
+    {
+      "type": "range",
+      "id": "icon_margin_bottom",
+      "min": 6,
+      "max": 50,
+      "step": 2,
+      "unit": "px",
+      "default": 24,
+      "label": "Icon Bottom Spacing"
+    },
+    {
+      "type": "color",
+      "id": "icon_color",
+      "label": "Icon Stroke / Fill Color",
+      "default": "#333333"
+    },
+    {
+      "type": "header",
+      "content": "Main Heading"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Headline Statement",
+      "default": "OFFER ELEGANT, TIMELESS AND HIGH QUALITY PRODUCTS"
+    },
+    {
+      "type": "range",
+      "id": "heading_font_size",
+      "min": 18,
+      "max": 64,
+      "step": 2,
+      "unit": "px",
+      "default": 32,
+      "label": "Heading Font Size"
+    },
+    {
+      "type": "select",
+      "id": "heading_font_weight",
+      "label": "Heading Font Weight",
+      "options": [
+        {
+          "value": "300",
+          "label": "Light"
+        },
+        {
+          "value": "400",
+          "label": "Regular"
+        },
+        {
+          "value": "500",
+          "label": "Medium"
+        },
+        {
+          "value": "600",
+          "label": "Semi-Bold"
+        },
+        {
+          "value": "700",
+          "label": "Bold"
+        }
+      ],
+      "default": "500"
+    },
+    {
+      "type": "select",
+      "id": "heading_transform",
+      "label": "Heading Text Transform",
+      "options": [
+        {
+          "value": "uppercase",
+          "label": "UPPERCASE"
+        },
+        {
+          "value": "capitalize",
+          "label": "Capitalize"
+        },
+        {
+          "value": "none",
+          "label": "None"
+        }
+      ],
+      "default": "uppercase"
+    },
+    {
+      "type": "range",
+      "id": "heading_letter_spacing",
+      "min": 0,
+      "max": 6,
+      "step": 0.5,
+      "unit": "px",
+      "default": 1.5,
+      "label": "Heading Letter Spacing"
+    },
+    {
+      "type": "select",
+      "id": "heading_line_height",
+      "label": "Heading Line Height",
+      "options": [
+        {
+          "value": "1.1",
+          "label": "Tight (1.1)"
+        },
+        {
+          "value": "1.25",
+          "label": "Normal (1.25)"
+        },
+        {
+          "value": "1.4",
+          "label": "Relaxed (1.4)"
+        }
+      ],
+      "default": "1.25"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Color",
+      "default": "#111111"
+    },
+    {
+      "type": "header",
+      "content": "Subtitle / Description"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Optional Subtitle Text"
+    },
+    {
+      "type": "range",
+      "id": "subtitle_font_size",
+      "min": 12,
+      "max": 22,
+      "step": 1,
+      "unit": "px",
+      "default": 15,
+      "label": "Subtitle Font Size"
+    },
+    {
+      "type": "range",
+      "id": "subtitle_margin_top",
+      "min": 6,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 16,
+      "label": "Subtitle Top Spacing"
+    },
+    {
+      "type": "color",
+      "id": "subtitle_color",
+      "label": "Subtitle Color",
+      "default": "#555555"
+    },
+    {
+      "type": "header",
+      "content": "Optional Button"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button Label"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+    },
+    {
+      "type": "color",
+      "id": "button_bg_color",
+      "label": "Button Background",
+      "default": "#111111"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Button Text Color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "button_border_color",
+      "label": "Button Border Color",
+      "default": "#111111"
+    },
+    {
+      "type": "color",
+      "id": "button_hover_bg_color",
+      "label": "Button Hover Background",
+      "default": "#333333"
+    },
+    {
+      "type": "color",
+      "id": "button_hover_text_color",
+      "label": "Button Hover Text Color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "range",
+      "id": "button_border_radius",
+      "min": 0,
+      "max": 30,
+      "step": 2,
+      "unit": "px",
+      "default": 0,
+      "label": "Button Border Radius"
+    },
+    {
+      "type": "range",
+      "id": "button_margin_top",
+      "min": 0,
+      "max": 60,
+      "step": 4,
+      "unit": "px",
+      "default": 28,
+      "label": "Button Top Spacing"
+    },
+    {
+      "type": "header",
+      "content": "Section Colors & Padding"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Section Background",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "General Text Color",
+      "default": "#111111"
+    },
+    {
+      "type": "range",
+      "id": "container_width",
+      "min": 800,
+      "max": 1600,
+      "step": 40,
+      "unit": "px",
+      "default": 1200,
+      "label": "Container Width"
+    },
+    {
+      "type": "range",
+      "id": "container_padding",
+      "min": 0,
+      "max": 60,
+      "step": 4,
+      "unit": "px",
+      "default": 24,
+      "label": "Desktop Side Padding"
+    },
+    {
+      "type": "range",
+      "id": "mobile_container_padding",
+      "min": 0,
+      "max": 30,
+      "step": 2,
+      "unit": "px",
+      "default": 16,
+      "label": "Mobile Side Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 140,
+      "step": 4,
+      "unit": "px",
+      "default": 64,
+      "label": "Top Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 140,
+      "step": 4,
+      "unit": "px",
+      "default": 64,
+      "label": "Bottom Padding"
+    }
+  ],
+  "presets": [
+    {
+      "name": "ASI - Brand Goal #1",
+      "category": "Text"
+    }
+  ]
+}
+{% endschema %}

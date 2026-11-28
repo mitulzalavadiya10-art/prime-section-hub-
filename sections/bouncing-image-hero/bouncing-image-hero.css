@@ -1,0 +1,210 @@
+/* ============================================================================
+   Bouncing Image Hero Stylesheet
+   Strictly Scoped — Clean 100% Full-Width Layout & Zero Global Body/HTML Rules
+   Zero Horizontal Scrollbar & Pure Responsive CSS
+   ============================================================================ */
+
+.bih-section-wrapper,
+.shopify-section--full-width {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+}
+
+.bih-section {
+  position: relative !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-height: var(--bih-min-height, 100vh);
+  background-color: var(--bih-bg-color, #121212);
+  color: var(--bih-text-color, #FFFFFF);
+  overflow: clip !important;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  user-select: none;
+  cursor: default;
+  margin: 0 !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+}
+
+@supports not (overflow: clip) {
+  .bih-section {
+    overflow: hidden !important;
+  }
+}
+
+.bih-section--full-width {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+.bih-container {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  min-height: inherit;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+  pointer-events: none !important;
+  z-index: 2;
+}
+
+.bih-container *,
+.bih-content-wrap * {
+  pointer-events: none !important;
+}
+
+/* Center Dual-Shade Headline (Exact Match to Reference Screenshot) */
+.bih-content-wrap {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  width: 100%;
+  max-width: 1200px;
+  padding: 0 24px;
+  pointer-events: none !important;
+  z-index: 2;
+  box-sizing: border-box;
+}
+
+.bih-headline-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+}
+
+.bih-title-line {
+  margin: 0;
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", Helvetica, Arial, sans-serif;
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: -0.035em;
+  text-align: center;
+  word-break: break-word;
+}
+
+/* Line 1: Crisp Solid White */
+.bih-title-line--1 {
+  color: var(--bih-text-color, #FFFFFF);
+}
+
+/* Line 2: Soft Shaded Gray */
+.bih-title-line--2 {
+  color: var(--bih-sub-text-color, #888888);
+  font-weight: 600;
+}
+
+/* Dynamic Bouncing Cards — ZERO BORDER & ZERO HORIZONTAL OVERFLOW */
+.bih-stage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: clip !important;
+  z-index: 3;
+}
+
+@supports not (overflow: clip) {
+  .bih-stage {
+    overflow: hidden !important;
+  }
+}
+
+.bih-bouncing-card {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--bih-card-size-desk, 220px);
+  height: var(--bih-card-size-desk, 220px);
+  object-fit: cover;
+  border-radius: var(--bih-card-radius, 14px);
+  border: none !important;
+  pointer-events: none;
+  will-change: transform;
+  z-index: 5;
+}
+
+/* Editorial Fallback Card — Borderless */
+.bih-bouncing-card--placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none !important;
+}
+
+.bih-placeholder-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px;
+  text-align: center;
+}
+
+.bih-placeholder-tag {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.bih-placeholder-icon {
+  opacity: 0.9;
+}
+
+/* ============================================================================
+   Mobile Viewport Refinements (<= 768px)
+   ============================================================================ */
+@media (max-width: 768px) {
+  .bih-section {
+    min-height: var(--bih-min-height, 85vh);
+  }
+
+  .bih-content-wrap {
+    padding: 0 16px;
+  }
+
+  .bih-title-line {
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+  }
+
+  .bih-bouncing-card {
+    width: var(--bih-card-size-mob, 150px);
+    height: var(--bih-card-size-mob, 150px);
+    border-radius: calc(var(--bih-card-radius, 14px) * 0.8);
+  }
+
+  .bih-placeholder-tag {
+    font-size: 9px;
+    letter-spacing: 0.12em;
+  }
+
+  .bih-placeholder-icon {
+    width: 18px;
+    height: 18px;
+  }
+}

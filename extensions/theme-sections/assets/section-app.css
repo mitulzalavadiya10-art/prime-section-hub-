@@ -1,0 +1,38 @@
+/* Prime Section Hub - Global Styles */
+/* These styles are shared across all Prime Section Hub blocks */
+
+.sa-trust-badges,
+.sa-faq,
+.sa-testimonials,
+.sa-hero-split,
+.sa-features,
+.sa-newsletter {
+  box-sizing: border-box;
+}
+
+.sa-trust-badges *,
+.sa-faq *,
+.sa-testimonials *,
+.sa-hero-split *,
+.sa-features *,
+.sa-newsletter * {
+  box-sizing: border-box;
+}
+
+/* Ensure block wrappers take full section width */
+[class*="lbc-wrap-"] {
+  display: block;
+  width: 100%;
+}
+
+/* FAQ toggle animation */
+.sa-faq__question:hover {
+  opacity: 0.8;
+}
+
+/* Responsive grid adjustments */
+@media (max-width: 768px) {
+  .sa-hero-split > div > div {
+    flex-direction: column !important;
+  }
+}

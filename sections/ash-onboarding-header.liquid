@@ -1,0 +1,114 @@
+{% comment %}
+  Prime Section Hub — Trial Sandbox Onboarding Header
+  Guides the merchant when testing sections inside the dedicated trial theme.
+{% endcomment %}
+
+<div class="ash-onboarding-header" id="AshOnboardingHeader-{{ section.id }}">
+  <div class="ash-onboarding-container">
+    <div class="ash-onboarding-card">
+      <h3 class="ash-onboarding-title">{{ section.settings.title | default: "Section Preview Guide" }}</h3>
+      
+      <div class="ash-onboarding-banner ash-onboarding-banner--info">
+        <span class="ash-onboarding-icon">ℹ️</span>
+        <div class="ash-onboarding-text">
+          {{ section.settings.info_text | default: 'The section is loaded and ready for preview right below! Customize all content, colors, and layout in the sidebar panel.' }}
+        </div>
+      </div>
+
+      <div class="ash-onboarding-banner ash-onboarding-banner--warning">
+        <span class="ash-onboarding-icon">⚠️</span>
+        <div class="ash-onboarding-text">
+          {{ section.settings.warning_text | default: "This trial theme is periodically cleaned and updated for testing purposes only. Any configurations you make within this theme can't be copied & may be erased at any time." }}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  #AshOnboardingHeader-{{ section.id }} {
+    width: 100%;
+    padding: 24px 20px;
+    background: #f8fafc;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  #AshOnboardingHeader-{{ section.id }} .ash-onboarding-container {
+    max-width: 720px;
+    margin: 0 auto;
+  }
+  #AshOnboardingHeader-{{ section.id }} .ash-onboarding-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 20px 24px;
+    box-shadow: 0 4px 16px -2px rgba(15, 23, 42, 0.06);
+  }
+  #AshOnboardingHeader-{{ section.id }} .ash-onboarding-title {
+    margin: 0 0 14px 0;
+    font-size: 16px;
+    font-weight: 700;
+    color: #0f172a;
+    letter-spacing: -0.01em;
+  }
+  #AshOnboardingHeader-{{ section.id }} .ash-onboarding-banner {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    line-height: 1.5;
+    margin-bottom: 10px;
+  }
+  #AshOnboardingHeader-{{ section.id }} .ash-onboarding-banner:last-child {
+    margin-bottom: 0;
+  }
+  #AshOnboardingHeader-{{ section.id }} .ash-onboarding-banner--info {
+    background: #f0f7ff;
+    border: 1px solid #bae6fd;
+    color: #0369a1;
+  }
+  #AshOnboardingHeader-{{ section.id }} .ash-onboarding-banner--warning {
+    background: #fefce8;
+    border: 1px solid #fde047;
+    color: #854d0e;
+  }
+  #AshOnboardingHeader-{{ section.id }} .ash-onboarding-icon {
+    font-size: 16px;
+    flex-shrink: 0;
+    line-height: 1.3;
+  }
+  #AshOnboardingHeader-{{ section.id }} .ash-onboarding-text {
+    flex: 1;
+  }
+  #AshOnboardingHeader-{{ section.id }} .ash-onboarding-text strong {
+    font-weight: 700;
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Onboarding Header",
+  "tag": "section",
+  "class": "ash-onboarding-header-wrapper",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Guide Title",
+      "default": "Section Preview Guide"
+    },
+    {
+      "type": "textarea",
+      "id": "info_text",
+      "label": "Information Message"
+    },
+    {
+      "type": "textarea",
+      "id": "warning_text",
+      "label": "Warning Message"
+    }
+  ]
+}
+{% endschema %}

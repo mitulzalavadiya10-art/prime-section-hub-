@@ -1,0 +1,573 @@
+{%- comment -%} Section: ASI - Floatin Sticky #1 | ID: floating-sticky-animated-header {%- endcomment -%}
+{%- assign fsah_bg = section.settings.bg_color -%}
+{%- if fsah_bg == blank -%}{%- assign fsah_bg = "#ffffff" -%}{%- endif -%}
+
+{%- assign fsah_sticky_bg = section.settings.sticky_bg_color -%}
+{%- if fsah_sticky_bg == blank -%}{%- assign fsah_sticky_bg = "#ffffff" -%}{%- endif -%}
+
+{%- assign fsah_text = section.settings.text_color -%}
+{%- if fsah_text == blank -%}{%- assign fsah_text = "#121212" -%}{%- endif -%}
+
+{%- assign fsah_accent = section.settings.accent_color -%}
+{%- if fsah_accent == blank -%}{%- assign fsah_accent = "#000000" -%}{%- endif -%}
+
+{%- assign is_index = false -%}
+{%- if request.page_type == 'index' or template.name == 'index' or template == 'index' -%}
+  {%- assign is_index = true -%}
+{%- endif -%}
+
+{%- assign auto_fullwidth_inner = section.settings.auto_full_width_inner -%}
+{%- if auto_fullwidth_inner == nil -%}
+  {%- assign auto_fullwidth_inner = true -%}
+{%- endif -%}
+
+{%- assign is_fullwidth_now = false -%}
+{%- if section.settings.full_width -%}
+  {%- assign is_fullwidth_now = true -%}
+{%- elsif auto_fullwidth_inner and is_index == false -%}
+  {%- assign is_fullwidth_now = true -%}
+{%- endif -%}
+
+{%- style -%}
+  #shopify-section-{{ section.id }} {
+    --fsah-bg: {{ fsah_bg }};
+    --fsah-sticky-bg: {{ fsah_sticky_bg }};
+    --fsah-text: {{ fsah_text }};
+    --fsah-accent: {{ fsah_accent }};
+    --fsah-shadow: {{ section.settings.shadow_color | default: "rgba(0, 0, 0, 0.08)" }};
+    --fsah-border-radius: {{ section.settings.border_radius | default: 14 }}px;
+    --fsah-margin-top: {{ section.settings.margin_top | default: 16 }}px;
+    --fsah-custom-offset: {{ section.settings.custom_top_offset | default: 0 }}px;
+    --fsah-side-padding: {{ section.settings.side_padding | default: 24 }}px;
+    {%- unless is_fullwidth_now -%}
+      position: absolute !important;
+      top: calc(var(--fsah-announcement-offset, 0px) + var(--fsah-custom-offset, 0px)) !important;
+      left: 0 !important;
+      right: 0 !important;
+      width: 100% !important;
+      z-index: 9999 !important;
+      height: 0 !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      pointer-events: none !important;
+    {%- else -%}
+      position: relative !important;
+      height: auto !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      pointer-events: auto !important;
+    {%- endunless -%}
+  }
+{%- endstyle -%}
+
+<div class="fsah-section-wrapper {% if is_fullwidth_now %}fsah-force-fullwidth{% endif %}">
+  <header 
+    id="fsah-header-{{ section.id }}"
+    class="fsah-header {% if is_fullwidth_now %}is-full-width{% else %}is-floating{% endif %}"
+    data-sticky-enabled="{% if section.settings.enable_sticky %}true{% else %}false{% endif %}"
+    data-auto-offset="{% if section.settings.auto_announcement_offset != false %}true{% else %}false{% endif %}"
+    data-scroll-threshold="{{ section.settings.scroll_threshold | default: 15 }}"
+  >
+    <div class="fsah-container">
+      
+      <!-- MOBILE LEFT: Hamburger Menu Toggle -->
+      <div class="fsah-mobile-left">
+        <button type="button" class="fsah-mobile-toggle" aria-label="Toggle Mobile Menu" id="fsah-mobile-toggle-{{ section.id }}">
+          <svg class="fsah-icon fsah-icon-hamburger" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <!-- DESKTOP LEFT: Navigation Menu -->
+      <nav class="fsah-nav" aria-label="Main Navigation">
+        <ul class="fsah-menu-list">
+          {%- assign main_menu = linklists[section.settings.menu] -%}
+          {%- if section.settings.menu != blank and main_menu.links.size > 0 -%}
+            {%- for link in main_menu.links -%}
+              <li class="fsah-menu-item {% if link.links.size > 0 %}has-dropdown{% endif %}">
+                <a href="{{ link.url }}" class="fsah-menu-link">
+                  {{ link.title | escape }}
+                  {%- if link.links.size > 0 -%}
+                    <svg class="fsah-icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                  {%- endif -%}
+                </a>
+                
+                {%- if link.links.size > 0 -%}
+                  <ul class="fsah-dropdown">
+                    {%- for childlink in link.links -%}
+                      <li><a href="{{ childlink.url }}">{{ childlink.title | escape }}</a></li>
+                    {%- endfor -%}
+                  </ul>
+                {%- endif -%}
+              </li>
+            {%- endfor -%}
+          {%- elsif section.blocks.size > 0 -%}
+            {%- for block in section.blocks -%}
+              <li class="fsah-menu-item {% if block.settings.sub_link_1 != blank %}has-dropdown{% endif %}" {{ block.shopify_attributes }}>
+                <a href="{{ block.settings.link | default: '#' }}" class="fsah-menu-link">
+                  {{ block.settings.title | escape }}
+                  {%- if block.settings.sub_link_1 != blank or block.settings.sub_link_2 != blank -%}
+                    <svg class="fsah-icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                  {%- endif -%}
+                </a>
+                
+                {%- if block.settings.sub_link_1 != blank or block.settings.sub_link_2 != blank -%}
+                  <ul class="fsah-dropdown">
+                    {%- if block.settings.sub_link_1 != blank -%}
+                      <li><a href="{{ block.settings.sub_url_1 | default: '#' }}">{{ block.settings.sub_link_1 | escape }}</a></li>
+                    {%- endif -%}
+                    {%- if block.settings.sub_link_2 != blank -%}
+                      <li><a href="{{ block.settings.sub_url_2 | default: '#' }}">{{ block.settings.sub_link_2 | escape }}</a></li>
+                    {%- endif -%}
+                    {%- if block.settings.sub_link_3 != blank -%}
+                      <li><a href="{{ block.settings.sub_url_3 | default: '#' }}">{{ block.settings.sub_link_3 | escape }}</a></li>
+                    {%- endif -%}
+                  </ul>
+                {%- endif -%}
+              </li>
+            {%- endfor -%}
+          {%- else -%}
+            <!-- Fallback Default Demo Links -->
+            <li class="fsah-menu-item has-dropdown">
+              <a href="#" class="fsah-menu-link">
+                Shop
+                <svg class="fsah-icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </a>
+              <ul class="fsah-dropdown">
+                <li><a href="#">New Arrivals</a></li>
+                <li><a href="#">Best Sellers</a></li>
+                <li><a href="#">Featured Collection</a></li>
+              </ul>
+            </li>
+            <li class="fsah-menu-item has-dropdown">
+              <a href="#" class="fsah-menu-link">
+                Collections
+                <svg class="fsah-icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </a>
+              <ul class="fsah-dropdown">
+                <li><a href="#">Autumn Essentials</a></li>
+                <li><a href="#">Kids & Nursery</a></li>
+              </ul>
+            </li>
+            <li class="fsah-menu-item has-dropdown">
+              <a href="#" class="fsah-menu-link">
+                Pages
+                <svg class="fsah-icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </a>
+              <ul class="fsah-dropdown">
+                <li><a href="#">About Us</a></li>
+                <li><a href="#">Our Story</a></li>
+              </ul>
+            </li>
+            <li class="fsah-menu-item has-dropdown">
+              <a href="#" class="fsah-menu-link">
+                Features
+                <svg class="fsah-icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </a>
+              <ul class="fsah-dropdown">
+                <li><a href="#">Sustainability</a></li>
+                <li><a href="#">Craftsmanship</a></li>
+              </ul>
+            </li>
+          {%- endif -%}
+        </ul>
+      </nav>
+
+      <!-- CENTER: Logo -->
+      <div class="fsah-logo-wrapper">
+        <a href="{{ routes.root_url | default: '/' }}" class="fsah-logo-link">
+          {%- if section.settings.logo != blank -%}
+            <img 
+              src="{{ section.settings.logo | image_url: width: 300 }}" 
+              alt="{{ section.settings.logo_text | default: shop.name | escape }}"
+              class="fsah-logo-image"
+              width="{{ section.settings.logo_width | default: 140 }}"
+              loading="eager"
+            />
+          {%- else -%}
+            {%- assign logo_display_text = section.settings.logo_text | strip -%}
+            {%- if logo_display_text == blank -%}
+              {%- assign logo_display_text = shop.name -%}
+            {%- endif -%}
+            <span class="fsah-logo-text {{ section.settings.logo_style }}">
+              {{ logo_display_text }}
+            </span>
+          {%- endif -%}
+        </a>
+      </div>
+
+      <!-- RIGHT: Search Bar & Utility Icons -->
+      <div class="fsah-actions-wrapper">
+        {%- if section.settings.enable_search -%}
+          <div class="fsah-search-box fsah-desktop-search">
+            <form action="{{ routes.search_url | default: '/search' }}" method="get" role="search" class="fsah-search-form">
+              <input 
+                type="search" 
+                name="q" 
+                placeholder="{{ section.settings.search_placeholder | default: 'What are you looking for?' }}" 
+                class="fsah-search-input" 
+                aria-label="Search store"
+                autocomplete="off"
+              />
+              <button type="submit" class="fsah-search-button" aria-label="Submit Search">
+                <svg class="fsah-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+              </button>
+            </form>
+          </div>
+        {%- endif -%}
+
+        <div class="fsah-icon-actions">
+          {%- if section.settings.enable_search -%}
+            <button type="button" class="fsah-icon-link fsah-mobile-search-btn" aria-label="Search" title="Search" id="fsah-mobile-search-btn-{{ section.id }}">
+              <svg class="fsah-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </button>
+          {%- endif -%}
+
+          {%- if section.settings.show_account_icon -%}
+            <a href="{{ routes.account_url | default: '/account' }}" class="fsah-icon-link fsah-desktop-account-btn" aria-label="Account" title="Account">
+              <svg class="fsah-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+              </svg>
+            </a>
+          {%- endif -%}
+
+          {%- if section.settings.show_cart_icon -%}
+            <a href="{{ routes.cart_url | default: '/cart' }}" class="fsah-icon-link fsah-cart-link" aria-label="Shopping Cart" title="Cart" id="fsah-cart-link-{{ section.id }}">
+              <svg class="fsah-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <path d="M16 10a4 4 0 0 1-8 0"></path>
+              </svg>
+              <span class="fsah-cart-badge" id="fsah-cart-count-{{ section.id }}">{{ cart.item_count | default: 0 }}</span>
+            </a>
+          {%- endif -%}
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Mobile Drawer Nav -->
+    <div class="fsah-mobile-drawer" id="fsah-mobile-drawer-{{ section.id }}">
+      {%- if section.settings.enable_search -%}
+        <div class="fsah-mobile-drawer-search">
+          <form action="{{ routes.search_url | default: '/search' }}" method="get" role="search" class="fsah-search-form">
+            <input 
+              type="search" 
+              name="q" 
+              placeholder="{{ section.settings.search_placeholder | default: 'What are you looking for?' }}" 
+              class="fsah-search-input" 
+              aria-label="Search store"
+              autocomplete="off"
+            />
+            <button type="submit" class="fsah-search-button" aria-label="Submit Search">
+              <svg class="fsah-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </button>
+          </form>
+        </div>
+      {%- endif -%}
+
+      <ul class="fsah-mobile-menu">
+        {%- if section.settings.menu != blank and main_menu.links.size > 0 -%}
+          {%- for link in main_menu.links -%}
+            <li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>
+          {%- endfor -%}
+        {%- elsif section.blocks.size > 0 -%}
+          {%- for block in section.blocks -%}
+            <li><a href="{{ block.settings.link | default: '#' }}">{{ block.settings.title | escape }}</a></li>
+          {%- endfor -%}
+        {%- else -%}
+          <li><a href="#">Shop</a></li>
+          <li><a href="#">Collections</a></li>
+          <li><a href="#">Pages</a></li>
+          <li><a href="#">Features</a></li>
+        {%- endif -%}
+      </ul>
+
+      {%- if section.settings.show_account_icon -%}
+        <div class="fsah-mobile-drawer-account">
+          <a href="{{ routes.account_url | default: '/account' }}" class="fsah-mobile-account-link">
+            <svg class="fsah-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            <span>{% if customer %}My Account{% else %}Log in / Account{% endif %}</span>
+          </a>
+        </div>
+      {%- endif -%}
+    </div>
+  </header>
+</div>
+
+{% schema %}
+{
+  "name": "ASI - Floatin Sticky #1",
+  "tag": "section",
+  "class": "section-floating-sticky-header",
+  "enabled_on": {
+    "templates": [
+      "*"
+    ],
+    "groups": [
+      "header"
+    ]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "Layout & Animation Settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Full Width (Enable / Disable)",
+      "default": false,
+      "info": "When enabled, header spans full width without floating margins. When disabled, header displays as a floating rounded pill that animates to sticky full width on scroll."
+    },
+    {
+      "type": "checkbox",
+      "id": "auto_full_width_inner",
+      "label": "Auto Full Width on Product & Inner Pages",
+      "default": true,
+      "info": "Displays as clean full-width header on Product & Collection pages to prevent covering product titles and page content."
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_sticky",
+      "label": "Enable Sticky Morphing Scroll Animation",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "border_radius",
+      "min": 0,
+      "max": 30,
+      "step": 2,
+      "unit": "px",
+      "label": "Floating Pill Border Radius",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "label": "Top Margin (Floating Mode)",
+      "default": 16
+    },
+    {
+      "type": "checkbox",
+      "id": "auto_announcement_offset",
+      "label": "Auto-Detect Announcement Bar Space",
+      "default": true,
+      "info": "Automatically pushes floating header down when an Announcement Bar is present above it so they do not overlap."
+    },
+    {
+      "type": "range",
+      "id": "custom_top_offset",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "label": "Custom Extra Top Offset",
+      "default": 0,
+      "info": "Add extra top space if needed."
+    },
+    {
+      "type": "header",
+      "content": "Navigation Menu"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Main Navigation Menu",
+      "info": "Select your Shopify store main menu (e.g. Main menu)"
+    },
+    {
+      "type": "header",
+      "content": "Logo Settings"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Custom Logo Image",
+      "info": "300 x 100px (PNG with transparent background) recommended"
+    },
+    {
+      "type": "range",
+      "id": "logo_width",
+      "min": 60,
+      "max": 250,
+      "step": 5,
+      "unit": "px",
+      "label": "Custom Logo Width",
+      "default": 140
+    },
+    {
+      "type": "text",
+      "id": "logo_text",
+      "label": "Logo Text (If no image uploaded)",
+      "info": "Leave blank to automatically display your store name"
+    },
+    {
+      "type": "select",
+      "id": "logo_style",
+      "label": "Logo Typography Style",
+      "options": [
+        {
+          "value": "is-script",
+          "label": "Script / Cursive"
+        },
+        {
+          "value": "is-serif",
+          "label": "Elegant Serif"
+        },
+        {
+          "value": "is-sans",
+          "label": "Clean Sans-Serif"
+        }
+      ],
+      "default": "is-script"
+    },
+    {
+      "type": "header",
+      "content": "Search & Actions"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_search",
+      "label": "Show Search Input",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "search_placeholder",
+      "label": "Search Placeholder Text",
+      "default": "What are you looking for?"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_account_icon",
+      "label": "Show Account Icon",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_cart_icon",
+      "label": "Show Cart Icon",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Color Customization"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Header Background Color (Floating)",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "sticky_bg_color",
+      "label": "Header Background Color (Sticky)",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text & Icons Color",
+      "default": "#121212"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Hover Accent Color",
+      "default": "#000000"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "menu_item",
+      "name": "Navigation Link",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Menu Link Title",
+          "default": "Category"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Menu Link URL"
+        },
+        {
+          "type": "header",
+          "content": "Dropdown Sub-links"
+        },
+        {
+          "type": "text",
+          "id": "sub_link_1",
+          "label": "Sub Link 1 Title"
+        },
+        {
+          "type": "url",
+          "id": "sub_url_1",
+          "label": "Sub Link 1 URL"
+        },
+        {
+          "type": "text",
+          "id": "sub_link_2",
+          "label": "Sub Link 2 Title"
+        },
+        {
+          "type": "url",
+          "id": "sub_url_2",
+          "label": "Sub Link 2 URL"
+        },
+        {
+          "type": "text",
+          "id": "sub_link_3",
+          "label": "Sub Link 3 Title"
+        },
+        {
+          "type": "url",
+          "id": "sub_url_3",
+          "label": "Sub Link 3 URL"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "ASI - Floatin Sticky #1",
+      "category": "Header",
+      "settings": {
+        "bg_color": "#ffffff",
+        "sticky_bg_color": "#ffffff",
+        "text_color": "#121212",
+        "accent_color": "#000000"
+      }
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,355 @@
+{%- comment -%} Section: ASI - Luxury Slider #1 | ID: buccellati-category-carousel {%- endcomment -%}
+<div class="bcc-section" id="bcc-{{ section.id }}" style="--bcc-bg-color: {{ section.settings.bg_color }}; --bcc-text-color: {{ section.settings.text_color }}; --bcc-padding-top: {{ section.settings.padding_top }}px; --bcc-padding-bottom: {{ section.settings.padding_bottom }}px;">
+  <div class="bcc-container">
+    {% if section.settings.title != blank %}
+      <div class="bcc-header">
+        <h2 class="bcc-title">{{ section.settings.title | escape }}</h2>
+      </div>
+    {% endif %}
+
+    {% assign total_blocks = section.blocks.size %}
+    {% assign first_block = section.blocks.first %}
+    {% assign last_block = section.blocks.last %}
+    {% assign second_block = section.blocks[1] %}
+    {% if second_block == blank %}
+      {% assign second_block = first_block %}
+    {% endif %}
+
+    <div class="bcc-stage" id="bcc-stage-{{ section.id }}">
+      <!-- Left Viewport Edge Text Peek (Previous Category) -->
+      <button type="button" class="bcc-edge-peek bcc-edge-peek-left" id="bcc-peek-left-{{ section.id }}" aria-label="Previous category">
+        <span class="bcc-edge-title" id="bcc-peek-left-text-{{ section.id }}">{{ last_block.settings.title | default: 'PREVIOUS' }}</span>
+      </button>
+
+      <!-- Active Center Product Stage -->
+      <div class="bcc-active-card" id="bcc-active-card-{{ section.id }}">
+        <a href="{{ first_block.settings.link | default: '#' }}" class="bcc-card-link" id="bcc-active-link-{{ section.id }}">
+          <div class="bcc-img-wrap" id="bcc-active-img-wrap-{{ section.id }}">
+            {% if first_block.settings.image != blank %}
+              <img src="{{ first_block.settings.image | image_url: width: 1000 }}" alt="{{ first_block.settings.title | escape }}" class="bcc-img" id="bcc-active-img-{{ section.id }}" width="600" height="600" style="display: block;" />
+              <div class="bcc-placeholder" id="bcc-active-placeholder-{{ section.id }}" style="display: none;">
+                {{ 'product-1' | placeholder_svg_tag: 'bcc-img-placeholder' }}
+              </div>
+            {% else %}
+              <img src="" alt="" class="bcc-img" id="bcc-active-img-{{ section.id }}" width="600" height="600" style="display: none;" />
+              <div class="bcc-placeholder" id="bcc-active-placeholder-{{ section.id }}" style="display: flex;">
+                {{ 'product-1' | placeholder_svg_tag: 'bcc-img-placeholder' }}
+              </div>
+            {% endif %}
+          </div>
+          <div class="bcc-slide-info">
+            <h3 class="bcc-category-title" id="bcc-active-title-{{ section.id }}">{{ first_block.settings.title | default: 'BRACELETS' }}</h3>
+            <span class="bcc-category-cta" id="bcc-active-cta-{{ section.id }}">{{ first_block.settings.button_text | default: 'DISCOVER' }}</span>
+          </div>
+        </a>
+      </div>
+
+      <!-- Right Viewport Edge Text Peek (Next Category) -->
+      <button type="button" class="bcc-edge-peek bcc-edge-peek-right" id="bcc-peek-right-{{ section.id }}" aria-label="Next category">
+        <span class="bcc-edge-title" id="bcc-peek-right-text-{{ section.id }}">{{ second_block.settings.title | default: 'NEXT' }}</span>
+      </button>
+    </div>
+
+    <!-- Navigation Controls -->
+    <div class="bcc-controls">
+      <button type="button" class="bcc-arrow bcc-arrow-prev" id="bcc-prev-{{ section.id }}" aria-label="Previous slide">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+      </button>
+
+      <div class="bcc-dots" id="bcc-dots-{{ section.id }}">
+        {% for block in section.blocks %}
+          <button type="button" class="bcc-dot {% if forloop.first %}bcc-dot--active{% endif %}" data-index="{{ forloop.index0 }}" aria-label="Go to slide {{ forloop.index }}"></button>
+        {% endfor %}
+      </div>
+
+      <button type="button" class="bcc-arrow bcc-arrow-next" id="bcc-next-{{ section.id }}" aria-label="Next slide">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  function initBccSection() {
+    var root = document.getElementById('bcc-{{ section.id }}');
+    if (!root) return;
+
+    var sectionData = [
+      {% for block in section.blocks %}
+        {
+          index: {{ forloop.index0 }},
+          title: {{ block.settings.title | default: 'CATEGORY' | json }},
+          buttonText: {{ block.settings.button_text | default: 'DISCOVER' | json }},
+          link: {{ block.settings.link | default: '#' | json }},
+          {% if block.settings.image != blank %}
+            image: {{ block.settings.image | image_url: width: 1000 | json }}
+          {% else %}
+            image: null
+          {% endif %}
+        }{% unless forloop.last %},{% endunless %}
+      {% endfor %}
+    ];
+
+    if (!sectionData || sectionData.length === 0) return;
+
+    var currentIndex = 0;
+    var total = sectionData.length;
+
+    var activeImg = root.querySelector('#bcc-active-img-{{ section.id }}');
+    var activePlaceholder = root.querySelector('#bcc-active-placeholder-{{ section.id }}');
+    var activeTitle = root.querySelector('#bcc-active-title-{{ section.id }}');
+    var activeCta = root.querySelector('#bcc-active-cta-{{ section.id }}');
+    var activeLink = root.querySelector('#bcc-active-link-{{ section.id }}');
+    var activeCard = root.querySelector('#bcc-active-card-{{ section.id }}');
+
+    var leftPeekText = root.querySelector('#bcc-peek-left-text-{{ section.id }}');
+    var rightPeekText = root.querySelector('#bcc-peek-right-text-{{ section.id }}');
+    var leftPeekBtn = root.querySelector('#bcc-peek-left-{{ section.id }}');
+    var rightPeekBtn = root.querySelector('#bcc-peek-right-{{ section.id }}');
+
+    var dots = root.querySelectorAll('#bcc-dots-{{ section.id }} .bcc-dot');
+    var prevBtn = root.querySelector('#bcc-prev-{{ section.id }}');
+    var nextBtn = root.querySelector('#bcc-next-{{ section.id }}');
+
+    function updateStage(index) {
+      if (index < 0) index = total - 1;
+      if (index >= total) index = 0;
+      currentIndex = index;
+
+      var currentItem = sectionData[currentIndex];
+      var prevItem = sectionData[(currentIndex - 1 + total) % total];
+      var nextItem = sectionData[(currentIndex + 1) % total];
+
+      if (activeCard) {
+        activeCard.classList.remove('bcc-animate');
+        void activeCard.offsetWidth;
+        activeCard.classList.add('bcc-animate');
+      }
+
+      if (currentItem.image) {
+        if (activeImg) {
+          activeImg.src = currentItem.image;
+          activeImg.alt = currentItem.title;
+          activeImg.style.display = 'block';
+        }
+        if (activePlaceholder) activePlaceholder.style.display = 'none';
+      } else {
+        if (activeImg) activeImg.style.display = 'none';
+        if (activePlaceholder) activePlaceholder.style.display = 'flex';
+      }
+
+      if (activeTitle) activeTitle.textContent = currentItem.title;
+      if (activeCta) activeCta.textContent = currentItem.buttonText || 'DISCOVER';
+      if (activeLink) activeLink.href = currentItem.link || '#';
+
+      if (leftPeekText) leftPeekText.textContent = prevItem.title;
+      if (rightPeekText) rightPeekText.textContent = nextItem.title;
+
+      dots.forEach(function(dot, i) {
+        if (i === currentIndex) {
+          dot.classList.add('bcc-dot--active');
+        } else {
+          dot.classList.remove('bcc-dot--active');
+        }
+      });
+    }
+
+    if (prevBtn) prevBtn.onclick = function(e) { e.preventDefault(); updateStage(currentIndex - 1); };
+    if (nextBtn) nextBtn.onclick = function(e) { e.preventDefault(); updateStage(currentIndex + 1); };
+    if (leftPeekBtn) leftPeekBtn.onclick = function(e) { e.preventDefault(); updateStage(currentIndex - 1); };
+    if (rightPeekBtn) rightPeekBtn.onclick = function(e) { e.preventDefault(); updateStage(currentIndex + 1); };
+
+    dots.forEach(function(dot, i) {
+      dot.onclick = function(e) {
+        e.preventDefault();
+        updateStage(i);
+      };
+    });
+
+    var stage = root.querySelector('#bcc-stage-{{ section.id }}');
+    var startX = 0;
+    var isDragging = false;
+
+    if (stage) {
+      stage.addEventListener('touchstart', function(e) {
+        startX = e.touches[0].clientX;
+        isDragging = true;
+      }, { passive: true });
+
+      stage.addEventListener('touchend', function(e) {
+        if (!isDragging) return;
+        var endX = e.changedTouches[0].clientX;
+        var diffX = startX - endX;
+        if (Math.abs(diffX) > 35) {
+          if (diffX > 0) updateStage(currentIndex + 1);
+          else updateStage(currentIndex - 1);
+        }
+        isDragging = false;
+      }, { passive: true });
+    }
+
+    updateStage(0);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initBccSection);
+  } else {
+    initBccSection();
+  }
+
+  if (typeof Shopify !== 'undefined' && Shopify.designMode) {
+    document.addEventListener('shopify:section:load', function(e) {
+      if (e.detail && e.detail.sectionId === '{{ section.id }}') {
+        initBccSection();
+      }
+    });
+    document.addEventListener('shopify:section:select', function(e) {
+      if (e.detail && e.detail.sectionId === '{{ section.id }}') {
+        initBccSection();
+      }
+    });
+    document.addEventListener('shopify:block:select', function(e) {
+      if (e.detail && e.detail.sectionId === '{{ section.id }}') {
+        initBccSection();
+      }
+    });
+  }
+})();
+</script>
+
+{% schema %}
+{
+  "name": "ASI - Luxury Slider #1",
+  "tag": "section",
+  "class": "section-buccellati-carousel",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section Heading",
+      "default": "BROWSE BY CATEGORIES"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#111111"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 16,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Top Padding",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 16,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom Padding",
+      "default": 56
+    }
+  ],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Category Slide",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Category Name",
+          "default": "BRACELETS"
+        },
+        {
+          "type": "text",
+          "id": "button_text",
+          "label": "CTA Text",
+          "default": "DISCOVER"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Category Image",
+          "info": "1000 x 1000px (1:1) recommended"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Collection Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "ASI - Luxury Slider #1",
+      "category": "Sliders",
+      "blocks": [
+        {
+          "type": "category",
+          "settings": {
+            "title": "BRACELETS",
+            "button_text": "DISCOVER"
+          }
+        },
+        {
+          "type": "category",
+          "settings": {
+            "title": "CUFFLINKS",
+            "button_text": "DISCOVER"
+          }
+        },
+        {
+          "type": "category",
+          "settings": {
+            "title": "EARRINGS",
+            "button_text": "DISCOVER"
+          }
+        },
+        {
+          "type": "category",
+          "settings": {
+            "title": "ÉTERNELLES",
+            "button_text": "DISCOVER"
+          }
+        },
+        {
+          "type": "category",
+          "settings": {
+            "title": "NECKLACES",
+            "button_text": "DISCOVER"
+          }
+        },
+        {
+          "type": "category",
+          "settings": {
+            "title": "PENDANTS",
+            "button_text": "DISCOVER"
+          }
+        },
+        {
+          "type": "category",
+          "settings": {
+            "title": "RINGS",
+            "button_text": "DISCOVER"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

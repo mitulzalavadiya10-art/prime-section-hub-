@@ -1,0 +1,600 @@
+{%- comment -%} Section: ASI - Mega Footer #1 | ID: grown-brilliance-footer {%- endcomment -%}
+{% comment %}
+  Prime Section Hub — Grown Brilliance Luxury Footer
+  Inspired by GrownBrilliance.com. Features a brand monogram watermark,
+  guest list newsletter signup bar, multi-column desktop layout, mobile accordions,
+  social icon links, and complete theme customizability.
+{% endcomment %}
+
+<div
+  class="gbf-wrap"
+  id="gbf-{{ section.id }}"
+  style="
+    --gbf-bg: {{ section.settings.bg_color }};
+    --gbf-text: {{ section.settings.text_color }};
+    --gbf-heading: {{ section.settings.heading_color }};
+    --gbf-link: {{ section.settings.link_color }};
+    --gbf-link-hover: {{ section.settings.link_hover_color }};
+    --gbf-border: {{ section.settings.border_color }};
+    --gbf-monogram-size: {{ section.settings.monogram_font_size | default: 48 }}px;
+    --gbf-heading-size: {{ section.settings.heading_font_size | default: 14 }}px;
+    --gbf-link-size: {{ section.settings.link_font_size | default: 13 }}px;
+    --gbf-subtag-size: {{ section.settings.subscribe_tag_font_size | default: 14 }}px;
+    --gbf-info-size: {{ section.settings.info_text_font_size | default: 12 }}px;
+    --gbf-legal-size: {{ section.settings.legal_font_size | default: 12 }}px;
+    --gbf-pt-desktop: {{ section.settings.padding_desktop_top }}px;
+    --gbf-pb-desktop: {{ section.settings.padding_desktop_bottom }}px;
+    --gbf-pt-mobile: {{ section.settings.padding_mobile_top }}px;
+    --gbf-pb-mobile: {{ section.settings.padding_mobile_bottom }}px;
+  "
+  {{ section.shopify_attributes }}
+>
+  {%- comment -%} Background Watermark Facet Overlay {%- endcomment -%}
+  <div class="gbf-watermark" aria-hidden="true">
+    <svg viewBox="0 0 500 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="180" cy="250" r="180" stroke="currentColor" stroke-width="1.2" opacity="0.15"/>
+      <ellipse cx="250" cy="250" rx="220" ry="140" stroke="currentColor" stroke-width="1" opacity="0.12" transform="rotate(-25 250 250)"/>
+      <ellipse cx="250" cy="250" rx="220" ry="140" stroke="currentColor" stroke-width="1" opacity="0.12" transform="rotate(25 250 250)"/>
+      <ellipse cx="250" cy="250" rx="240" ry="90" stroke="currentColor" stroke-width="0.8" opacity="0.1" transform="rotate(60 250 250)"/>
+    </svg>
+  </div>
+
+  <div class="gbf-container">
+    
+    {%- comment -%} TOP ROW: BRAND MONOGRAM & NEWSLETTER BAR {%- endcomment -%}
+    <div class="gbf-top-row">
+      <div class="gbf-brand">
+        {%- if section.settings.logo_image != blank -%}
+          <img
+            src="{{ section.settings.logo_image | image_url: width: 300 }}"
+            alt="{{ shop.name | escape }}"
+            width="150"
+            height="75"
+            loading="lazy"
+            class="gbf-logo-img"
+          >
+        {%- elsif section.settings.monogram_text != blank -%}
+          <span class="gbf-monogram">{{ section.settings.monogram_text | escape }}</span>
+        {%- else -%}
+          <span class="gbf-monogram">GB</span>
+        {%- endif -%}
+      </div>
+
+      <div class="gbf-newsletter-wrapper">
+        <div class="gbf-newsletter-main">
+          {%- if section.settings.newsletter_label != blank -%}
+            <span class="gbf-subscribe-tag">{{ section.settings.newsletter_label | escape }}</span>
+          {%- endif -%}
+
+          {%- assign form_id = 'gbf-newsletter-form-' | append: section.id -%}
+          {%- form 'customer', id: form_id, class: 'gbf-form' -%}
+            <input type="hidden" name="contact[tags]" value="newsletter">
+            
+            {%- if form.posted_successfully? -%}
+              <div class="gbf-success-message">
+                <span>✓ {{ section.settings.success_text | default: "Thank you for subscribing! Check your inbox." | escape }}</span>
+              </div>
+            {%- else -%}
+              {%- if form.errors -%}
+                <div class="gbf-error-message">
+                  <span>{{ form.errors.translated_fields['email'] | capitalize }} {{ form.errors.messages['email'] }}</span>
+                </div>
+              {%- endif -%}
+              <div class="gbf-input-group">
+                <input
+                  type="email"
+                  name="contact[email]"
+                  class="gbf-input"
+                  placeholder="{{ section.settings.newsletter_placeholder | escape }}"
+                  value="{{ form.email }}"
+                  required
+                  aria-label="Enter your email"
+                >
+                <button type="submit" class="gbf-submit-btn" aria-label="Subscribe">
+                  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+              </div>
+            {%- endif -%}
+          {%- endform -%}
+        </div>
+
+        {%- if section.settings.guest_list_title != blank or section.settings.guest_list_text != blank -%}
+          <div class="gbf-guest-list-info">
+            {%- if section.settings.guest_list_title != blank -%}
+              <h4 class="gbf-guest-title">{{ section.settings.guest_list_title | escape }}</h4>
+            {%- endif -%}
+            {%- if section.settings.guest_list_text != blank -%}
+              <p class="gbf-guest-desc">{{ section.settings.guest_list_text | escape }}</p>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+
+    {%- comment -%} DESKTOP NAVIGATION GRID (5-Columns Layout) {%- endcomment -%}
+    <div class="gbf-nav-grid gbf-desktop-only">
+      {%- for block in section.blocks -%}
+        <div class="gbf-col" {{ block.shopify_attributes }}>
+          {%- if block.settings.title != blank -%}
+            <h3 class="gbf-col-heading">{{ block.settings.title | escape }}</h3>
+          {%- endif -%}
+
+          {%- assign menu = linklists[block.settings.menu] -%}
+          {%- if menu.links.size > 0 -%}
+            <ul class="gbf-menu-list">
+              {%- for link in menu.links -%}
+                <li>
+                  <a href="{{ link.url }}" class="gbf-link">{{ link.title | escape }}</a>
+                </li>
+              {%- endfor -%}
+            </ul>
+          {%- elsif block.settings.custom_links != blank -%}
+            {%- assign lines = block.settings.custom_links | newline_to_br | split: '<br />' -%}
+            <ul class="gbf-menu-list">
+              {%- for line in lines -%}
+                {%- assign link_parts = line | split: '|' -%}
+                {%- assign link_title = link_parts[0] | strip -%}
+                {%- assign link_url = link_parts[1] | strip | default: '#' -%}
+                {%- if link_title != blank -%}
+                  <li>
+                    <a href="{{ link_url }}" class="gbf-link">{{ link_title | escape }}</a>
+                  </li>
+                {%- endif -%}
+              {%- endfor -%}
+            </ul>
+          {%- endif -%}
+        </div>
+      {%- endfor -%}
+    </div>
+
+    {%- comment -%} MOBILE ACCORDION LAYOUT {%- endcomment -%}
+    <div class="gbf-accordion-list gbf-mobile-only">
+      {%- for block in section.blocks -%}
+        <div class="gbf-acc-item" {{ block.shopify_attributes }}>
+          <button type="button" class="gbf-acc-header" aria-expanded="false">
+            <span class="gbf-acc-title">{{ block.settings.title | escape }}</span>
+            <span class="gbf-acc-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="gbf-acc-body">
+            {%- assign menu = linklists[block.settings.menu] -%}
+            {%- if menu.links.size > 0 -%}
+              <ul class="gbf-menu-list">
+                {%- for link in menu.links -%}
+                  <li>
+                    <a href="{{ link.url }}" class="gbf-link">{{ link.title | escape }}</a>
+                  </li>
+                {%- endfor -%}
+              </ul>
+            {%- elsif block.settings.custom_links != blank -%}
+              {%- assign lines = block.settings.custom_links | newline_to_br | split: '<br />' -%}
+              <ul class="gbf-menu-list">
+                {%- for line in lines -%}
+                  {%- assign link_parts = line | split: '|' -%}
+                  {%- assign link_title = link_parts[0] | strip -%}
+                  {%- assign link_url = link_parts[1] | strip | default: '#' -%}
+                  {%- if link_title != blank -%}
+                    <li>
+                      <a href="{{ link_url }}" class="gbf-link">{{ link_title | escape }}</a>
+                    </li>
+                  {%- endif -%}
+                {%- endfor -%}
+              </ul>
+            {%- endif -%}
+          </div>
+        </div>
+      {%- endfor -%}
+    </div>
+
+    {%- comment -%} BOTTOM ROW (Social - Image - Menu) {%- endcomment -%}
+    <div class="gbf-bottom-row">
+      
+      {%- comment -%} LEFT: SOCIAL ICONS {%- endcomment -%}
+      <div class="gbf-bottom-left">
+        {%- if section.settings.show_social -%}
+          {%- assign fb_url = section.settings.social_facebook | default: settings.social_facebook_link | default: 'https://facebook.com' -%}
+          {%- assign insta_url = section.settings.social_instagram | default: settings.social_instagram_link | default: 'https://instagram.com' -%}
+          {%- assign pin_url = section.settings.social_pinterest | default: settings.social_pinterest_link | default: 'https://pinterest.com' -%}
+          {%- assign tiktok_url = section.settings.social_tiktok | default: settings.social_tiktok_link | default: 'https://tiktok.com' -%}
+          {%- assign linkedin_url = section.settings.social_linkedin | default: settings.social_linkedin_link | default: 'https://linkedin.com' -%}
+
+          <div class="gbf-social-row">
+            {%- if fb_url != blank -%}
+              <a href="{{ fb_url }}" target="_blank" rel="noopener" aria-label="Facebook" class="gbf-social-icon">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22.675 0H1.325C.593 0 0 .593 0 1.325v21.351C0 23.407.593 24 1.325 24H12.82v-9.294H9.692v-3.622h3.128V8.413c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12V24h6.116c.73 0 1.323-.593 1.323-1.325V1.325C24 .593 23.407 0 22.675 0z"/></svg>
+              </a>
+            {%- endif -%}
+            {%- if insta_url != blank -%}
+              <a href="{{ insta_url }}" target="_blank" rel="noopener" aria-label="Instagram" class="gbf-social-icon">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+              </a>
+            {%- endif -%}
+            {%- if pin_url != blank -%}
+              <a href="{{ pin_url }}" target="_blank" rel="noopener" aria-label="Pinterest" class="gbf-social-icon">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.951-7.252 4.168 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.354-.629-2.758-1.379l-.749 2.848c-.269 1.045-1.004 2.352-1.498 3.146 1.123.345 2.306.535 3.55.535 6.607 0 11.985-5.365 11.985-11.987C23.97 5.367 18.592 0 12.017 0z"/></svg>
+              </a>
+            {%- endif -%}
+            {%- if tiktok_url != blank -%}
+              <a href="{{ tiktok_url }}" target="_blank" rel="noopener" aria-label="TikTok" class="gbf-social-icon">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.525 0h3.08c.12 1.41.6 2.78 1.42 3.96a7.71 7.71 0 0 0 3.7 2.65V9.7a10.87 10.87 0 0 1-5.12-1.27V15.5a6.85 6.85 0 1 1-6.85-6.85c.34 0 .67.03 1 .08v3.13a3.73 3.73 0 1 0 2.77 3.64V0z"/></svg>
+              </a>
+            {%- endif -%}
+            {%- if linkedin_url != blank -%}
+              <a href="{{ linkedin_url }}" target="_blank" rel="noopener" aria-label="LinkedIn" class="gbf-social-icon">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+              </a>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+      </div>
+
+      {%- comment -%} CENTER: PAYMENT ICONS/IMAGE {%- endcomment -%}
+      <div class="gbf-bottom-center">
+        {%- if section.settings.show_payment_icons -%}
+          <div class="gbf-payment-row">
+            {%- if section.settings.custom_payment_icons != blank -%}
+              <img
+                src="{{ section.settings.custom_payment_icons | image_url: width: 600 }}"
+                alt="Payment methods"
+                loading="lazy"
+                class="gbf-custom-payment-img"
+              >
+            {%- elsif shop.enabled_payment_types.size > 0 and section.settings.use_shop_payment_types -%}
+              <div class="gbf-payment-icons-list">
+                {%- for type in shop.enabled_payment_types -%}
+                  {{ type | payment_type_svg_tag: class: 'gbf-payment-svg-icon' }}
+                {%- endfor -%}
+              </div>
+            {%- else -%}
+              <div class="gbf-payment-icons-list">
+                <span class="gbf-pay-badge" title="Visa">Visa</span>
+                <span class="gbf-pay-badge" title="Mastercard">Mastercard</span>
+                <span class="gbf-pay-badge" title="Amex">Amex</span>
+                <span class="gbf-pay-badge" title="PayPal">PayPal</span>
+              </div>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+      </div>
+
+      {%- comment -%} RIGHT: LEGAL/BOTTOM MENU {%- endcomment -%}
+      <div class="gbf-bottom-right">
+        <div class="gbf-legal-links">
+          {%- if section.settings.legal_menu != blank -%}
+            {%- for link in linklists[section.settings.legal_menu].links -%}
+              <a href="{{ link.url }}" class="gbf-legal-link">{{ link.title | escape }}</a>
+            {%- endfor -%}
+          {%- else -%}
+            <a href="#" class="gbf-legal-link">Terms & Conditions</a>
+            <a href="#" class="gbf-legal-link">Privacy Policy</a>
+            <a href="#" class="gbf-legal-link">Site Map</a>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "ASI - Mega Footer #1",
+  "target": "section",
+  "stylesheet": "grown-brilliance-footer.css",
+  "javascript": "grown-brilliance-footer.js",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Brand Monogram / Logo"
+    },
+    {
+      "type": "text",
+      "id": "monogram_text",
+      "label": "Monogram / Brand Text",
+      "default": "GB"
+    },
+    {
+      "type": "range",
+      "id": "monogram_font_size",
+      "min": 18,
+      "max": 96,
+      "step": 2,
+      "unit": "px",
+      "label": "Monogram / Brand Text Font Size",
+      "default": 48
+    },
+    {
+      "type": "image_picker",
+      "id": "logo_image",
+      "label": "Logo Image (Optional)",
+      "info": "300 x 100px (PNG with transparent background) recommended"
+    },
+    {
+      "type": "header",
+      "content": "Newsletter Subscribe Bar"
+    },
+    {
+      "type": "text",
+      "id": "owner_notification_email",
+      "label": "Store Owner Notification Email",
+      "info": "Subscribed customer emails will automatically save in Shopify Admin > Customers and notify this email address."
+    },
+    {
+      "type": "text",
+      "id": "newsletter_label",
+      "label": "Subscribe Label",
+      "default": "Subscribe"
+    },
+    {
+      "type": "text",
+      "id": "newsletter_placeholder",
+      "label": "Input Placeholder",
+      "default": "Sign Me Up"
+    },
+    {
+      "type": "text",
+      "id": "success_text",
+      "label": "Subscription Success Message",
+      "default": "Thank you for subscribing! Check your inbox for $100 off."
+    },
+    {
+      "type": "text",
+      "id": "guest_list_title",
+      "label": "Guest List Title",
+      "default": "Get on the Guest List"
+    },
+    {
+      "type": "textarea",
+      "id": "guest_list_text",
+      "label": "Guest List Subtitle",
+      "default": "Perks include $100 off your first order* Plus new product launches, store openings, and more!"
+    },
+    {
+      "type": "header",
+      "content": "Social Media Links"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_social",
+      "label": "Show Social Icons",
+      "default": true
+    },
+    {
+      "type": "url",
+      "id": "social_facebook",
+      "label": "Facebook URL"
+    },
+    {
+      "type": "url",
+      "id": "social_instagram",
+      "label": "Instagram URL"
+    },
+    {
+      "type": "url",
+      "id": "social_pinterest",
+      "label": "Pinterest URL"
+    },
+    {
+      "type": "url",
+      "id": "social_tiktok",
+      "label": "TikTok URL"
+    },
+    {
+      "type": "url",
+      "id": "social_linkedin",
+      "label": "LinkedIn URL"
+    },
+    {
+      "type": "header",
+      "content": "Payment Icons"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_payment_icons",
+      "label": "Show Payment Icons",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "use_shop_payment_types",
+      "label": "Auto-detect Store Payment Types",
+      "info": "Automatically displays active payment methods from your Shopify Admin",
+      "default": true
+    },
+    {
+      "type": "image_picker",
+      "id": "custom_payment_icons",
+      "label": "Custom Payment Banner Image (Optional)",
+      "info": "120 x 120px (SVG or transparent PNG) recommended"
+    },
+    {
+      "type": "header",
+      "content": "Legal & Copyright"
+    },
+    {
+      "type": "text",
+      "id": "copyright_text",
+      "label": "Copyright Text",
+      "default": "Grownbrilliance.com"
+    },
+    {
+      "type": "link_list",
+      "id": "legal_menu",
+      "label": "Legal Menu Links"
+    },
+    {
+      "type": "header",
+      "content": "Typography & Font Sizes"
+    },
+    {
+      "type": "range",
+      "id": "heading_font_size",
+      "min": 11,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Column Heading Font Size",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "link_font_size",
+      "min": 10,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Navigation Links Font Size",
+      "default": 13
+    },
+    {
+      "type": "range",
+      "id": "subscribe_tag_font_size",
+      "min": 11,
+      "max": 22,
+      "step": 1,
+      "unit": "px",
+      "label": "Subscribe Label Font Size",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "info_text_font_size",
+      "min": 10,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "label": "Guest List Info Text Font Size",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "legal_font_size",
+      "min": 10,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "label": "Copyright & Legal Links Font Size",
+      "default": 12
+    },
+    {
+      "type": "header",
+      "content": "Colors & Theme System"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#9E381C"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "link_color",
+      "label": "Link Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "link_hover_color",
+      "label": "Link Hover Color",
+      "default": "#ffdcd0"
+    },
+    {
+      "type": "color",
+      "id": "border_color",
+      "label": "Border & Line Color",
+      "default": "rgba(255, 255, 255, 0.25)"
+    },
+    {
+      "type": "header",
+      "content": "Desktop Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_desktop_top",
+      "min": 20,
+      "max": 140,
+      "step": 4,
+      "unit": "px",
+      "label": "Top Padding",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "padding_desktop_bottom",
+      "min": 20,
+      "max": 140,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom Padding",
+      "default": 48
+    },
+    {
+      "type": "header",
+      "content": "Mobile Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_mobile_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Top Padding",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_mobile_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom Padding",
+      "default": 32
+    }
+  ],
+  "blocks": [
+    {
+      "type": "column",
+      "name": "Navigation Column",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Column Heading",
+          "default": "About Us"
+        },
+        {
+          "type": "link_list",
+          "id": "menu",
+          "label": "Select Menu"
+        },
+        {
+          "type": "textarea",
+          "id": "custom_links",
+          "label": "Custom Links (Title | URL)",
+          "info": "Add one link per line: e.g. Free Shipping | /pages/shipping"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "ASI - Mega Footer #1"
+    }
+  ]
+}
+{% endschema %}

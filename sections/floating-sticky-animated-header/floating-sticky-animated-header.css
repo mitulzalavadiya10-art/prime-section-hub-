@@ -1,0 +1,643 @@
+/* Floating Sticky Animated Header Styling — World-Class Mobile & Desktop Header */
+.fsah-section-wrapper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  height: 0;
+  z-index: 9999;
+  pointer-events: none;
+}
+
+.fsah-section-wrapper.fsah-force-fullwidth {
+  position: relative !important;
+  height: auto !important;
+  pointer-events: auto !important;
+}
+
+.fsah-header {
+  position: relative;
+  pointer-events: auto;
+  width: calc(100% - 48px);
+  max-width: 1320px;
+  margin: var(--fsah-margin-top, 16px) auto 0 auto;
+  background-color: var(--fsah-bg, #ffffff);
+  border-radius: var(--fsah-border-radius, 14px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08), 0 2px 8px rgba(0, 0, 0, 0.04);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  transition: 
+    margin 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    width 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    max-width 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    border-radius 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.35s ease;
+  will-change: margin, width, max-width, border-radius, box-shadow;
+  z-index: 1000;
+  box-sizing: border-box;
+}
+
+/* Full Width Setting Enabled (Product & Inner Pages) */
+.fsah-header.is-full-width,
+.fsah-section-wrapper.fsah-force-fullwidth .fsah-header {
+  position: relative !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+}
+
+/* Animated Sticky State on Scroll (Locks seamlessly to top 0 of viewport with zero gap above) */
+.fsah-header.is-scrolled {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+  background-color: var(--fsah-sticky-bg, #ffffff) !important;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08) !important;
+  z-index: 999999 !important;
+}
+
+/* Container Layout: 3-Column Grid for Perfect Center Logo & Non-overlapping Nav & Search */
+.fsah-container {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  height: 64px;
+  padding: 0 var(--fsah-side-padding, 24px);
+  width: 100%;
+  box-sizing: border-box;
+  transition: height 0.4s ease;
+}
+
+.fsah-header.is-scrolled .fsah-container {
+  height: 58px;
+}
+
+/* Desktop Navigation */
+.fsah-nav {
+  display: flex;
+  align-items: center;
+  justify-self: start;
+}
+
+.fsah-mobile-left {
+  display: none;
+}
+
+.fsah-menu-list {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.fsah-menu-item {
+  position: relative;
+}
+
+.fsah-menu-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--fsah-text, #121212);
+  text-decoration: none;
+  padding: 10px 0;
+  transition: color 0.2s ease;
+  line-height: 1.2;
+}
+
+.fsah-menu-link:hover {
+  color: var(--fsah-accent, #000000);
+}
+
+.fsah-icon-chevron {
+  width: 13px;
+  height: 13px;
+  opacity: 0.65;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease;
+}
+
+.fsah-menu-item:hover .fsah-icon-chevron {
+  transform: rotate(180deg);
+  opacity: 1;
+}
+
+/* Dropdown Menu */
+.fsah-dropdown {
+  position: absolute;
+  top: 100%;
+  left: -14px;
+  min-width: 200px;
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.12), 0 2px 8px rgba(0, 0, 0, 0.04);
+  list-style: none;
+  padding: 10px 0;
+  margin: 6px 0 0 0;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px) scale(0.98);
+  transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 1010;
+}
+
+.fsah-menu-item:hover .fsah-dropdown {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+}
+
+.fsah-dropdown li a {
+  display: block;
+  padding: 10px 20px;
+  font-size: 13.5px;
+  font-weight: 450;
+  color: #2c2c2e;
+  text-decoration: none;
+  transition: background-color 0.15s ease, color 0.15s ease, padding-left 0.15s ease;
+}
+
+.fsah-dropdown li a:hover {
+  background-color: #f5f5f7;
+  color: #000000;
+  padding-left: 24px;
+}
+
+/* Center Logo */
+.fsah-logo-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  justify-self: center;
+  text-align: center;
+}
+
+.fsah-logo-link {
+  text-decoration: none;
+  color: var(--fsah-text, #121212);
+  display: inline-flex;
+  align-items: center;
+  transition: transform 0.2s ease;
+}
+
+.fsah-logo-link:hover {
+  transform: scale(1.02);
+}
+
+.fsah-logo-text {
+  color: var(--fsah-text, #121212);
+  line-height: 1;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.fsah-logo-text.is-script {
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-size: 26px;
+  font-style: italic;
+  font-weight: 600;
+  letter-spacing: -0.3px;
+}
+
+.fsah-logo-text.is-serif {
+  font-family: Georgia, serif;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.fsah-logo-text.is-sans {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.fsah-logo-image {
+  height: auto;
+  max-height: 40px;
+  object-fit: contain;
+}
+
+/* Right Actions & Search Box */
+.fsah-actions-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  justify-self: end;
+}
+
+.fsah-search-box {
+  display: flex;
+  align-items: center;
+}
+
+.fsah-search-form {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background-color: #f4f4f6 !important;
+  border: 1px solid #e5e5ea !important;
+  border-radius: 20px !important;
+  padding: 0 10px 0 14px !important;
+  height: 38px !important;
+  width: 250px;
+  box-sizing: border-box;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: hidden;
+}
+
+.fsah-search-form:focus-within,
+.fsah-search-form:hover {
+  background-color: #eaeaea !important;
+  border-color: #d1d1d6 !important;
+  width: 270px;
+}
+
+.fsah-search-input {
+  border: none !important;
+  outline: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  font-family: inherit !important;
+  font-size: 12.5px !important;
+  line-height: 38px !important;
+  color: var(--fsah-text, #121212) !important;
+  width: 100% !important;
+  height: 100% !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  -webkit-appearance: none !important;
+  appearance: none !important;
+}
+
+.fsah-search-input::placeholder {
+  color: #8e8e93 !important;
+  font-size: 12.5px !important;
+  opacity: 1 !important;
+  line-height: normal !important;
+}
+
+.fsah-search-button {
+  background: transparent !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 0 0 6px !important;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--fsah-text, #121212) !important;
+  opacity: 0.75;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  flex-shrink: 0;
+}
+
+.fsah-search-button:hover {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+.fsah-mobile-search-btn {
+  display: none !important;
+  background: none;
+  border: none;
+}
+
+.fsah-icon-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.fsah-icon-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--fsah-text, #121212);
+  text-decoration: none;
+  padding: 8px;
+  border-radius: 50%;
+  transition: background-color 0.2s ease, transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+}
+
+.fsah-icon-link:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+  transform: translateY(-2px);
+}
+
+.fsah-icon {
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+
+.fsah-cart-badge {
+  position: absolute;
+  top: 1px;
+  right: 1px;
+  background-color: #000000;
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 700;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  box-sizing: border-box;
+}
+
+/* Mobile Hamburger Toggle Button */
+.fsah-mobile-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  padding: 6px;
+  margin: 0;
+  cursor: pointer;
+  color: var(--fsah-text);
+  border-radius: 50%;
+  transition: background-color 0.2s ease;
+}
+
+.fsah-mobile-toggle:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+}
+
+/* Mobile Drawer Nav */
+.fsah-mobile-drawer {
+  display: none;
+  background-color: #ffffff;
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+  border-bottom-left-radius: var(--fsah-border-radius, 14px);
+  border-bottom-right-radius: var(--fsah-border-radius, 14px);
+  padding: 16px 20px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+}
+
+.fsah-header.is-scrolled .fsah-mobile-drawer,
+.fsah-header.is-full-width .fsah-mobile-drawer {
+  border-radius: 0;
+}
+
+.fsah-mobile-drawer.is-open {
+  display: block;
+}
+
+.fsah-mobile-drawer-search {
+  margin-bottom: 14px;
+}
+
+.fsah-mobile-drawer-search .fsah-search-form {
+  width: 100% !important;
+}
+
+.fsah-mobile-menu {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.fsah-mobile-menu li a {
+  display: block;
+  padding: 12px 0;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--fsah-text);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  transition: color 0.2s ease, padding-left 0.2s ease;
+}
+
+.fsah-mobile-menu li a:hover {
+  color: var(--fsah-accent);
+  padding-left: 6px;
+}
+
+/* Responsive Mobile Layout Rules (< 989px) — Crisp Bold Icons & Perfect Spacing */
+@media (max-width: 989px) {
+  .fsah-header-spacer {
+    height: 58px;
+  }
+
+  .fsah-header {
+    width: calc(100% - 24px);
+    margin: var(--fsah-margin-top, 10px) auto 0 auto;
+    top: 0;
+    left: 0;
+    transform: none !important;
+  }
+
+  .fsah-header.is-scrolled {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+    left: 0 !important;
+    top: 0 !important;
+    transform: none !important;
+  }
+
+  .fsah-header.is-full-width,
+  .fsah-section-wrapper.fsah-force-fullwidth .fsah-header {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+    left: 0 !important;
+    top: 0 !important;
+    transform: none !important;
+  }
+
+  .fsah-container {
+    height: 58px;
+    padding: 0 14px;
+  }
+
+  .fsah-header.is-scrolled .fsah-container {
+    height: 54px;
+  }
+
+  /* Show Left Mobile Hamburger ☰ */
+  .fsah-mobile-left {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    min-width: 36px;
+    flex-shrink: 0;
+  }
+
+  .fsah-mobile-toggle {
+    appearance: none;
+    -webkit-appearance: none;
+    background: transparent;
+    border: none;
+    outline: none;
+    padding: 6px;
+    margin: 0;
+    cursor: pointer;
+    color: var(--fsah-text);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: background-color 0.2s ease;
+  }
+
+  .fsah-mobile-toggle:hover {
+    background-color: rgba(0, 0, 0, 0.06);
+  }
+
+  .fsah-mobile-toggle .fsah-icon {
+    width: 22px;
+    height: 22px;
+    stroke-width: 2.2px;
+  }
+
+  /* Hide Desktop Nav */
+  .fsah-nav {
+    display: none !important;
+  }
+
+  /* Center Logo Responsive Sizing */
+  .fsah-logo-wrapper {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 0 8px;
+    min-width: 0;
+  }
+
+  .fsah-logo-link {
+    max-width: 100%;
+  }
+
+  .fsah-logo-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    display: block;
+    max-width: 100%;
+    line-height: 1.1;
+  }
+
+  .fsah-logo-text.is-script {
+    font-size: clamp(16px, 4.8vw, 22px);
+    letter-spacing: -0.2px;
+  }
+
+  .fsah-logo-text.is-serif {
+    font-size: clamp(14px, 4.2vw, 18px);
+    letter-spacing: 1px;
+  }
+
+  .fsah-logo-text.is-sans {
+    font-size: clamp(13px, 4vw, 16px);
+    letter-spacing: 0.8px;
+  }
+
+  .fsah-logo-image {
+    max-height: 32px;
+  }
+
+  /* Right Actions — ONLY Cart Icon on Mobile Main Header Bar */
+  .fsah-actions-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-shrink: 0;
+    min-width: 36px;
+  }
+
+  .fsah-desktop-search,
+  .fsah-mobile-search-btn,
+  .fsah-desktop-account-btn {
+    display: none !important;
+  }
+
+  .fsah-icon-actions {
+    display: flex;
+    align-items: center;
+    gap: 0;
+  }
+
+  .fsah-icon-link {
+    padding: 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--fsah-text);
+  }
+
+  .fsah-icon-link .fsah-icon {
+    width: 22px;
+    height: 22px;
+    stroke-width: 2px;
+  }
+
+  .fsah-cart-badge {
+    top: 0;
+    right: 0;
+  }
+}
+
+/* Mobile Drawer Account Link Styling */
+.fsah-mobile-drawer-account {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.fsah-mobile-account-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--fsah-text, #121212);
+  text-decoration: none;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background-color: #f4f4f6;
+  width: 100%;
+  box-sizing: border-box;
+  transition: background-color 0.2s ease;
+}
+
+.fsah-mobile-account-link:hover {
+  background-color: #eaeaea;
+}
+
+.fsah-mobile-account-link .fsah-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}

@@ -1,0 +1,382 @@
+{%- comment -%} Section: ASI - Build Your #1 | ID: build-your-ring-banner {%- endcomment -%}
+{%- comment -%}
+  Build Your Ring Banner
+{%- endcomment -%}
+{%- style -%}
+  #shopify-section-{{ section.id }} {
+    --byr-mobile-text: {{ section.settings.mobile_text_color }};
+    --byr-text: {{ section.settings.desktop_text_color }};
+    --byr-mobile-title: {{ section.settings.mobile_title_color }};
+    --byr-title: {{ section.settings.desktop_title_color }};
+    --byr-mobile-bg: {{ section.settings.mobile_bg_color }};
+    --byr-desktop-bg: {{ section.settings.desktop_bg_color }};
+    --byr-btn-bg: {{ section.settings.btn_bg_color }};
+    --byr-btn-text: {{ section.settings.btn_text_color }};
+    --byr-btn-border: {{ section.settings.btn_border_color }};
+    --byr-btn-bg-hover: {{ section.settings.btn_bg_hover }};
+    --byr-btn-text-hover: {{ section.settings.btn_text_hover }};
+    --byr-btn-border-hover: {{ section.settings.btn_border_hover }};
+  }
+{%- endstyle -%}
+
+<div class="byr-promo-banner-container" id="byr-{{ section.id }}">
+  <div class="byr-promo-banner-wrapper">
+    
+    {%- comment -%} Background Images {%- endcomment -%}
+    <div class="byr-promo-banner-image-container">
+      {%- if section.settings.bg_image_desktop != blank -%}
+        <img src="{{ section.settings.bg_image_desktop | image_url: width: 1920 }}" alt="{{ section.settings.bg_image_desktop.alt | escape }}" class="byr-bg-image-desktop byr-absolute-image" loading="eager">
+      {%- else -%}
+        <img src="https://cdn.shopify.com/s/files/1/0039/6994/1568/files/design-setting-image-desktop.webp?v=1692529907" alt="Design your Ring desktop image" class="byr-bg-image-desktop byr-absolute-image" loading="eager">
+      {%- endif -%}
+
+      {%- if section.settings.bg_image_mobile != blank -%}
+        <img src="{{ section.settings.bg_image_mobile | image_url: width: 750 }}" alt="{{ section.settings.bg_image_mobile.alt | escape }}" class="byr-bg-image-mobile byr-absolute-image" loading="eager">
+      {%- else -%}
+        <img src="https://cdn.shopify.com/s/files/1/0039/6994/1568/files/design-setting-image-mobile.webp?v=1692529907" alt="Design your Ring mobile image" class="byr-bg-image-mobile byr-absolute-image" loading="eager">
+      {%- endif -%}
+    </div>
+
+    {%- comment -%} Content Overlay {%- endcomment -%}
+    <div class="byr-promo-banner-content-container">
+      <div class="byr-content-wrapper">
+        
+        {%- comment -%} Mobile Header {%- endcomment -%}
+        <div class="byr-mobile-header">
+          <div class="byr-mobile-header-icons">
+            <div class="byr-icon">
+              {%- if section.settings.icon_left != blank -%}
+                <img src="{{ section.settings.icon_left | image_url: width: 65 }}" alt="" loading="lazy">
+              {%- else -%}
+                {{ 'image' | placeholder_svg_tag: 'byr-placeholder-icon' }}
+              {%- endif -%}
+            </div>
+            <span class="byr-plus-icon">+</span>
+            <div class="byr-icon">
+              {%- if section.settings.icon_right != blank -%}
+                <img src="{{ section.settings.icon_right | image_url: width: 65 }}" alt="" loading="lazy">
+              {%- else -%}
+                {{ 'image' | placeholder_svg_tag: 'byr-placeholder-icon' }}
+              {%- endif -%}
+            </div>
+          </div>
+          <h2 class="byr-title">{{ section.settings.mobile_title | newline_to_br }}</h2>
+        </div>
+
+        {%- comment -%} Desktop Block Left (Setting) {%- endcomment -%}
+        <div class="byr-desktop-block byr-block-left">
+          <div class="byr-block-content">
+            <div class="byr-block-icon">
+              {%- if section.settings.icon_left != blank -%}
+                <img src="{{ section.settings.icon_left | image_url: width: 65 }}" alt="" loading="lazy">
+              {%- else -%}
+                {{ 'image' | placeholder_svg_tag: 'byr-placeholder-icon' }}
+              {%- endif -%}
+            </div>
+            <div class="byr-block-title">{{ section.settings.left_title }}</div>
+            <div class="byr-block-text">{{ section.settings.left_text }}</div>
+          </div>
+          {%- if section.settings.left_btn_label != blank -%}
+            <a href="{{ section.settings.left_btn_link }}" class="byr-btn">
+              <span>{{ section.settings.left_btn_label }}</span>
+              <svg viewBox="0 0 26 28" fill="none" xmlns="http://www.w3.org/2000/svg" class="byr-btn-arrow"><path d="M7.87891 24.5722L18.1213 14.3298L7.87891 4.0874" stroke="currentColor" stroke-width="2.5"></path></svg>
+            </a>
+          {%- endif -%}
+        </div>
+
+        {%- comment -%} Center Animated Images {%- endcomment -%}
+        <div class="byr-animation-container">
+          <div class="byr-animation-diamond">
+            {%- if section.settings.center_image_1 != blank -%}
+              <img src="{{ section.settings.center_image_1 | image_url: width: 600 }}" alt="Diamond" loading="lazy">
+            {%- else -%}
+              {{ 'product-1' | placeholder_svg_tag: 'byr-placeholder-image' }}
+            {%- endif -%}
+          </div>
+          <div class="byr-animation-setting">
+            {%- if section.settings.center_image_2 != blank -%}
+              <img src="{{ section.settings.center_image_2 | image_url: width: 600 }}" alt="Setting" loading="lazy">
+            {%- else -%}
+              {{ 'product-2' | placeholder_svg_tag: 'byr-placeholder-image' }}
+            {%- endif -%}
+          </div>
+        </div>
+
+        {%- comment -%} Desktop Block Right (Stone) {%- endcomment -%}
+        <div class="byr-desktop-block byr-block-right">
+          <div class="byr-block-content">
+            <div class="byr-block-icon">
+              {%- if section.settings.icon_right != blank -%}
+                <img src="{{ section.settings.icon_right | image_url: width: 65 }}" alt="" loading="lazy">
+              {%- else -%}
+                {{ 'image' | placeholder_svg_tag: 'byr-placeholder-icon' }}
+              {%- endif -%}
+            </div>
+            <div class="byr-block-title">{{ section.settings.right_title }}</div>
+            <div class="byr-block-text">{{ section.settings.right_text }}</div>
+          </div>
+          {%- if section.settings.right_btn_label != blank -%}
+            <a href="{{ section.settings.right_btn_link }}" class="byr-btn">
+              <span>{{ section.settings.right_btn_label }}</span>
+              <svg viewBox="0 0 26 28" fill="none" xmlns="http://www.w3.org/2000/svg" class="byr-btn-arrow"><path d="M7.87891 24.5722L18.1213 14.3298L7.87891 4.0874" stroke="currentColor" stroke-width="2.5"></path></svg>
+            </a>
+          {%- endif -%}
+        </div>
+
+        {%- comment -%} Mobile Footer {%- endcomment -%}
+        <div class="byr-mobile-footer">
+          <div class="byr-mobile-footer-text">{{ section.settings.mobile_footer_text }}</div>
+          <div class="byr-mobile-buttons">
+            {%- if section.settings.left_btn_label != blank -%}
+              <a href="{{ section.settings.left_btn_link }}" class="byr-btn byr-btn-full">
+                <span>{{ section.settings.left_btn_label }}</span>
+              </a>
+            {%- endif -%}
+            {%- if section.settings.right_btn_label != blank -%}
+              <a href="{{ section.settings.right_btn_link }}" class="byr-btn byr-btn-full">
+                <span>{{ section.settings.right_btn_label }}</span>
+              </a>
+            {%- endif -%}
+          </div>
+          {%- if section.settings.footer_link_text != blank -%}
+            <div class="byr-mobile-quiz-link">
+              <span>{{ section.settings.footer_text }}</span> 
+              <a href="{{ section.settings.footer_link_url }}">{{ section.settings.footer_link_text }}</a>
+            </div>
+            <div class="byr-mobile-quiz-subtext">{{ section.settings.footer_subtext }}</div>
+          {%- endif -%}
+        </div>
+
+      </div>
+      
+      {%- comment -%} Desktop Footer (Quiz Link) {%- endcomment -%}
+      {%- if section.settings.footer_link_text != blank -%}
+        <div class="byr-desktop-footer">
+          <span>{{ section.settings.footer_text }}</span>
+          <a href="{{ section.settings.footer_link_url }}">{{ section.settings.footer_link_text }}</a>
+          <span class="byr-footer-subtext">{{ section.settings.footer_subtext }}</span>
+        </div>
+      {%- endif -%}
+
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "ASI - Build Your #1",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Background Images"
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_image_desktop",
+      "label": "Background Image (Desktop)",
+      "info": "1920 x 1080px (16:9) recommended"
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_image_mobile",
+      "label": "Background Image (Mobile)",
+      "info": "800 x 1200px (2:3) recommended"
+    },
+    {
+      "type": "header",
+      "content": "Mobile Settings"
+    },
+    {
+      "type": "textarea",
+      "id": "mobile_title",
+      "label": "Mobile Title",
+      "default": "Design Your Ring"
+    },
+    {
+      "type": "text",
+      "id": "mobile_footer_text",
+      "label": "Mobile Footer Text",
+      "default": "Build your own ring in 2 easy steps"
+    },
+    {
+      "type": "header",
+      "content": "Left Block (Setting)"
+    },
+    {
+      "type": "image_picker",
+      "id": "icon_left",
+      "label": "Left Icon Image",
+      "info": "120 x 120px (SVG or transparent PNG) recommended"
+    },
+    {
+      "type": "text",
+      "id": "left_title",
+      "label": "Left Title",
+      "default": "Ring Setting"
+    },
+    {
+      "type": "textarea",
+      "id": "left_text",
+      "label": "Left Text",
+      "default": "Elevate your love story with our exquisite collection of engagement ring designs"
+    },
+    {
+      "type": "text",
+      "id": "left_btn_label",
+      "label": "Left Button Label",
+      "default": "Start With a Setting"
+    },
+    {
+      "type": "url",
+      "id": "left_btn_link",
+      "label": "Left Button Link"
+    },
+    {
+      "type": "header",
+      "content": "Right Block (Stone)"
+    },
+    {
+      "type": "image_picker",
+      "id": "icon_right",
+      "label": "Right Icon Image",
+      "info": "120 x 120px (SVG or transparent PNG) recommended"
+    },
+    {
+      "type": "text",
+      "id": "right_title",
+      "label": "Right Title",
+      "default": "Center Stone"
+    },
+    {
+      "type": "textarea",
+      "id": "right_text",
+      "label": "Right Text",
+      "default": "Explore our stunning diamond collection and discover the brilliance in every choice."
+    },
+    {
+      "type": "text",
+      "id": "right_btn_label",
+      "label": "Right Button Label",
+      "default": "Start With a Stone"
+    },
+    {
+      "type": "url",
+      "id": "right_btn_link",
+      "label": "Right Button Link"
+    },
+    {
+      "type": "header",
+      "content": "Center Animated Images"
+    },
+    {
+      "type": "image_picker",
+      "id": "center_image_1",
+      "label": "Top Image (e.g. Diamond)",
+      "info": "1920 x 1080px (16:9) recommended"
+    },
+    {
+      "type": "image_picker",
+      "id": "center_image_2",
+      "label": "Bottom Image (e.g. Setting)",
+      "info": "1920 x 1080px (16:9) recommended"
+    },
+    {
+      "type": "header",
+      "content": "Footer Link (Quiz)"
+    },
+    {
+      "type": "text",
+      "id": "footer_text",
+      "label": "Footer Text",
+      "default": "Can't decide?"
+    },
+    {
+      "type": "text",
+      "id": "footer_link_text",
+      "label": "Footer Link Text",
+      "default": "Take our quiz"
+    },
+    {
+      "type": "url",
+      "id": "footer_link_url",
+      "label": "Footer Link URL"
+    },
+    {
+      "type": "text",
+      "id": "footer_subtext",
+      "label": "Footer Subtext",
+      "default": "Find what you're looking for in 2 minutes"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "desktop_text_color",
+      "label": "Text Color (Desktop)",
+      "default": "#404040"
+    },
+    {
+      "type": "color",
+      "id": "desktop_title_color",
+      "label": "Title Color (Desktop)",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "mobile_text_color",
+      "label": "Text Color (Mobile)",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "mobile_title_color",
+      "label": "Title Color (Mobile)",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "btn_bg_color",
+      "label": "Button Background",
+      "default": "transparent"
+    },
+    {
+      "type": "color",
+      "id": "btn_text_color",
+      "label": "Button Text Color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "btn_border_color",
+      "label": "Button Border Color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "btn_bg_hover",
+      "label": "Button Background (Hover)",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "btn_text_hover",
+      "label": "Button Text (Hover)",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "btn_border_hover",
+      "label": "Button Border (Hover)",
+      "default": "#000000"
+    }
+  ],
+  "presets": [
+    {
+      "name": "ASI - Build Your #1",
+      "category": "Custom Sections"
+    }
+  ]
+}
+{% endschema %}

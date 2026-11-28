@@ -1,0 +1,38 @@
+# Learn more about configuring your app at https://shopify.dev/docs/apps/tools/cli/configuration
+
+client_id = "39cfda48e4760050f20b3fefbd5b39a8"
+name = "Prime Section Hub"
+application_url = "https://prime-section-hub.vercel.app/"
+embedded = true
+
+[build]
+automatically_update_urls_on_dev = true
+dev_store_url = "section-app-store-dgwfwebw.myshopify.com"
+
+[webhooks]
+api_version = "2026-10"
+
+  [[webhooks.subscriptions]]
+  uri = "/webhooks"
+  compliance_topics = [ "customers/data_request", "customers/redact", "shop/redact" ]
+  topics = [ "app_subscriptions/update", "app/uninstalled" ]
+
+[access_scopes]
+# Learn more at https://shopify.dev/docs/apps/tools/cli/configuration#access_scopes
+scopes = "read_content,read_orders,read_products,read_themes,write_content,write_products,write_themes"
+optional_scopes = [ ]
+use_legacy_install_flow = false
+
+[auth]
+redirect_urls = [ "https://prime-section-hub.vercel.app/auth/callback" ]
+
+[app_proxy]
+url = "https://prime-section-hub.vercel.app/proxy"
+subpath = "prime-section-hub-proxy"
+prefix = "apps"
+
+[pos]
+embedded = false
+
+[app_preferences]
+url = "https://prime-section-hub.vercel.app/"

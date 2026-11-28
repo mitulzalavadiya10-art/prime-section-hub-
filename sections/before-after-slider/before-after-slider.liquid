@@ -1,0 +1,407 @@
+{%- comment -%} Section: ASI - Before After #1 | ID: before-after-slider {%- endcomment -%}
+<div class="bas-wrap" id="bas-{{ block.id }}" style="
+  --bg-color: {{ block.settings.bg_color }};
+  --text-color: {{ block.settings.text_color }};
+  --border-color: {{ block.settings.border_color }};
+  --handle-color: {{ block.settings.handle_color }};
+  --container-width: {{ block.settings.container_width }}px;
+  --padding-desktop-top: {{ block.settings.padding_desktop_top }}px;
+  --padding-desktop-bottom: {{ block.settings.padding_desktop_bottom }}px;
+  --padding-mobile-top: {{ block.settings.padding_mobile_top }}px;
+  --padding-mobile-bottom: {{ block.settings.padding_mobile_bottom }}px;
+" {{ block.shopify_attributes }}>
+  <div class="bas-container {% if block.settings.border_top %}bas-border-top{% endif %} {% if block.settings.border_bottom %}bas-border-bottom{% endif %}">
+    
+    {%- if block.settings.heading != blank or block.settings.subheading != blank -%}
+      <div class="bas-header">
+        {%- if block.settings.heading != blank -%}
+          <h2 class="bas-title" style="color: {{ block.settings.heading_color }};">{{ block.settings.heading | escape }}</h2>
+        {%- endif -%}
+        {%- if block.settings.subheading != blank -%}
+          <div class="bas-subtitle" style="color: {{ block.settings.subheading_color }};">{{ block.settings.subheading }}</div>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    <div class="bas-layout-grid">
+      <!-- Center Comparison Slider -->
+      <div class="bas-col-slider">
+        <div class="bas-slider-outer bas-shape-{{ block.settings.slider_shape }}">
+          <div class="bas-slider-inner" data-initial-position="50">
+            <!-- Before Image (Base) -->
+            <div class="bas-image-pane bas-image-before">
+              {%- if block.settings.before_image != blank -%}
+                {{ block.settings.before_image | image_url: width: 1000 | image_tag: class: 'bas-img-el', loading: 'lazy', alt: block.settings.before_label }}
+              {%- else -%}
+                {{ 'lifestyle-1' | placeholder_svg_tag: 'bas-img-placeholder placeholder-svg' }}
+              {%- endif -%}
+              <span class="bas-label bas-label-before">{{ block.settings.before_label | escape }}</span>
+            </div>
+
+            <!-- After Image (Overlay/Resize) -->
+            <div class="bas-image-pane bas-image-after">
+              <div class="bas-image-after-wrap">
+                {%- if block.settings.after_image != blank -%}
+                  {{ block.settings.after_image | image_url: width: 1000 | image_tag: class: 'bas-img-el', loading: 'lazy', alt: block.settings.after_label }}
+                {%- else -%}
+                  {{ 'lifestyle-2' | placeholder_svg_tag: 'bas-img-placeholder placeholder-svg' }}
+                {%- endif -%}
+              </div>
+              <span class="bas-label bas-label-after">{{ block.settings.after_label | escape }}</span>
+            </div>
+
+            <!-- Drag Handle Bar & Button -->
+            <div class="bas-drag-bar">
+              <div class="bas-drag-handle" aria-label="Drag to compare before and after images">
+                <span class="bas-handle-arrow">&lsaquo;</span>
+                <span class="bas-handle-arrow">&rsaquo;</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Features Carousel Container (Desktop: display contents, Mobile: scroll row) -->
+      <div class="bas-features-carousel">
+        {%- if block.settings.title_1 != blank or block.settings.image_1 != blank -%}
+          <div class="bas-feature-item bas-feature-item-1">
+            <div class="bas-feature-icon-wrapper">
+              {%- if block.settings.image_1 != blank -%}
+                {{ block.settings.image_1 | image_url: width: 150 | image_tag: class: 'bas-feature-icon', loading: 'lazy', alt: block.settings.title_1 }}
+              {%- else -%}
+                {{ 'image' | placeholder_svg_tag: 'bas-placeholder placeholder-svg' }}
+              {%- endif -%}
+            </div>
+            <div class="bas-feature-text">
+              <h3 class="bas-feature-title">{{ block.settings.title_1 | escape }}</h3>
+              <p class="bas-feature-desc">{{ block.settings.desc_1 | escape }}</p>
+            </div>
+          </div>
+        {%- endif -%}
+
+        {%- if block.settings.title_2 != blank or block.settings.image_2 != blank -%}
+          <div class="bas-feature-item bas-feature-item-2">
+            <div class="bas-feature-icon-wrapper">
+              {%- if block.settings.image_2 != blank -%}
+                {{ block.settings.image_2 | image_url: width: 150 | image_tag: class: 'bas-feature-icon', loading: 'lazy', alt: block.settings.title_2 }}
+              {%- else -%}
+                {{ 'image' | placeholder_svg_tag: 'bas-placeholder placeholder-svg' }}
+              {%- endif -%}
+            </div>
+            <div class="bas-feature-text">
+              <h3 class="bas-feature-title">{{ block.settings.title_2 | escape }}</h3>
+              <p class="bas-feature-desc">{{ block.settings.desc_2 | escape }}</p>
+            </div>
+          </div>
+        {%- endif -%}
+
+        {%- if block.settings.title_3 != blank or block.settings.image_3 != blank -%}
+          <div class="bas-feature-item bas-feature-item-3">
+            <div class="bas-feature-icon-wrapper">
+              {%- if block.settings.image_3 != blank -%}
+                {{ block.settings.image_3 | image_url: width: 150 | image_tag: class: 'bas-feature-icon', loading: 'lazy', alt: block.settings.title_3 }}
+              {%- else -%}
+                {{ 'image' | placeholder_svg_tag: 'bas-placeholder placeholder-svg' }}
+              {%- endif -%}
+            </div>
+            <div class="bas-feature-text">
+              <h3 class="bas-feature-title">{{ block.settings.title_3 | escape }}</h3>
+              <p class="bas-feature-desc">{{ block.settings.desc_3 | escape }}</p>
+            </div>
+          </div>
+        {%- endif -%}
+
+        {%- if block.settings.title_4 != blank or block.settings.image_4 != blank -%}
+          <div class="bas-feature-item bas-feature-item-4">
+            <div class="bas-feature-icon-wrapper">
+              {%- if block.settings.image_4 != blank -%}
+                {{ block.settings.image_4 | image_url: width: 150 | image_tag: class: 'bas-feature-icon', loading: 'lazy', alt: block.settings.title_4 }}
+              {%- else -%}
+                {{ 'image' | placeholder_svg_tag: 'bas-placeholder placeholder-svg' }}
+              {%- endif -%}
+            </div>
+            <div class="bas-feature-text">
+              <h3 class="bas-feature-title">{{ block.settings.title_4 | escape }}</h3>
+              <p class="bas-feature-desc">{{ block.settings.desc_4 | escape }}</p>
+            </div>
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "ASI - Before After #1",
+  "target": "section",
+  "stylesheet": "before-after-slider.css",
+  "javascript": "before-after-slider.js",
+  "available_if": "{{ app.metafields.purchases.before_after_slider }}",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Section Heading",
+      "default": "Before & After Results"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Color",
+      "default": "#8B1E2B"
+    },
+    {
+      "type": "richtext",
+      "id": "subheading",
+      "label": "Section Description",
+      "default": "<p>See the beautiful results of our natural, clean formula on skin hydration and clarity.</p>"
+    },
+    {
+      "type": "color",
+      "id": "subheading_color",
+      "label": "Description Color",
+      "default": "#8B1E2B"
+    },
+    {
+      "type": "header",
+      "content": "Before & After Images"
+    },
+    {
+      "type": "image_picker",
+      "id": "before_image",
+      "label": "Before Image (Left Side)",
+      "info": "900 x 1200px (3:4) recommended"
+    },
+    {
+      "type": "text",
+      "id": "before_label",
+      "label": "Before Label",
+      "default": "Before"
+    },
+    {
+      "type": "image_picker",
+      "id": "after_image",
+      "label": "After Image (Right Side)",
+      "info": "900 x 1200px (3:4) recommended"
+    },
+    {
+      "type": "text",
+      "id": "after_label",
+      "label": "After Label",
+      "default": "After"
+    },
+    {
+      "type": "select",
+      "id": "slider_shape",
+      "label": "Comparison Oval/Slider Shape",
+      "options": [
+        {
+          "value": "arch",
+          "label": "Vertical Oval / Arch"
+        },
+        {
+          "value": "rectangle",
+          "label": "Rounded Rectangle"
+        },
+        {
+          "value": "circle",
+          "label": "Circle"
+        }
+      ],
+      "default": "arch"
+    },
+    {
+      "type": "header",
+      "content": "Feature 1 (Left - Top)"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_1",
+      "label": "Icon/Image 1",
+      "info": "120 x 120px (SVG or transparent PNG) recommended"
+    },
+    {
+      "type": "text",
+      "id": "title_1",
+      "label": "Title 1",
+      "default": "Naturally Radiant"
+    },
+    {
+      "type": "textarea",
+      "id": "desc_1",
+      "label": "Description 1",
+      "default": "Leaves skin looking refreshed, glowing, and dewy."
+    },
+    {
+      "type": "header",
+      "content": "Feature 2 (Left - Bottom)"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_2",
+      "label": "Icon/Image 2",
+      "info": "120 x 120px (SVG or transparent PNG) recommended"
+    },
+    {
+      "type": "text",
+      "id": "title_2",
+      "label": "Title 2",
+      "default": "Silky Smooth"
+    },
+    {
+      "type": "textarea",
+      "id": "desc_2",
+      "label": "Description 2",
+      "default": "Creates a seamless, soft texture that feels weightless."
+    },
+    {
+      "type": "header",
+      "content": "Feature 3 (Right - Top)"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_3",
+      "label": "Icon/Image 3",
+      "info": "120 x 120px (SVG or transparent PNG) recommended"
+    },
+    {
+      "type": "text",
+      "id": "title_3",
+      "label": "Title 3",
+      "default": "Enhanced Clarity"
+    },
+    {
+      "type": "textarea",
+      "id": "desc_3",
+      "label": "Description 3",
+      "default": "Clears and purifies standard skin imperfections over time."
+    },
+    {
+      "type": "header",
+      "content": "Feature 4 (Right - Bottom)"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_4",
+      "label": "Icon/Image 4",
+      "info": "120 x 120px (SVG or transparent PNG) recommended"
+    },
+    {
+      "type": "text",
+      "id": "title_4",
+      "label": "Title 4",
+      "default": "Deeply Hydrated"
+    },
+    {
+      "type": "textarea",
+      "id": "desc_4",
+      "label": "Description 4",
+      "default": "Snow mushrooms hold moisture to keep skin plump and nourished."
+    },
+    {
+      "type": "header",
+      "content": "Colors and Spacing"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Feature Text Color",
+      "default": "#121212"
+    },
+    {
+      "type": "color",
+      "id": "handle_color",
+      "label": "Slider Handle/Bar Color",
+      "default": "#b3a2f2"
+    },
+    {
+      "type": "checkbox",
+      "id": "border_top",
+      "label": "Show Top Border",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "border_bottom",
+      "label": "Show Bottom Border",
+      "default": false
+    },
+    {
+      "type": "color",
+      "id": "border_color",
+      "label": "Border Color",
+      "default": "#e5e5e5"
+    },
+    {
+      "type": "range",
+      "id": "container_width",
+      "min": 800,
+      "max": 1600,
+      "step": 50,
+      "unit": "px",
+      "label": "Maximum Width",
+      "default": 1200
+    },
+    {
+      "type": "header",
+      "content": "Desktop Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_desktop_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Top Padding",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_desktop_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom Padding",
+      "default": 60
+    },
+    {
+      "type": "header",
+      "content": "Mobile Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_mobile_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Top Padding",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_mobile_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom Padding",
+      "default": 40
+    }
+  ],
+  "presets": [
+    {
+      "name": "ASI - Before After #1"
+    }
+  ]
+}
+{% endschema %}

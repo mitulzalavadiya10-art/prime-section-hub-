@@ -1,0 +1,1766 @@
+{
+  "nav": {
+    "explore": "Explore Sections",
+    "homepage_templates": "Homepage Templates",
+    "ai_studio": "AI Studio",
+    "grow": "Grow & Rewards",
+    "instagram": "Instagram Reels Feed",
+    "help": "Help & Saved Sections",
+    "admin": "Admin Panel"
+  },
+  "common": {
+    "loading": "Loading...",
+    "save": "Save",
+    "cancel": "Cancel",
+    "search": "Search sections...",
+    "filter": "Filter",
+    "all": "All",
+    "installed": "Installed",
+    "not_installed": "Not Installed",
+    "install": "Install Section",
+    "installing": "Installing...",
+    "installed_badge": "Installed on Theme",
+    "preview": "Live Demo",
+    "view_details": "View Details",
+    "free": "Free",
+    "premium": "Premium",
+    "pro": "Pro",
+    "unlimited": "Unlimited",
+    "upgrade": "Upgrade Plan",
+    "language": "Language",
+    "select_language": "Select Language",
+    "close": "Close",
+    "back": "Back",
+    "success": "Success",
+    "error": "Error",
+    "copy": "Copy",
+    "view": "View",
+    "uninstall": "Uninstall",
+    "delete": "Delete",
+    "try_again": "Please try again.",
+    "skip": "Skip"
+  },
+  "errors": {
+    "title": "Something Went Wrong",
+    "message": "An unexpected error occurred on the page. We are working to resolve it.",
+    "dev_server_title": "Dev Server Connection Closed",
+    "dev_server_message": "The local development tunnel was restarted or stopped. Please make sure npm run dev is running in your terminal, then click Retry.",
+    "offline_title": "Connection Interrupted",
+    "offline_message": "It looks like your internet connection is down. Please check your network and try again.",
+    "retry": "Retry & Reload",
+    "check_connection": "Check Connection",
+    "something_went_wrong": "Something went wrong. Please try again.",
+    "page_not_found_title": "Page Not Found",
+    "page_not_found_message": "We couldn't find the page you were looking for.",
+    "unexpected_reload": "An unexpected error occurred. Please try reloading the page."
+  },
+  "toasts": {
+    "asset_submitted": "Custom asset request submitted successfully!",
+    "section_unlocked": "Section unlocked! You can now add it to your theme.",
+    "plan_downgraded": "Plan downgraded to Free. Premium sections have been removed.",
+    "plan_activated": "Pro plan activated! All premium sections unlocked.",
+    "sub_declined": "Subscription declined. No charge was made.",
+    "payment_declined": "Payment declined. No charge was made.",
+    "fetching_reels": "Fetching reels from Instagram... This may take a minute.",
+    "enter_valid_username": "Enter a valid Instagram username or profile URL.",
+    "enter_step1_first": "Enter your Instagram username in Step 1 first.",
+    "paste_valid_reel": "Paste a valid Instagram reel URL.",
+    "adding_reel": "Adding reel to your library...",
+    "screenshot_uploaded": "Screenshot uploaded successfully!",
+    "ref_image_uploaded": "Reference image uploaded successfully!",
+    "upload_failed": "Upload failed: {{error}}",
+    "upload_error": "Upload error: {{message}}",
+    "request_submitted": "Request submitted successfully!",
+    "sample_prompt_loaded": "Sample section prompt loaded!",
+    "copied_recommendation": "Copied recommendation to Section Builder!",
+    "code_copied": "Code copied!",
+    "account_saved": "Account saved! Connected as @{{username}}. Now click \"Fetch all reels\" to import.",
+    "sync_reels_limited": "Imported {{count}} reels from @{{username}}. Instagram may have limited this fetch - try again or use Add by URL. All start hidden.",
+    "sync_reels_success": "Imported {{count}} reels from @{{username}}. All start hidden - turn ON the ones you want on your store.",
+    "reel_added": "Reel added to your library!",
+    "reel_deleted": "Reel deleted.",
+    "all_reels_cleared": "All reels cleared.",
+    "section_added_editor_ext": "added! In Theme Editor: click 'Product Information' ➔ '+ Add block' ➔ 'Apps' ➔ '{{name}}' (or add anywhere via '+ Add section')",
+    "section_added_editor": "added! Opening Theme Editor... Add it via \"Add section\" ➔ \"Sections\" ➔ \"{{name}}\"",
+    "section_removed": "Section removed.",
+    "saved_for_later": "Saved for later!",
+    "removed_from_saved": "Removed from saved."
+  },
+  "dashboard": {
+    "welcome": "Welcome to Prime Section Hub",
+    "subtitle": "Build high-converting Shopify store pages with native 0ms Liquid theme sections and AI Studio tools.",
+    "banner_title": "What's New: Botanical Routine Grid, Essentials Accordion, Shoppable Lookbook & Luxury Category Grid",
+    "banner_desc": "We just released 4 brand-new premium sections with live preview videos and liquid customizer settings.",
+    "banner_btn": "Explore New Sections →",
+    "setup_guide": "Setup Guide",
+    "setup_guide_sub": "Get started with Prime Section Hub.",
+    "completed_count": "{{completed}} / {{total}} completed",
+    "menu_video_tutorials": "Video Guidance & Tutorials",
+    "menu_help_docs": "Help & Documentation",
+    "menu_dismiss_guide": "Dismiss Setup Guide",
+    "step_add_title": "Add your first section",
+    "step_add_desc": "Browse our library of {{count}}+ premium Liquid sections and add them directly to your active theme with 1 click.",
+    "step_add_action": "Explore sections",
+    "step_customize_title": "Customize your first section",
+    "step_customize_desc": "Go to the theme editor and add your new section to any page. Adjust fonts, colors, and layouts using the section settings to match your brand.",
+    "step_customize_action": "Open theme customizer",
+    "step_ai_title": "Create content with AI Studio",
+    "step_ai_desc": "Use AI Studio to generate high-converting product headlines, section copy, and custom promotional text for your store.",
+    "step_ai_action": "Open AI Studio",
+    "step_grow_title": "Unlock Grow & Rewards",
+    "step_grow_desc": "Explore store growth tools, conversion boosters, and earn rewards as you publish sections on your store.",
+    "step_grow_action": "View Grow & Rewards",
+    "step_templates_title": "Explore Homepage Templates",
+    "step_templates_desc": "Browse complete, pre-built homepage layouts designed by e-commerce experts for maximum conversions.",
+    "step_templates_action": "Explore templates",
+    "metrics_installed": "Installed",
+    "view_all": "View all →",
+    "metrics_total_sections": "Total Sections",
+    "explore_library": "Explore library →",
+    "metrics_templates": "Homepage Templates",
+    "explore_templates": "Explore templates →",
+    "quick_video_guides": "Quick Video Guides",
+    "view_all_tutorials": "View All Video Tutorials →",
+    "video1_overlay": "How to Add Section?",
+    "video1_title": "Our all section",
+    "video2_overlay": "AI Block Setup",
+    "video2_title": "AI-powered buy box",
+    "video3_overlay": "Cart Drawer Setup",
+    "video3_title": "AI-powered cart drawer",
+    "try_it": "Try it",
+    "support_title": "Need Anything? We're Here to Support You!",
+    "direct_support_badge": "Direct Support",
+    "support_sub": "Need a custom Liquid section, reported an issue, or have feedback? Connect directly with our core engineering team.",
+    "request_section_title": "Request Custom Section",
+    "request_section_desc": "Need a unique Liquid section custom built for your brand? Tell us your idea!",
+    "submit_request": "Submit Request →",
+    "report_bug_title": "Report an Issue / Bug",
+    "report_bug_desc": "Found a bug or formatting issue in a section? We'll fix it immediately.",
+    "report_bug_btn": "Report Bug →",
+    "contact_founder_title": "Contact Founder & Support",
+    "contact_founder_desc": "Have questions about theme setup, customization or plan? Message us directly.",
+    "send_message_btn": "Send Message →",
+    "help_docs_title": "Help & Documentation",
+    "help_docs_desc": "Browse step-by-step guides, FAQs, video walkthroughs and section docs.",
+    "view_docs_btn": "View Documentation →",
+    "explore_library_card": "Explore Library",
+    "explore_library_desc": "Browse {{count}}+ premium Liquid theme sections for your store.",
+    "explore_library_btn": "Explore Library",
+    "templates_card": "Homepage Templates",
+    "templates_card_desc": "{{count}} complete pre-built editorial store suites.",
+    "view_templates_btn": "View Templates",
+    "ai_studio_card": "AI Studio",
+    "ai_studio_card_desc": "Generate product copy, headlines, FAQs & palettes using AI.",
+    "open_ai_studio_btn": "Open AI Studio",
+    "grow_card": "Grow & Rewards",
+    "grow_card_desc": "Unlock store growth boosters, rewards & conversion tools.",
+    "view_growth_tools_btn": "View Growth Tools",
+    "footer_version": "Prime Section Hub v1.0.0",
+    "footer_library": "Section Library",
+    "footer_templates": "Homepage Templates",
+    "footer_help": "Help Center",
+    "footer_videos": "Video Tutorials",
+    "footer_contact": "Contact Support",
+    "modal_custom_section": "Request Custom Section Development",
+    "modal_report_bug": "Report an Issue or Section Bug",
+    "modal_contact_founder": "Contact Founder & Support Team",
+    "modal_msg_received_title": "Message Received!",
+    "modal_msg_received_desc": "Thank you! Our engineering team will review your request and reach out directly to your store email ({{shop}}).",
+    "modal_custom_sub": "Tell us about the section design, layout or features you need for your Shopify store. We build custom Liquid sections fast!",
+    "modal_bug_sub": "Please describe the bug or issue you encountered (section name, theme name, or error message).",
+    "modal_contact_sub": "Have questions about installation, custom CSS, or your subscription? We are here to help.",
+    "modal_label_msg": "Your Message / Details",
+    "modal_ph_custom": "e.g. I need a modern interactive hotspot section with video background...",
+    "modal_ph_bug": "e.g. The Botanical Routine section alignment is off on mobile theme...",
+    "modal_ph_contact": "Describe your question or requirement...",
+    "modal_support_email": "Support Email:",
+    "modal_lead_email": "Lead Developer Email:",
+    "modal_send_btn": "Send Request",
+    "modal_watch_yt": "Watch on YouTube",
+    "checklist_title": "Store Setup Checklist",
+    "checklist_desc": "Follow these simple steps to customize and launch your store sections.",
+    "explore_catalog": "Browse Section Library",
+    "view_templates": "Explore Homepage Templates",
+    "ai_tools": "Generate Copy with AI Studio",
+    "stats_installed": "Installed Sections",
+    "stats_templates": "Homepage Templates Available",
+    "stats_total": "Total Section Library"
+  },
+  "sections": {
+    "title": "Section Library",
+    "subtitle": "Browse high-converting, native Liquid sections for your Shopify store with 0ms speed impact.",
+    "search_placeholder": "Search sections...",
+    "search_input_placeholder": "Search sections...",
+    "all_categories": "All Categories",
+    "installed_tab": "Installed Sections",
+    "no_sections_found": "No sections found matching your search.",
+    "clear_search": "Clear Search",
+    "install_to_theme": "Add to Theme",
+    "preview_section": "Preview Section",
+    "custom_css": "Custom CSS",
+    "copy_liquid": "Copy Liquid Code",
+    "installed_success_title": "Section successfully added to your store!",
+    "installed_success_desc": "You can now customize it inside your Shopify Theme Editor.",
+    "details_heading": "Details:",
+    "one_time_charge": "One-time charge",
+    "free_section": "Free Section",
+    "saved": "Saved",
+    "save_for_later": "Save for Later",
+    "opening_editor": "Opening Editor...",
+    "open_in_theme_editor": "↗ Open in Theme Editor",
+    "purchase_and_add": "Purchase now & Add",
+    "adding_to_theme": "Adding to Theme...",
+    "add_to_theme": "Add Section to Theme",
+    "trust_payment": "Secure payment through Shopify",
+    "trust_fees": "No recurring fees",
+    "trust_lifetime": "Lifetime access & free updates",
+    "trust_works": "Works with any Shopify theme",
+    "video_walkthrough": "Video walkthrough",
+    "customizer_controls": "Theme Customizer Controls",
+    "customizer_sub": "Dynamic settings available in Shopify Theme Editor:",
+    "filter_all": "All",
+    "filter_installed": "Installed",
+    "filter_saved": "Saved",
+    "no_sections_sub": "Try adjusting your filters or search term",
+    "reset_filters": "Reset filters",
+    "request_card_title": "Request a Custom Section",
+    "request_card_desc": "Need a specific template or feature? Tell us what you want and we will build it for you for free!",
+    "request_card_btn": "Suggest an Idea 💡",
+    "request_assets_title": "Request Custom Images/Assets",
+    "request_assets_desc": "Need custom banner designs, styled product photos, or brand graphic overlays for your sections? Describe your requirements, upload raw product images/sketches, and get them styled!",
+    "request_assets_btn": "Request Visuals/Banners 🖼️",
+    "overview_title": "Overview & Description",
+    "placement_title": "Placement & Integration",
+    "placement_extension_desc": "Integrates seamlessly into Shopify Theme Editor under 'Add Section -> Apps -> {{name}}'. It can be placed anywhere on product, collection, or homepage templates.",
+    "placement_native_desc": "Integrates directly as a native Liquid theme section under 'Add Section -> {{name}}' across Homepage, Product Pages, or Landing Pages.",
+    "capabilities_title": "Key Capabilities",
+    "styling_title": "Styling Controls",
+    "styling_desc": "Customize heading typography, font sizes, text colors, background colors, padding (top/bottom spacing), card border-radius, and container widths inside Shopify Theme Editor.",
+    "responsiveness_title": "Mobile Responsiveness",
+    "responsiveness_desc": "100% responsive design tailored for mobile viewports, tablets, and desktop screens with zero external script bloat.",
+    "sort_default": "Sort: Default",
+    "sort_name_asc": "Name A → Z",
+    "sort_name_desc": "Name Z → A",
+    "free_badge": "All sections free for now",
+    "inspired_by": "Inspired by:",
+    "made_by": "Made by:",
+    "opening": "Opening...",
+    "preview_n": "Preview {{n}}",
+    "live_preview_editor": "Live preview in Theme Editor",
+    "mobile_layout": "Mobile Storefront Layout",
+    "in_development": "In Development",
+    "installed_badge": "Installed",
+    "purchased_badge": "Purchased",
+    "quick_mobile_preview": "Quick Mobile Preview",
+    "quick_preview": "Quick preview",
+    "remove_saved": "Remove from saved",
+    "remove_saved_title": "Remove from saved",
+    "close_modal": "Close Modal",
+    "clear_search_title": "Clear search",
+    "uninstall_title": "Uninstall",
+    "one_time_purchase": "One-time purchase",
+    "redirecting_checkout": "Redirecting to checkout...",
+    "buy_section": "Buy Section (${{price}} One-time)",
+    "secure_checkout": "Secure checkout via Shopify Billing",
+    "downgrade_title": "Downgrade to Free Plan?",
+    "keep_pro": "Keep Pro",
+    "pro_tier_active": "PRO Tier Active",
+    "subscription_success": "Subscription Successful!",
+    "installing": "Installing...",
+    "dont_close": "Please don't close this page",
+    "request_modal_title": "Request a Custom Section",
+    "asset_modal_title": "Request Custom Images/Assets"
+  },
+  "templates": {
+    "modals": {
+      "video_walkthrough_title": "Template Video Walkthrough",
+      "uninstalled_title": "Template Uninstalled",
+      "auto_injected_title": "Template Suite Injected!",
+      "request_title_label": "Request Custom Template Suite",
+      "request_desc_placeholder": "Describe the niche or aesthetic you need...",
+      "upgrade_to_growth": "Upgrade to Growth Plan to Unlock All Templates",
+      "uninstall_confirm": "Are you sure you want to uninstall this template suite?"
+    },
+    "title": "1-Click Homepage Templates",
+    "subtitle": "Pre-built, high-converting homepage template stacks designed for specific industries.",
+    "watch_tutorial": "Watch Tutorial",
+    "import_template": "Import Template Stack",
+    "preview_template": "Preview Layout",
+    "all_niches": "All Industries",
+    "sections_count": "sections in this stack",
+    "hero_badge": "COMPLETE YOUR STORE IN MINUTES",
+    "categories": "Categories",
+    "all_templates": "All Templates",
+    "soon": "Soon",
+    "all_homepage_templates": "All Homepage Templates",
+    "niche_templates": "{{name}} Templates",
+    "all_desc": "Browse and install complete 1-click homepage template stacks across every store niche.",
+    "niche_desc": "Select a template style below. Hover over the template preview to auto-scroll the full page layout.",
+    "hover_hint": "Hover to Scroll Full Preview ↓",
+    "growth_required": "Growth Plan required for this premium template variant.",
+    "waiting": "Waiting",
+    "included_sections_count": "INCLUDED SECTIONS ({{count}})",
+    "installed_badge": "INSTALLED"
+  },
+  "instagram": {
+    "tutorial": {
+      "title": "Instagram Feed Setup Guide",
+      "subtitle": "Connect your Instagram account and feature live reels directly on your storefront.",
+      "step1": "Connect Account",
+      "step2": "Select Reels",
+      "step3": "Embed Section"
+    },
+    "stats": {
+      "total_reels": "Total Reels Fetched",
+      "on_storefront": "Active Storefront Feed",
+      "views_count": "Total Views"
+    },
+    "placeholder": {
+      "username": "@yourbrand",
+      "hashtag": "#yourhashtag"
+    },
+    "title": "Instagram Reels Feed",
+    "subtitle": "Display shoppable Instagram reels, videos, and UGC feeds on your storefront to boost sales.",
+    "connect_handle": "Connect Instagram Handle",
+    "sync_reels": "Sync Latest Reels",
+    "add_to_theme": "Add Reels Feed to Theme",
+    "stat_account": "Account",
+    "not_connected": "Not connected",
+    "connected": "Connected",
+    "stat_total_reels": "Total reels",
+    "imported": "Imported",
+    "stat_on_storefront": "On storefront",
+    "live_ready": "Live-ready",
+    "stat_theme_block": "Theme block",
+    "not_added": "Not added",
+    "published": "Published",
+    "connect_desc": "Enter your public Instagram username or profile URL, then click Save."
+  },
+  "chatbot": {
+    "title": "AI Store Assistant",
+    "placeholder": "Ask anything about sections, store CRO, or design...",
+    "suggestion_1": "Which section boosts conversions best?",
+    "suggestion_2": "How do I add sections to my theme?",
+    "suggestion_3": "Can I customize colors without coding?",
+    "teaser_1": "Ask me about sections, pricing, or custom layouts!",
+    "teaser_2": "Install premium Collection Arch Sliders inside your theme!",
+    "teaser_3": "Configure customer points multipliers & Referral share loops!",
+    "welcome_msg": "Welcome to Prime Section Hub! I am your design & conversion assistant. Ask me anything about sections, discounts, pricing, or troubleshooting!",
+    "teaser_tooltip": "Hi! How can we help?",
+    "feedback_positive": "Thank you for your feedback!",
+    "feedback_negative": "Noted. Connecting you to help resources.",
+    "pricing_title": "Premium Sections (One-time)",
+    "starter_plan": "Starter (Branding)",
+    "starter_desc": "Remove footer branding",
+    "reels_title": "Shoppable Reels",
+    "shape_title": "Shop by Shape",
+    "ig_feed_title": "Instagram Feed",
+    "arch_slider_title": "Arch Slider",
+    "one_time": "One-time purchase",
+    "view_pricing_btn": "View Sections & Pricing",
+    "install_guide_title": "Visual Guide: Section Setup",
+    "install_step1_title": "Install Asset",
+    "install_step1_desc": "Select and click 'Install' inside Explore Sections tab.",
+    "install_step2_title": "Enable Embed",
+    "install_step2_desc": "Turn App Embed switch to 'ON' inside Theme Editor.",
+    "install_step3_title": "Customize",
+    "install_step3_desc": "Add 'Prime Section Hub - Layout' and adjust styles inside Shopify.",
+    "go_to_explore": "Go to Explore Sections",
+    "how_else_help": "How else can I help? Select from the options below:",
+    "explore_sections": "Explore Sections",
+    "explore_sections_desc": "Prime Section Hub adds premium Shopify sections directly to your theme.",
+    "main_capabilities": "Main Capabilities:",
+    "cap_1": "Arch & circular sliders",
+    "cap_2": "Grid banners & testimonials",
+    "cap_3": "Fully custom HTML / Liquid blocks",
+    "what_more": "What would you like to know more about?",
+    "grow_rewards": "Grow & Loyalty Rewards",
+    "grow_rewards_desc": "Drive repeat traffic and referrals through a points-based customer program.",
+    "features_label": "Features:",
+    "feat_1": "Reward points for account creation, purchases, and reviews",
+    "feat_2": "Customer referral links",
+    "feat_3": "VIP tiers & customizable rewards widget",
+    "pricing_billing_title": "Pricing & Billing",
+    "pricing_free_desc": "We offer many 100% free sections.",
+    "pricing_paid_desc": "Premium sections are available as one-time individual purchases starting at just $1. There are no monthly subscription fees — you only pay once for what you use.",
+    "troubleshoot_title": "Troubleshooting & Help Center",
+    "troubleshoot_desc": "Most display issues are resolved by checking if the Shopify App Embed is enabled.",
+    "troubleshoot_sub": "If you need to contact us or watch video tutorials, visit the 'Help & Resources' section.",
+    "chip_sections": "Sections & Install",
+    "chip_grow": "Grow & Rewards",
+    "chip_pricing": "Pricing & Billing",
+    "chip_support": "Help & Support",
+    "chip_real_person": "Talk to Real Person",
+    "chip_how_install": "How to install sections?",
+    "chip_slow_speed": "Will it slow down my speed?",
+    "chip_back_menu": "Back to Menu",
+    "chip_setup_loyalty": "How to setup loyalty widget?",
+    "thinking": "Thinking...",
+    "online": "ONLINE",
+    "tab_home": "Home Overview",
+    "tab_assistant": "AI Assistant",
+    "home_hero_title": "Maximize Store Conversions",
+    "home_hero_desc": "Boost your average order value (AOV) using customizable sections, discount bundles, referral loops, and tiered pricing.",
+    "home_modules_title": "App Modules & Setup",
+    "home_help_title": "Help Center",
+    "home_pricing_link": "View Premium Pricing & Sections",
+    "home_guides_link": "Installation & troubleshoot guides",
+    "talk_real_person": "Talk to a Real Person",
+    "chat_live_sub": "Chat live with our support team",
+    "app_name": "Prime Section Hub",
+    "disable_sounds": "Disable Sounds",
+    "enable_sounds": "Enable Sounds",
+    "helpful": "Helpful",
+    "not_helpful": "Not helpful",
+    "suggested_questions": "Suggested Questions"
+  },
+  "billing": {
+    "title": "Plans & Pricing",
+    "subtitle": "Choose the best plan for your store. Scale your conversions with unlimited section installs.",
+    "current_plan": "Current Plan",
+    "active": "Active",
+    "upgrade": "Upgrade Now",
+    "downgrade": "Downgrade",
+    "monthly": "Monthly Billing",
+    "annual": "Annual Billing (Save 20%)",
+    "features": "Plan Features",
+    "free_desc": "Perfect for getting started with basic sections.",
+    "pro_desc": "Best for growing stores looking to boost conversions.",
+    "unlimited_desc": "For established brands needing full section access & priority support.",
+    "contact_support": "Need a custom enterprise plan? Contact support.",
+    "plan_free": "Free",
+    "plan_starter": "Starter",
+    "plan_growth": "Growth",
+    "plan_all_access": "All Access",
+    "plan_free_desc": "Essential sections to get started",
+    "plan_starter_desc": "Remove footer branding & unlock basic features",
+    "plan_growth_desc": "Advanced animations, reels feeds & monthly claims",
+    "plan_all_access_desc": "All premium sections, custom requests & dedicated support",
+    "cancel_plan_question": "Cancel your plan?",
+    "switch_plan_question": "Switch to {{plan}}?",
+    "downgrade_warning": "All premium sections will be removed from your Theme Editor. You can upgrade again anytime.",
+    "go_back": "Go Back",
+    "processing": "Processing...",
+    "confirm": "Confirm",
+    "confirm_plan_change": "Confirm Plan Change",
+    "always_free": "Always Free",
+    "per_month": "${{price}}/mo",
+    "most_popular": "Most Popular",
+    "required_for_section": "Required for Section",
+    "whats_included": "What's included",
+    "cancel_plan": "Cancel Plan",
+    "upgrade_to": "Upgrade to {{plan}}",
+    "switch_to": "Switch to {{plan}}",
+    "footer_note": "All plans billed monthly · Cancel anytime · Works with any Shopify 2.0 theme",
+    "back_to_dashboard": "Back to Dashboard",
+    "your_plan": "Your Plan:",
+    "per_month_short": "${{price}}/month · Cancel anytime",
+    "sections_unlocked_title": "Sections unlocked with your plan",
+    "sections_unlocked_sub": "Click to view all unlocked sections",
+    "upgrade_unlock_desc": "You'll unlock new sections immediately after switching to {{plan}} (${{price}}/mo).",
+    "downgrade_remove_desc": "Switching to {{plan}} will remove access to higher-tier sections.",
+    "plan_updated_toast": "Plan updated to {{plan}}! Sections synced.",
+    "no_matching_faq": "No matching questions found.",
+    "unlocks": {
+      "free": [
+        "Loved By Customers",
+        "Trust Badges Bar",
+        "FAQ Accordion",
+        "Hero Split Banner",
+        "Newsletter Signup",
+        "Works with any Shopify 2.0 theme"
+      ],
+      "starter": [
+        "Remove footer branding badge",
+        "Everything in Free",
+        "Priority support"
+      ],
+      "growth": [
+        "Everything in Starter",
+        "Collection Arch Slider",
+        "Instagram Reels Feed",
+        "Advanced animations",
+        "Early access to new sections"
+      ],
+      "all_access": [
+        "Everything in Growth",
+        "All current & future sections",
+        "Custom section requests",
+        "Dedicated support"
+      ]
+    },
+    "premium_unlocks": [
+      "Collection Arch Slider",
+      "Instagram Reels Feed",
+      "All current & future sections"
+    ]
+  },
+  "help": {
+    "title": "Help Center & Saved Sections",
+    "subtitle": "Get help, watch video tutorials, manage your saved sections, or chat live with our support team.",
+    "faq_title": "Frequently Asked Questions",
+    "saved_sections": "My Saved Sections",
+    "live_chat": "Live Support Chat",
+    "contact_us": "Contact Support Team",
+    "no_saved_sections": "No saved sections yet",
+    "search_questions": "Search questions",
+    "search_placeholder": "Search questions or keywords...",
+    "location_modal_title": "Section Location & Installation Path",
+    "explore_catalog": "Explore Sections Catalog",
+    "location_go_templates": "Go to Homepage Templates →",
+    "location_go_sections": "Go to Explore Sections →",
+    "location_label": "Location:",
+    "free_badge": "FREE",
+    "pro_badge": "PRO",
+    "faq_cat_all": "All Questions",
+    "faq_cat_getting_started": "Getting Started",
+    "faq_cat_sections": "Sections & Customization",
+    "faq_cat_templates": "Homepage Templates",
+    "faq_cat_ai_studio": "AI Studio",
+    "faq_cat_instagram": "Instagram Reels",
+    "faq_cat_performance": "Speed & Performance",
+    "faq_cat_saved": "Saved Sections",
+    "faq_cat_billing": "Billing & Plans",
+    "faq_items": [
+      {
+        "cat": "getting-started",
+        "q": "What is Prime Section Hub?",
+        "a": "Prime Section Hub is a complete Shopify app that gives your store access to 80+ high-converting, premium Liquid theme sections, pre-built homepage templates, an AI Studio content generator, and Instagram Reels feeds — all customizable directly in your Shopify Theme Editor without writing code."
+      },
+      {
+        "cat": "getting-started",
+        "q": "How do I install a section on my active Shopify theme?",
+        "a": "Navigate to 'Explore Sections' in the app sidebar, browse or search for a section you like, and click 'Add to Theme'. The section Liquid file will automatically be injected into your active published theme. Click 'Open Theme Customizer' to place it on any page."
+      },
+      {
+        "cat": "getting-started",
+        "q": "Which Shopify themes are supported?",
+        "a": "Prime Section Hub supports 100% of Shopify Online Store 2.0 themes including Dawn, Sense, Craft, Refresh, Horizon, Spotlight, Impulse, Prestige, Focal, Motion, and all custom themes with app block support."
+      },
+      {
+        "cat": "getting-started",
+        "q": "Do I need any coding knowledge or developer help?",
+        "a": "Not at all! Every section is fully configurable via Shopify's native drag-and-drop Theme Editor. You can customize colors, typography, images, text, layout spacing, and buttons with live visual preview."
+      },
+      {
+        "cat": "getting-started",
+        "q": "Where do I find installed sections in the Shopify Theme Editor?",
+        "a": "In the Theme Editor left sidebar, click 'Add section' on any page, then look under the 'Apps' or main sections list for the installed section name (e.g. 'Luxury Editorial Hero', 'Shoppable Instagram Reels')."
+      },
+      {
+        "cat": "sections",
+        "q": "How many theme sections are available in the catalog?",
+        "a": "We offer over 80+ curated, high-converting Liquid sections spanning 15+ categories including Hero Banners, Product Showcases, Trust Badges, Testimonial Sliders, Countdown Timers, Marquee Tickers, Lookbooks, Footers, and Announcement Bars."
+      },
+      {
+        "cat": "sections",
+        "q": "Can I customize section colors and fonts to match my store brand?",
+        "a": "Yes! Every single section includes native Shopify editor controls for background colors, text colors, button styles, padding, font sizes, image aspect ratios, and mobile responsiveness."
+      },
+      {
+        "cat": "sections",
+        "q": "Can I use the same section multiple times on different pages?",
+        "a": "Absolutely. Once a section is added to your theme, you can insert it into product pages, collection pages, landing pages, or blog posts with different content and settings for each instance."
+      },
+      {
+        "cat": "sections",
+        "q": "What happens if I switch my store's active theme?",
+        "a": "If you publish a new Shopify theme, simply return to Prime Section Hub -> Installed Sections or Explore Sections, and click 'Add to Theme' again to inject your saved and installed sections into your new theme for free."
+      },
+      {
+        "cat": "templates",
+        "q": "What are Homepage Templates?",
+        "a": "Homepage Templates are full, professionally designed store homepage layouts created for specific industries (Jewellery, Fashion, Beauty, Tech, Luxury, Artisanal). They combine multiple complementary sections to create a complete conversion-ready homepage design."
+      },
+      {
+        "cat": "templates",
+        "q": "How do I import a complete Homepage Template?",
+        "a": "Navigate to 'Homepage Templates' in the sidebar, select your preferred layout, click 'Import Template', and choose which sections you want to publish directly to your active theme."
+      },
+      {
+        "cat": "ai-studio",
+        "q": "How does AI Studio work?",
+        "a": "AI Studio uses built-in AI models to generate high-converting promotional headlines, section body copy, product benefit bullets, call-to-action buttons, and marketing announcements tailored specifically to your product niche and target audience."
+      },
+      {
+        "cat": "ai-studio",
+        "q": "Can I generate content for specific sections directly?",
+        "a": "Yes. In AI Studio, type your product name, target vibe, and desired section type (e.g. 'Hero Banner headline for organic skincare'), and AI Studio will instantly output ready-to-copy text formatted for your sections."
+      },
+      {
+        "cat": "instagram",
+        "q": "How does the Instagram Reels Feed feature work?",
+        "a": "The Instagram Reels Feed feature lets you display engaging vertical video reels, floating mini reel widgets, and shoppable video carousels directly on your store pages, boosting buyer engagement and time-on-site."
+      },
+      {
+        "cat": "instagram",
+        "q": "Are Instagram Reels mobile-optimized?",
+        "a": "Yes! All video feeds and reel widgets feature touch-friendly swipe gestures, mute/unmute toggles, full-screen expansion, and product tag overlays designed specifically for mobile shoppers."
+      },
+      {
+        "cat": "performance",
+        "q": "Will installed sections slow down my store load time?",
+        "a": "No. All sections are written in pure, ultra-clean native Liquid, HTML, and vanilla CSS with zero heavy third-party JavaScript frameworks or external tracking script bloat, preserving your 90+ Shopify Lighthouse speed score."
+      },
+      {
+        "cat": "performance",
+        "q": "Does Prime Section Hub leave leftover code if I uninstall a section?",
+        "a": "No. You can remove any section anytime from 'Installed Sections' or your Shopify Theme Editor, which cleanly removes the section file from your theme without leaving orphaned code."
+      },
+      {
+        "cat": "saved",
+        "q": "How do I bookmark a section to install later?",
+        "a": "On any section card in Explore Sections or Help & Saved Sections, click the heart icon (♥) to bookmark it. Your bookmarked sections will instantly appear in your 'Saved Sections' tab for quick access anytime."
+      },
+      {
+        "cat": "billing",
+        "q": "Is there a free plan available?",
+        "a": "Yes! Prime Section Hub includes a generous selection of 100% Free sections that you can install and use on your active theme forever without entering credit card details."
+      },
+      {
+        "cat": "billing",
+        "q": "How does Pro subscription and one-time unlock billing work?",
+        "a": "All billing is handled safely and transparently through Shopify's official Billing API. One-time section unlocks or monthly Pro subscriptions are automatically charged to your Shopify invoice."
+      }
+    ],
+    "tab_saved": "Saved Sections ({{count}})",
+    "tab_faq": "Help & FAQs",
+    "tab_privacy": "Privacy Policy",
+    "tab_terms": "Terms of Service",
+    "explore_catalog_btn": "Explore Catalog",
+    "bookmarked": "Bookmarked ({{count}})",
+    "all_available": "All Available ({{count}})",
+    "empty_saved_action": "Explore Section Catalog",
+    "empty_saved_desc": "Bookmark any section from the Explore Sections catalog to easily access and install it later.",
+    "privacy_sections": [
+      {
+        "num": "1",
+        "title": "Information We Collect",
+        "content": [
+          "Shopify Store Data: Your myshopify.com domain, shop name, owner email, and active theme details.",
+          "App Activity & Section Data: Identifiers of installed sections, bookmarked/saved sections, and imported homepage templates.",
+          "AI Studio Inputs: Product keywords, names, and text prompts submitted in AI Studio (processed statelessly to generate copy).",
+          "Billing & Subscription Data: Subscription plan tier (Free or Pro) and purchase status via Shopify's official Billing API."
+        ]
+      },
+      {
+        "num": "2",
+        "title": "How We Use Your Information",
+        "content": [
+          "To inject, install, and update Liquid theme sections directly into your active Shopify theme files via Shopify Admin APIs.",
+          "To maintain your bookmarked/saved sections library and custom configuration settings across theme changes.",
+          "To generate AI promotional headlines, product benefit bullets, and marketing copy inside AI Studio.",
+          "To manage your plan features (Free vs Pro) and process customer support inquiries."
+        ]
+      },
+      {
+        "num": "3",
+        "title": "Data Storage & Security",
+        "content": "All data transferred between Shopify, your web browser, and Prime Section Hub servers is encrypted using industry-standard SSL/TLS protocols. We store only the minimal necessary merchant data on secured PostgreSQL databases and NEVER sell, rent, or trade merchant or customer personal data to third parties."
+      },
+      {
+        "num": "4",
+        "title": "GDPR, CCPA & Merchant Data Rights",
+        "content": [
+          "Right to Access: Merchants may request a complete copy of all store data stored by Prime Section Hub.",
+          "Right to Erasure (Right to be Forgotten): Merchants may request full deletion of store data upon app uninstallation.",
+          "Automatic Cleanup: Upon uninstalling the app, cached store records and section logs are automatically purged according to Shopify App Store data retention standards."
+        ]
+      },
+      {
+        "num": "5",
+        "title": "Contact & Privacy Support",
+        "content": "If you have any questions regarding this Privacy Policy or wish to submit a data privacy request, please contact our support team at mitulzalavadiya10@gmail.com."
+      }
+    ],
+    "terms_sections": [
+      {
+        "num": "1",
+        "title": "Agreement & Acceptance of Terms",
+        "content": "By installing or using Prime Section Hub from the Shopify App Store or inside your Shopify Admin, you agree to be bound by these Terms of Service. If you do not agree to these terms, please uninstall the App immediately."
+      },
+      {
+        "num": "2",
+        "title": "Service Description & License Grant",
+        "content": [
+          "Prime Section Hub grants you a non-exclusive, non-transferable, revocable license to access, download, and install our Liquid theme sections, homepage templates, and AI tools on the specific Shopify store where the App is installed.",
+          "Free sections are available to all installed stores at no cost.",
+          "Pro sections, templates, and premium AI features are unlocked via monthly Pro subscriptions or one-time section purchases."
+        ]
+      },
+      {
+        "num": "3",
+        "title": "Intellectual Property & Code License",
+        "content": [
+          "All Liquid code, CSS, JS scripts, design systems, assets, and templates provided by Prime Section Hub remain the exclusive intellectual property of Mitul Zalavadiya (Prime Section Hub).",
+          "Permitted Use: You are permitted to customize section colors, fonts, text, images, and settings for your store's commercial operations.",
+          "Prohibited Use: You MAY NOT resell, redistribute, sub-license, share, or publish Prime Section Hub Liquid section code, templates, or assets to third parties, agencies, or other Shopify stores."
+        ]
+      },
+      {
+        "num": "4",
+        "title": "Shopify Billing & Charges",
+        "content": [
+          "All financial transactions, subscriptions, and one-time section unlocks are billed safely and transparently through Shopify's official Billing API.",
+          "Charges will appear directly on your regular monthly Shopify invoice."
+        ]
+      },
+      {
+        "num": "5",
+        "title": "Store Performance & Theme Compatibility",
+        "content": "Our sections are built and tested to comply with Shopify Online Store 2.0 standards and maintain high Lighthouse performance scores. Merchants are responsible for ensuring third-party app scripts on their theme do not conflict with theme layouts."
+      },
+      {
+        "num": "6",
+        "title": "Uninstallation & Cancellation",
+        "content": "You can cancel your subscription and stop using the App anytime by uninstalling Prime Section Hub from your Shopify Admin -> Apps menu. Recurring billing stops immediately upon uninstallation."
+      }
+    ]
+  },
+  "grow": {
+    "roadmap": {
+      "vote_success": "Vote recorded successfully!",
+      "vote_error": "Could not record vote. Please try again.",
+      "upvoted": "Upvoted",
+      "upvote": "Upvote",
+      "suggest_title": "Suggest a New Section or Feature",
+      "suggest_title_placeholder": "e.g., Dynamic Countdown Timer Hero",
+      "suggest_desc_placeholder": "Describe how this section should work...",
+      "submit_suggestion": "Submit Suggestion"
+    },
+    "request": {
+      "title_placeholder": "Custom Section Title",
+      "desc_placeholder": "Explain your design requirements...",
+      "submit_success": "Custom request submitted! Our design team will review it."
+    },
+    "showcase": {
+      "store_url": "Storefront URL (e.g. store.com)",
+      "submit_success": "Store submitted for showcase spotlight!"
+    },
+    "agency": {
+      "brand_placeholder": "Brand Name",
+      "budget_options": "Select Monthly Budget Range"
+    },
+    "title": "Grow & Rewards",
+    "subtitle": "Unlock rewards, refer other merchants, and discover growth strategies for your store.",
+    "referral_program": "Referral Program",
+    "earn_rewards": "Earn Free Credits",
+    "tab_free": "Monthly Reward",
+    "tab_speed": "Speed Optimizer",
+    "tab_roadmap": "Vote & Roadmap",
+    "tab_audit": "AI Page Reviewer",
+    "tab_request": "Custom Request",
+    "tab_agency": "Shopify Store Build",
+    "why_speed_title": "Why Store Speed Matters",
+    "faster_loading_title": "Faster Page Loading",
+    "faster_loading_desc": "Reduces initial load time from ~3.8s to ~1.4s by loading images as customers scroll.",
+    "higher_conversions_title": "Higher Conversions",
+    "higher_conversions_desc": "Every 1-second load speed improvement increases checkout conversion rates by up to 7%.",
+    "better_seo_title": "Better Google SEO",
+    "better_seo_desc": "Google uses Core Web Vitals (LCP, CLS, FCP) as a key ranking factor for mobile search.",
+    "lower_bounce_title": "Lower Bounce Rate",
+    "lower_bounce_desc": "53% of mobile visitors abandon sites taking longer than 3 seconds to open.",
+    "how_works_title": "How It Works (Behind the Scenes)",
+    "step1_title": "Step 1: Theme Scan",
+    "step1_name": "Scans Theme Assets",
+    "step1_desc": "Identifies unoptimized images, heavy videos, and font loading blocks across your theme.",
+    "step2_title": "Step 2: Lazy Loading",
+    "step2_name": "Applies Native Lazy-Loading",
+    "step2_desc": "Images below the fold load only when customer scrolls down, saving bandwidth.",
+    "step3_title": "Step 3: Font & CDN Connect",
+    "step3_name": "Preconnects to Shopify CDN",
+    "step3_desc": "Establishes early DNS preconnect links and font display swap rules.",
+    "step4_title": "Step 4: Non-Breakable",
+    "step4_name": "100% Safe & Reversible",
+    "step4_desc": "Injects a single snippet that can be completely removed anytime in 1 click.",
+    "test_verify_title": "How to Test & Verify Your Speed Score",
+    "test_step1": "Click Activate Speed Booster in Prime Section Hub.",
+    "test_step2": "Open Google PageSpeed Insights.",
+    "test_step3": "Enter your store domain and compare your mobile & desktop performance scores.",
+    "faqs_title": "Frequently Asked Questions",
+    "faq1_q": "Will this break my store design?",
+    "faq1_a": "No. It uses browser-native APIs and IntersectionObserver without modifying section styles.",
+    "faq2_q": "Can I revert or remove it anytime?",
+    "faq2_a": "Yes! Click 'Revert Theme Code' anytime to restore your original theme code.",
+    "close_details": "Close Details",
+    "speed_title": "Store Speed & Asset Optimizer",
+    "status_active": "ACTIVE & ACCELERATED",
+    "status_available": "OPTIMIZATION AVAILABLE",
+    "speed_desc": "Boost your Shopify store's page loading speed by up to 60%. Prime Section Hub automatically optimizes off-screen theme images, web fonts, and CDN connections without breaking your storefront design.",
+    "activate_btn": "Activate Speed Booster",
+    "activating_btn": "Activating Optimization...",
+    "revert_btn": "Revert Theme Code",
+    "reverting_btn": "Reverting Code...",
+    "details_btn": "How it Works & Details",
+    "speed_score_label": "/ 100 Speed Score",
+    "peak_perf": "Peak Performance",
+    "need_work": "Assets Need Work",
+    "checklist_title": "Automated Optimization Checklist",
+    "checklist_guide_link": "View Complete Feature Guide & FAQs",
+    "image_lazy_title": "Image & Media Lazy-Loading",
+    "image_lazy_desc": "Enforces native loading=\"lazy\" and decoding=\"async\" attributes on off-screen theme images.",
+    "font_swap_title": "Font Display Swap (CLS Elimination)",
+    "font_swap_desc": "Applies font-display: swap to custom web fonts to prevent layout shifting (CLS) and blank rendering.",
+    "cdn_connect_title": "Shopify CDN Preconnection",
+    "cdn_connect_desc": "Establishes early DNS preconnect links to cdn.shopify.com to accelerate asset downloading.",
+    "script_defer_title": "Script Execution Deferral",
+    "script_defer_desc": "Defers non-critical third-party analytics scripts until initial DOM rendering is complete.",
+    "preview_template_btn": "Preview & Install Template"
+  },
+  "ai_studio": {
+    "guide": {
+      "title": "AI Studio Feature Guide",
+      "subtitle": "Learn how to generate high-converting copy, banners, and color schemes for your store.",
+      "close": "Close Guide",
+      "try_feature": "Try Feature Now",
+      "inject_confirm_title": "Inject AI Content to Store",
+      "inject_confirm_desc": "Are you sure you want to inject this generated content into your active theme?",
+      "injecting": "Injecting content into theme..."
+    },
+    "title": "AI Section Studio",
+    "subtitle": "Generate custom Liquid sections and content variations tailored to your brand using AI.",
+    "prompt_placeholder": "Describe the section you want to build...",
+    "generate": "Generate Section with AI",
+    "brand_scanner_title": "AI Brand Scanner",
+    "brand_scanner_desc": "Scan your active store configuration to detect your niche and generate design recommendations.",
+    "section_builder_title": "AI Section Builder",
+    "section_builder_desc": "Describe any custom section layout and generate Liquid code tailored for your theme.",
+    "how_to_use": "How to Use Section Builder",
+    "guide_step1_prefix": "Enter a clear layout request in the",
+    "guide_step1_bold": "description box",
+    "guide_step1_suffix": "below.",
+    "guide_step2": "Choose a style preference (Minimal, Bold, Luxury, Editorial).",
+    "guide_step3_prefix": "Click",
+    "guide_step3_suffix": "When complete, inspect the code modal or click Inject.",
+    "describe_label": "Describe your section",
+    "try_example": "Try an Example",
+    "textarea_placeholder": "e.g. A light hero banner with a bold headline, sub-text, and two CTA buttons.",
+    "style_pref": "Style Preference",
+    "style_minimal": "Minimal",
+    "style_bold": "Bold & Vibrant",
+    "style_luxury": "Luxury",
+    "style_editorial": "Editorial",
+    "generating_section": "Generating Section…",
+    "generate_liquid_btn": "Generate Liquid Section",
+    "section_generated": "Section Generated",
+    "inspect_code": "Inspect Code",
+    "inject_theme": "Inject into Theme",
+    "your_generated_sections": "Your Generated Sections",
+    "manage_custom_sections_desc": "Manage all custom AI-generated sections. Install/uninstall them to control their visibility in your Theme Customizer, or permanently delete them.",
+    "no_generated_sections": "No generated sections yet. Use the description box above to build one!",
+    "confirm_delete": "Are you sure you want to permanently delete \"{{name}}\"?",
+    "brand_scanner_how_to": "How to Use AI Brand Scanner",
+    "brand_scanner_step1_prefix": "Click the ",
+    "brand_scanner_step1_bold": "Scan My Brand",
+    "brand_scanner_step1_suffix": " button below.",
+    "brand_scanner_step2": "The scanner queries your active Shopify theme file asset variables automatically.",
+    "brand_scanner_step3": "View your colors, typography variables, store style summary, and tailored copy tips.",
+    "theme_colors_title": "Theme Colors",
+    "theme_colors_desc": "Reads your active theme config automatically",
+    "product_analysis_title": "Product Analysis",
+    "product_analysis_desc": "Analyzes your top 3 products & niche",
+    "css_vars_title": "CSS Variables",
+    "css_vars_desc": "Generates matching color tokens for sections",
+    "scanning_store": "Scanning your store…",
+    "scan_brand_btn": "Scan My Brand",
+    "brand_analysis_complete": "Brand Analysis Complete",
+    "tone_of_voice": "Tone of Voice",
+    "recommended_sections_title": "Recommended Custom Sections (Click to generate!)",
+    "build_btn": "Build",
+    "copywriting_tips_title": "AI Copywriting Tips",
+    "recommender_title": "AI Store Section Recommender",
+    "recommender_desc": "Scans your store catalog and customer flow to recommend high-converting sections to add next.",
+    "scanning_store_context": "Scanning store context & analytics…",
+    "scan_recommend_btn": "Scan & Recommend Sections",
+    "recommendations_report": "AI Section Recommendations Report",
+    "store_category": "Store Category",
+    "biggest_gap": "Biggest Conversion Gap",
+    "recommended_custom_sections": "Recommended Custom Sections",
+    "priority": "Priority",
+    "expected_impact": "Expected Impact",
+    "color_palette_title": "AI Color Palette Generator",
+    "color_palette_desc": "Generate brand-matched color schemes for your Shopify theme.",
+    "brand_niche_label": "Brand Niche & Vibe",
+    "niche_placeholder": "e.g. Eco-friendly organic skincare, minimal dark luxury streetwear",
+    "generating_palettes": "Generating color palettes…",
+    "generate_palettes_btn": "Generate Color Palettes",
+    "copy_ai_title": "AI Marketing Copy Generator",
+    "copy_ai_desc": "Generate headlines, subheadings, CTAs, and ad copy tailored for your products.",
+    "product_brand_label": "Product / Brand Focus",
+    "copy_focus_placeholder": "e.g. Ergonomic Standing Desk - work healthier with electric height adjustment",
+    "copy_type_label": "Copy Type",
+    "copy_type_hero": "Hero Headline & Subtext",
+    "copy_type_cta": "High-Converting Call-to-Actions (CTAs)",
+    "copy_type_value": "Value Proposition Bullet Points",
+    "copy_type_ad": "Social Media Ad Copy (FB/IG/TikTok)",
+    "generating_copy": "Writing copywriting variants…",
+    "generate_copy_btn": "Write Marketing Copy",
+    "faq_generator_title": "AI FAQ Generator",
+    "faq_generator_desc": "Generate structured FAQs, objections handling, and shipping policies to boost trust.",
+    "faq_product_label": "Product Name / Category",
+    "faq_product_placeholder": "e.g. Wireless Noise-Cancelling Headphones",
+    "faq_target_label": "Target Customer Concerns",
+    "faq_concerns_placeholder": "e.g. Battery life, warranty, returns policy, compatibility",
+    "generating_faqs": "Generating FAQs & Objections…",
+    "generate_faqs_btn": "Generate Store FAQs",
+    "injected_sections_title": "Injected AI Sections",
+    "injected_sections_desc": "Manage all custom Liquid sections created by AI Studio.",
+    "sections_list_title": "Active AI Sections in Theme",
+    "no_injected_sections": "No custom AI sections generated yet. Use Vision AI or Section Builder to create one.",
+    "meta_tags_title": "AI SEO & Meta Tags Generator",
+    "meta_tags_desc": "Generate rank-ready page titles and meta descriptions for high Google search visibility.",
+    "page_type_label": "Page Type",
+    "page_type_homepage": "Homepage",
+    "page_type_product": "Product Page",
+    "page_type_collection": "Collection Page",
+    "page_type_blog": "Blog Post",
+    "keywords_label": "Target Keywords (Comma Separated)",
+    "keywords_placeholder": "e.g. organic coffee beans, fresh roasted coffee, espresso blend",
+    "generating_meta": "Generating SEO tags…",
+    "generate_meta_btn": "Generate SEO & Meta Tags",
+    "product_desc_title": "AI Product Description Writer",
+    "product_desc_subtitle": "Generate high-converting, SEO-optimized product descriptions tailored for your catalog.",
+    "how_to_use_btn": "How to Use",
+    "select_store_product": "Select Store Product",
+    "click_card_choose": "Click a product card below to select it.",
+    "no_products_found_title": "No products found in store catalog",
+    "no_products_desc_warning": "Make sure products are active in your Shopify Admin.",
+    "all_products": "All Products",
+    "top_selling": "Top selling catalog items",
+    "no_matching_products": "No matching products found.",
+    "brand_personality_label": "Brand Personality / Key Features",
+    "brand_personality_placeholder": "e.g. Eco-friendly organic cotton, breathable, pre-shrunk fit, lifetime warranty",
+    "writing_catalog_desc": "Writing catalog descriptions…",
+    "write_product_desc_btn": "Write Product Description",
+    "optimized_descriptions": "Optimized Product Descriptions",
+    "short_pitch_label": "Short Pitch (Above the Fold)",
+    "long_desc_label": "Full Description & Benefits",
+    "push_notif": {
+      "title": "AI Push Notification Copy",
+      "desc": "Write mobile push copywriting. Adheres to strict hardware constraints (title max 35 chars, body max 75 chars).",
+      "campaign_type_label": "Campaign Type",
+      "opt_abandoned_cart": "Abandoned Cart Recovery",
+      "opt_flash_sale": "Time-Limited Flash Sale",
+      "opt_new_arrival": "New Product Release",
+      "opt_back_in_stock": "Back in Stock Notification",
+      "opt_win_back": "Re-engage Inactive Shopper",
+      "opt_loyalty_reward": "Loyalty Reward Discount",
+      "discount_label": "Offer Discount / Code (Optional)",
+      "discount_placeholder": "e.g. 20% OFF or FREESHIP",
+      "product_name_label": "Focus Product Name",
+      "try_example": "Try Example",
+      "product_name_placeholder": "e.g. Leather Boots",
+      "tone_label": "Copy Tone",
+      "tone_urgent": "urgent",
+      "tone_friendly": "friendly",
+      "tone_exclusive": "exclusive",
+      "tone_curious": "curious",
+      "compiling": "Compiling notification models…",
+      "submit_btn": "Write Push Notifications",
+      "results_title": "Mobile Previews",
+      "store_app": "STORE APP",
+      "now": "now",
+      "title_limit": "Title: {{count}}/35",
+      "body_limit": "Body: {{count}}/75",
+      "tone_angle": "{{tone}} Angle",
+      "copy_notification": "Copy notification",
+      "why_label": "Why:",
+      "recommended_schedule": "Recommended Schedule:",
+      "toast_example_loaded": "Sample Push notification settings loaded!",
+      "toast_copied": "Copied to clipboard!"
+    },
+    "store_audit": {
+      "title": "AI Store Audit (CRO)",
+      "desc": "Perform a complete Conversion Rate Optimization audit. Evaluate user experience, revenue systems, colors, and layouts.",
+      "crawling": "Crawling pages & assets…",
+      "submit_btn": "Run Full Store CRO Audit",
+      "browse_catalog": "Or browse Conversion Sections Catalog ↗",
+      "score_label": "SCORE",
+      "grade_label": "Grade: {{grade}}",
+      "potential_identified": "Potential Identified",
+      "category_ratings_title": "Audit Category Ratings",
+      "issues_label": "Issues:",
+      "wins_label": "Wins:",
+      "critical_items_title": "Critical Action Items (Ranked by PIE Score)",
+      "category_item_label": "Category:",
+      "impact_label": "{{impact}} Impact",
+      "effort_label": "{{effort}} Effort",
+      "quick_wins_title": "Quick Wins (Implement Immediately)"
+    },
+    "vision": {
+      "title": "Vision AI — Screenshot to Section",
+      "desc": "Upload a screenshot of any webpage layout and AI will convert it into a Shopify Liquid section.",
+      "guide_title": "How to Use Vision AI",
+      "step1": "Click the upload box to upload a screenshot image (PNG/JPG) of the design you like.",
+      "step2": "Click Convert to Liquid Section. Gemini Vision AI will analyze the structural layouts.",
+      "step3": "Wait for code generation, copy the output, or click Inject to import directly.",
+      "change_image": "Click to change image",
+      "upload_text": "Click to upload screenshot",
+      "upload_sub": "PNG, JPG up to 5MB",
+      "instructions_label": "Additional Instructions / Style Details (Optional)",
+      "try_example": "⚡ Try an Example",
+      "instructions_placeholder": "e.g. Make it dark mode, use primary colors, add a hover transition effect, etc.",
+      "analyzing": "Analyzing image…",
+      "submit_btn": "Convert to Liquid Section",
+      "results_title": "Layout Converted",
+      "inspect_code": "Inspect Code",
+      "copy_code": "Copy",
+      "inject_btn": "Inject into Theme",
+      "generated_sections_title": "Your Generated Sections ({{count}})",
+      "generated_sections_desc": "Manage all custom AI-generated sections. Install/uninstall them to control their visibility in your Theme Customizer, or permanently delete them.",
+      "empty_sections": "No generated sections yet. Upload a screenshot above to convert!",
+      "installed": "Installed",
+      "not_installed": "Not Installed",
+      "file_label": "File:",
+      "view": "View",
+      "uninstall": "Uninstall",
+      "install": "Install",
+      "delete": "Delete",
+      "delete_confirm": "Are you sure you want to permanently delete \"{{name}}\"?",
+      "toast_example_loaded": "⚡ Sample Vision details loaded!",
+      "toast_copied": "Code copied!"
+    },
+    "coming_soon": "This feature is coming soon!",
+    "code_instructions": "Here is your fully customized Shopify section code. You can copy the code to customize it manually, or inject it directly into your active theme files.",
+    "cta_button_text_label": "CTA button text:",
+    "css_custom_props": "💻 CSS Custom Properties",
+    "toast_error": "Something went wrong",
+    "toast_brand_complete": "Brand analysis complete!",
+    "toast_section_generated": "Section generated!",
+    "toast_copy_ready": "Copy ready!",
+    "toast_copy_deleted": "Copy deleted!",
+    "toast_section_injected": "Section injected into your theme!",
+    "toast_section_deleted": "Section deleted permanently!",
+    "toast_install_updated": "Section installation status updated!",
+    "toast_recommendations": "Recommendations scan complete!",
+    "toast_palette": "Color palette generated!",
+    "toast_faqs": "FAQs generated successfully!",
+    "toast_product_desc": "Product descriptions completed!",
+    "toast_meta": "Meta tags written!",
+    "toast_audit": "Store audit completed!",
+    "toast_push": "Push notifications generated!",
+    "toast_enter_description": "Please enter a description",
+    "toast_upload_image": "Please upload an image first",
+    "toast_describe_product": "Please describe your store/product",
+    "toast_no_code": "No code to inject",
+    "toast_code_copied": "Code copied to clipboard!",
+    "generate_ai": "Generate AI",
+    "clear_prompt": "Clear Prompt",
+    "inspect_modal_title": "Inspect Generated Liquid Section",
+    "injecting": "Injecting...",
+    "overwrite_update": "Overwrite & Update",
+    "inject_section": "Inject Section",
+    "inject_warning": "This will inject the generated Liquid section directly into your active theme. Existing sections with the same filename will be overwritten."
+  },
+  "installed_page": {
+    "title": "Installed Sections",
+    "subtitle": "{{count}} section active on your store",
+    "empty_heading": "No sections installed yet",
+    "empty_desc": "Browse our section library and add sections to your theme in one click.",
+    "browse_btn": "Browse Sections",
+    "col_section": "Section",
+    "col_category": "Category",
+    "col_installed": "Installed",
+    "col_actions": "Actions",
+    "remove": "Remove",
+    "resource_singular": "section",
+    "resource_plural": "sections"
+  },
+  "categories": {
+    "hero": "Hero Banners",
+    "slider": "Sliders & Carousels",
+    "gallery": "Gallery & Lookbook",
+    "features": "Feature Highlights",
+    "trust": "Trust & Payment Badges",
+    "reels": "Shoppable Reels",
+    "testimonials": "Testimonials & Reviews",
+    "countdown": "Countdown & Urgency",
+    "newsletter": "Newsletter & Signup"
+  },
+  "conversion_blocks": {
+    "wizard": {
+      "select_theme": "Select Target Theme",
+      "search_placeholder": "Search products in store...",
+      "customize_title": "Customize Block Design & Branding",
+      "loading_step1": "Scanning theme structure...",
+      "loading_step2": "Generating Liquid code...",
+      "loading_step3": "Injecting style tokens...",
+      "loading_step4": "Finalizing customizer settings...",
+      "loading_step5": "Deploying section to theme...",
+      "success_title": "AI Conversion Block Injected!",
+      "success_desc": "Your block has been created and injected into your target theme.",
+      "style_modern": "Modern Clean",
+      "style_bold": "Bold High-Contrast",
+      "style_luxury": "Luxury Serif",
+      "style_playful": "Playful Rounded"
+    },
+    "title": "Conversion Blocks",
+    "subtitle": "Add high-converting blocks to your product information area.",
+    "section_store_plus": "Prime Section Hub Plus",
+    "tab_blocks": "Conversion Blocks",
+    "tab_subscribe": "Subscribe",
+    "getting_started_title": "Getting started with Product Blocks",
+    "getting_started_desc": "Spend 10 minutes once to increase your conversion rate forever.",
+    "watch_guide": "Watch setup guide",
+    "view_demo": "View demo store",
+    "included_sections": "INCLUDED SECTIONS",
+    "upgrade_to_unlock": "Upgrade to Growth to Unlock",
+    "save": "Save",
+    "discard": "Discard",
+    "settings_saved": "Block settings saved to active theme successfully!",
+    "all_set_toast": "All set. '{{name}}' now uses your new blocks.",
+    "ai_setup_title": "AI Conversion Blocks Setup",
+    "how_it_works": "How it works",
+    "how_it_works_toast": "AI setup analyzes your active Shopify theme and configures optimized copy.",
+    "ai_setup_sub": "Get a conversion-optimized buy box in 60 seconds.",
+    "setup_with_ai": "Set up with AI",
+    "feat_brand_title": "Fits your brand",
+    "feat_brand_desc": "Pulls your products, colors, and style automatically",
+    "feat_works_title": "Based on what works",
+    "feat_works_desc": "Blocks proven across thousands of stores",
+    "feat_control_title": "Nothing goes live without you",
+    "feat_control_desc": "Edit everything before publishing",
+    "feat_style_title": "Pick your style",
+    "feat_style_desc": "Minimal, bold, or editorial — your call",
+    "available_blocks": "Available Conversion Blocks",
+    "subscribe_unlock": "Subscribe to unlock",
+    "active_plan_free": "Active Plan: Free",
+    "upgrade_banner": "Upgrade to unlock all premium animated conversion blocks.",
+    "view_plans": "View Subscription Plans",
+    "loading_video": "Loading Loom video guide...",
+    "opening_demo": "Opening demo store preview...",
+    "free_plan_label": "Free",
+    "growth_plan_label": "Growth"
+  },
+  "sections_catalog": {
+    "luxury-hero-slider": {
+      "name": "ASI - Hero Slider #2",
+      "description": "An ultra-luxurious hero slideshow featuring creative 3D transitions, dual split columns, dynamic animated progress counter, and video controls."
+    },
+    "sticky-scroll-lookbook": {
+      "name": "ASI - Sticky Scroll #1",
+      "description": "A luxury editorial full-screen sticky lookbook featuring stacking cards, left dynamic index counter, and floating right interactive thumbnail dock."
+    },
+    "rotating-dial-hero": {
+      "name": "ASI - Rotating Dial #1",
+      "description": "A luxury editorial hero featuring an interactive continuously revolving radial treatment dial with glassmorphic cards and central arched hub."
+    },
+    "bouncing-image-hero": {
+      "name": "ASI - Bouncing Cards #1",
+      "description": "An interactive editorial hero where mouse movement drops floating image cards that drop with gravity and bounce with dynamic physics."
+    },
+    "cursor-trail-hero": {
+      "name": "ASI - Cursor Trail #1",
+      "description": "A high-impact editorial agency hero featuring massive fluid typography, three-column meta details, and a dynamic mouse cursor trail of floating showcase cards."
+    },
+    "telescope-brand-zoom": {
+      "name": "ASI - Telesco Brand #1",
+      "description": "A luxury editorial 3D telescopic zoom showcase featuring split brand titles, an expanding central hero card, and floating moodboard collage cards with depth perspective."
+    },
+    "editorial-story-stepper": {
+      "name": "ASI - Story Stepper #1",
+      "description": "A luxury editorial scroll-driven section featuring an expanding centered media card, progressive horizontal slide wipes, active step captions, and diamond bullet navigation."
+    },
+    "modern-brand-footer": {
+      "name": "ASI - Brand Footer #1",
+      "description": "Universal dark-theme storefront footer with newsletter banner, multi-column link navigation, Instagram photo grid, social pills, and payment badges."
+    },
+    "helix-stacking-cards": {
+      "name": "ASI - Stacking Cards #1",
+      "description": "Ultra-premium sticky overlapping feature cards section inspired by the Helix Shopify Theme. Features 50/50 split layout, neon pill badges, title wavy underline graphic, and dynamic scroll depth physics."
+    },
+    "egoiste-duo-floating-spotlight": {
+      "name": "ASI - goste Duo #1",
+      "description": "Ultra-luxurious 50/50 dual split editorial section inspired by the Égoïste Shopify Theme. Features smooth mouse-tracking cursor image cards and expanding typography hover interactions."
+    },
+    "expandable-marquee-hero-banner": {
+      "name": "ASI - Video Marquee #1",
+      "description": "A custom Expandable Marquee Hero Banner section for your store."
+    },
+    "sticky-scroll-images": {
+      "name": "ASI - Sticky Scroll #2",
+      "description": "Pinned fullscreen editorial hero section with a scroll-scrubbed sequential dual-image stream inspired by Wonder theme."
+    },
+    "shoppable-video-reels-feed": {
+      "name": "ASI - Shop Reel #1",
+      "description": "Ultra-luxurious Instagram-style shoppable video reels feed where hovering over cards plays HTML5 video with sound controls and floating glass product cards."
+    },
+    "arch-category-hover-showcase": {
+      "name": "ASI - Arch Category #1",
+      "description": "An ultra-luxurious category showcase section featuring a dynamic arch portrait frame with interactive hover image cross-fading, mini thumbnail preview pills, and arrow indicators."
+    },
+    "minimal-product-grid": {
+      "name": "ASI - Minimal Grid #1",
+      "description": "An ultra-clean 4x2 luxury product grid featuring smooth secondary image swap on hover, corner quick-add cart button, and customizable collection or manual product cards."
+    },
+    "sticky-collection-reveal": {
+      "name": "ASI - Sticky Grid #1",
+      "description": "Staggered sticky scroll collection reveal showcase that animates room and category cards into position as users scroll."
+    },
+    "sticky-review-grid": {
+      "name": "ASI - Sticky Review #1",
+      "description": "Sticky central section heading surrounded by staggered scrolling customer review cards with author quotes and tagged product chips."
+    },
+    "stacked-card-deck": {
+      "name": "ASI - Stacked Card #1",
+      "description": "Interactive vertical card deck with smooth scroll stacking physics, floating decorative stickers, and customizable call-to-action buttons."
+    },
+    "product-comparison-table": {
+      "name": "ASI - Compare Table #1",
+      "description": "Side-by-side product comparison table matrix with feature checkmarks, column highlight options, and conclusion summary blocks."
+    },
+    "duo-media-product-spotlight": {
+      "name": "ASI - Duo Media #1",
+      "description": "A luxury 3-column product spotlight featuring dual media cards for image or video display alongside interactive product controls, swatches, and stock urgency."
+    },
+    "helix-showcase-carousel": {
+      "name": "ASI - Helix Showcase #1",
+      "description": "Interactive showcase carousel inspired by the Helix Shopify Theme. Features ambient gradient shape discs, neon title highlight bar, interactive magnetic floating cursor arrow follow, and dual product CTA buttons."
+    },
+    "egoiste-3d-lookbook": {
+      "name": "ASI - Egoiste 3D #1",
+      "description": "Ultra-luxurious 3D vertical wheel carousel section inspired by the Egoiste Shopify Theme. Features ambient full-bleed background image crossfades and interactive 3D cylinder card rotation."
+    },
+    "whatsapp-chat-button": {
+      "name": "ASI - WhatsApp Chat #1",
+      "description": "High-converting floating WhatsApp chat button with interactive popup card, agent avatar, online status indicator, customizable welcome message, and instant chat link."
+    },
+    "product-trust-payment-badges": {
+      "name": "ASI - Product Trust #1",
+      "description": "Ultra-crisp Theme App Extension block & section for Shopify Product Pages, allowing merchants to drag payment badges anywhere inside Product Information details."
+    },
+    "sticky-duo-hero-product-grid": {
+      "name": "ASI - Sticky Layered #1",
+      "description": "High-end editorial section featuring a left-side sticky dual-layered image collage (base image + floating overlay image) with right-side 2-column scrolling 6-product grid with badges, prices, and Add to Cart."
+    },
+    "shoppable-lookbook-hotspots": {
+      "name": "ASI - Shop Lookbook #1",
+      "description": "An ultra-luxurious full-width editorial lookbook banner featuring left editorial overlay copy paired with interactive pulsing hotspot pins that open floating shoppable product card popovers."
+    },
+    "beauty-essentials-accordion": {
+      "name": "ASI - Accord FAQ #1",
+      "description": "An ultra-luxurious 50/50 bento-style editorial section featuring left landscape media spotlight with play button modal, paired with right interactive expanding accordion list and floating portrait image cards."
+    },
+    "botanical-routine-showcase": {
+      "name": "ASI - Routine Grid #1",
+      "description": "An ultra-luxurious 3-column split routine showcase section featuring left editorial text & dark pill CTA button, center rounded hero image with smooth tab cross-fade physics, and right custom botanical emblem with interactive feature list."
+    },
+    "luxury-vertical-title-category-grid": {
+      "name": "ASI - Luxury Catego #1",
+      "description": "An ultra-luxurious category showcase section featuring tall portrait cards with 90° rotated vertical serif titles, bottom-left pill CTA buttons, smooth image zoom physics, and responsive mobile swipe carousel / grid modes."
+    },
+    "spa-beauty-service-showcase": {
+      "name": "ASI - Spa Beauty #1",
+      "description": "An ultra-luxurious Spa & Beauty Service Showcase section featuring a 3-image asymmetric curved arch mosaic layout, center rotating circular botanical badge, 2x2 feature checkmark grid, and dual CTA action bar."
+    },
+    "luxury-expandable-banner-grid": {
+      "name": "ASI - Expand Banner #1",
+      "description": "An interactive expandable accordion hero showcase section where hovering or clicking any card smoothly expands it into a featured wide banner while collapsing others."
+    },
+    "luxury-deals-countdown": {
+      "name": "ASI - Luxury Deals #1",
+      "description": "An ultra-luxurious 2-layer animated promotional section with live countdown timer cards, floating product bottle, brush shade, and circular stamp badge."
+    },
+    "editorial-beauty-trio": {
+      "name": "ASI - Editori Beauty #1",
+      "description": "An ultra-luxurious 3-column story & video showcase section with interactive rotating text play badge, hero media spotlight, and brand story card."
+    },
+    "nature-care-about-us": {
+      "name": "ASI - Nature Care #1",
+      "description": "An ultra-luxurious eco-friendly skincare story section with 2x2 feature icons grid, pill CTA button, and dual-layered arch portrait frame."
+    },
+    "luxury-mosaic-categories": {
+      "name": "ASI - Glow Care #1",
+      "description": "An asymmetric 3-column luxury category showcase grid with floating white pill bars and rust-red product count badges."
+    },
+    "curated-category-mosaic": {
+      "name": "ASI - Curated Catego #1",
+      "description": "An ultra-luxurious 3-column category mosaic grid featuring bottom floating white pill buttons (New Arrivals, Best Sellers, Summer Collection, Accessories) with hover elevation."
+    },
+    "product-video-showcase": {
+      "name": "ASI - Video Showcase #1",
+      "description": "Ultra-responsive vertical video reels showcase designed for product pages below Add-To-Cart buttons, featuring mobile peek scrolling & video player modal."
+    },
+    "editorial-craft-spotlight": {
+      "name": "ASI - Editori Craft #1",
+      "description": "An ultra-luxurious asymmetric split hero section featuring editorial serif display typography, floating rotating circular text badge, and bottom-right floating CTA button."
+    },
+    "editorial-review-card-showcase": {
+      "name": "ASI - Review Cards #1",
+      "description": "An ultra-luxurious 2-column split customer testimonial slider featuring floating product cards with quick-add, star ratings, serif quotes, author avatars, and dot pagination."
+    },
+    "editorial-enduring-value-grid": {
+      "name": "ASI - Editori Value #1",
+      "description": "An ultra-luxurious 3-column brand story grid section featuring 90-degree vertical index numbers, portrait images, serif titles, and body copy."
+    },
+    "editorial-latest-stories-grid": {
+      "name": "ASI - Editori Latest #1",
+      "description": "An ultra-luxurious 4-column blog journal grid featuring 90-degree vertical date stamps, article titles, category tags, author meta, and bottom arrow links."
+    },
+    "luxury-feelings-editorial-footer": {
+      "name": "ASI - Modern Footer #1",
+      "description": "An ultra-luxurious editorial footer featuring massive brand typography (FEELINGS), right media portrait, 5-column navigation, social icons, newsletter signup, and payment badges."
+    },
+    "editorial-category-hover-showcase": {
+      "name": "ASI - Category Hover #1",
+      "description": "An ultra-luxurious editorial inline category list featuring dynamic text dimming on hover and smooth center-stage floating image reveal micro-interactions."
+    },
+    "luxury-omniva-mega-header": {
+      "name": "ASI - Omniva Mega #1",
+      "description": "A world-class luxury header featuring left-aligned navigation with full-width Mega Menus (Category Columns + Promo Cards / Product Cards with Swatches), centered brand logo, right action icons with badge counters, and mobile drawer."
+    },
+    "luxury-prestige-announcement-bar": {
+      "name": "ASI - Top Bar #1",
+      "description": "A top multi-message rotating announcement ticker featuring smooth slide transitions, utility links, highlight badges, currency selector, and dismiss close button."
+    },
+    "luxury-omniva-footer": {
+      "name": "ASI - Omniva Footer #1",
+      "description": "A premium multi-column footer featuring brand & contact details, dynamic navigation menus, newsletter box, language/currency selectors, and payment icons."
+    },
+    "luxury-trust-features-bar": {
+      "name": "ASI - Trust Features #1",
+      "description": "An elegant 4-column luxury trust badge & value propositions bar featuring custom icon/image uploads, italic serif headings, and subtext descriptions."
+    },
+    "luxury-editorial-blog-slider": {
+      "name": "ASI - Editorial Blog #1",
+      "description": "A luxury 3-column editorial journal & blog showcase with author meta, article excerpt, and pagination controls."
+    },
+    "luxury-split-testimonial-cards": {
+      "name": "ASI - Split Quote #1",
+      "description": "An editorial customer review section featuring split image + quote cards, star ratings, verified buyer badges, and purchased item tags."
+    },
+    "luxury-nouk-header": {
+      "name": "ASI - Luxury Mega #1",
+      "description": "A unified 3-tier enterprise luxury header featuring top announcement bar, brand logo & utilities, and rich interactive mega menus with live Theme Customizer controls."
+    },
+    "luxury-editorial-footer": {
+      "name": "ASI - Classic Footer #1",
+      "description": "A luxury 5-column brand footer featuring twin left navigation menus, center logo & newsletter subscription block, twin right navigation menus, payment icons, and floating back-to-top button."
+    },
+    "minimal-trust-features": {
+      "name": "ASI - Trust Features #2",
+      "description": "A clean 3-column minimal luxury trust & features bar with merchant image uploads, built-in vector icons, and card background styling."
+    },
+    "editorial-news-grid": {
+      "name": "ASI - Editorial News #1",
+      "description": "A luxury 3-column editorial news & blog grid matching high-end jewelry brand journal sections."
+    },
+    "trending-jewellery-hero": {
+      "name": "ASI - Jewel Hero #1",
+      "description": "A full-width edge-to-edge luxury editorial banner section pairing left-aligned typography with high-resolution lifestyle photography."
+    },
+    "editorial-split-banner": {
+      "name": "ASI - Split Banner #1",
+      "description": "A luxury 2-column split banner section pairing centered editorial text content with studio product photography."
+    },
+    "tiered-gift-promo-banner": {
+      "name": "ASI - Gift Promo #1",
+      "description": "A luxury promotional announcement banner featuring floating gift images, bold offer highlights, and multi-tier thresholds."
+    },
+    "shop-stud-showcase": {
+      "name": "ASI - Shop Stud #1",
+      "description": "A clean minimal luxury jewelry product grid with custom merchant image uploads, secondary hover image swap, custom badges, and direct product links."
+    },
+    "scrolling-text-marquee": {
+      "name": "ASI - Text Marquee #1",
+      "description": "A continuous infinite loop announcement & ticker marquee bar with custom text items, separator icons, smooth hover effects, and full design controls."
+    },
+    "editorial-minimal-hero": {
+      "name": "ASI - Minimal Hero #1",
+      "description": "A luxury panoramic hero banner with customizable content positioning (top/center/bottom, left/center/right), optional floating accent visuals, and smooth staggered entrance animations."
+    },
+    "editorial-newsletter": {
+      "name": "ASI - Email Signup #1",
+      "description": "A cinematic luxury full-bleed background newsletter banner with serif typography, centered underline email input, and subscribe button."
+    },
+    "brand-story-grid": {
+      "name": "ASI - Brand Story #1",
+      "description": "A luxury 4-column brand editorial & craft story grid with smooth image hover zoom, serif titles, and mobile swipe scrolling."
+    },
+    "interactive-story-tabs": {
+      "name": "ASI - Story Tabs #1",
+      "description": "A luxury 50/50 dual-column section with dynamic tab switching, smooth cross-fade lifestyle background updates, and interactive product thumbnail rows."
+    },
+    "editorial-press-quotes": {
+      "name": "ASI - Press Quote #1",
+      "description": "A luxury editorial press quote and testimonial carousel with publication logos, serif quotes, and minimal arrow + dot pagination."
+    },
+    "quiet-craft-editorial-split": {
+      "name": "ASI - Quiet Craft #1",
+      "description": "A luxury 50/50 editorial dual-column layout with full-bleed lifestyle image and warm cream canvas."
+    },
+    "timeless-collections-grid": {
+      "name": "ASI - Collect Grid #1",
+      "description": "A luxury 5-column collection grid with soft cream square cards, hover zoom animation, serif typography, and product counts."
+    },
+    "editorial-lookbook-slider": {
+      "name": "ASI - Look Slider #1",
+      "description": "An edge-to-edge continuous editorial slider with circle navigation arrows, tall portrait product cards, and bottom price caption bar."
+    },
+    "stretch-event-countdown": {
+      "name": "ASI - Stretch Event #1",
+      "description": "A split-layout section with a vertical scrolling marquee and dynamic countdown timer."
+    },
+    "stiletto-chic-hero": {
+      "name": "ASI - Chic Hero #1",
+      "description": "A premium chic hero banner with top-right text and a floating shoppable bottom-left widget. Perfect for showcasing a featured product."
+    },
+    "photo-review-carousel": {
+      "name": "ASI - Photo Review #1",
+      "description": "Premium image-background testimonial carousel. Desktop shows 3 cards with centre card elevated; mobile shows 1 card with smooth swipe & dots. Includes star ratings, reviewer info, verified badge, prev/next arrows and scroll-in animations."
+    },
+    "animated-countdown-timer": {
+      "name": "ASI - Timer Bar #1",
+      "description": "Premium flip-card countdown timer with fire urgency effects. Perfect for flash sales, product launches, and limited-time offers. Fully customizable from Theme Editor."
+    },
+    "premium-split-testimonials": {
+      "name": "ASI - Split Review #1",
+      "description": "Show customer testimonials with a featured image and review blocks. Perfect for building trust."
+    },
+    "hover-image-showcase": {
+      "name": "ASI - Hover Image #1",
+      "description": "An interactive editorial lookbook featuring hover-triggered collection image swaps, smooth background color transitions, and focused text links."
+    },
+    "staggered-reviews": {
+      "name": "ASI - Masonry Review #1",
+      "description": "An elegant staggered review slider featuring alternating text-only and image-based cards, native scroll snapping, and circular header navigation controls."
+    },
+    "luxury-story-parallax": {
+      "name": "ASI - Luxury Story #1",
+      "description": "An elegant, premium story layout featuring dual overlapping images with scroll-linked parallax shift animations, stylized serif typography with underline accents, customizable point items, and smooth load states."
+    },
+    "shop-by-shape": {
+      "name": "ASI - Shimmer Edge #1",
+      "description": "Full-width continuous marquee slider with shimmer hover effects. Perfect for shop-by-shape, collections, or brand logos."
+    },
+    "shop-by-category": {
+      "name": "ASI - Shop By #1",
+      "description": "A premium category grid display featuring 1 large featured layout card alongside 6 customizable category items, supporting left/right desktop layouts, hover zoom animations, and custom mobile view modes."
+    },
+    "promo-split-banner": {
+      "name": "ASI - Promo Split #1",
+      "description": "A premium split banner layout featuring two side-by-side promotional cards on desktop, converting to a native scroll-snapping swipe banner on mobile. Highly customizable alignments, overlay opacity, heights, and focal points."
+    },
+    "dynamic-hero-slider": {
+      "name": "ASI - Hero Slider #3",
+      "description": "An elegant, premium, fully customizable slideshow banner with interactive slide blocks, overlay opacity controls, 9-point content alignment, and autoplay controls."
+    },
+    "collections-showcase": {
+      "name": "ASI - Collect Grid #2",
+      "description": "Clean image-grid collection slider with left-aligned heading, subtitle, and smooth arrow navigation. Show up to 8 collections with image, title, and description. 6 per row on desktop, 2 on mobile."
+    },
+    "trend-report-slider": {
+      "name": "ASI - Trend Report #1",
+      "description": "Premium editorial style grid slider for trends or featured lookbooks. Displays 3 columns on desktop and 1 column scroll snap on mobile, with custom text overlay and outline CTA buttons."
+    },
+    "sticky-collection-slider": {
+      "name": "ASI - Sticky Slider #1",
+      "description": "Premium split-screen layout with a sticky featured image on the left and a sliding horizontal collection grid on the right."
+    },
+    "collection-arch-slider": {
+      "name": "ASI - Collect Arch #1",
+      "description": "Elegant hover arch collection slider with smooth animations. Cards morph into arch shapes on hover with overlay text and CTA buttons."
+    },
+    "fully-customizable-reels-section": {
+      "name": "ASI - Custom Reel #1",
+      "description": "Fully customizable vertical video reels and round story badges, featuring interactive shoppable product popups and automatic sliding navigation."
+    },
+    "shoppable-reels": {
+      "name": "ASI - Story Reel #1",
+      "description": "Showcase vertical video reels with shoppable product links. Users can upload videos and link products."
+    },
+    "floating-mini-reel": {
+      "name": "ASI - Float Reel #1",
+      "description": "Floating mini vertical video widget that rests at the bottom corner of the viewport. Clicking the widget expands an interactive shoppable product popup."
+    },
+    "loved-by-customers": {
+      "name": "ASI - Star Rating #1",
+      "description": "Show customer testimonials with a featured image and review blocks. Perfect for building trust."
+    },
+    "before-after-slider": {
+      "name": "ASI - Before After #1",
+      "description": "Premium interactive comparison slider flanking 4 customizable trust features, supporting circle, rounded rectangle, and vertical arch shapes."
+    },
+    "logo-marquee-ticker": {
+      "name": "ASI - Logo Marquee #1",
+      "description": "Ultra-premium infinite scrolling marquee for brand logos or trust text. Features continuous loop or slide-with-pause modes, adjustable spacing, direction, hover pause, grayscale transitions, and full responsive support."
+    },
+    "jewelry-reveal-text": {
+      "name": "ASI - Premium Text #1",
+      "description": "Ultra-premium typography text reveal that animates word-by-word as you scroll down. Fully custom with Cormorant Garamond serif fonts, icons, and CTA."
+    },
+    "custom-about-excellence": {
+      "name": "ASI - About Excell #1",
+      "description": "Elegant center-aligned description banner with an overlay top icon, typography heading, and animated background hover border radius."
+    },
+    "custom-elephant-newsletter": {
+      "name": "ASI - Brand Signup #1",
+      "description": "Elegant newsletter section with elephant illustration decorations, customizable top/bottom border patterns, custom colors, and dynamic input fields. (To use this section, you must have demo-like images for borders and everything, and if you have them, you can add them in 2-3 seconds.)"
+    },
+    "custom-features-bar": {
+      "name": "ASI - Luxury Icons #1",
+      "description": "Fully dynamic features bar where you can upload custom logos/icons, write dynamic titles, configure custom vector buttons, and display elegant separators. Includes automatic mobile scroll."
+    },
+    "discover-shapes-slider": {
+      "name": "ASI - Discove Shapes #1",
+      "description": "An elegant center-mode horizontal carousel to showcase products, categories, or shapes. The active center slide scales up and highlights, while the title and description below smoothly cross-fade to match. Fully draggable, swipeable, and keyboard accessible. Up to 10 slides, all fully customizable from the Theme Editor."
+    },
+    "bulletproof-footer": {
+      "name": "ASI - Split Footer #1",
+      "description": "A luxury split-screen footer section with a mission statement, tabbed navigation menus, circular video/logo animation, newsletter signup form, payment icons, and mobile accordions."
+    },
+    "grown-brilliance-footer": {
+      "name": "ASI - Mega Footer #1",
+      "description": "A luxury terracotta footer section inspired by Grown Brilliance. Features a brand monogram watermark, guest list newsletter subscribe bar, 5-column navigation menu grid, mobile accordions, social icon links, and full color customizability."
+    },
+    "build-your-ring-banner": {
+      "name": "ASI - Build Your #1",
+      "description": "Interactive premium ring builder layout with floating diamond animations, customizable text blocks, and full responsive design matching Keyzar."
+    },
+    "theory-hero-banner": {
+      "name": "ASI - Triple Hero #1",
+      "description": "A modern, full-width responsive hero banner featuring overlaid text and dual side-by-side transparent CTA buttons."
+    },
+    "alo-split-promo": {
+      "name": "ASI - Alo Split #1",
+      "description": "A premium two-column promotional section with overlapping text boxes featuring a cutout effect, inspired by Alo Yoga."
+    },
+    "purevea-glass-split": {
+      "name": "ASI - Purevea Glass #1",
+      "description": "A premium split promotional section featuring rounded images and a beautifully frosted glass text overlay, inspired by Purevea."
+    },
+    "stiletto-dynamic-hero": {
+      "name": "ASI - Dynamic Hero #1",
+      "description": "A full-screen dynamic hero section with support for both video and image backgrounds, featuring a sleek floating product widget slider. Inspired by Stiletto."
+    },
+    "editorial-image-ticker": {
+      "name": "ASI - Editori Image #1",
+      "description": "An ultra-chic fashion marquee ticker featuring repeating editorial text interspersed with stylish image thumbnails."
+    },
+    "maison-editorial-mosaic": {
+      "name": "ASI - Maison Editor #1",
+      "description": "A luxury editorial category showcase featuring a prominent left hero banner and stacked secondary collection cards with headline typography and custom icons."
+    },
+    "release-tabbed-collection-slider": {
+      "name": "ASI - Tabbed Slider #1",
+      "description": "An interactive multi-collection tabbed carousel inspired by Release theme. Features seamless collection tab switching, product badges, and smooth horizontal scrolling."
+    },
+    "scroll-before-after-transform": {
+      "name": "ASI - Before After #2",
+      "description": "A luxury scroll-driven vertical before/after reveal section featuring pinned page scroll, animated clipping mask, floating product card, and editorial watermark typography."
+    },
+    "diff-shape-bubbles-slider": {
+      "name": "ASI - DIFF Shape #1",
+      "description": "An iconic DIFF Eyewear inspired category bubble slider featuring double-ringed circular image bubbles, smooth hover image swap (model photo to product shot), and touch scroll arrows."
+    },
+    "fj-split-duo-banner": {
+      "name": "ASI - Fernando Jorge #1",
+      "description": "An ultra-luxury 50/50 dual split showcase inspired by Fernando Jorge, pairing editorial lifestyle portraits with macro jewelry craftsmanship detail shots."
+    },
+    "buccellati-category-carousel": {
+      "name": "ASI - Luxury Slider #1",
+      "description": "An iconic Buccellati inspired 3D center peek category slider featuring prominent centered active category focus, side peek cards, and pagination dots."
+    },
+    "debeers-collections-grid": {
+      "name": "ASI - Jewel Grid #1",
+      "description": "An ultra-luxury 3-column collection showcase inspired by De Beers, supporting high-res images, HTML5 MP4 autoplay videos, elegant serif typography, and hover zoom effects."
+    },
+    "celebshine-about-iconic": {
+      "name": "ASI - Iconic Story #1",
+      "description": "An ultra-luxury editorial story section featuring a typewriter animated title, floating cursive accent badge ('About us'), 360-degree continuous rotating stamp badge, and key highlight list rows."
+    },
+    "botanical-brand-showcase": {
+      "name": "ASI - Brand Showcase #1",
+      "description": "An ultra-luxury centered logo & image showcase strip featuring full-width background options, botanical typography, and responsive auto-centering."
+    },
+    "inline-image-text": {
+      "name": "ASI - Inline Image #1",
+      "description": "Premium animated section with pill-shaped inline images embedded within typographic text lines — perfect for beauty, lifestyle & editorial brands."
+    },
+    "brand-mission-statement": {
+      "name": "ASI - Brand Goal #1",
+      "description": "An elegant minimal editorial banner with eyebrow, crisp jewelry ring emblem illustration (with Shopify placeholder fallback), and headline mission statement supporting Left, Center, or Right alignments."
+    },
+    "fj-trending-spotlight": {
+      "name": "ASI - Curated Trendi #1",
+      "description": "An ultra-luxury editorial product showcase pairing studio jewelry shots with on-body lifestyle photos in a clean 2-column spotlight grid with hover image crossfade."
+    },
+    "sticky-story-showcase": {
+      "name": "ASI - Sticky Story #1",
+      "description": "A luxury pinned editorial storytelling section with continuous scroll-scrubbed image crossfades and vertical text transitions on an organic dark silk stage."
+    },
+    "interactive-lookbook-hotspots": {
+      "name": "ASI - Shop The #1",
+      "description": "An interactive editorial lookbook connecting pulsating jewelry/fashion hotspot pins to a responsive product card slider with smooth slide animations."
+    },
+    "luxury-countdown-hero": {
+      "name": "ASI - Luxury Countd #1",
+      "description": "A full-width hero banner with an animated countdown timer. Features a background image with overlay, eyebrow text, bold heading, description, CTA button, and smooth slide-up number animation for Days, Hours, Minutes, and Seconds."
+    },
+    "artisan-craft-story-banner": {
+      "name": "ASI - Artisan Story #1",
+      "description": "A custom Artisan Craft Story Banner section for your store."
+    },
+    "editorial-magazine-grid": {
+      "name": "ASI - Magazine Grid #1",
+      "description": "A custom Editorial Magazine Grid section for your store."
+    },
+    "luxury-animated-announcement-bar": {
+      "name": "ASI - Top Marquee #1",
+      "description": "A luxury animated announcement bar with smooth marquee, slide carousel, live countdown timer, and 1-click coupon copy."
+    },
+    "luxury-avatar-quote-slider": {
+      "name": "ASI - Avatar Quote #1",
+      "description": "A custom Luxury Avatar Quote Slider section for your store."
+    },
+    "luxury-instagram-gallery": {
+      "name": "ASI - Insta Feed #1",
+      "description": "A custom Luxury Instagram Gallery section for your store."
+    },
+    "prestige-luxury-footer": {
+      "name": "ASI - Luxury Footer #1",
+      "description": "A custom Prestige Luxury Footer section for your store."
+    },
+    "luxury-dynamic-header": {
+      "name": "ASI - Luxury Dynamic #1",
+      "description": "An ultra-luxury dynamic sticky header with seamless transparent-to-solid transitions, multi-level slide drawer menu, live search overlay, and currency switcher."
+    },
+    "scrolling-announcement-bar": {
+      "name": "ASI - Scroll Bar #1",
+      "description": "A custom Scrolling Announcement Bar section for your store."
+    },
+    "luxury-stroke-marquee": {
+      "name": "ASI - Stroke Marquee #1",
+      "description": "An editorial infinite scrolling text ticker featuring Instrument Serif typography with alternating solid gold and outlined stroke styling."
+    },
+    "luxury-tabbed-product-showcase": {
+      "name": "ASI - Top Selling #1",
+      "description": "A luxury product showcase with collection tabs, spotlight promo card, smooth secondary image slide-in on hover from left, and instant Add-to-Cart."
+    },
+    "luxury-mix-match-bundle": {
+      "name": "ASI - Mix Match #1",
+      "description": "An interactive mix-and-match shop-the-look bundle section featuring a model lookbook with numbered hotspot pins, connected product list, variant dropdowns, and 1-click 'Add All to Cart' checkout."
+    },
+    "explore-icons-product-grid": {
+      "name": "ASI - Explore Icons #1",
+      "description": "A custom Explore Icons Product Grid section for your store."
+    },
+    "luxury-editorial-product-spotlight": {
+      "name": "ASI - Luxury Product #1",
+      "description": "A custom Luxury Editorial Product Spotlight section for your store."
+    },
+    "interactive-scratch-modal-popup": {
+      "name": "ASI - Scratch Card #1",
+      "description": "A custom Interactive Scratch Modal Popup section for your store."
+    },
+    "instagram-connect-mosaic": {
+      "name": "ASI - Instagr Mosaic #1",
+      "description": "A stunning 5-column mosaic Instagram grid with tall and square image tiles, heading, and Follow Us button."
+    },
+    "luxury-bento-hotspot-lookbook": {
+      "name": "ASI - Bento Hotspot #1",
+      "description": "A custom Luxury Bento Hotspot Lookbook section for your store."
+    },
+    "luxury-curved-arc-scroll-carousel": {
+      "name": "ASI - Curved Scroll #1",
+      "description": "A custom Luxury Curved Arc Scroll Carousel section for your store."
+    },
+    "luxury-expandable-activity-grid": {
+      "name": "ASI - Activity Grid #1",
+      "description": "A custom Luxury Expandable Activity Grid section for your store."
+    },
+    "luxury-numbered-faq-accordion": {
+      "name": "ASI - Numbered FAQ #1",
+      "description": "A custom Luxury Numbered Faq Accordion section for your store."
+    },
+    "luxury-split-countdown-banner": {
+      "name": "ASI - Luxury Split #1",
+      "description": "A custom Luxury Split Countdown Banner section for your store."
+    },
+    "shop-by-concern-tabs": {
+      "name": "ASI - Shop By #2",
+      "description": "A custom Shop By Concern Tabs section for your store."
+    },
+    "stacked-deck-testimonial-slider": {
+      "name": "ASI - Stacked Review #1",
+      "description": "A custom Stacked Deck Testimonial Slider section for your store."
+    },
+    "floating-sticky-animated-header": {
+      "name": "ASI - Floatin Sticky #1",
+      "description": "A luxury header featuring a floating rounded pill container that smoothly morphs into a full-width sticky header on scroll."
+    }
+  },
+  "app": {
+    "loading": "Loading Prime Section Hub...",
+    "logo_alt": "Prime Section Hub Logo",
+    "service_error_title": "Application Service Error",
+    "service_error_message": "A temporary service error occurred while connecting to the app. Please reload the page or contact support if the issue persists.",
+    "growth_quote_1": "High-converting sections can boost store conversions by up to 34%!",
+    "growth_quote_2": "Native Liquid theme sections load with 0ms impact on store speed.",
+    "growth_quote_3": "Adding customer reviews & social proof increases buy intent by 40%.",
+    "growth_quote_4": "Over 1,200+ Shopify merchants build their stores with Prime Section Hub.",
+    "growth_quote_5": "Tip: Pair countdown timers with flash deals for maximum urgency!",
+    "growth_quote_6": "Pro tip: Test different CTA button colors for higher click rates."
+  },
+  "templates_catalog": {
+    "categories": {
+      "jewelry": {
+        "name": "Jewelry & Accessories",
+        "description": "Luxury, serif-focused layouts designed for high-AOV jewelry, watches, and heirloom collections."
+      },
+      "clothing": {
+        "name": "Clothing & Fashion",
+        "description": "High-conversion homepages tailored for apparel, leather goods, and fashion labels."
+      },
+      "skincare": {
+        "name": "Skincare & Beauty",
+        "description": "Clean, organic layouts highlighting product benefits, ingredients, and reviews."
+      },
+      "home-decor": {
+        "name": "Home & Lifestyle",
+        "description": "Warm, editorial lookbook layouts for furniture, lighting, and interior decor."
+      },
+      "luxury": {
+        "name": "Luxury & Editorial",
+        "description": "Ultra-minimalist, high-end editorial designs for boutique luxury brands."
+      }
+    },
+    "variants": {
+      "jewelry-template-vogue": {
+        "name": "Editorial Vogue Flagship Suite",
+        "description": "An ultra-luxurious 9-section editorial homepage suite featuring dynamic hero slider, product grid, editorial spotlight, category hover showcase, craft spotlight, review card showcase, enduring value grid, latest stories, and feelings editorial footer ready in 1-click.",
+        "badge": "Free",
+        "ribbonBadge": "NEW",
+        "headerFooterNotice": "Dynamic Hero + 7 Feature Sections + Feelings Footer Included"
+      },
+      "jewelry-template-omniva": {
+        "name": "Omniva Luxury Flagship Suite",
+        "description": "An elite 14-section luxury homepage suite featuring top Prestige announcement bar, Omniva Mega Header with full-width dropdowns, Promo Split Banner, Curated Category Mosaic, Top Selling Showcase, Mix & Match Lookbook, and Omniva Luxury Footer ready in 1-click.",
+        "badge": "Free",
+        "ribbonBadge": "NEW",
+        "headerFooterNotice": "Announcement Bar + Mega Header + Mega Menu + Footer Included"
+      },
+      "jewelry-template-2": {
+        "name": "Maison Classic Minimal",
+        "description": "A clean 10-section luxury jewelry & accessories lookbook stack with interactive countdown, hotspots, and customer review slider.",
+        "badge": "Free",
+        "ribbonBadge": "HOT",
+        "headerFooterNotice": "Announcement Bar + Header + Footer Included"
+      },
+      "jewelry-template-1": {
+        "name": "NOUK Haute Joaillerie Suite",
+        "description": "An ultra-luxury, 15-section high-converting jewelry & editorial homepage stack featuring dynamic mega menu, interactive shimmer edge slider, and studio product showcases ready in one click.",
+        "badge": "Free",
+        "ribbonBadge": "NEW",
+        "headerFooterNotice": "Announcement Bar + Header + Mega Menu + Footer Included"
+      },
+      "clothing-template-1": {
+        "name": "Atelier Quiet Craft",
+        "description": "An ultra-luxury, editorial clothing and leather craft homepage stack with 8 curated sections ready in one click.",
+        "badge": "Free",
+        "ribbonBadge": "NEW",
+        "headerFooterNotice": "No Header & No Footer Included (Theme-Safe Stack)"
+      }
+    }
+  }
+}

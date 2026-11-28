@@ -1,0 +1,363 @@
+{%- comment -%} Section: ASI - Nature Care #1 | ID: nature-care-about-us {%- endcomment -%}
+{%- style -%}
+  .nca-section-{{ section.id }} {
+    --nca-bg: {{ section.settings.bg_color | default: '#ffffff' }};
+    --nca-text: {{ section.settings.text_color | default: '#1a1a1a' }};
+    --nca-heading-color: {{ section.settings.heading_color | default: '#111111' }};
+    --nca-subheading-color: {{ section.settings.subheading_color | default: '#555555' }};
+    --nca-feature-title-color: {{ section.settings.feature_title_color | default: '#222222' }};
+    --nca-icon-color: {{ section.settings.icon_color | default: '#a67c52' }};
+    --nca-btn-bg: {{ section.settings.btn_bg | default: '#1e1e1e' }};
+    --nca-btn-text: {{ section.settings.btn_text | default: '#ffffff' }};
+    --nca-btn-hover-bg: {{ section.settings.btn_hover_bg | default: '#333333' }};
+    --nca-arch-border: {{ section.settings.arch_border_color | default: '#2b2b2b' }};
+    --nca-padding-top: {{ section.settings.padding_top | default: 80 }}px;
+    --nca-padding-bottom: {{ section.settings.padding_bottom | default: 80 }}px;
+  }
+{%- endstyle -%}
+
+<div class="nca-section nca-section-{{ section.id }} {% if section.settings.enable_full_width %}nca-full-width{% endif %}" data-section-id="{{ section.id }}">
+  <div class="nca-container">
+    <div class="nca-grid">
+      
+      <!-- Left Content Column -->
+      <div class="nca-content-col">
+        {%- if section.settings.subheading != blank -%}
+          <span class="nca-subheading">{{ section.settings.subheading | escape }}</span>
+        {%- endif -%}
+
+        {%- if section.settings.heading != blank -%}
+          <h2 class="nca-heading">{{ section.settings.heading }}</h2>
+        {%- endif -%}
+
+        {%- if section.settings.description != blank -%}
+          <p class="nca-description">{{ section.settings.description }}</p>
+        {%- endif -%}
+
+        <!-- Feature Highlights Grid (2x2) -->
+        <div class="nca-features-grid">
+          {%- for block in section.blocks -%}
+            <div class="nca-feature-item" {{ block.shopify_attributes }}>
+              <div class="nca-feature-icon">
+                {%- if block.settings.custom_icon != blank -%}
+                  <img src="{{ block.settings.custom_icon | image_url: width: 60 }}" alt="{{ block.settings.title | escape }}" loading="lazy" width="30" height="30">
+                {%- elsif block.settings.icon_type == 'feather' -%}
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L3 13Simplifyv5h5l9.24-9.26z"></path>
+                    <line x1="16" y1="8" x2="2" y2="22"></line>
+                    <line x1="17" y1="15" x2="9" y2="15"></line>
+                  </svg>
+                {%- elsif block.settings.icon_type == 'clean' -%}
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+                    <path d="M12 22a10 10 0 0 0 10-10c0-4.42-3.58-8-8-8s-8 3.58-8 8a10 10 0 0 0 6 9.17"></path>
+                  </svg>
+                {%- elsif block.settings.icon_type == 'harm_free' -%}
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                    <path d="M9 12l2 2 4-4"></path>
+                  </svg>
+                {%- elsif block.settings.icon_type == 'cruelty_free' -%}
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                    <path d="M12 12c-1.5 1.5-3 2.5-4.5 1"></path>
+                  </svg>
+                {%- else -%}
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="12 6 12 12 16 14"></polyline>
+                  </svg>
+                {%- endif -%}
+              </div>
+              <span class="nca-feature-title">{{ block.settings.title | escape }}</span>
+            </div>
+          {%- endfor -%}
+        </div>
+
+        {%- if section.settings.btn_label != blank -%}
+          <div class="nca-btn-wrapper">
+            <a href="{{ section.settings.btn_link | default: '#' }}" class="nca-btn">
+              <span>{{ section.settings.btn_label | escape }}</span>
+              <svg class="nca-btn-arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="7" y1="17" x2="17" y2="7"></line>
+                <polyline points="7 7 17 7 17 17"></polyline>
+              </svg>
+            </a>
+          </div>
+        {%- endif -%}
+      </div>
+
+      <!-- Right Visual Media Column -->
+      <div class="nca-visual-col">
+        <div class="nca-visual-wrapper">
+          
+          <!-- Primary Rounded Rectangle Background Image -->
+          <div class="nca-bg-card">
+            {%- if section.settings.bg_image != blank -%}
+              <img
+                src="{{ section.settings.bg_image | image_url: width: 1200 }}"
+                alt="{{ section.settings.heading | strip_html | escape }}"
+                loading="lazy"
+                width="600"
+                height="700"
+                class="nca-img-bg"
+              >
+            {%- else -%}
+              <div class="nca-placeholder-wrapper">
+                {{ 'lifestyle-1' | placeholder_svg_tag: 'nca-placeholder-svg' }}
+              </div>
+            {%- endif -%}
+          </div>
+
+          <!-- Overlapping Arch Frame Image -->
+          <div class="nca-arch-card">
+            <div class="nca-arch-outline"></div>
+            <div class="nca-arch-inner">
+              {%- if section.settings.arch_image != blank -%}
+                <img
+                  src="{{ section.settings.arch_image | image_url: width: 800 }}"
+                  alt="{{ section.settings.heading | strip_html | escape }}"
+                  loading="lazy"
+                  width="400"
+                  height="550"
+                  class="nca-img-arch"
+                >
+              {%- else -%}
+                <div class="nca-placeholder-wrapper">
+                  {{ 'lifestyle-2' | placeholder_svg_tag: 'nca-placeholder-svg' }}
+                </div>
+              {%- endif -%}
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "ASI - Nature Care #1",
+  "target": "section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enable_full_width",
+      "label": "Enable Full Width",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "About Us"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "default": "We Always Care About The Environment And The Health Of Product Consumers"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "We embrace eco-friendly practices throughout our entire production process."
+    },
+    {
+      "type": "text",
+      "id": "btn_label",
+      "label": "Button Label",
+      "default": "Explore Now"
+    },
+    {
+      "type": "url",
+      "id": "btn_link",
+      "label": "Button Link"
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_image",
+      "label": "Background Image (Right Card)",
+      "info": "1000 x 1000px (1:1) recommended"
+    },
+    {
+      "type": "image_picker",
+      "id": "arch_image",
+      "label": "Overlapping Arch Image (Foreground)",
+      "info": "1000 x 1000px (1:1) recommended"
+    },
+    {
+      "type": "header",
+      "content": "Color Customization"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Section Background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "subheading_color",
+      "label": "Subheading Color",
+      "default": "#666666"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Color",
+      "default": "#1a1a1a"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Description Color",
+      "default": "#777777"
+    },
+    {
+      "type": "color",
+      "id": "feature_title_color",
+      "label": "Feature Title Color",
+      "default": "#222222"
+    },
+    {
+      "type": "color",
+      "id": "icon_color",
+      "label": "Feature Icon Color",
+      "default": "#a67c52"
+    },
+    {
+      "type": "color",
+      "id": "btn_bg",
+      "label": "Button Background",
+      "default": "#1e1e1e"
+    },
+    {
+      "type": "color",
+      "id": "btn_text",
+      "label": "Button Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "btn_hover_bg",
+      "label": "Button Hover Background",
+      "default": "#333333"
+    },
+    {
+      "type": "color",
+      "id": "arch_border_color",
+      "label": "Arch Accent Border Color",
+      "default": "#2b2b2b"
+    },
+    {
+      "type": "header",
+      "content": "Section Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 20,
+      "max": 120,
+      "step": 5,
+      "unit": "px",
+      "label": "Top Padding",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 20,
+      "max": 120,
+      "step": 5,
+      "unit": "px",
+      "label": "Bottom Padding",
+      "default": 80
+    }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature Highlight",
+      "limit": 6,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Gentle Formulas"
+        },
+        {
+          "type": "select",
+          "id": "icon_type",
+          "label": "Icon",
+          "options": [
+            {
+              "value": "feather",
+              "label": "Feather / Gentle"
+            },
+            {
+              "value": "clean",
+              "label": "Clean / Drop Earth"
+            },
+            {
+              "value": "harm_free",
+              "label": "Shield / Free From Harm"
+            },
+            {
+              "value": "cruelty_free",
+              "label": "Heart / Cruelty Free"
+            }
+          ],
+          "default": "feather"
+        },
+        {
+          "type": "image_picker",
+          "id": "custom_icon",
+          "label": "Custom Icon (Optional)",
+          "info": "120 x 120px (SVG or transparent PNG) recommended"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "ASI - Nature Care #1",
+      "category": "About Us",
+      "blocks": [
+        {
+          "type": "feature",
+          "settings": {
+            "title": "Gentle Formulas",
+            "icon_type": "feather"
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "title": "Clean Ingredients",
+            "icon_type": "clean"
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "title": "Free From Harm",
+            "icon_type": "harm_free"
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "title": "Cruelty–Free Care",
+            "icon_type": "cruelty_free"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

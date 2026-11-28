@@ -1,0 +1,504 @@
+{%- comment -%} Section: ASI - Masonry Review #1 | ID: staggered-reviews {%- endcomment -%}
+<div class="sr-wrap sr-entrance-anim {% if block.settings.full_width %}sr-full-width{% endif %}" id="sr-{{ block.id }}" style="
+  --bg-color: {{ block.settings.bg_color | default: '#fdfbf7' }};
+  --heading-color: {{ block.settings.heading_color | default: '#0f263c' }};
+  --text-color: {{ block.settings.text_color | default: '#1a1a1a' }};
+  --card-bg-color: {{ block.settings.card_bg_color | default: '#ffffff' }};
+  --card-border-color: {{ block.settings.card_border_color | default: '#babfc3' }};
+  --star-color: {{ block.settings.star_color | default: '#000000' }};
+  --container-width: {{ block.settings.container_width | default: 1400 }}px;
+  --padding-desktop-top: {{ block.settings.padding_desktop_top | default: 80 }}px;
+  --padding-desktop-bottom: {{ block.settings.padding_desktop_bottom | default: 80 }}px;
+  --padding-mobile-top: {{ block.settings.padding_mobile_top | default: 40 }}px;
+  --padding-mobile-bottom: {{ block.settings.padding_mobile_bottom | default: 40 }}px;
+" {{ block.shopify_attributes }}>
+  <div class="sr-container">
+    
+    <!-- HEADER -->
+    <div class="sr-header">
+      <h2 class="sr-heading">{{ block.settings.heading | default: "10,000+ 5-star reviews" }}</h2>
+      
+      <div class="sr-nav-arrows">
+        <button class="sr-arrow sr-arrow-prev" aria-label="Previous Reviews">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+        <button class="sr-arrow sr-arrow-next" aria-label="Next Reviews">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- SLIDER TRACK -->
+    <div class="sr-track" id="srTrack-{{ block.id }}">
+      
+      <!-- CARD 1 (Text Review) -->
+      <div class="sr-card sr-card-text">
+        <div class="sr-stars" style="--rating: {{ block.settings.rating_1 | default: 5 }}">
+          ★★★★★
+        </div>
+        <h3 class="sr-card-title">{{ block.settings.title_1 | default: "Fave dress" | escape }}</h3>
+        <p class="sr-card-body">{{ block.settings.body_1 | default: "This brand is a dream! Every item is a perfect fit and exudes luxury. Their customer service is exceptional—always quick to respond and incredibly helpful." | escape }}</p>
+        <div class="sr-card-footer">
+          <span class="sr-author">{{ block.settings.author_1 | default: "Maryam O." | escape }}</span>
+          {%- assign meta_val = block.settings.meta_1 | default: "Verified Customer" -%}
+          {%- if meta_val != blank -%}
+            <span class="sr-meta">— {{ meta_val | escape }}</span>
+          {%- endif -%}
+        </div>
+      </div>
+
+      <!-- CARD 2 (Image Review) -->
+      <div class="sr-card sr-card-image">
+        <div class="sr-card-img-wrap">
+          {%- if block.settings.image_2 != blank -%}
+            {{ block.settings.image_2 | image_url: width: 600 | image_tag: loading: 'lazy', class: 'sr-card-img', sizes: '(min-width: 769px) 25vw, 50vw', widths: '200, 300, 450, 600' }}
+          {%- else -%}
+            <img class="sr-card-img" src="{{ block.settings.image_2_url | default: 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?q=80&w=600&auto=format&fit=crop' }}" alt="{{ block.settings.title_2 | default: 'Jewelry review' }}" loading="lazy" width="600" height="600">
+          {%- endif -%}
+        </div>
+        <div class="sr-card-content">
+          <div class="sr-stars" style="--rating: {{ block.settings.rating_2 | default: 5 }}">
+            ★★★★★
+          </div>
+          <h3 class="sr-card-title">{{ block.settings.title_2 | default: "Perfect for all-day wear!" | escape }}</h3>
+          <div class="sr-card-footer">
+            <span class="sr-author">{{ block.settings.author_2 | default: "Daphne N." | escape }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD 3 (Text Review) -->
+      <div class="sr-card sr-card-text">
+        <div class="sr-stars" style="--rating: {{ block.settings.rating_3 | default: 5 }}">
+          ★★★★★
+        </div>
+        <h3 class="sr-card-title">{{ block.settings.title_3 | default: "Love it!" | escape }}</h3>
+        <p class="sr-card-body">{{ block.settings.body_3 | default: "Every piece fits like a glove and radiates sophistication. Their customer service is phenomenal—always prompt and exceptionally accommodating." | escape }}</p>
+        <div class="sr-card-footer">
+          <span class="sr-author">{{ block.settings.author_3 | default: "Bisan T." | escape }}</span>
+          {%- assign meta_val_3 = block.settings.meta_3 | default: "12 days ago" -%}
+          {%- if meta_val_3 != blank -%}
+            <span class="sr-meta">— {{ meta_val_3 | escape }}</span>
+          {%- endif -%}
+        </div>
+      </div>
+
+      <!-- CARD 4 (Image Review) -->
+      <div class="sr-card sr-card-image">
+        <div class="sr-card-img-wrap">
+          {%- if block.settings.image_4 != blank -%}
+            {{ block.settings.image_4 | image_url: width: 600 | image_tag: loading: 'lazy', class: 'sr-card-img', sizes: '(min-width: 769px) 25vw, 50vw', widths: '200, 300, 450, 600' }}
+          {%- else -%}
+            <img class="sr-card-img" src="{{ block.settings.image_4_url | default: 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?q=80&w=600&auto=format&fit=crop' }}" alt="{{ block.settings.title_4 | default: 'Jewelry review' }}" loading="lazy" width="600" height="600">
+          {%- endif -%}
+        </div>
+        <div class="sr-card-content">
+          <div class="sr-stars" style="--rating: {{ block.settings.rating_4 | default: 5 }}">
+            ★★★★★
+          </div>
+          <h3 class="sr-card-title">{{ block.settings.title_4 | default: "Super chic and perfect for a night out" | escape }}</h3>
+          <div class="sr-card-footer">
+            <span class="sr-author">{{ block.settings.author_4 | default: "Charlie L." | escape }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD 5 (Text Review) -->
+      <div class="sr-card sr-card-text">
+        <div class="sr-stars" style="--rating: {{ block.settings.rating_5 | default: 5 }}">
+          ★★★★★
+        </div>
+        <h3 class="sr-card-title">{{ block.settings.title_5 | default: "Love slow fashion" | escape }}</h3>
+        <p class="sr-card-body">{{ block.settings.body_5 | default: "Their commitment to eco-friendly materials and ethical production practices sets them apart. The customer service team is equally committed." | escape }}</p>
+        <div class="sr-card-footer">
+          <span class="sr-author">{{ block.settings.author_5 | default: "Nico K." | escape }}</span>
+          {%- assign meta_val_5 = block.settings.meta_5 | default: "Verified customer" -%}
+          {%- if meta_val_5 != blank -%}
+            <span class="sr-meta">— {{ meta_val_5 | escape }}</span>
+          {%- endif -%}
+        </div>
+      </div>
+
+      <!-- CARD 6 (Image Review) -->
+      <div class="sr-card sr-card-image">
+        <div class="sr-card-img-wrap">
+          {%- if block.settings.image_6 != blank -%}
+            {{ block.settings.image_6 | image_url: width: 600 | image_tag: loading: 'lazy', class: 'sr-card-img', sizes: '(min-width: 769px) 25vw, 50vw', widths: '200, 300, 450, 600' }}
+          {%- else -%}
+            <img class="sr-card-img" src="{{ block.settings.image_6_url | default: 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?q=80&w=600&auto=format&fit=crop' }}" alt="{{ block.settings.title_6 | default: 'Jewelry review' }}" loading="lazy" width="600" height="600">
+          {%- endif -%}
+        </div>
+        <div class="sr-card-content">
+          <div class="sr-stars" style="--rating: {{ block.settings.rating_6 | default: 5 }}">
+            ★★★★★
+          </div>
+          <h3 class="sr-card-title">{{ block.settings.title_6 | default: "My new go-to out" | escape }}</h3>
+          <div class="sr-card-footer">
+            <span class="sr-author">{{ block.settings.author_6 | default: "Alex D." | escape }}</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "ASI - Masonry Review #1",
+  "target": "section",
+  "stylesheet": "staggered-reviews.css",
+  "javascript": "staggered-reviews.js",
+  "available_if": "{{ app.metafields.purchases.staggered_reviews }}",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Header Configuration"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading Title",
+      "default": "10,000+ 5-star reviews"
+    },
+    {
+      "type": "header",
+      "content": "Card 1 (Text Review)"
+    },
+    {
+      "type": "text",
+      "id": "title_1",
+      "label": "Review Title",
+      "default": "Fave earrings"
+    },
+    {
+      "type": "textarea",
+      "id": "body_1",
+      "label": "Review Body",
+      "default": "This brand is a dream! Every item is a perfect fit and exudes luxury. Their customer service is exceptional—always quick to respond and incredibly helpful."
+    },
+    {
+      "type": "text",
+      "id": "author_1",
+      "label": "Reviewer Name",
+      "default": "Maryam O."
+    },
+    {
+      "type": "text",
+      "id": "meta_1",
+      "label": "Reviewer Meta/Date",
+      "default": "Verified Customer"
+    },
+    {
+      "type": "range",
+      "id": "rating_1",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "label": "Star Rating",
+      "default": 5
+    },
+    {
+      "type": "header",
+      "content": "Card 2 (Image Review)"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_2",
+      "label": "Feature Image",
+      "info": "1200 x 800px (3:2) recommended"
+    },
+    {
+      "type": "text",
+      "id": "image_2_url",
+      "label": "Feature Image URL Fallback"
+    },
+    {
+      "type": "text",
+      "id": "title_2",
+      "label": "Review Title",
+      "default": "Perfect for all-day wear!"
+    },
+    {
+      "type": "text",
+      "id": "author_2",
+      "label": "Reviewer Name",
+      "default": "Daphne N."
+    },
+    {
+      "type": "range",
+      "id": "rating_2",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "label": "Star Rating",
+      "default": 5
+    },
+    {
+      "type": "header",
+      "content": "Card 3 (Text Review)"
+    },
+    {
+      "type": "text",
+      "id": "title_3",
+      "label": "Review Title",
+      "default": "Love it!"
+    },
+    {
+      "type": "textarea",
+      "id": "body_3",
+      "label": "Review Body",
+      "default": "Every piece fits like a glove and radiates sophistication. Their customer service is phenomenal—always prompt and exceptionally accommodating."
+    },
+    {
+      "type": "text",
+      "id": "author_3",
+      "label": "Reviewer Name",
+      "default": "Bisan T."
+    },
+    {
+      "type": "text",
+      "id": "meta_3",
+      "label": "Reviewer Meta/Date",
+      "default": "12 days ago"
+    },
+    {
+      "type": "range",
+      "id": "rating_3",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "label": "Star Rating",
+      "default": 5
+    },
+    {
+      "type": "header",
+      "content": "Card 4 (Image Review)"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_4",
+      "label": "Feature Image",
+      "info": "1200 x 800px (3:2) recommended"
+    },
+    {
+      "type": "text",
+      "id": "image_4_url",
+      "label": "Feature Image URL Fallback"
+    },
+    {
+      "type": "text",
+      "id": "title_4",
+      "label": "Review Title",
+      "default": "Super chic and perfect for a night out"
+    },
+    {
+      "type": "text",
+      "id": "author_4",
+      "label": "Reviewer Name",
+      "default": "Charlie L."
+    },
+    {
+      "type": "range",
+      "id": "rating_4",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "label": "Star Rating",
+      "default": 5
+    },
+    {
+      "type": "header",
+      "content": "Card 5 (Text Review)"
+    },
+    {
+      "type": "text",
+      "id": "title_5",
+      "label": "Review Title",
+      "default": "Love slow fashion"
+    },
+    {
+      "type": "textarea",
+      "id": "body_5",
+      "label": "Review Body",
+      "default": "Their commitment to eco-friendly materials and ethical production practices sets them apart. The customer service team is equally committed."
+    },
+    {
+      "type": "text",
+      "id": "author_5",
+      "label": "Reviewer Name",
+      "default": "Nico K."
+    },
+    {
+      "type": "text",
+      "id": "meta_5",
+      "label": "Reviewer Meta/Date",
+      "default": "Verified customer"
+    },
+    {
+      "type": "range",
+      "id": "rating_5",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "label": "Star Rating",
+      "default": 5
+    },
+    {
+      "type": "header",
+      "content": "Card 6 (Image Review)"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_6",
+      "label": "Feature Image",
+      "info": "1200 x 800px (3:2) recommended"
+    },
+    {
+      "type": "text",
+      "id": "image_6_url",
+      "label": "Feature Image URL Fallback"
+    },
+    {
+      "type": "text",
+      "id": "title_6",
+      "label": "Review Title",
+      "default": "My new go-to outfit match"
+    },
+    {
+      "type": "text",
+      "id": "author_6",
+      "label": "Reviewer Name",
+      "default": "Alex D."
+    },
+    {
+      "type": "range",
+      "id": "rating_6",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "label": "Star Rating",
+      "default": 5
+    },
+    {
+      "type": "header",
+      "content": "Layout Settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Make Section Full Width",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "container_width",
+      "min": 1000,
+      "max": 1800,
+      "step": 50,
+      "unit": "px",
+      "label": "Container Maximum Width",
+      "default": 1400
+    },
+    {
+      "type": "header",
+      "content": "Color Palette"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#fdfbf7"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Color",
+      "default": "#0f263c"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#1a1a1a"
+    },
+    {
+      "type": "color",
+      "id": "card_bg_color",
+      "label": "Card Background Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "card_border_color",
+      "label": "Card Border Color",
+      "default": "#babfc3"
+    },
+    {
+      "type": "color",
+      "id": "star_color",
+      "label": "Star Icons Color",
+      "default": "#000000"
+    },
+    {
+      "type": "header",
+      "content": "Desktop Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_desktop_top",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "label": "Top Spacing",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_desktop_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom Spacing",
+      "default": 80
+    },
+    {
+      "type": "header",
+      "content": "Mobile Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_mobile_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Top Spacing",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_mobile_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom Spacing",
+      "default": 40
+    }
+  ],
+  "presets": [
+    {
+      "name": "ASI - Masonry Review #1",
+      "category": "Custom Sections"
+    }
+  ]
+}
+{% endschema %}

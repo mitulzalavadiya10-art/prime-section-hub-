@@ -1,0 +1,381 @@
+{%- comment -%} Section: ASI - Editori Latest #1 | ID: editorial-latest-stories-grid {%- endcomment -%}
+{%- comment -%}
+  Editorial Latest Stories Grid Section
+  4-column luxury journal & blog article grid featuring vertical date stamps (17.06.26), article titles, category tags, author meta, and bottom arrow links.
+{%- endcomment -%}
+
+<div class="els-section els-section-{{ section.id }} {% if section.settings.full_width %}els-full-width{% endif %}" id="els-{{ section.id }}"
+     style="
+       --els-bg-color: {{ section.settings.bg_color | default: '#ffffff' }};
+       --els-max-width: {{ section.settings.max_width | default: 1320 }}px;
+       --els-padding-top: {{ section.settings.padding_top | default: 60 }}px;
+       --els-padding-bottom: {{ section.settings.padding_bottom | default: 60 }}px;
+       --els-gap: {{ section.settings.column_gap | default: 28 }}px;
+     ">
+  <div class="els-container">
+    
+    {%- comment -%} Header Area with Top-Right Action Link {%- endcomment -%}
+    {%- if section.settings.subtitle != blank or section.settings.heading != blank or section.settings.header_link_text != blank -%}
+      <div class="els-header">
+        <div class="els-header-content">
+          {%- if section.settings.subtitle != blank -%}
+            <span class="els-header-subtitle">{{ section.settings.subtitle | escape }}</span>
+          {%- endif -%}
+          {%- if section.settings.heading != blank -%}
+            <h2 class="els-header-title">{{ section.settings.heading | escape }}</h2>
+          {%- endif -%}
+        </div>
+
+        {%- if section.settings.header_link_text != blank -%}
+          <div class="els-header-action">
+            <a href="{{ section.settings.header_link_url | default: '#' }}" class="els-header-link">
+              <span>{{ section.settings.header_link_text | escape }}</span>
+              <span class="els-header-arrow">→</span>
+            </a>
+          </div>
+        {%- endif -%}
+      </div>
+      <div class="els-header-divider"></div>
+    {%- endif -%}
+
+    {%- comment -%} 4-Column Article Grid {%- endcomment -%}
+    <div class="els-grid {% if section.settings.mobile_layout == 'swipe' or section.settings.mobile_layout == blank %}els-mobile-swipe{% endif %}">
+      {%- if section.blocks.size > 0 -%}
+        {%- for block in section.blocks -%}
+          {%- assign img = block.settings.image -%}
+          {%- assign art = block.settings.article -%}
+
+          {%- assign title = block.settings.title | default: art.title -%}
+          {%- assign url = block.settings.link | default: art.url | default: '#' -%}
+          {%- assign date_val = block.settings.date | default: art.published_at | date: '%d.%m.%y' -%}
+          {%- assign author_val = block.settings.author | default: art.author -%}
+          {%- assign category_val = block.settings.category -%}
+
+          <div class="els-card" {{ block.shopify_attributes }}>
+            <div class="els-media-wrap">
+              {%- comment -%} 90-degree Rotated Vertical Date Stamp {%- endcomment -%}
+              {%- if section.settings.show_date and date_val != blank -%}
+                <span class="els-vertical-date">{{ date_val | escape }}</span>
+              {%- endif -%}
+
+              <a href="{{ url }}" class="els-media-link" aria-label="{{ title | default: 'Read story' | escape }}">
+                {%- if img != blank -%}
+                  <img src="{{ img | image_url: width: 800 }}" alt="{{ title | escape }}" class="els-image" loading="lazy">
+                {%- elsif art != blank and art.image != blank -%}
+                  <img src="{{ art.image | image_url: width: 800 }}" alt="{{ title | escape }}" class="els-image" loading="lazy">
+                {%- else -%}
+                  {%- assign svg_index = forloop.index | modulo: 2 | plus: 1 -%}
+                  {%- assign svg_name = 'lifestyle-' | append: svg_index -%}
+                  {{ svg_name | placeholder_svg_tag: 'els-image els-placeholder-svg' }}
+                {%- endif -%}
+              </a>
+            </div>
+
+            <div class="els-card-body">
+              {%- if title != blank -%}
+                <h3 class="els-card-title">
+                  <a href="{{ url }}" class="els-title-link">{{ title | escape }}</a>
+                </h3>
+              {%- endif -%}
+            </div>
+
+            <div class="els-card-footer">
+              <div class="els-author-meta">
+                {%- if category_val != blank -%}
+                  <span class="els-meta-category">{{ category_val | escape }}</span>
+                {%- endif -%}
+                {%- if author_val != blank -%}
+                  <span class="els-meta-author">{{ author_val | escape }}</span>
+                {%- endif -%}
+              </div>
+
+              <a href="{{ url }}" class="els-card-arrow-btn" aria-label="Read full article">
+                <span>→</span>
+              </a>
+            </div>
+            <div class="els-card-divider"></div>
+          </div>
+        {%- endfor -%}
+      {%- else -%}
+        {%- comment -%} Fallback cards if no blocks exist {%- endcomment -%}
+        <div class="els-card">
+          <div class="els-media-wrap">
+            <span class="els-vertical-date">17.06.26</span>
+            {{ 'lifestyle-1' | placeholder_svg_tag: 'els-image els-placeholder-svg' }}
+          </div>
+          <div class="els-card-body">
+            <h3 class="els-card-title"><a href="#" class="els-title-link">Ruby Eternity Bands for Richer Everyday Styling</a></h3>
+          </div>
+          <div class="els-card-footer">
+            <div class="els-author-meta">
+              <span class="els-meta-category">Styling</span>
+              <span class="els-meta-author">Sam Smith</span>
+            </div>
+            <a href="#" class="els-card-arrow-btn"><span>→</span></a>
+          </div>
+          <div class="els-card-divider"></div>
+        </div>
+
+        <div class="els-card">
+          <div class="els-media-wrap">
+            <span class="els-vertical-date">17.06.26</span>
+            {{ 'lifestyle-2' | placeholder_svg_tag: 'els-image els-placeholder-svg' }}
+          </div>
+          <div class="els-card-body">
+            <h3 class="els-card-title"><a href="#" class="els-title-link">Statement Gemstone Rings in Modern Fine Jewelry</a></h3>
+          </div>
+          <div class="els-card-footer">
+            <div class="els-author-meta">
+              <span class="els-meta-category">Styling</span>
+              <span class="els-meta-author">Sam Smith</span>
+            </div>
+            <a href="#" class="els-card-arrow-btn"><span>→</span></a>
+          </div>
+          <div class="els-card-divider"></div>
+        </div>
+
+        <div class="els-card">
+          <div class="els-media-wrap">
+            <span class="els-vertical-date">17.06.26</span>
+            {{ 'lifestyle-1' | placeholder_svg_tag: 'els-image els-placeholder-svg' }}
+          </div>
+          <div class="els-card-body">
+            <h3 class="els-card-title"><a href="#" class="els-title-link">Diamond Tennis Bracelets That Never Feel Overdone</a></h3>
+          </div>
+          <div class="els-card-footer">
+            <div class="els-author-meta">
+              <span class="els-meta-category">Gold</span>
+              <span class="els-meta-author">Sam Smith</span>
+            </div>
+            <a href="#" class="els-card-arrow-btn"><span>→</span></a>
+          </div>
+          <div class="els-card-divider"></div>
+        </div>
+
+        <div class="els-card">
+          <div class="els-media-wrap">
+            <span class="els-vertical-date">17.06.26</span>
+            {{ 'lifestyle-2' | placeholder_svg_tag: 'els-image els-placeholder-svg' }}
+          </div>
+          <div class="els-card-body">
+            <h3 class="els-card-title"><a href="#" class="els-title-link">Pendant Necklaces Becoming the Focus of Everyday Jewelry</a></h3>
+          </div>
+          <div class="els-card-footer">
+            <div class="els-author-meta">
+              <span class="els-meta-category">Jewelry</span>
+              <span class="els-meta-author">Sam Smith</span>
+            </div>
+            <a href="#" class="els-card-arrow-btn"><span>→</span></a>
+          </div>
+          <div class="els-card-divider"></div>
+        </div>
+      {%- endif -%}
+    </div>
+
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "ASI - Editori Latest #1",
+  "target": "section",
+  "stylesheet": "editorial-latest-stories-grid.css",
+  "javascript": "editorial-latest-stories-grid.js",
+  "available_if": "{{ app.metafields.purchases.editorial_latest_stories_grid }}",
+  "settings": [
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Header Subtitle / Category",
+      "default": "Blog"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Header Main Title",
+      "default": "Keep Up With Our Latest Stories"
+    },
+    {
+      "type": "text",
+      "id": "header_link_text",
+      "label": "Header Action Link Text",
+      "default": "Read All"
+    },
+    {
+      "type": "url",
+      "id": "header_link_url",
+      "label": "Header Action Link URL"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_date",
+      "label": "Show Vertical Date Stamps (17.06.26)",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "header",
+      "content": "Section Layout & Spacing"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Enable Edge-To-Edge Full Width",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "mobile_layout",
+      "label": "Mobile View Layout",
+      "options": [
+        {
+          "value": "swipe",
+          "label": "Horizontal Swipe / Carousel (1 Card per Screen)"
+        },
+        {
+          "value": "grid",
+          "label": "Vertical Grid"
+        }
+      ],
+      "default": "swipe"
+    },
+    {
+      "type": "range",
+      "id": "column_gap",
+      "min": 16,
+      "max": 48,
+      "step": 4,
+      "unit": "px",
+      "label": "Column Gap",
+      "default": 28
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "min": 1000,
+      "max": 1600,
+      "step": 40,
+      "unit": "px",
+      "label": "Container Max Width",
+      "default": 1320
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Top Padding",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom Padding",
+      "default": 60
+    }
+  ],
+  "blocks": [
+    {
+      "type": "article_card",
+      "name": "Story Article Card",
+      "settings": [
+        {
+          "type": "article",
+          "id": "article",
+          "label": "Shopify Blog Article (Optional)"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Custom Image Override",
+          "info": "1200 x 900px (4:3) recommended"
+        },
+        {
+          "type": "text",
+          "id": "date",
+          "label": "Vertical Date Stamp",
+          "default": "17.06.26"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Article Title",
+          "default": "Ruby Eternity Bands for Richer Everyday Styling"
+        },
+        {
+          "type": "text",
+          "id": "category",
+          "label": "Category Tag",
+          "default": "Styling"
+        },
+        {
+          "type": "text",
+          "id": "author",
+          "label": "Author Name",
+          "default": "Sam Smith"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Article Link URL"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "ASI - Editori Latest #1",
+      "category": "Blog",
+      "blocks": [
+        {
+          "type": "article_card",
+          "settings": {
+            "title": "Ruby Eternity Bands for Richer Everyday Styling",
+            "category": "Styling",
+            "author": "Sam Smith",
+            "date": "17.06.26"
+          }
+        },
+        {
+          "type": "article_card",
+          "settings": {
+            "title": "Statement Gemstone Rings in Modern Fine Jewelry",
+            "category": "Styling",
+            "author": "Sam Smith",
+            "date": "17.06.26"
+          }
+        },
+        {
+          "type": "article_card",
+          "settings": {
+            "title": "Diamond Tennis Bracelets That Never Feel Overdone",
+            "category": "Gold",
+            "author": "Sam Smith",
+            "date": "17.06.26"
+          }
+        },
+        {
+          "type": "article_card",
+          "settings": {
+            "title": "Pendant Necklaces Becoming the Focus of Everyday Jewelry",
+            "category": "Jewelry",
+            "author": "Sam Smith",
+            "date": "17.06.26"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

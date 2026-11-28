@@ -1,0 +1,352 @@
+{%- comment -%} Section: ASI - Inline Image #1 | ID: inline-image-text {%- endcomment -%}
+{% comment %}
+  Inline Image Text — Pill-shaped inline images embedded within animated typographic text lines.
+  Inspired by premium editorial beauty & lifestyle brand designs.
+{% endcomment %}
+
+<section
+  class="iit-section"
+  style="
+    --iit-bg: {{ section.settings.background_color }};
+    --iit-text: {{ section.settings.text_color }};
+    --iit-accent: {{ section.settings.accent_color }};
+    --iit-font-size: {{ section.settings.font_size }}px;
+    --iit-line-gap: {{ section.settings.line_gap }}px;
+    --iit-padding-top: {{ section.settings.padding_top }}px;
+    --iit-padding-bottom: {{ section.settings.padding_bottom }}px;
+    --iit-img-h: {{ section.settings.image_height }}px;
+    --iit-img-w: {{ section.settings.image_width }}px;
+    --iit-align: {{ section.settings.text_alignment }};
+  "
+>
+  <div class="iit-inner">
+
+    {% if section.settings.section_label != blank %}
+      <span class="iit-label">{{ section.settings.section_label | escape }}</span>
+    {% endif %}
+
+    <div class="iit-lines">
+      {% for block in section.blocks %}
+        <div class="iit-line" {{ block.shopify_attributes }}>
+
+          {%- if block.settings.before_text != blank -%}
+            <span class="iit-text iit-text--{{ block.settings.before_style }}">{{ block.settings.before_text }}</span>
+          {%- endif -%}
+
+          {%- if block.settings.show_image -%}
+            <span class="iit-pill iit-pill--{{ block.settings.image_shape }}">
+              {%- if block.settings.image != blank -%}
+                <img
+                  src="{{ block.settings.image | image_url: width: 400 }}"
+                  alt="{{ block.settings.image.alt | default: block.settings.before_text | default: 'inline image' | escape }}"
+                  loading="lazy"
+                  decoding="async"
+                  class="iit-pill-img"
+                >
+              {%- else -%}
+                {%- comment -%} Official Shopify placeholder SVG {%- endcomment -%}
+                <span class="iit-pill-placeholder">
+                  {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+                </span>
+              {%- endif -%}
+            </span>
+          {%- endif -%}
+
+          {%- if block.settings.after_text != blank -%}
+            <span class="iit-text iit-text--{{ block.settings.after_style }}">{{ block.settings.after_text }}</span>
+          {%- endif -%}
+
+        </div>
+      {% endfor %}
+    </div>
+
+    {% if section.settings.cta_text != blank %}
+      <div class="iit-cta-wrap">
+        <a
+          href="{{ section.settings.cta_url | default: '#' }}"
+          class="iit-cta"
+        >
+          {{ section.settings.cta_text | escape }}
+          <svg class="iit-cta-arrow" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M5 12H19M13 6L19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+    {% endif %}
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "ASI - Inline Image #1",
+  "tag": "section",
+  "class": "section-inline-image-text",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Layout & Typography"
+    },
+    {
+      "type": "text",
+      "id": "section_label",
+      "label": "Section Label (above text)",
+      "default": "OUR STORY"
+    },
+    {
+      "type": "range",
+      "id": "font_size",
+      "min": 20,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "label": "Font Size",
+      "default": 44
+    },
+    {
+      "type": "range",
+      "id": "line_gap",
+      "min": 4,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "label": "Gap Between Lines",
+      "default": 8
+    },
+    {
+      "type": "select",
+      "id": "text_alignment",
+      "label": "Text Alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "header",
+      "content": "Image Settings"
+    },
+    {
+      "type": "range",
+      "id": "image_height",
+      "min": 40,
+      "max": 180,
+      "step": 4,
+      "unit": "px",
+      "label": "Image Height",
+      "default": 72
+    },
+    {
+      "type": "range",
+      "id": "image_width",
+      "min": 60,
+      "max": 260,
+      "step": 10,
+      "unit": "px",
+      "label": "Image Width",
+      "default": 120
+    },
+    {
+      "type": "header",
+      "content": "Call to Action"
+    },
+    {
+      "type": "text",
+      "id": "cta_text",
+      "label": "Button Text",
+      "placeholder": "e.g. Shop Now"
+    },
+    {
+      "type": "url",
+      "id": "cta_url",
+      "label": "Button Link"
+    },
+    {
+      "type": "header",
+      "content": "Colors & Spacing"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color",
+      "default": "#F5F3EE"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#1a1a1a"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent / CTA Color",
+      "default": "#2d5a3d"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Top Padding",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom Padding",
+      "default": 80
+    }
+  ],
+  "blocks": [
+    {
+      "type": "line",
+      "name": "Text + Image Line",
+      "settings": [
+        {
+          "type": "text",
+          "id": "before_text",
+          "label": "Text Before Image",
+          "default": "Own your"
+        },
+        {
+          "type": "select",
+          "id": "before_style",
+          "label": "Before Text Style",
+          "options": [
+            {
+              "value": "normal",
+              "label": "Normal"
+            },
+            {
+              "value": "italic",
+              "label": "Italic / Cursive"
+            },
+            {
+              "value": "bold",
+              "label": "Bold"
+            },
+            {
+              "value": "light",
+              "label": "Light Thin"
+            }
+          ],
+          "default": "normal"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_image",
+          "label": "Show Inline Image",
+          "default": true
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Inline Image",
+          "info": "300 x 150px (2:1) recommended"
+        },
+        {
+          "type": "select",
+          "id": "image_shape",
+          "label": "Image Shape",
+          "options": [
+            {
+              "value": "pill",
+              "label": "Pill (Wide Oval)"
+            },
+            {
+              "value": "circle",
+              "label": "Circle"
+            },
+            {
+              "value": "rounded",
+              "label": "Rounded Rectangle"
+            },
+            {
+              "value": "squircle",
+              "label": "Squircle"
+            }
+          ],
+          "default": "pill"
+        },
+        {
+          "type": "text",
+          "id": "after_text",
+          "label": "Text After Image",
+          "default": "Glow."
+        },
+        {
+          "type": "select",
+          "id": "after_style",
+          "label": "After Text Style",
+          "options": [
+            {
+              "value": "normal",
+              "label": "Normal"
+            },
+            {
+              "value": "italic",
+              "label": "Italic / Cursive"
+            },
+            {
+              "value": "bold",
+              "label": "Bold"
+            },
+            {
+              "value": "light",
+              "label": "Light Thin"
+            }
+          ],
+          "default": "italic"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "ASI - Inline Image #1",
+      "blocks": [
+        {
+          "type": "line",
+          "settings": {
+            "before_text": "Own your",
+            "before_style": "normal",
+            "show_image": true,
+            "image_shape": "pill",
+            "after_text": "Glow.",
+            "after_style": "italic"
+          }
+        },
+        {
+          "type": "line",
+          "settings": {
+            "before_text": "Feeling confident",
+            "before_style": "normal",
+            "show_image": true,
+            "image_shape": "circle",
+            "after_text": "in the skin you're in.",
+            "after_style": "italic"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

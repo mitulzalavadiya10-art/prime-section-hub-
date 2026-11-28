@@ -1,0 +1,363 @@
+{%- comment -%} Section: ASI - Editori Beauty #1 | ID: editorial-beauty-trio {%- endcomment -%}
+{%- style -%}
+  .ebt-section-{{ section.id }} {
+    --ebt-bg: {{ section.settings.bg_color | default: '#ffffff' }};
+    --ebt-card1-bg: {{ section.settings.card1_bg | default: '#fbf8f3' }};
+    --ebt-card1-text: {{ section.settings.card1_text | default: '#1a1a1a' }};
+    --ebt-card1-desc: {{ section.settings.card1_desc_color | default: '#666666' }};
+    --ebt-card1-btn-bg: {{ section.settings.card1_btn_bg | default: '#1e1e1e' }};
+    --ebt-card1-btn-text: {{ section.settings.card1_btn_text | default: '#ffffff' }};
+    --ebt-card3-title-color: {{ section.settings.card3_title_color | default: '#111111' }};
+    --ebt-card3-desc-color: {{ section.settings.card3_desc_color | default: '#666666' }};
+    --ebt-card3-link-color: {{ section.settings.card3_link_color | default: '#1e1e1e' }};
+    --ebt-icon-width: {{ section.settings.card1_icon_width | default: 90 }}px;
+    --ebt-padding-top: {{ section.settings.padding_top | default: 80 }}px;
+    --ebt-padding-bottom: {{ section.settings.padding_bottom | default: 80 }}px;
+  }
+{%- endstyle -%}
+
+<div class="ebt-section ebt-section-{{ section.id }} {% if section.settings.enable_full_width %}ebt-full-width{% endif %}" data-section-id="{{ section.id }}">
+  <div class="ebt-container">
+    <div class="ebt-grid">
+      
+      <!-- Card 1: Left Editorial Brand Story Card -->
+      <div class="ebt-card ebt-card-story">
+        <div class="ebt-card-story-inner">
+          {%- if section.settings.show_card1_icon -%}
+            <div class="ebt-story-icon">
+              {%- if section.settings.card1_custom_icon != blank -%}
+                <img src="{{ section.settings.card1_custom_icon | image_url: width: 360 }}" alt="Botanical Icon" loading="lazy" width="90" height="90">
+              {%- else -%}
+                <!-- Hand-drawn Botanical Flower Illustration SVG -->
+                <svg viewBox="0 0 100 100" width="80" height="80" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M50 45 C45 35, 35 30, 25 35 C15 40, 15 55, 25 60 C35 65, 45 55, 50 45 Z" fill="#f4ede2" stroke="#4a3e35"></path>
+                  <path d="M50 45 C55 35, 65 30, 75 35 C85 40, 85 55, 75 60 C65 65, 55 55, 50 45 Z" fill="#f4ede2" stroke="#4a3e35"></path>
+                  <path d="M50 45 C40 55, 35 65, 40 75 C45 85, 60 85, 65 75 C70 65, 60 55, 50 45 Z" fill="#f4ede2" stroke="#4a3e35"></path>
+                  <path d="M50 45 C40 35, 35 20, 45 15 C55 10, 65 20, 60 30 Z" fill="#f4ede2" stroke="#4a3e35"></path>
+                  <circle cx="50" cy="45" r="5" fill="#4a3e35"></circle>
+                  <path d="M50 65 Q45 80 35 90 M50 65 Q55 80 65 90" stroke="#4a3e35"></path>
+                </svg>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+
+          {%- if section.settings.card1_title != blank -%}
+            <h2 class="ebt-story-heading">{{ section.settings.card1_title }}</h2>
+          {%- endif -%}
+
+          {%- if section.settings.card1_desc != blank -%}
+            <p class="ebt-story-desc">{{ section.settings.card1_desc }}</p>
+          {%- endif -%}
+
+          {%- if section.settings.card1_btn_label != blank -%}
+            <div class="ebt-story-btn-wrapper">
+              <a href="{{ section.settings.card1_btn_link | default: '#' }}" class="ebt-btn-pill">
+                <span>{{ section.settings.card1_btn_label | escape }}</span>
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="7" y1="17" x2="17" y2="7"></line>
+                  <polyline points="7 7 17 7 17 17"></polyline>
+                </svg>
+              </a>
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+
+      <!-- Card 2: Center Full Hero Media Spotlight Card -->
+      <div class="ebt-card ebt-card-hero">
+        {%- if section.settings.card2_image != blank -%}
+          <img
+            src="{{ section.settings.card2_image | image_url: width: 1000 }}"
+            alt="{{ section.settings.card1_title | strip_html | escape }}"
+            loading="lazy"
+            width="500"
+            height="700"
+            class="ebt-hero-img"
+          >
+        {%- else -%}
+          <div class="ebt-placeholder-wrapper">
+            {{ 'lifestyle-1' | placeholder_svg_tag: 'ebt-placeholder-svg' }}
+          </div>
+        {%- endif -%}
+
+        {%- if section.settings.card2_link != blank -%}
+          <a href="{{ section.settings.card2_link }}" class="ebt-card-link-overlay" aria-label="Hero Spotlight Link"></a>
+        {%- endif -%}
+      </div>
+
+      <!-- Card 3: Right Video & Editorial Details Card -->
+      <div class="ebt-card ebt-card-video-details">
+        
+        <!-- Video Media Top Frame -->
+        <div class="ebt-video-frame" data-video-trigger>
+          {%- if section.settings.card3_image != blank -%}
+            <img
+              src="{{ section.settings.card3_image | image_url: width: 800 }}"
+              alt="{{ section.settings.card3_title | strip_html | escape }}"
+              loading="lazy"
+              width="400"
+              height="300"
+              class="ebt-video-thumb"
+            >
+          {%- else -%}
+            <div class="ebt-placeholder-wrapper">
+              {{ 'lifestyle-2' | placeholder_svg_tag: 'ebt-placeholder-svg' }}
+            </div>
+          {%- endif -%}
+
+          <!-- Rotating Badge Play Overlay -->
+          <div class="ebt-play-badge" data-video-url="{{ section.settings.card3_video_url | default: 'https://www.youtube.com/embed/AbwBF5Vsrfw?autoplay=1' }}">
+            <div class="ebt-badge-circle">
+              <svg viewBox="0 0 100 100" class="ebt-rotating-text-svg">
+                <path id="ebtTextPath-{{ section.id }}" d="M 50, 50 m -37, 0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0" fill="none"/>
+                <text font-size="9.5" font-weight="600" letter-spacing="1.8" fill="#ffffff">
+                  <textPath href="#ebtTextPath-{{ section.id }}" startOffset="0%">
+                    PRESS PLAY AND IMMERSE YOURSELF IN VIDEO • 
+                  </textPath>
+                </text>
+              </svg>
+              <div class="ebt-play-icon">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                  <polygon points="8 5 19 12 8 19 8 5"></polygon>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Editorial Details Bottom Frame -->
+        <div class="ebt-video-details-body">
+          {%- if section.settings.card3_title != blank -%}
+            <h3 class="ebt-details-heading">{{ section.settings.card3_title }}</h3>
+          {%- endif -%}
+
+          {%- if section.settings.card3_desc != blank -%}
+            <p class="ebt-details-desc">{{ section.settings.card3_desc }}</p>
+          {%- endif -%}
+
+          {%- if section.settings.card3_link_label != blank -%}
+            <a href="{{ section.settings.card3_link_url | default: '#' }}" class="ebt-details-link">
+              <span>{{ section.settings.card3_link_label | escape }}</span>
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="7" y1="17" x2="17" y2="7"></line>
+                <polyline points="7 7 17 7 17 17"></polyline>
+              </svg>
+            </a>
+          {%- endif -%}
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Video Lightbox Modal -->
+<div class="ebt-modal-overlay" data-ebt-modal>
+  <div class="ebt-modal-container">
+    <button class="ebt-modal-close" data-ebt-modal-close aria-label="Close Modal">&times;</button>
+    <div class="ebt-modal-iframe-wrapper" data-ebt-modal-content></div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "ASI - Editori Beauty #1",
+  "target": "section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enable_full_width",
+      "label": "Enable Full Width",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Card 1: Story Settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_card1_icon",
+      "label": "Show Icon / Artwork",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "card1_icon_width",
+      "min": 40,
+      "max": 200,
+      "step": 5,
+      "unit": "px",
+      "label": "Icon / Artwork Size",
+      "default": 90
+    },
+    {
+      "type": "textarea",
+      "id": "card1_title",
+      "label": "Card 1 Heading",
+      "default": "Where Thoughtful Care Meets Modern Beauty."
+    },
+    {
+      "type": "textarea",
+      "id": "card1_desc",
+      "label": "Card 1 Description",
+      "default": "We blend intentional care with modern beauty standards, creating refined products that support gentle routines, clean formulas, and everyday confidence."
+    },
+    {
+      "type": "text",
+      "id": "card1_btn_label",
+      "label": "Card 1 Button Label",
+      "default": "Shop Now"
+    },
+    {
+      "type": "url",
+      "id": "card1_btn_link",
+      "label": "Card 1 Button Link"
+    },
+    {
+      "type": "image_picker",
+      "id": "card1_custom_icon",
+      "label": "Card 1 Custom Icon / Artwork (Optional)",
+      "info": "120 x 120px (SVG or transparent PNG) recommended"
+    },
+    {
+      "type": "color",
+      "id": "card1_bg",
+      "label": "Card 1 Background",
+      "default": "#fbf8f3"
+    },
+    {
+      "type": "color",
+      "id": "card1_text",
+      "label": "Card 1 Heading Color",
+      "default": "#1a1a1a"
+    },
+    {
+      "type": "color",
+      "id": "card1_desc_color",
+      "label": "Card 1 Description Color",
+      "default": "#666666"
+    },
+    {
+      "type": "color",
+      "id": "card1_btn_bg",
+      "label": "Card 1 Button Background",
+      "default": "#1e1e1e"
+    },
+    {
+      "type": "color",
+      "id": "card1_btn_text",
+      "label": "Card 1 Button Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Card 2: Hero Spotlight Settings"
+    },
+    {
+      "type": "image_picker",
+      "id": "card2_image",
+      "label": "Card 2 Hero Image",
+      "info": "1200 x 750px (16:10) recommended"
+    },
+    {
+      "type": "url",
+      "id": "card2_link",
+      "label": "Card 2 Hero Link (Optional)"
+    },
+    {
+      "type": "header",
+      "content": "Card 3: Video & Details Settings"
+    },
+    {
+      "type": "image_picker",
+      "id": "card3_image",
+      "label": "Card 3 Thumbnail Image",
+      "info": "1200 x 750px (16:10) recommended"
+    },
+    {
+      "type": "text",
+      "id": "card3_video_url",
+      "label": "Video Embed URL (YouTube/Vimeo/MP4)",
+      "default": "https://www.youtube.com/embed/AbwBF5Vsrfw?autoplay=1"
+    },
+    {
+      "type": "textarea",
+      "id": "card3_title",
+      "label": "Card 3 Heading",
+      "default": "Elevate Your Everyday Beauty"
+    },
+    {
+      "type": "textarea",
+      "id": "card3_desc",
+      "label": "Card 3 Description",
+      "default": "Thoughtfully crafted products designed to enhance your daily routine with gentle care, refined simplicity, and lasting confidence."
+    },
+    {
+      "type": "text",
+      "id": "card3_link_label",
+      "label": "Card 3 Link Label",
+      "default": "Explore More"
+    },
+    {
+      "type": "url",
+      "id": "card3_link_url",
+      "label": "Card 3 Link URL"
+    },
+    {
+      "type": "color",
+      "id": "card3_title_color",
+      "label": "Card 3 Heading Color",
+      "default": "#111111"
+    },
+    {
+      "type": "color",
+      "id": "card3_desc_color",
+      "label": "Card 3 Description Color",
+      "default": "#666666"
+    },
+    {
+      "type": "color",
+      "id": "card3_link_color",
+      "label": "Card 3 Link Color",
+      "default": "#1e1e1e"
+    },
+    {
+      "type": "header",
+      "content": "Section Colors & Padding"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Section Background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 20,
+      "max": 120,
+      "step": 5,
+      "unit": "px",
+      "label": "Top Padding",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 20,
+      "max": 120,
+      "step": 5,
+      "unit": "px",
+      "label": "Bottom Padding",
+      "default": 80
+    }
+  ],
+  "presets": [
+    {
+      "name": "ASI - Editori Beauty #1",
+      "category": "Story"
+    }
+  ]
+}
+{% endschema %}

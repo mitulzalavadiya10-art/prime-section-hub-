@@ -1,0 +1,541 @@
+{%- comment -%} Section: ASI - Luxury Catego #1 | ID: luxury-vertical-title-category-grid {%- endcomment -%}
+{%- liquid
+  assign block_count = section.blocks.size
+  assign visible_cols = section.settings.cols_desktop | default: 4
+-%}
+
+{%- style -%}
+  .lvtg-section-{{ section.id }} {
+    --lvtg-bg: {{ section.settings.bg_color | default: '#ffffff' }};
+    --lvtg-title-color: {{ section.settings.title_color | default: '#ffffff' }};
+    --lvtg-btn-bg: {{ section.settings.btn_bg | default: '#ffffff' }};
+    --lvtg-btn-text: {{ section.settings.btn_text | default: '#111111' }};
+    --lvtg-card-height: {{ section.settings.card_height | default: 560 }}px;
+    --lvtg-card-radius: {{ section.settings.card_radius | default: 12 }}px;
+    --lvtg-visible-cols: {{ visible_cols }};
+    --lvtg-overlay-opacity: {{ section.settings.overlay_opacity | default: 25 | divided_by: 100.0 }};
+    --lvtg-padding-top: {{ section.settings.padding_top | default: 60 }}px;
+    --lvtg-padding-bottom: {{ section.settings.padding_bottom | default: 60 }}px;
+  }
+{%- endstyle -%}
+
+<div class="lvtg-section lvtg-section-{{ section.id }} {% if section.settings.enable_full_width %}lvtg-full-width{% endif %}" data-section-id="{{ section.id }}">
+  <div class="lvtg-container">
+    
+    <!-- Optional Header -->
+    {%- if section.settings.heading != blank or section.settings.subheading != blank -%}
+      <div class="lvtg-header text-{{ section.settings.header_alignment | default: 'center' }}">
+        {%- if section.settings.subheading != blank -%}
+          <span class="lvtg-subheading">{{ section.settings.subheading | escape }}</span>
+        {%- endif -%}
+        {%- if section.settings.heading != blank -%}
+          <h2 class="lvtg-main-heading">{{ section.settings.heading }}</h2>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    <!-- Main Grid / Carousel Container -->
+    <div class="lvtg-grid-wrapper lvtg-mobile-{{ section.settings.mobile_layout | default: 'carousel' }}">
+      <div class="lvtg-grid">
+        
+        {%- for block in section.blocks -%}
+          {%- assign card_index = forloop.index0 | modulo: 6 -%}
+          <div class="lvtg-card" {{ block.shopify_attributes }}>
+            <div class="lvtg-card-inner">
+              
+              <!-- Card Image / Fallback -->
+              {%- if block.settings.image != blank -%}
+                <img
+                  src="{{ block.settings.image | image_url: width: 1000 }}"
+                  alt="{{ block.settings.title | strip_html | escape }}"
+                  loading="lazy"
+                  width="500"
+                  height="700"
+                  class="lvtg-card-img"
+                >
+              {%- else -%}
+                <div class="lvtg-placeholder-wrapper">
+                  {%- if card_index == 0 -%}
+                    <!-- Skincare Bottle / Pump Bottle -->
+                    <svg class="lvtg-placeholder-svg" viewBox="0 0 400 560" xmlns="http://www.w3.org/2000/svg" fill="none">
+                      <rect width="400" height="560" fill="#f4f4f4"/>
+                      <!-- Bottle body -->
+                      <rect x="145" y="195" width="110" height="230" rx="28" stroke="#b0b0b0" stroke-width="2.5" fill="#ebebeb"/>
+                      <!-- Bottle shoulder -->
+                      <path d="M 145 223 Q 145 195 200 195 Q 255 195 255 223" stroke="#b0b0b0" stroke-width="2.5" fill="none"/>
+                      <!-- Bottle neck -->
+                      <rect x="178" y="155" width="44" height="45" rx="6" stroke="#b0b0b0" stroke-width="2.5" fill="#e0e0e0"/>
+                      <!-- Pump head -->
+                      <rect x="162" y="135" width="76" height="26" rx="13" stroke="#b0b0b0" stroke-width="2.5" fill="#d4d4d4"/>
+                      <!-- Pump nozzle -->
+                      <path d="M 238 148 L 280 148 L 280 160" stroke="#b0b0b0" stroke-width="2.5" stroke-linecap="round"/>
+                      <!-- Label area -->
+                      <rect x="155" y="250" width="90" height="110" rx="8" stroke="#c8c8c8" stroke-width="1.5" fill="#e5e5e5"/>
+                      <!-- Label lines -->
+                      <line x1="165" y1="275" x2="235" y2="275" stroke="#c0c0c0" stroke-width="1.5"/>
+                      <line x1="165" y1="292" x2="225" y2="292" stroke="#c0c0c0" stroke-width="1.5"/>
+                      <line x1="165" y1="309" x2="230" y2="309" stroke="#c0c0c0" stroke-width="1.5"/>
+                      <!-- Bottle base shine -->
+                      <ellipse cx="200" cy="418" rx="40" ry="7" fill="#e0e0e0"/>
+                    </svg>
+                  {%- elsif card_index == 1 -%}
+                    <!-- Dropper / Serum Bottle -->
+                    <svg class="lvtg-placeholder-svg" viewBox="0 0 400 560" xmlns="http://www.w3.org/2000/svg" fill="none">
+                      <rect width="400" height="560" fill="#f4f4f4"/>
+                      <!-- Bottle body slim -->
+                      <rect x="160" y="210" width="80" height="210" rx="22" stroke="#b0b0b0" stroke-width="2.5" fill="#ebebeb"/>
+                      <!-- Bottle shoulder -->
+                      <path d="M 160 238 Q 160 210 200 210 Q 240 210 240 238" stroke="#b0b0b0" stroke-width="2.5" fill="none"/>
+                      <!-- Neck -->
+                      <rect x="184" y="165" width="32" height="50" rx="5" stroke="#b0b0b0" stroke-width="2.5" fill="#e0e0e0"/>
+                      <!-- Dropper bulb -->
+                      <ellipse cx="200" cy="142" rx="24" ry="28" stroke="#b0b0b0" stroke-width="2.5" fill="#d8d8d8"/>
+                      <!-- Dropper tip cap -->
+                      <rect x="188" y="150" width="24" height="16" rx="3" fill="#d0d0d0" stroke="#b8b8b8" stroke-width="1.5"/>
+                      <!-- Label area -->
+                      <rect x="168" y="258" width="64" height="110" rx="6" stroke="#c8c8c8" stroke-width="1.5" fill="#e5e5e5"/>
+                      <!-- Label lines -->
+                      <line x1="175" y1="280" x2="225" y2="280" stroke="#c0c0c0" stroke-width="1.5"/>
+                      <line x1="175" y1="296" x2="220" y2="296" stroke="#c0c0c0" stroke-width="1.5"/>
+                      <line x1="175" y1="312" x2="222" y2="312" stroke="#c0c0c0" stroke-width="1.5"/>
+                      <!-- Drop -->
+                      <path d="M 200 430 Q 196 440 200 445 Q 204 440 200 430 Z" fill="#c8c8c8"/>
+                    </svg>
+                  {%- elsif card_index == 2 -%}
+                    <!-- Cream Jar / Wide Jar -->
+                    <svg class="lvtg-placeholder-svg" viewBox="0 0 400 560" xmlns="http://www.w3.org/2000/svg" fill="none">
+                      <rect width="400" height="560" fill="#f4f4f4"/>
+                      <!-- Jar body -->
+                      <path d="M 110 300 L 110 390 Q 110 420 200 420 Q 290 420 290 390 L 290 300 Z" stroke="#b0b0b0" stroke-width="2.5" fill="#ebebeb"/>
+                      <!-- Jar rim -->
+                      <ellipse cx="200" cy="300" rx="90" ry="22" stroke="#b0b0b0" stroke-width="2.5" fill="#e2e2e2"/>
+                      <!-- Lid -->
+                      <path d="M 118 270 L 118 300 Q 118 300 200 300 Q 282 300 282 300 L 282 270 Z" stroke="#b0b0b0" stroke-width="2.5" fill="#d8d8d8"/>
+                      <!-- Lid top -->
+                      <ellipse cx="200" cy="270" rx="82" ry="20" stroke="#b0b0b0" stroke-width="2.5" fill="#d4d4d4"/>
+                      <!-- Lid inner ring -->
+                      <ellipse cx="200" cy="270" rx="65" ry="15" stroke="#c0c0c0" stroke-width="1.5" fill="none"/>
+                      <!-- Label on jar -->
+                      <rect x="130" y="318" width="140" height="68" rx="6" stroke="#c8c8c8" stroke-width="1.5" fill="#e5e5e5"/>
+                      <line x1="142" y1="338" x2="258" y2="338" stroke="#c0c0c0" stroke-width="1.5"/>
+                      <line x1="142" y1="354" x2="248" y2="354" stroke="#c0c0c0" stroke-width="1.5"/>
+                      <line x1="142" y1="370" x2="252" y2="370" stroke="#c0c0c0" stroke-width="1.5"/>
+                      <!-- Shadow -->
+                      <ellipse cx="200" cy="432" rx="70" ry="8" fill="#e4e4e4"/>
+                    </svg>
+                  {%- elsif card_index == 3 -%}
+                    <!-- Tube / Squeeze Tube -->
+                    <svg class="lvtg-placeholder-svg" viewBox="0 0 400 560" xmlns="http://www.w3.org/2000/svg" fill="none">
+                      <rect width="400" height="560" fill="#f4f4f4"/>
+                      <!-- Tube body -->
+                      <rect x="158" y="180" width="84" height="220" rx="12" stroke="#b0b0b0" stroke-width="2.5" fill="#ebebeb"/>
+                      <!-- Tube shoulder (tapered top) -->
+                      <path d="M 158 200 L 158 160 Q 165 130 200 128 Q 235 130 242 160 L 242 200" stroke="#b0b0b0" stroke-width="2.5" fill="#e2e2e2"/>
+                      <!-- Cap -->
+                      <rect x="182" y="108" width="36" height="24" rx="8" stroke="#b0b0b0" stroke-width="2.5" fill="#d4d4d4"/>
+                      <!-- Cap top flat -->
+                      <rect x="185" y="104" width="30" height="10" rx="5" stroke="#b8b8b8" stroke-width="1.5" fill="#c8c8c8"/>
+                      <!-- Label on tube -->
+                      <rect x="165" y="215" width="70" height="130" rx="5" stroke="#c8c8c8" stroke-width="1.5" fill="#e5e5e5"/>
+                      <line x1="173" y1="240" x2="227" y2="240" stroke="#c0c0c0" stroke-width="1.5"/>
+                      <line x1="173" y1="257" x2="222" y2="257" stroke="#c0c0c0" stroke-width="1.5"/>
+                      <line x1="173" y1="274" x2="224" y2="274" stroke="#c0c0c0" stroke-width="1.5"/>
+                      <!-- Tube bottom folded -->
+                      <path d="M 165 392 Q 200 400 235 392" stroke="#b0b0b0" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+                      <path d="M 170 398 Q 200 408 230 398" stroke="#b8b8b8" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+                    </svg>
+                  {%- elsif card_index == 4 -%}
+                    <!-- Oil Bottle / Tinted Glass Bottle -->
+                    <svg class="lvtg-placeholder-svg" viewBox="0 0 400 560" xmlns="http://www.w3.org/2000/svg" fill="none">
+                      <rect width="400" height="560" fill="#f4f4f4"/>
+                      <!-- Rounded bottle body -->
+                      <path d="M 148 260 Q 140 240 148 210 Q 156 180 200 178 Q 244 180 252 210 Q 260 240 252 260 L 258 400 Q 258 425 200 425 Q 142 425 142 400 Z" stroke="#b0b0b0" stroke-width="2.5" fill="#ebebeb"/>
+                      <!-- Bottle neck slim -->
+                      <rect x="182" y="148" width="36" height="35" rx="5" stroke="#b0b0b0" stroke-width="2.5" fill="#e0e0e0"/>
+                      <!-- Neck ring -->
+                      <rect x="178" y="175" width="44" height="8" rx="4" fill="#d0d0d0" stroke="#b8b8b8" stroke-width="1.5"/>
+                      <!-- Dropper cap top -->
+                      <ellipse cx="200" cy="140" rx="22" ry="12" stroke="#b0b0b0" stroke-width="2.5" fill="#d8d8d8"/>
+                      <rect x="195" y="120" width="10" height="24" rx="5" stroke="#b0b0b0" stroke-width="2.5" fill="#d8d8d8"/>
+                      <!-- Highlight on bottle -->
+                      <path d="M 160 230 Q 158 300 162 370" stroke="#d8d8d8" stroke-width="3" stroke-linecap="round"/>
+                      <!-- Label strip -->
+                      <rect x="152" y="300" width="96" height="80" rx="6" stroke="#c8c8c8" stroke-width="1.5" fill="#e5e5e5"/>
+                      <line x1="162" y1="320" x2="238" y2="320" stroke="#c0c0c0" stroke-width="1.5"/>
+                      <line x1="162" y1="336" x2="232" y2="336" stroke="#c0c0c0" stroke-width="1.5"/>
+                      <line x1="162" y1="352" x2="235" y2="352" stroke="#c0c0c0" stroke-width="1.5"/>
+                      <!-- Base -->
+                      <ellipse cx="200" cy="425" rx="58" ry="9" fill="#e2e2e2"/>
+                    </svg>
+                  {%- else -%}
+                    <!-- Compact / Palette Box -->
+                    <svg class="lvtg-placeholder-svg" viewBox="0 0 400 560" xmlns="http://www.w3.org/2000/svg" fill="none">
+                      <rect width="400" height="560" fill="#f4f4f4"/>
+                      <!-- Compact box bottom -->
+                      <rect x="115" y="310" width="170" height="110" rx="14" stroke="#b0b0b0" stroke-width="2.5" fill="#ebebeb"/>
+                      <!-- Compact box lid -->
+                      <rect x="115" y="200" width="170" height="115" rx="14" stroke="#b0b0b0" stroke-width="2.5" fill="#e2e2e2"/>
+                      <!-- Hinge -->
+                      <line x1="155" y1="310" x2="245" y2="310" stroke="#b8b8b8" stroke-width="2"/>
+                      <!-- Mirror in lid -->
+                      <rect x="128" y="212" width="144" height="90" rx="8" stroke="#c8c8c8" stroke-width="1.5" fill="#d8d8d8"/>
+                      <!-- Mirror sheen -->
+                      <path d="M 136 220 L 155 220" stroke="#e5e5e5" stroke-width="2" stroke-linecap="round"/>
+                      <path d="M 136 232 L 148 232" stroke="#e5e5e5" stroke-width="2" stroke-linecap="round"/>
+                      <!-- Pan circles -->
+                      <circle cx="162" cy="355" r="26" stroke="#c0c0c0" stroke-width="1.5" fill="#e0e0e0"/>
+                      <circle cx="218" cy="355" r="22" stroke="#c0c0c0" stroke-width="1.5" fill="#e0e0e0"/>
+                      <!-- Clasp -->
+                      <rect x="188" y="308" width="24" height="8" rx="4" fill="#c8c8c8" stroke="#b8b8b8" stroke-width="1.5"/>
+                      <!-- Shadow -->
+                      <ellipse cx="200" cy="428" rx="72" ry="8" fill="#e4e4e4"/>
+                    </svg>
+                  {%- endif -%}
+                </div>
+              {%- endif -%}
+
+              <!-- Gradient Contrast Overlay -->
+              <div class="lvtg-card-overlay"></div>
+
+              <!-- Top-Left 90° Rotated Vertical Title -->
+              {%- if block.settings.title != blank -%}
+                <div class="lvtg-vertical-title">
+                  <span class="lvtg-title-text">{{ block.settings.title | escape }}</span>
+                </div>
+              {%- endif -%}
+
+              <!-- Bottom-Left Pill CTA Button -->
+              {%- if block.settings.button_label != blank -%}
+                <div class="lvtg-btn-wrapper">
+                  <a href="{{ block.settings.button_link | default: '#' }}" class="lvtg-btn">
+                    <span>{{ block.settings.button_label | escape }}</span>
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <line x1="7" y1="17" x2="17" y2="7"></line>
+                      <polyline points="7 7 17 7 17 17"></polyline>
+                    </svg>
+                  </a>
+                </div>
+              {%- endif -%}
+
+            </div>
+          </div>
+        {%- else -%}
+          <!-- Empty Block Fallbacks (4 Preset Cards) -->
+          {%- assign default_titles = "Body Care,Serum,Oil Cleansers,Facial Cream" | split: "," -%}
+          {%- for default_title in default_titles -%}
+            {%- assign fi = forloop.index0 -%}
+            <div class="lvtg-card">
+              <div class="lvtg-card-inner">
+                <div class="lvtg-placeholder-wrapper">
+                  {%- if fi == 0 -%}
+                    <svg class="lvtg-placeholder-svg" viewBox="0 0 400 560" xmlns="http://www.w3.org/2000/svg" fill="none">
+                      <rect width="400" height="560" fill="#f4f4f4"/>
+                      <rect x="145" y="195" width="110" height="230" rx="28" stroke="#b0b0b0" stroke-width="2.5" fill="#ebebeb"/>
+                      <path d="M 145 223 Q 145 195 200 195 Q 255 195 255 223" stroke="#b0b0b0" stroke-width="2.5" fill="none"/>
+                      <rect x="178" y="155" width="44" height="45" rx="6" stroke="#b0b0b0" stroke-width="2.5" fill="#e0e0e0"/>
+                      <rect x="162" y="135" width="76" height="26" rx="13" stroke="#b0b0b0" stroke-width="2.5" fill="#d4d4d4"/>
+                      <path d="M 238 148 L 280 148 L 280 160" stroke="#b0b0b0" stroke-width="2.5" stroke-linecap="round"/>
+                      <rect x="155" y="250" width="90" height="110" rx="8" stroke="#c8c8c8" stroke-width="1.5" fill="#e5e5e5"/>
+                      <line x1="165" y1="275" x2="235" y2="275" stroke="#c0c0c0" stroke-width="1.5"/>
+                      <line x1="165" y1="292" x2="225" y2="292" stroke="#c0c0c0" stroke-width="1.5"/>
+                      <line x1="165" y1="309" x2="230" y2="309" stroke="#c0c0c0" stroke-width="1.5"/>
+                      <ellipse cx="200" cy="418" rx="40" ry="7" fill="#e0e0e0"/>
+                    </svg>
+                  {%- elsif fi == 1 -%}
+                    <svg class="lvtg-placeholder-svg" viewBox="0 0 400 560" xmlns="http://www.w3.org/2000/svg" fill="none">
+                      <rect width="400" height="560" fill="#f4f4f4"/>
+                      <rect x="160" y="210" width="80" height="210" rx="22" stroke="#b0b0b0" stroke-width="2.5" fill="#ebebeb"/>
+                      <path d="M 160 238 Q 160 210 200 210 Q 240 210 240 238" stroke="#b0b0b0" stroke-width="2.5" fill="none"/>
+                      <rect x="184" y="165" width="32" height="50" rx="5" stroke="#b0b0b0" stroke-width="2.5" fill="#e0e0e0"/>
+                      <ellipse cx="200" cy="142" rx="24" ry="28" stroke="#b0b0b0" stroke-width="2.5" fill="#d8d8d8"/>
+                      <rect x="188" y="150" width="24" height="16" rx="3" fill="#d0d0d0" stroke="#b8b8b8" stroke-width="1.5"/>
+                      <rect x="168" y="258" width="64" height="110" rx="6" stroke="#c8c8c8" stroke-width="1.5" fill="#e5e5e5"/>
+                      <line x1="175" y1="280" x2="225" y2="280" stroke="#c0c0c0" stroke-width="1.5"/>
+                      <line x1="175" y1="296" x2="220" y2="296" stroke="#c0c0c0" stroke-width="1.5"/>
+                      <line x1="175" y1="312" x2="222" y2="312" stroke="#c0c0c0" stroke-width="1.5"/>
+                      <path d="M 200 430 Q 196 440 200 445 Q 204 440 200 430 Z" fill="#c8c8c8"/>
+                    </svg>
+                  {%- elsif fi == 2 -%}
+                    <svg class="lvtg-placeholder-svg" viewBox="0 0 400 560" xmlns="http://www.w3.org/2000/svg" fill="none">
+                      <rect width="400" height="560" fill="#f4f4f4"/>
+                      <path d="M 110 300 L 110 390 Q 110 420 200 420 Q 290 420 290 390 L 290 300 Z" stroke="#b0b0b0" stroke-width="2.5" fill="#ebebeb"/>
+                      <ellipse cx="200" cy="300" rx="90" ry="22" stroke="#b0b0b0" stroke-width="2.5" fill="#e2e2e2"/>
+                      <path d="M 118 270 L 118 300 Q 118 300 200 300 Q 282 300 282 300 L 282 270 Z" stroke="#b0b0b0" stroke-width="2.5" fill="#d8d8d8"/>
+                      <ellipse cx="200" cy="270" rx="82" ry="20" stroke="#b0b0b0" stroke-width="2.5" fill="#d4d4d4"/>
+                      <ellipse cx="200" cy="270" rx="65" ry="15" stroke="#c0c0c0" stroke-width="1.5" fill="none"/>
+                      <rect x="130" y="318" width="140" height="68" rx="6" stroke="#c8c8c8" stroke-width="1.5" fill="#e5e5e5"/>
+                      <line x1="142" y1="338" x2="258" y2="338" stroke="#c0c0c0" stroke-width="1.5"/>
+                      <line x1="142" y1="354" x2="248" y2="354" stroke="#c0c0c0" stroke-width="1.5"/>
+                      <line x1="142" y1="370" x2="252" y2="370" stroke="#c0c0c0" stroke-width="1.5"/>
+                      <ellipse cx="200" cy="432" rx="70" ry="8" fill="#e4e4e4"/>
+                    </svg>
+                  {%- else -%}
+                    <svg class="lvtg-placeholder-svg" viewBox="0 0 400 560" xmlns="http://www.w3.org/2000/svg" fill="none">
+                      <rect width="400" height="560" fill="#f4f4f4"/>
+                      <rect x="158" y="180" width="84" height="220" rx="12" stroke="#b0b0b0" stroke-width="2.5" fill="#ebebeb"/>
+                      <path d="M 158 200 L 158 160 Q 165 130 200 128 Q 235 130 242 160 L 242 200" stroke="#b0b0b0" stroke-width="2.5" fill="#e2e2e2"/>
+                      <rect x="182" y="108" width="36" height="24" rx="8" stroke="#b0b0b0" stroke-width="2.5" fill="#d4d4d4"/>
+                      <rect x="185" y="104" width="30" height="10" rx="5" stroke="#b8b8b8" stroke-width="1.5" fill="#c8c8c8"/>
+                      <rect x="165" y="215" width="70" height="130" rx="5" stroke="#c8c8c8" stroke-width="1.5" fill="#e5e5e5"/>
+                      <line x1="173" y1="240" x2="227" y2="240" stroke="#c0c0c0" stroke-width="1.5"/>
+                      <line x1="173" y1="257" x2="222" y2="257" stroke="#c0c0c0" stroke-width="1.5"/>
+                      <line x1="173" y1="274" x2="224" y2="274" stroke="#c0c0c0" stroke-width="1.5"/>
+                      <path d="M 165 392 Q 200 400 235 392" stroke="#b0b0b0" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+                    </svg>
+                  {%- endif -%}
+                </div>
+                <div class="lvtg-card-overlay"></div>
+                <div class="lvtg-vertical-title">
+                  <span class="lvtg-title-text">{{ default_title }}</span>
+                </div>
+                <div class="lvtg-btn-wrapper">
+                  <a href="#" class="lvtg-btn">
+                    <span>Shop Now</span>
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <line x1="7" y1="17" x2="17" y2="7"></line>
+                      <polyline points="7 7 17 7 17 17"></polyline>
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+          {%- endfor -%}
+        {%- endfor -%}
+
+      </div>
+    </div>
+
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "ASI - Luxury Catego #1",
+  "target": "section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enable_full_width",
+      "label": "Enable Full Width Layout",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Section Header (Optional)"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading / Eyebrow Tag"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Section Heading"
+    },
+    {
+      "type": "select",
+      "id": "header_alignment",
+      "label": "Header Alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "header",
+      "content": "Grid Layout & Cards"
+    },
+    {
+      "type": "range",
+      "id": "cols_desktop",
+      "min": 2,
+      "max": 6,
+      "step": 1,
+      "label": "Visible Columns on Screen",
+      "info": "Extra cards beyond this count will scroll horizontally",
+      "default": 4
+    },
+    {
+      "type": "select",
+      "id": "mobile_layout",
+      "label": "Mobile Layout Mode",
+      "options": [
+        {
+          "value": "carousel",
+          "label": "Touch Swipe Carousel"
+        },
+        {
+          "value": "grid",
+          "label": "2 Columns Grid"
+        },
+        {
+          "value": "stacked",
+          "label": "Stacked 1 Column"
+        }
+      ],
+      "default": "carousel"
+    },
+    {
+      "type": "range",
+      "id": "card_height",
+      "min": 400,
+      "max": 750,
+      "step": 10,
+      "unit": "px",
+      "label": "Card Height",
+      "default": 560
+    },
+    {
+      "type": "range",
+      "id": "card_radius",
+      "min": 0,
+      "max": 30,
+      "step": 2,
+      "unit": "px",
+      "label": "Card Corner Radius",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "min": 0,
+      "max": 60,
+      "step": 5,
+      "unit": "%",
+      "label": "Gradient Overlay Opacity",
+      "default": 25
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Section Background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "Vertical Title Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "btn_bg",
+      "label": "Pill Button Background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "btn_text",
+      "label": "Pill Button Text Color",
+      "default": "#111111"
+    },
+    {
+      "type": "header",
+      "content": "Section Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 20,
+      "max": 120,
+      "step": 5,
+      "unit": "px",
+      "label": "Top Padding",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 20,
+      "max": 120,
+      "step": 5,
+      "unit": "px",
+      "label": "Bottom Padding",
+      "default": 60
+    }
+  ],
+  "blocks": [
+    {
+      "type": "category_card",
+      "name": "Category Card",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Card Background Image",
+          "info": "1000 x 1000px (1:1) recommended"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Vertical Category Title",
+          "default": "Body Care"
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Button Label",
+          "default": "Shop Now"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "Button Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "ASI - Luxury Catego #1",
+      "category": "Collections",
+      "blocks": [
+        {
+          "type": "category_card",
+          "settings": {
+            "title": "Body Care",
+            "button_label": "Shop Now"
+          }
+        },
+        {
+          "type": "category_card",
+          "settings": {
+            "title": "Serum",
+            "button_label": "Shop Now"
+          }
+        },
+        {
+          "type": "category_card",
+          "settings": {
+            "title": "Oil Cleansers",
+            "button_label": "Shop Now"
+          }
+        },
+        {
+          "type": "category_card",
+          "settings": {
+            "title": "Facial Cream",
+            "button_label": "Shop Now"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

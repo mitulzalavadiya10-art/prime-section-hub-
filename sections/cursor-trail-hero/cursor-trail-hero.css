@@ -1,0 +1,295 @@
+/* ============================================================================
+   Cursor Trail Hero Stylesheet
+   Strictly Scoped — Zero Global Body/HTML Rules
+   ============================================================================ */
+
+.cth-section {
+  position: relative;
+  width: 100%;
+  min-height: var(--cth-min-height, 100svh);
+  background-color: var(--cth-bg-color, #FF5513);
+  color: var(--cth-text-color, #121213);
+  overflow: clip;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-sizing: border-box;
+  padding-top: var(--cth-padding-top, 0px);
+  padding-bottom: var(--cth-padding-bottom, 0px);
+  user-select: none;
+  cursor: default;
+}
+
+@supports not (overflow: clip) {
+  .cth-section {
+    overflow: hidden;
+  }
+}
+
+.cth-section--full-width {
+  max-width: 100% !important;
+  width: 100% !important;
+}
+
+.cth-section:not(.cth-section--full-width) .cth-container {
+  max-width: 1440px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.cth-container {
+  position: relative;
+  width: 100%;
+  min-height: inherit;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-sizing: border-box;
+  padding: 40px 60px 30px;
+  z-index: 2;
+}
+
+/* Eyebrow Top */
+.cth-eyebrow-wrap {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.cth-eyebrow {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--cth-sub-color, rgba(18, 18, 19, 0.75));
+  padding: 6px 14px;
+  background: rgba(0, 0, 0, 0.06);
+  border-radius: 100px;
+  backdrop-filter: blur(8px);
+}
+
+/* Giant Center Fluid Headline */
+.cth-headline-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 40px 0;
+  pointer-events: none;
+}
+
+.cth-title-line {
+  margin: 0;
+  padding: 0;
+  font-family: inherit;
+  font-size: min(230px, 14.5vw);
+  font-weight: 900;
+  line-height: 0.86;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+  color: var(--cth-text-color, #121213);
+  display: block;
+  width: 100%;
+  word-break: break-word;
+}
+
+.cth-title-text {
+  display: inline-block;
+}
+
+/* Bottom 3-Column Meta Information */
+.cth-bottom-bar {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  box-sizing: border-box;
+  padding-top: 20px;
+}
+
+.cth-bottom-col {
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+.cth-bottom-col--left {
+  justify-content: flex-start;
+}
+
+.cth-bottom-col--center {
+  justify-content: center;
+  text-align: center;
+}
+
+.cth-bottom-col--right {
+  justify-content: flex-end;
+}
+
+.cth-meta-text {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--cth-sub-color, #121213);
+  line-height: 1.35;
+}
+
+.cth-meta-link {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--cth-sub-color, #121213);
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 2px;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  pointer-events: auto;
+}
+
+.cth-meta-link:hover {
+  opacity: 0.7;
+}
+
+/* ============================================================================
+   Interactive Trail Stage & Floating Cards
+   ============================================================================ */
+
+.cth-trail-stage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 10;
+}
+
+.cth-trail-card {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--cth-card-width, 210px);
+  aspect-ratio: 3 / 2;
+  border-radius: var(--cth-card-radius, 10px);
+  overflow: hidden;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.24), 0 4px 10px rgba(0, 0, 0, 0.14);
+  background-color: #121213;
+  pointer-events: none;
+  transform-origin: center center;
+  will-change: transform, opacity;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.35) rotate(0deg);
+  transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.22s ease;
+}
+
+.cth-trail-card.cth-trail-card--active {
+  opacity: 1;
+}
+
+.cth-trail-card.cth-trail-card--leave {
+  opacity: 0 !important;
+  transform: translate(calc(-50% + var(--cth-drift-x, 0px)), calc(-50% + var(--cth-drift-y, 0px))) scale(0.35) rotate(var(--cth-card-rot, 0deg)) !important;
+  transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.24s ease !important;
+}
+
+.cth-trail-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Minimalist Editorial Placeholder Card */
+.cth-card-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  color: #ffffff;
+}
+
+.cth-card-placeholder--0 { background: linear-gradient(135deg, #1c1917 0%, #292524 50%, #44403c 100%); }
+.cth-card-placeholder--1 { background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%); }
+.cth-card-placeholder--2 { background: linear-gradient(135deg, #2e1065 0%, #4c1d95 50%, #6d28d9 100%); }
+.cth-card-placeholder--3 { background: linear-gradient(135deg, #14532d 0%, #166534 50%, #15803d 100%); }
+.cth-card-placeholder--4 { background: linear-gradient(135deg, #7c2d12 0%, #9a3412 50%, #c2410c 100%); }
+
+.cth-placeholder-inner {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  padding: 6px 12px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+/* ============================================================================
+   Responsive Media Queries
+   ============================================================================ */
+
+@media (max-width: 991px) {
+  .cth-container {
+    padding: 30px 30px 24px;
+  }
+
+  .cth-title-line {
+    font-size: min(160px, 15vw);
+  }
+
+  .cth-bottom-bar {
+    gap: 16px;
+  }
+}
+
+@media (max-width: 767px) {
+  .cth-section {
+    min-height: max(550px, var(--cth-min-height, 100svh));
+  }
+
+  .cth-container {
+    padding: 24px 20px 24px;
+  }
+
+  .cth-title-line {
+    font-size: min(100px, 16vw);
+    line-height: 0.90;
+    letter-spacing: -0.035em;
+  }
+
+  .cth-headline-wrap {
+    padding: 24px 0;
+  }
+
+  .cth-bottom-bar {
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding-top: 16px;
+  }
+
+  .cth-bottom-col {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .cth-bottom-col--left,
+  .cth-bottom-col--right {
+    display: none;
+  }
+
+  .cth-meta-text {
+    font-size: 13px;
+  }
+
+  .cth-trail-card {
+    width: var(--cth-card-width-mobile, 135px);
+  }
+}

@@ -1,0 +1,229 @@
+{%- comment -%} Section: ASI - Timer Bar #1 | ID: animated-countdown-timer {%- endcomment -%}
+<div class="act-wrap" id="act-{{ block.id }}" style="
+  {%- if block.settings.bg_color != blank -%}--bg-color: {{ block.settings.bg_color }};{%- endif -%}
+  {%- if block.settings.text_color != blank -%}--text-color: {{ block.settings.text_color }};{%- endif -%}
+  {%- if block.settings.digit_bg != blank -%}--digit-bg: {{ block.settings.digit_bg }};{%- endif -%}
+  {%- if block.settings.digit_color != blank -%}--digit-color: {{ block.settings.digit_color }};{%- endif -%}
+  {%- if block.settings.cta_bg != blank -%}--cta-bg: {{ block.settings.cta_bg }};{%- endif -%}
+  {%- if block.settings.cta_text != blank -%}--cta-text: {{ block.settings.cta_text }};{%- endif -%}
+  {%- if block.settings.overlay_color != blank -%}--overlay-color: {{ block.settings.overlay_color }};{%- endif -%}
+  --overlay-opacity: {{ block.settings.overlay_opacity | default: 35 | divided_by: 100.0 }};
+  --blur-radius: {{ block.settings.blur_radius | default: 2 }};
+" {{ block.shopify_attributes }}>
+
+  {%- if block.settings.bg_image != blank -%}
+    {{ block.settings.bg_image | image_url: width: 1800 | image_tag: class: 'act-bg-image', loading: 'lazy', alt: '' }}
+    <div class="act-overlay"></div>
+  {%- elsif block.settings.use_default_image -%}
+    <img src="{{ 'rainforest-cloud-mountain.png' | asset_url }}" class="act-bg-image" loading="lazy" alt="" width="1800" height="1200">
+    <div class="act-overlay"></div>
+  {%- endif -%}
+
+  <div class="act-container">
+    {%- if block.settings.show_live_badge != false -%}
+      <div class="act-badge">
+        <span class="act-badge-dot"></span>
+        {{ block.settings.live_badge_text | default: "Flash Sale Live" | escape }}
+      </div>
+    {%- endif -%}
+
+    <div class="act-urgency-badge">🔥 {{ block.settings.urgency_badge_text | default: "Hurry up! Ends soon!" | escape }}</div>
+
+    <h2 class="act-heading">{{ block.settings.heading | default: "Flash Sale Ends In" | escape }}</h2>
+
+    {%- if block.settings.subheading != blank -%}
+      <p class="act-subheading">{{ block.settings.subheading | escape }}</p>
+    {%- else -%}
+      <p class="act-subheading">Don't miss out on this exclusive premium discount offer. Shop now before time runs out!</p>
+    {%- endif -%}
+
+    {%- assign au = "days:Day,hours:Hr,mins:Min,secs:Sec" | split: "," -%}
+    <div class="act-timer" data-end-date="{{ block.settings.end_date | default: '2026-12-31 23:59:59' }}">
+      {%- for u in au -%}
+        {%- assign p = u | split: ":" -%}
+        {%- if p[0] == "days" and block.settings.show_days == false -%}
+          {%- continue -%}
+        {%- endif -%}
+        
+        <div class="act-unit act-{{ p[0] }}">
+          <div style="display: flex; gap: 4px;">
+            {%- for d in (1..2) -%}
+              <div class="act-flip-card act-digit-{{ d }}">
+                <div class="act-card-top"><span class="act-digit-num">0</span></div>
+                <div class="act-card-bot"><span class="act-digit-num">0</span></div>
+              </div>
+            {%- endfor -%}
+          </div>
+          <span class="act-label">{{ p[1] }}</span>
+        </div>
+
+        {%- unless p[0] == "secs" -%}
+          <div class="act-separator">:</div>
+        {%- endunless -%}
+      {%- endfor -%}
+    </div>
+
+    <div class="act-expired">
+      <div class="act-expired-icon">⏳</div>
+      <h3 class="act-expired-title">{{ block.settings.expired_title | default: "Promotion Ended" | escape }}</h3>
+      <p class="act-expired-msg">{{ block.settings.expired_text | default: "Stay tuned for our next exciting sale event!" | escape }}</p>
+    </div>
+
+    {%- assign cta_lbl = block.settings.cta_label | default: "Shop Sale Now" -%}
+    {%- if cta_lbl != blank -%}
+      <a href="{{ block.settings.cta_link | default: '#' }}" class="act-cta">
+        {{ cta_lbl | escape }}
+        <span class="act-cta-arrow">→</span>
+      </a>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "ASI - Timer Bar #1",
+  "target": "section",
+  "stylesheet": "animated-countdown-timer.css",
+  "javascript": "animated-countdown-timer.js",
+  "available_if": "{{ app.metafields.purchases.animated_countdown_timer }}",
+  "settings": [
+    {
+      "type": "text",
+      "id": "end_date",
+      "label": "End Date (YYYY-MM-DD HH:MM:SS)",
+      "default": "2026-12-31 23:59:59"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_days",
+      "label": "Show Days Block",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_live_badge",
+      "label": "Show Live Sale Badge",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "live_badge_text",
+      "label": "Live Badge Text",
+      "default": "Flash Sale Live"
+    },
+    {
+      "type": "text",
+      "id": "urgency_badge_text",
+      "label": "Urgency Badge Text",
+      "default": "Hurry up! Ends soon!"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Section Heading Title",
+      "default": "Flash Sale Ends In"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Section Subheading Description"
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "CTA Button Label",
+      "default": "Shop Sale Now"
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "CTA Button Link"
+    },
+    {
+      "type": "text",
+      "id": "expired_title",
+      "label": "Expired State Title",
+      "default": "Promotion Ended"
+    },
+    {
+      "type": "textarea",
+      "id": "expired_text",
+      "label": "Expired State Message"
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_image",
+      "label": "Background Image",
+      "info": "1920 x 1080px (16:9) recommended"
+    },
+    {
+      "type": "checkbox",
+      "id": "use_default_image",
+      "label": "Use Default Image (Panda)",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color"
+    },
+    {
+      "type": "color",
+      "id": "overlay_color",
+      "label": "Overlay Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "label": "Overlay Opacity",
+      "default": 35
+    },
+    {
+      "type": "range",
+      "id": "blur_radius",
+      "min": 0,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Background Blur",
+      "default": 2
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color"
+    },
+    {
+      "type": "color",
+      "id": "digit_bg",
+      "label": "Digit Card Background"
+    },
+    {
+      "type": "color",
+      "id": "digit_color",
+      "label": "Digit Card Text Color"
+    },
+    {
+      "type": "color",
+      "id": "cta_bg",
+      "label": "Button Background Color"
+    },
+    {
+      "type": "color",
+      "id": "cta_text",
+      "label": "Button Text Color"
+    }
+  ],
+  "presets": [
+    {
+      "name": "ASI - Timer Bar #1",
+      "category": "Custom Sections"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,321 @@
+/* Botanical Routine Showcase CSS */
+.brs-section {
+  width: 100%;
+  background-color: var(--brs-bg, #ffffff);
+  padding-top: var(--brs-padding-top, 80px);
+  padding-bottom: var(--brs-padding-bottom, 80px);
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.brs-container {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 24px;
+  box-sizing: border-box;
+}
+
+.brs-full-width .brs-container {
+  max-width: 100%;
+  padding-left: clamp(20px, 4vw, 60px);
+  padding-right: clamp(20px, 4vw, 60px);
+}
+
+/* 3-Column Layout */
+.brs-layout {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 48px;
+  width: 100%;
+}
+
+/* --- Left Column --- */
+.brs-left-col {
+  flex: 0 0 31%;
+  max-width: 380px;
+}
+
+.brs-eyebrow {
+  display: inline-block;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #888888;
+  margin-bottom: 16px;
+}
+
+.brs-heading {
+  font-family: "Playfair Display", "Didot", "Georgia", serif;
+  font-size: clamp(30px, 2.8vw, 44px);
+  font-weight: 500;
+  line-height: 1.22;
+  letter-spacing: -0.01em;
+  color: var(--brs-heading-color, #111111);
+  margin: 0 0 24px 0;
+}
+
+.brs-desc-wrapper {
+  margin-bottom: 32px;
+  min-height: 90px;
+}
+
+.brs-desc {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 14.5px;
+  line-height: 1.68;
+  color: var(--brs-desc-color, #666666);
+  margin: 0;
+  transition: opacity 0.3s ease;
+}
+
+.brs-desc.is-fading {
+  opacity: 0;
+}
+
+.brs-btn-wrapper {
+  display: block;
+}
+
+.brs-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background-color: var(--brs-btn-bg, #1c1c1c);
+  color: var(--brs-btn-text, #ffffff);
+  padding: 13px 28px;
+  border-radius: 30px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+  white-space: nowrap;
+}
+
+.brs-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+}
+
+.brs-btn svg {
+  transition: transform 0.3s ease;
+  flex-shrink: 0;
+}
+
+.brs-btn:hover svg {
+  transform: translate(2px, -2px);
+}
+
+/* --- Center Column (Hero Image) --- */
+.brs-center-col {
+  flex: 0 0 44%;
+  max-width: 580px;
+}
+
+.brs-image-frame {
+  width: 100%;
+  aspect-ratio: var(--brs-aspect-ratio, 4 / 3);
+  border-radius: var(--brs-card-radius, 20px);
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.08);
+  background-color: #f6ede7;
+}
+
+.brs-image-item {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transform: scale(1.03);
+  pointer-events: none;
+  transition: opacity 0.5s cubic-bezier(0.25, 1, 0.5, 1), transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+  z-index: 1;
+}
+
+.brs-image-item.is-active {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;
+  z-index: 2;
+}
+
+.brs-hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.brs-placeholder-wrapper {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.brs-placeholder-svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* --- Right Column (Emblem + Vertical List) --- */
+.brs-right-col {
+  flex: 0 0 27%;
+  max-width: 340px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.brs-badge-container {
+  margin-bottom: 36px;
+}
+
+.brs-badge-img {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+  display: block;
+}
+
+.brs-badge-svg {
+  width: 72px;
+  height: 72px;
+  display: block;
+  color: #222222;
+}
+
+/* Vertical Routine List */
+.brs-routine-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+}
+
+.brs-routine-item {
+  margin: 0;
+  padding: 0;
+}
+
+.brs-routine-btn {
+  background: none;
+  border: none;
+  padding: 4px 0;
+  margin: 0;
+  font-family: "Playfair Display", "Georgia", -apple-system, sans-serif;
+  font-style: italic;
+  font-size: clamp(18px, 1.6vw, 22px);
+  font-weight: 500;
+  color: var(--brs-list-inactive, #cccccc);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  text-align: left;
+  transition: all 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+  outline: none;
+}
+
+.brs-routine-btn:hover {
+  color: #888888;
+}
+
+.brs-routine-item.is-active .brs-routine-btn {
+  color: var(--brs-list-active, #111111);
+  font-weight: 700;
+  transform: translateX(4px);
+}
+
+.brs-arrow {
+  display: inline-block;
+  opacity: 0;
+  width: 0;
+  margin-right: 0;
+  transform: translateX(-8px);
+  font-style: normal;
+  font-weight: 600;
+  transition: all 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.brs-routine-item.is-active .brs-arrow {
+  opacity: 1;
+  width: 22px;
+  margin-right: 6px;
+  transform: translateX(0);
+}
+
+/* --- Responsive & Mobile Layout --- */
+@media (max-width: 1024px) {
+  .brs-layout {
+    gap: 32px;
+  }
+
+  .brs-left-col {
+    flex: 0 0 33%;
+  }
+
+  .brs-center-col {
+    flex: 0 0 38%;
+  }
+
+  .brs-right-col {
+    flex: 0 0 29%;
+  }
+}
+
+@media (max-width: 768px) {
+  .brs-layout {
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+  }
+
+  .brs-left-col,
+  .brs-center-col,
+  .brs-right-col {
+    flex: 0 0 100%;
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .brs-left-col {
+    text-align: center;
+  }
+
+  .brs-btn-wrapper {
+    display: flex;
+    justify-content: center;
+  }
+
+  .brs-desc-wrapper {
+    min-height: auto;
+  }
+
+  .brs-right-col {
+    align-items: center;
+  }
+
+  .brs-badge-container {
+    margin-bottom: 24px;
+  }
+
+  .brs-routine-list {
+    align-items: center;
+  }
+
+  .brs-routine-item.is-active .brs-routine-btn {
+    transform: translateX(0);
+  }
+}

@@ -1,0 +1,502 @@
+{%- comment -%} Section: ASI - Bento Hotspot #1 | ID: luxury-bento-hotspot-lookbook {%- endcomment -%}
+{% comment %}
+  Luxury Bento Hotspot Lookbook
+  Prime Section Hub
+  Ultra-luxurious Bento Box grid gallery featuring interactive hotspot product pins with floating glass popovers.
+{% endcomment %}
+
+<div
+  class="lbh-section lbh-section-{{ section.id }} color-{{ section.settings.color_scheme | default: 'scheme-1' }} gradient"
+  id="lbh-section-{{ section.id }}"
+  style="
+    --lbh-bg: {{ section.settings.section_bg }};
+    --lbh-pin-color: {{ section.settings.pin_color }};
+    --lbh-pad-top: {{ section.settings.padding_top }}px;
+    --lbh-pad-bottom: {{ section.settings.padding_bottom }}px;
+    --lbh-max-w: {{ section.settings.max_width }}px;
+  "
+>
+  <div class="lbh-container {% if section.settings.enable_full_width %}lbh-container--full-width{% endif %}">
+    <div class="lbh-bento-grid">
+      {% comment %} Top Main Hero Banner Card {% endcomment %}
+      <div class="lbh-card lbh-card--top">
+        <div class="lbh-media-wrap">
+          {% if section.settings.image_top != blank %}
+            <img
+              src="{{ section.settings.image_top | image_url: width: 1600 }}"
+              alt="Lookbook Top Hero Banner"
+              loading="lazy"
+              class="lbh-img lbh-img--desktop {% if section.settings.image_top_mobile != blank %}lbh-has-mobile-img{% endif %}"
+              width="1600"
+              height="900"
+            >
+          {% else %}
+            {{ 'lifestyle-1' | placeholder_svg_tag: 'lbh-img lbh-img--desktop lbh-placeholder' }}
+          {% endif %}
+
+          {% if section.settings.image_top_mobile != blank %}
+            <img
+              src="{{ section.settings.image_top_mobile | image_url: width: 1000 }}"
+              alt="Lookbook Top Hero Banner Mobile"
+              loading="lazy"
+              class="lbh-img lbh-img--mobile"
+              width="1000"
+              height="600"
+            >
+          {% endif %}
+
+          {% comment %} Render Hotspot Pins for Top Card {% endcomment %}
+          {% for block in section.blocks %}
+            {% if block.type == 'hotspot_pin' and block.settings.parent_card == 'top' %}
+              {%- assign prod = block.settings.product -%}
+              {%- assign pop_class = '' -%}
+              {%- if block.settings.pos_y < 35 -%}
+                {%- assign pop_class = pop_class | append: ' lbh-popover--bottom' -%}
+              {%- endif -%}
+              {%- if block.settings.pos_x < 25 -%}
+                {%- assign pop_class = pop_class | append: ' lbh-popover--left-aligned' -%}
+              {%- elsif block.settings.pos_x > 75 -%}
+                {%- assign pop_class = pop_class | append: ' lbh-popover--right-aligned' -%}
+              {%- endif -%}
+
+              <div
+                class="lbh-pin"
+                style="left: {{ block.settings.pos_x }}%; top: {{ block.settings.pos_y }}%;"
+                {{ block.shopify_attributes }}
+              >
+                <button type="button" class="lbh-pin-btn" aria-label="View product details">
+                  <span class="lbh-pin-dot"></span>
+                  <span class="lbh-pin-ripple"></span>
+                </button>
+
+                <div class="lbh-popover {{ pop_class }}">
+                  <div class="lbh-popover-inner">
+                    {% if prod != blank and prod.featured_image != blank %}
+                      <img
+                        src="{{ prod.featured_image | image_url: width: 200 }}"
+                        alt="{{ prod.title | escape }}"
+                        class="lbh-pop-img"
+                        width="80"
+                        height="80"
+                        loading="lazy"
+                      >
+                    {% endif %}
+                    <div class="lbh-pop-details">
+                      <h4 class="lbh-pop-title">
+                        {{ block.settings.title | default: prod.title | default: 'Featured Skincare Product' }}
+                      </h4>
+                      <div class="lbh-pop-price">
+                        {% if prod != blank %}
+                          {{ prod.price | money }}
+                        {% else %}
+                          $42.00
+                        {% endif %}
+                      </div>
+                      <a href="{{ prod.url | default: '#' }}" class="lbh-pop-link">View Product &rarr;</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            {% endif %}
+          {% endfor %}
+        </div>
+      </div>
+
+      {% comment %} Bottom 2-Column Split Row {% endcomment %}
+      <div class="lbh-bottom-row">
+        {% comment %} Left Split Card {% endcomment %}
+        <div class="lbh-card lbh-card--left">
+          <div class="lbh-media-wrap">
+            {% if section.settings.image_left != blank %}
+              <img
+                src="{{ section.settings.image_left | image_url: width: 1000 }}"
+                alt="Lookbook Left Portrait"
+                loading="lazy"
+                class="lbh-img lbh-img--desktop {% if section.settings.image_left_mobile != blank %}lbh-has-mobile-img{% endif %}"
+                width="1000"
+                height="1000"
+              >
+            {% else %}
+              {{ 'lifestyle-2' | placeholder_svg_tag: 'lbh-img lbh-img--desktop lbh-placeholder' }}
+            {% endif %}
+
+            {% if section.settings.image_left_mobile != blank %}
+              <img
+                src="{{ section.settings.image_left_mobile | image_url: width: 800 }}"
+                alt="Lookbook Left Mobile"
+                loading="lazy"
+                class="lbh-img lbh-img--mobile"
+                width="800"
+                height="800"
+              >
+            {% endif %}
+
+            {% comment %} Render Hotspot Pins for Left Card {% endcomment %}
+            {% for block in section.blocks %}
+              {% if block.type == 'hotspot_pin' and block.settings.parent_card == 'left' %}
+                {%- assign prod = block.settings.product -%}
+                {%- assign pop_class = '' -%}
+                {%- if block.settings.pos_y < 35 -%}
+                  {%- assign pop_class = pop_class | append: ' lbh-popover--bottom' -%}
+                {%- endif -%}
+                {%- if block.settings.pos_x < 25 -%}
+                  {%- assign pop_class = pop_class | append: ' lbh-popover--left-aligned' -%}
+                {%- elsif block.settings.pos_x > 75 -%}
+                  {%- assign pop_class = pop_class | append: ' lbh-popover--right-aligned' -%}
+                {%- endif -%}
+
+                <div
+                  class="lbh-pin"
+                  style="left: {{ block.settings.pos_x }}%; top: {{ block.settings.pos_y }}%;"
+                  {{ block.shopify_attributes }}
+                >
+                  <button type="button" class="lbh-pin-btn" aria-label="View product details">
+                    <span class="lbh-pin-dot"></span>
+                    <span class="lbh-pin-ripple"></span>
+                  </button>
+
+                  <div class="lbh-popover {{ pop_class }}">
+                    <div class="lbh-popover-inner">
+                      {% if prod != blank and prod.featured_image != blank %}
+                        <img
+                          src="{{ prod.featured_image | image_url: width: 200 }}"
+                          alt="{{ prod.title | escape }}"
+                          class="lbh-pop-img"
+                          width="80"
+                          height="80"
+                          loading="lazy"
+                        >
+                      {% endif %}
+                      <div class="lbh-pop-details">
+                        <h4 class="lbh-pop-title">
+                          {{ block.settings.title | default: prod.title | default: 'Vitamin C Treatment' }}
+                        </h4>
+                        <div class="lbh-pop-price">
+                          {% if prod != blank %}
+                            {{ prod.price | money }}
+                          {% else %}
+                            $58.00
+                          {% endif %}
+                        </div>
+                        <a href="{{ prod.url | default: '#' }}" class="lbh-pop-link">View Product &rarr;</a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              {% endif %}
+            {% endfor %}
+          </div>
+        </div>
+
+        {% comment %} Right Split Card {% endcomment %}
+        <div class="lbh-card lbh-card--right">
+          <div class="lbh-media-wrap">
+            {% if section.settings.image_right != blank %}
+              <img
+                src="{{ section.settings.image_right | image_url: width: 1000 }}"
+                alt="Lookbook Right Portrait"
+                loading="lazy"
+                class="lbh-img lbh-img--desktop {% if section.settings.image_right_mobile != blank %}lbh-has-mobile-img{% endif %}"
+                width="1000"
+                height="1000"
+              >
+            {% else %}
+              {{ 'product-1' | placeholder_svg_tag: 'lbh-img lbh-img--desktop lbh-placeholder' }}
+            {% endif %}
+
+            {% if section.settings.image_right_mobile != blank %}
+              <img
+                src="{{ section.settings.image_right_mobile | image_url: width: 800 }}"
+                alt="Lookbook Right Mobile"
+                loading="lazy"
+                class="lbh-img lbh-img--mobile"
+                width="800"
+                height="800"
+              >
+            {% endif %}
+
+            {% comment %} Render Hotspot Pins for Right Card {% endcomment %}
+            {% for block in section.blocks %}
+              {% if block.type == 'hotspot_pin' and block.settings.parent_card == 'right' %}
+                {%- assign prod = block.settings.product -%}
+                {%- assign pop_class = '' -%}
+                {%- if block.settings.pos_y < 35 -%}
+                  {%- assign pop_class = pop_class | append: ' lbh-popover--bottom' -%}
+                {%- endif -%}
+                {%- if block.settings.pos_x < 25 -%}
+                  {%- assign pop_class = pop_class | append: ' lbh-popover--left-aligned' -%}
+                {%- elsif block.settings.pos_x > 75 -%}
+                  {%- assign pop_class = pop_class | append: ' lbh-popover--right-aligned' -%}
+                {%- endif -%}
+
+                <div
+                  class="lbh-pin"
+                  style="left: {{ block.settings.pos_x }}%; top: {{ block.settings.pos_y }}%;"
+                  {{ block.shopify_attributes }}
+                >
+                  <button type="button" class="lbh-pin-btn" aria-label="View product details">
+                    <span class="lbh-pin-dot"></span>
+                    <span class="lbh-pin-ripple"></span>
+                  </button>
+
+                  <div class="lbh-popover {{ pop_class }}">
+                    <div class="lbh-popover-inner">
+                      {% if prod != blank and prod.featured_image != blank %}
+                        <img
+                          src="{{ prod.featured_image | image_url: width: 200 }}"
+                          alt="{{ prod.title | escape }}"
+                          class="lbh-pop-img"
+                          width="80"
+                          height="80"
+                          loading="lazy"
+                        >
+                      {% endif %}
+                      <div class="lbh-pop-details">
+                        <h4 class="lbh-pop-title">
+                          {{ block.settings.title | default: prod.title | default: 'Hydrating Essence Mist' }}
+                        </h4>
+                        <div class="lbh-pop-price">
+                          {% if prod != blank %}
+                            {{ prod.price | money }}
+                          {% else %}
+                            $35.00
+                          {% endif %}
+                        </div>
+                        <a href="{{ prod.url | default: '#' }}" class="lbh-pop-link">View Product &rarr;</a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              {% endif %}
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "ASI - Bento Hotspot #1",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Bento Images"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_top",
+      "label": "Top Main Banner Image",
+      "info": "2100 x 900px (21:9) recommended"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_top_mobile",
+      "label": "Top Main Banner Mobile (Optional)",
+      "info": "800 x 1200px (2:3) recommended"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_left",
+      "label": "Bottom Left Image",
+      "info": "2100 x 900px (21:9) recommended"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_left_mobile",
+      "label": "Bottom Left Mobile (Optional)",
+      "info": "800 x 1200px (2:3) recommended"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_right",
+      "label": "Bottom Right Image",
+      "info": "2100 x 900px (21:9) recommended"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_right_mobile",
+      "label": "Bottom Right Mobile (Optional)",
+      "info": "800 x 1200px (2:3) recommended"
+    },
+    {
+      "type": "header",
+      "content": "Layout Settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_full_width",
+      "label": "Enable Full Width Layout",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "min": 1000,
+      "max": 1600,
+      "step": 50,
+      "unit": "px",
+      "label": "Maximum Width",
+      "default": 1350
+    },
+    {
+      "type": "header",
+      "content": "Color Settings"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color Scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "color",
+      "id": "section_bg",
+      "label": "Section Background",
+      "default": "#f5f3ee"
+    },
+    {
+      "type": "color",
+      "id": "pin_color",
+      "label": "Hotspot Pin Color",
+      "default": "#18181b"
+    },
+    {
+      "type": "header",
+      "content": "Section Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Top Padding",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom Padding",
+      "default": 60
+    }
+  ],
+  "blocks": [
+    {
+      "type": "hotspot_pin",
+      "name": "Hotspot Pin",
+      "settings": [
+        {
+          "type": "select",
+          "id": "parent_card",
+          "label": "Target Image Card",
+          "options": [
+            {
+              "value": "top",
+              "label": "Top Wide Banner"
+            },
+            {
+              "value": "left",
+              "label": "Bottom Left Image"
+            },
+            {
+              "value": "right",
+              "label": "Bottom Right Image"
+            }
+          ],
+          "default": "top"
+        },
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Tag Product"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title Override (Optional)"
+        },
+        {
+          "type": "range",
+          "id": "pos_x",
+          "min": 5,
+          "max": 95,
+          "step": 1,
+          "unit": "%",
+          "label": "Horizontal Position X",
+          "default": 50
+        },
+        {
+          "type": "range",
+          "id": "pos_y",
+          "min": 5,
+          "max": 95,
+          "step": 1,
+          "unit": "%",
+          "label": "Vertical Position Y",
+          "default": 50
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "ASI - Bento Hotspot #1",
+      "category": "Lookbook",
+      "blocks": [
+        {
+          "type": "hotspot_pin",
+          "settings": {
+            "parent_card": "top",
+            "pos_x": 18,
+            "pos_y": 24,
+            "title": "Cleansing Oil"
+          }
+        },
+        {
+          "type": "hotspot_pin",
+          "settings": {
+            "parent_card": "top",
+            "pos_x": 34,
+            "pos_y": 36,
+            "title": "Milky Toner"
+          }
+        },
+        {
+          "type": "hotspot_pin",
+          "settings": {
+            "parent_card": "top",
+            "pos_x": 48,
+            "pos_y": 38,
+            "title": "Cica Serum"
+          }
+        },
+        {
+          "type": "hotspot_pin",
+          "settings": {
+            "parent_card": "left",
+            "pos_x": 58,
+            "pos_y": 55,
+            "title": "Vitamin C Serum"
+          }
+        },
+        {
+          "type": "hotspot_pin",
+          "settings": {
+            "parent_card": "right",
+            "pos_x": 68,
+            "pos_y": 52,
+            "title": "Essence Mist"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

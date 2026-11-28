@@ -1,0 +1,483 @@
+{%- comment -%} Section: ASI - Top Marquee #1 | ID: luxury-animated-announcement-bar {%- endcomment -%}
+{% comment %}
+  Prime Section Hub — Luxury Animated Announcement Bar
+  Minimal, elegant, high-converting announcement bar with separate Desktop & Mobile text controls.
+{% endcomment %}
+
+<div
+  class="laab-bar laab--{{ section.settings.bar_mode }}{% if section.settings.enable_sticky %} laab--sticky{% endif %}"
+  id="laab-{{ section.id }}"
+  data-section-id="{{ section.id }}"
+  data-slider-interval="{{ section.settings.slider_interval | default: 4 }}"
+  data-countdown-end="{{ section.settings.countdown_end }}"
+  style="
+    --laab-bg: {{ section.settings.bg_color }};
+    --laab-text: {{ section.settings.text_color }};
+    --laab-font-size: {{ section.settings.font_size }}px;
+    --laab-speed: {{ section.settings.marquee_speed }}s;
+    --laab-pt: {{ section.settings.padding_top }}px;
+    --laab-pb: {{ section.settings.padding_bottom }}px;
+    --laab-max-w: {{ section.settings.container_width }}px;
+  "
+>
+  <div class="laab-container">
+    {%- case section.settings.bar_mode -%}
+      {%- when 'marquee' -%}
+        <div class="laab-marquee-wrap">
+          <div class="laab-marquee-track">
+            {%- for block in section.blocks -%}
+              {%- assign desk_text = block.settings.text -%}
+              {%- assign mob_text = block.settings.mobile_text | default: desk_text -%}
+              {%- assign desk_badge = block.settings.badge_text -%}
+              {%- assign mob_badge = block.settings.mobile_badge_text | default: desk_badge -%}
+
+              <div class="laab-marquee-item" {{ block.shopify_attributes }}>
+                {%- if block.settings.icon != 'none' -%}
+                  {%- case block.settings.icon -%}
+                    {%- when 'shipping' -%}
+                      <svg class="laab-icon" viewBox="0 0 24 24"><path d="M20 8h-3V4H3c-1.1 0-2 .9-2 2v11h2c0 1.66 1.34 3 3 3s3-1.34 3-3h6c0 1.66 1.34 3 3 3s3-1.34 3-3h2v-5l-3-4zM6 18.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm13.5-9l1.96 2.5H17V9.5h2.5zm-1.5 9c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
+                    {%- when 'sparkle' -%}
+                      <svg class="laab-icon" viewBox="0 0 24 24"><path d="M12 2L9.5 9.5 2 12l7.5 2.5L12 22l2.5-7.5L22 12l-7.5-2.5z"/></svg>
+                    {%- when 'discount' -%}
+                      <svg class="laab-icon" viewBox="0 0 24 24"><path d="M21.41 11.58l-9-9C12.05 2.22 11.55 2 11 2H4c-1.1 0-2 .9-2 2v7c0 .55.22 1.05.59 1.42l9 9c.36.36.86.58 1.41.58.55 0 1.05-.22 1.41-.59l7-7c.37-.36.59-.86.59-1.41 0-.55-.23-1.06-.59-1.42zM5.5 7C4.67 7 4 6.33 4 5.5S4.67 4 5.5 4 7 4.67 7 5.5 6.33 7 5.5 7z"/></svg>
+                    {%- when 'diamond' -%}
+                      <svg class="laab-icon" viewBox="0 0 24 24"><path d="M19.5 3.5L16 2H8L4.5 3.5 1 9l11 13L23 9l-3.5-5.5zM12 18.5L4.5 9.5 7 5h10l2.5 4.5L12 18.5z"/></svg>
+                    {%- when 'fire' -%}
+                      <svg class="laab-icon" viewBox="0 0 24 24"><path d="M13.5 0.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8c0-6.15-4.49-11.23-6.5-13.33z"/></svg>
+                    {%- when 'gift' -%}
+                      <svg class="laab-icon" viewBox="0 0 24 24"><path d="M20 6h-2.18c.11-.31.18-.65.18-1 0-1.66-1.34-3-3-3-1.05 0-1.96.54-2.5 1.35l-.5.65-.5-.65C10.96 2.54 10.05 2 9 2 7.34 2 6 3.34 6 5c0 .35.07.69.18 1H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-5-2c.55 0 1 .45 1 1s-.45 1-1 1h-2.22l.62-.83C13.72 4.49 14.33 4 15 4zM9 4c.67 0 1.28.49 1.6 1.17l.62.83H9c-.55 0-1-.45-1-1s.45-1 1-1zm11 15H4v-2h16v2zm0-5H4V8h5.08L7 10.83 8.62 12 11 8.76V14h2V8.76L15.38 12 17 10.83 14.92 8H20v6z"/></svg>
+                  {%- endcase -%}
+                {%- endif -%}
+
+                {%- if desk_badge != blank -%}
+                  <span class="laab-tag laab-desk-only">{{ desk_badge | escape }} —</span>
+                {%- endif -%}
+                {%- if mob_badge != blank -%}
+                  <span class="laab-tag laab-mob-only">{{ mob_badge | escape }} —</span>
+                {%- endif -%}
+
+                <span class="laab-text laab-desk-only">{{ desk_text | escape }}</span>
+                <span class="laab-text laab-mob-only">{{ mob_text | escape }}</span>
+
+                {%- if block.settings.coupon_code != blank -%}
+                  <button type="button" class="laab-copy-pill" data-code="{{ block.settings.coupon_code | escape }}" title="Click to copy coupon code">
+                    <span>{{ block.settings.coupon_code | escape }}</span>
+                    <svg class="laab-copy-icon" viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+                  </button>
+                {%- endif -%}
+
+                {%- if block.settings.link != blank and block.settings.link_label != blank -%}
+                  <a href="{{ block.settings.link }}" class="laab-link">{{ block.settings.link_label | escape }}</a>
+                {%- endif -%}
+
+                <span class="laab-separator">✦</span>
+              </div>
+            {%- endfor -%}
+          </div>
+        </div>
+
+      {%- when 'slider' -%}
+        <div class="laab-slider-wrap">
+          {%- if section.blocks.size > 1 -%}
+            <button type="button" class="laab-slider-btn laab-slider-btn--prev" aria-label="Previous announcement">
+              <svg class="laab-arrow-icon" viewBox="0 0 24 24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+            </button>
+          {%- endif -%}
+
+          <div class="laab-slider-track">
+            {%- for block in section.blocks -%}
+              {%- assign desk_text = block.settings.text -%}
+              {%- assign mob_text = block.settings.mobile_text | default: desk_text -%}
+              {%- assign desk_badge = block.settings.badge_text -%}
+              {%- assign mob_badge = block.settings.mobile_badge_text | default: desk_badge -%}
+
+              <div class="laab-slide{% if forloop.first %} is-active{% endif %}" {{ block.shopify_attributes }}>
+                {%- if block.settings.icon != 'none' -%}
+                  {%- case block.settings.icon -%}
+                    {%- when 'shipping' -%}
+                      <svg class="laab-icon" viewBox="0 0 24 24"><path d="M20 8h-3V4H3c-1.1 0-2 .9-2 2v11h2c0 1.66 1.34 3 3 3s3-1.34 3-3h6c0 1.66 1.34 3 3 3s3-1.34 3-3h2v-5l-3-4zM6 18.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm13.5-9l1.96 2.5H17V9.5h2.5zm-1.5 9c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
+                    {%- when 'sparkle' -%}
+                      <svg class="laab-icon" viewBox="0 0 24 24"><path d="M12 2L9.5 9.5 2 12l7.5 2.5L12 22l2.5-7.5L22 12l-7.5-2.5z"/></svg>
+                    {%- when 'discount' -%}
+                      <svg class="laab-icon" viewBox="0 0 24 24"><path d="M21.41 11.58l-9-9C12.05 2.22 11.55 2 11 2H4c-1.1 0-2 .9-2 2v7c0 .55.22 1.05.59 1.42l9 9c.36.36.86.58 1.41.58.55 0 1.05-.22 1.41-.59l7-7c.37-.36.59-.86.59-1.41 0-.55-.23-1.06-.59-1.42zM5.5 7C4.67 7 4 6.33 4 5.5S4.67 4 5.5 4 7 4.67 7 5.5 6.33 7 5.5 7z"/></svg>
+                    {%- when 'diamond' -%}
+                      <svg class="laab-icon" viewBox="0 0 24 24"><path d="M19.5 3.5L16 2H8L4.5 3.5 1 9l11 13L23 9l-3.5-5.5zM12 18.5L4.5 9.5 7 5h10l2.5 4.5L12 18.5z"/></svg>
+                    {%- when 'fire' -%}
+                      <svg class="laab-icon" viewBox="0 0 24 24"><path d="M13.5 0.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8c0-6.15-4.49-11.23-6.5-13.33z"/></svg>
+                    {%- when 'gift' -%}
+                      <svg class="laab-icon" viewBox="0 0 24 24"><path d="M20 6h-2.18c.11-.31.18-.65.18-1 0-1.66-1.34-3-3-3-1.05 0-1.96.54-2.5 1.35l-.5.65-.5-.65C10.96 2.54 10.05 2 9 2 7.34 2 6 3.34 6 5c0 .35.07.69.18 1H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-5-2c.55 0 1 .45 1 1s-.45 1-1 1h-2.22l.62-.83C13.72 4.49 14.33 4 15 4zM9 4c.67 0 1.28.49 1.6 1.17l.62.83H9c-.55 0-1-.45-1-1s.45-1 1-1zm11 15H4v-2h16v2zm0-5H4V8h5.08L7 10.83 8.62 12 11 8.76V14h2V8.76L15.38 12 17 10.83 14.92 8H20v6z"/></svg>
+                  {%- endcase -%}
+                {%- endif -%}
+
+                {%- if desk_badge != blank -%}
+                  <span class="laab-tag laab-desk-only">{{ desk_badge | escape }} —</span>
+                {%- endif -%}
+                {%- if mob_badge != blank -%}
+                  <span class="laab-tag laab-mob-only">{{ mob_badge | escape }} —</span>
+                {%- endif -%}
+
+                <span class="laab-text laab-desk-only">{{ desk_text | escape }}</span>
+                <span class="laab-text laab-mob-only">{{ mob_text | escape }}</span>
+
+                {%- if block.settings.coupon_code != blank -%}
+                  <button type="button" class="laab-copy-pill" data-code="{{ block.settings.coupon_code | escape }}" title="Click to copy coupon code">
+                    <span>{{ block.settings.coupon_code | escape }}</span>
+                    <svg class="laab-copy-icon" viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+                  </button>
+                {%- endif -%}
+
+                {%- if block.settings.link != blank and block.settings.link_label != blank -%}
+                  <a href="{{ block.settings.link }}" class="laab-link">{{ block.settings.link_label | escape }}</a>
+                {%- endif -%}
+              </div>
+            {%- endfor -%}
+          </div>
+
+          {%- if section.blocks.size > 1 -%}
+            <button type="button" class="laab-slider-btn laab-slider-btn--next" aria-label="Next announcement">
+              <svg class="laab-arrow-icon" viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+            </button>
+          {%- endif -%}
+        </div>
+
+      {%- when 'countdown' -%}
+        {%- assign desk_cd_text = section.settings.countdown_text -%}
+        {%- assign mob_cd_text = section.settings.countdown_mobile_text | default: desk_cd_text -%}
+        {%- assign desk_cd_badge = section.settings.countdown_badge -%}
+        {%- assign mob_cd_badge = section.settings.countdown_mobile_badge | default: desk_cd_badge -%}
+
+        <div class="laab-countdown-wrap">
+          {%- if desk_cd_badge != blank -%}
+            <span class="laab-tag laab-desk-only">{{ desk_cd_badge | escape }} —</span>
+          {%- endif -%}
+          {%- if mob_cd_badge != blank -%}
+            <span class="laab-tag laab-mob-only">{{ mob_cd_badge | escape }} —</span>
+          {%- endif -%}
+
+          <span class="laab-text laab-desk-only">{{ desk_cd_text | escape }}</span>
+          <span class="laab-text laab-mob-only">{{ mob_cd_text | escape }}</span>
+
+          <span class="laab-timer-text laab-timer-digits">23:59:59</span>
+
+          {%- if section.settings.countdown_coupon != blank -%}
+            <button type="button" class="laab-copy-pill" data-code="{{ section.settings.countdown_coupon | escape }}" title="Click to copy coupon code">
+              <span>{{ section.settings.countdown_coupon | escape }}</span>
+              <svg class="laab-copy-icon" viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+            </button>
+          {%- endif -%}
+
+          {%- if section.settings.countdown_link != blank and section.settings.countdown_link_label != blank -%}
+            <a href="{{ section.settings.countdown_link }}" class="laab-link">{{ section.settings.countdown_link_label | escape }}</a>
+          {%- endif -%}
+        </div>
+    {%- endcase -%}
+
+    {% comment %} Optional Dismiss Button {% endcomment %}
+    {%- if section.settings.show_dismiss -%}
+      <button type="button" class="laab-close-btn" aria-label="Close announcement bar">
+        <svg class="laab-close-icon" viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+      </button>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "ASI - Top Marquee #1",
+  "tag": "section",
+  "class": "section-luxury-animated-announcement-bar",
+  "enabled_on": {
+    "templates": [
+      "*"
+    ],
+    "groups": [
+      "header"
+    ]
+  },
+  "stylesheet": "luxury-animated-announcement-bar.css",
+  "javascript": "luxury-animated-announcement-bar.js",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Animation & Mode"
+    },
+    {
+      "type": "select",
+      "id": "bar_mode",
+      "label": "Announcement Mode",
+      "options": [
+        {
+          "value": "marquee",
+          "label": "Infinite Smooth Marquee Ticker"
+        },
+        {
+          "value": "slider",
+          "label": "Fade & Slide Carousel"
+        },
+        {
+          "value": "countdown",
+          "label": "Live Flash Sale Countdown"
+        }
+      ],
+      "default": "marquee"
+    },
+    {
+      "type": "range",
+      "id": "marquee_speed",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "unit": "s",
+      "label": "Marquee Scroll Duration",
+      "default": 25
+    },
+    {
+      "type": "range",
+      "id": "slider_interval",
+      "min": 2,
+      "max": 10,
+      "step": 1,
+      "unit": "s",
+      "label": "Carousel Auto-Rotate Speed",
+      "default": 4
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_sticky",
+      "label": "Stick Bar to Top on Scroll",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_dismiss",
+      "label": "Show Close Button",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Colors & Theme"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#1a2421"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text & Icons Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Flash Sale Countdown (When Mode is Countdown)"
+    },
+    {
+      "type": "text",
+      "id": "countdown_badge",
+      "label": "Prefix Tag (Desktop)",
+      "default": "LIMITED TIME"
+    },
+    {
+      "type": "text",
+      "id": "countdown_mobile_badge",
+      "label": "Prefix Tag (Mobile - Optional)"
+    },
+    {
+      "type": "text",
+      "id": "countdown_text",
+      "label": "Offer Text (Desktop)",
+      "default": "25% OFF SITEWIDE — ENDS IN"
+    },
+    {
+      "type": "text",
+      "id": "countdown_mobile_text",
+      "label": "Offer Text (Mobile - Optional)",
+      "default": "25% OFF ENDS IN"
+    },
+    {
+      "type": "text",
+      "id": "countdown_end",
+      "label": "Specific End Date (YYYY-MM-DD or blank)"
+    },
+    {
+      "type": "text",
+      "id": "countdown_coupon",
+      "label": "Coupon Code",
+      "default": "LUXE25"
+    },
+    {
+      "type": "url",
+      "id": "countdown_link",
+      "label": "CTA Link URL"
+    },
+    {
+      "type": "text",
+      "id": "countdown_link_label",
+      "label": "CTA Link Label",
+      "default": "SHOP NOW"
+    },
+    {
+      "type": "header",
+      "content": "Layout & Typography"
+    },
+    {
+      "type": "range",
+      "id": "font_size",
+      "min": 10,
+      "max": 16,
+      "step": 1,
+      "unit": "px",
+      "label": "Font Size",
+      "default": 11
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 4,
+      "max": 24,
+      "step": 2,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 4,
+      "max": 24,
+      "step": 2,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "container_width",
+      "min": 1000,
+      "max": 1600,
+      "step": 20,
+      "unit": "px",
+      "label": "Max Container Width",
+      "default": 1400
+    }
+  ],
+  "blocks": [
+    {
+      "type": "announcement",
+      "name": "Announcement Message",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "value": "shipping",
+              "label": "Delivery Truck"
+            },
+            {
+              "value": "sparkle",
+              "label": "Sparkle"
+            },
+            {
+              "value": "diamond",
+              "label": "Diamond"
+            },
+            {
+              "value": "discount",
+              "label": "Discount Tag"
+            },
+            {
+              "value": "fire",
+              "label": "Fire Flame"
+            },
+            {
+              "value": "gift",
+              "label": "Gift Box"
+            }
+          ],
+          "default": "none"
+        },
+        {
+          "type": "text",
+          "id": "badge_text",
+          "label": "Prefix Tag (Desktop)"
+        },
+        {
+          "type": "text",
+          "id": "mobile_badge_text",
+          "label": "Prefix Tag (Mobile - Optional)"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Announcement Text (Desktop)",
+          "default": "COMPLIMENTARY EXPRESS WORLDWIDE SHIPPING ON ORDERS OVER $200"
+        },
+        {
+          "type": "text",
+          "id": "mobile_text",
+          "label": "Announcement Text (Mobile - Optional)"
+        },
+        {
+          "type": "text",
+          "id": "coupon_code",
+          "label": "Coupon Code (Optional)"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link URL"
+        },
+        {
+          "type": "text",
+          "id": "link_label",
+          "label": "Link Label (Optional)"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "ASI - Top Marquee #1",
+      "category": "Header",
+      "blocks": [
+        {
+          "type": "announcement",
+          "settings": {
+            "icon": "none",
+            "text": "COMPLIMENTARY EXPRESS WORLDWIDE SHIPPING ON ORDERS OVER $200",
+            "mobile_text": "FREE EXPRESS SHIPPING ON $200+",
+            "link_label": "DETAILS"
+          }
+        },
+        {
+          "type": "announcement",
+          "settings": {
+            "icon": "none",
+            "badge_text": "SUMMER DROP",
+            "mobile_badge_text": "NEW",
+            "text": "NEW 18K ARTISAN CAPSULE COLLECTION IS NOW LIVE",
+            "mobile_text": "18K ARTISAN COLLECTION LIVE",
+            "link_label": "EXPLORE"
+          }
+        },
+        {
+          "type": "announcement",
+          "settings": {
+            "icon": "none",
+            "text": "ENJOY 15% OFF YOUR FIRST ORDER WITH CODE: WELCOME15",
+            "mobile_text": "15% OFF YOUR FIRST ORDER"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,317 @@
+{%- comment -%} Section: ASI - Curved Scroll #1 | ID: luxury-curved-arc-scroll-carousel {%- endcomment -%}
+{% comment %}
+  Luxury Curved Arc Scroll Carousel
+  Prime Section Hub
+  3D Scroll-Driven Arc Wheel Carousel inspired by Wave Theme (Peaches).
+{% endcomment %}
+
+<div
+  class="cas-section cas-section-{{ section.id }} color-{{ section.settings.color_scheme | default: 'scheme-1' }} gradient"
+  id="cas-section-{{ section.id }}"
+  style="
+    --cas-bg: {{ section.settings.section_bg }};
+    --cas-text-color: {{ section.settings.text_color }};
+    --cas-pad-top: {{ section.settings.padding_top }}px;
+    --cas-pad-bottom: {{ section.settings.padding_bottom }}px;
+    --cas-max-w: {{ section.settings.max_width }}px;
+    --cas-card-w: {{ section.settings.card_width | default: 240 }}px;
+    --cas-card-w-mob: {{ section.settings.card_width_mobile | default: 170 }}px;
+  "
+>
+  <div class="cas-container {% if section.settings.enable_full_width %}cas-container--full-width{% endif %}">
+    {% comment %} Section Header {% endcomment %}
+    <div class="cas-header">
+      {% if section.settings.heading != blank %}
+        <h2 class="cas-heading">{{ section.settings.heading }}</h2>
+      {% endif %}
+      {% if section.settings.subheading != blank %}
+        <p class="cas-subheading">{{ section.settings.subheading }}</p>
+      {% endif %}
+    </div>
+
+    {% comment %} Arc Wheel Stage Canvas {% endcomment %}
+    <div class="cas-arc-stage">
+      <div
+        class="cas-wheel-track"
+        data-radius="{{ section.settings.arc_radius | default: 1100 }}"
+        data-card-spacing="{{ section.settings.card_spacing | default: 13 }}"
+        data-auto-rotate="{{ section.settings.auto_rotate }}"
+      >
+        {% if section.blocks.size > 0 %}
+          {% for block in section.blocks %}
+            {% if block.type == 'gallery_card' %}
+              <div
+                class="cas-card"
+                data-card-index="{{ forloop.index0 }}"
+                {{ block.shopify_attributes }}
+              >
+                <div class="cas-card-inner">
+                  <div class="cas-media-wrap">
+                    {% if block.settings.image != blank %}
+                      <img
+                        src="{{ block.settings.image | image_url: width: 800 }}"
+                        alt="{{ block.settings.username | escape }}"
+                        loading="lazy"
+                        class="cas-img"
+                        width="800"
+                        height="800"
+                      >
+                    {% else %}
+                      {%- assign dummy_idx = forloop.index | modulo: 6 | plus: 1 -%}
+                      {%- assign dummy_name = 'product-' | append: dummy_idx -%}
+                      {{ dummy_name | placeholder_svg_tag: 'cas-img cas-placeholder' }}
+                    {% endif %}
+                  </div>
+
+                  {% comment %} Instagram Handle Pill Overlay {% endcomment %}
+                  {% if block.settings.username != blank %}
+                    <div class="cas-handle-pill">
+                      <svg class="cas-insta-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                      </svg>
+                      <span class="cas-username">{{ block.settings.username }}</span>
+                    </div>
+                  {% endif %}
+
+                  {% if block.settings.link != blank %}
+                    <a href="{{ block.settings.link }}" class="cas-card-link" aria-label="{{ block.settings.username | escape }}"></a>
+                  {% endif %}
+                </div>
+              </div>
+            {% endif %}
+          {% endfor %}
+        {% else %}
+          {% comment %} Fallback Cards for Theme Editor {% endcomment %}
+          {% for i in (1..6) %}
+            {%- assign dummy_idx = i | modulo: 6 | plus: 1 -%}
+            {%- assign dummy_name = 'product-' | append: dummy_idx -%}
+            <div class="cas-card" data-card-index="{{ forloop.index0 }}">
+              <div class="cas-card-inner">
+                <div class="cas-media-wrap">
+                  {{ dummy_name | placeholder_svg_tag: 'cas-img cas-placeholder' }}
+                </div>
+                <div class="cas-handle-pill">
+                  <span class="cas-username">@community</span>
+                </div>
+              </div>
+            </div>
+          {% endfor %}
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "ASI - Curved Scroll #1",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Header Settings"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Join the skin community"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "@peachesvibe"
+    },
+    {
+      "type": "header",
+      "content": "Arc Animation & Card Sizing Settings"
+    },
+    {
+      "type": "range",
+      "id": "card_width",
+      "min": 160,
+      "max": 360,
+      "step": 10,
+      "unit": "px",
+      "label": "Card Width (Desktop)",
+      "default": 240,
+      "info": "Adjust card width to make images larger or smaller on screen."
+    },
+    {
+      "type": "range",
+      "id": "card_width_mobile",
+      "min": 120,
+      "max": 240,
+      "step": 5,
+      "unit": "px",
+      "label": "Card Width (Mobile)",
+      "default": 170
+    },
+    {
+      "type": "range",
+      "id": "card_spacing",
+      "min": 8,
+      "max": 24,
+      "step": 1,
+      "unit": "deg",
+      "label": "Card Angle Spacing",
+      "default": 13,
+      "info": "Lower value packs cards tighter together with less gap."
+    },
+    {
+      "type": "range",
+      "id": "arc_radius",
+      "min": 600,
+      "max": 1800,
+      "step": 50,
+      "unit": "px",
+      "label": "Arc Radius Curve",
+      "default": 1100,
+      "info": "Higher value creates a flatter arc, lower value creates a rounder wheel curve."
+    },
+    {
+      "type": "checkbox",
+      "id": "auto_rotate",
+      "label": "Enable Idle Auto-Rotation",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Layout Settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_full_width",
+      "label": "Enable Full Width Layout",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "min": 1000,
+      "max": 1600,
+      "step": 50,
+      "unit": "px",
+      "label": "Maximum Width",
+      "default": 1350
+    },
+    {
+      "type": "header",
+      "content": "Color Settings"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color Scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "color",
+      "id": "section_bg",
+      "label": "Section Background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#000000"
+    },
+    {
+      "type": "header",
+      "content": "Section Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Top Padding",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom Padding",
+      "default": 60
+    }
+  ],
+  "blocks": [
+    {
+      "type": "gallery_card",
+      "name": "Community Card",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Card Image",
+          "info": "1000 x 1000px (1:1) recommended"
+        },
+        {
+          "type": "text",
+          "id": "username",
+          "label": "Handle / Username",
+          "default": "@dermadiary"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Card Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "ASI - Curved Scroll #1",
+      "category": "Gallery",
+      "blocks": [
+        {
+          "type": "gallery_card",
+          "settings": {
+            "username": "@dermadiary"
+          }
+        },
+        {
+          "type": "gallery_card",
+          "settings": {
+            "username": "@barefacedbeauty"
+          }
+        },
+        {
+          "type": "gallery_card",
+          "settings": {
+            "username": "@lumiere.skin"
+          }
+        },
+        {
+          "type": "gallery_card",
+          "settings": {
+            "username": "@velvetcomplexion"
+          }
+        },
+        {
+          "type": "gallery_card",
+          "settings": {
+            "username": "@botanicglow"
+          }
+        },
+        {
+          "type": "gallery_card",
+          "settings": {
+            "username": "@earthyskincare"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

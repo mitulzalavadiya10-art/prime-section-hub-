@@ -1,0 +1,283 @@
+{%- comment -%} Section: ASI - Editori Value #1 | ID: editorial-enduring-value-grid {%- endcomment -%}
+{%- comment -%}
+  Editorial Enduring Value Grid Section
+  3-column editorial story & craft grid featuring 90-degree vertical index numbers (01, 02, 03), portrait media images, serif titles, and description copy.
+{%- endcomment -%}
+
+<div class="eev-section eev-section-{{ section.id }} {% if section.settings.full_width %}eev-full-width{% endif %}" id="eev-{{ section.id }}"
+     style="
+       --eev-bg-color: {{ section.settings.bg_color | default: '#ffffff' }};
+       --eev-max-width: {{ section.settings.max_width | default: 1320 }}px;
+       --eev-padding-top: {{ section.settings.padding_top | default: 60 }}px;
+       --eev-padding-bottom: {{ section.settings.padding_bottom | default: 60 }}px;
+       --eev-gap: {{ section.settings.column_gap | default: 32 }}px;
+     ">
+  <div class="eev-container">
+    
+    {%- comment -%} Header Area {%- endcomment -%}
+    {%- if section.settings.subtitle != blank or section.settings.heading != blank -%}
+      <div class="eev-header">
+        {%- if section.settings.subtitle != blank -%}
+          <span class="eev-header-subtitle">{{ section.settings.subtitle | escape }}</span>
+        {%- endif -%}
+        {%- if section.settings.heading != blank -%}
+          <h2 class="eev-header-title">{{ section.settings.heading | escape }}</h2>
+        {%- endif -%}
+      </div>
+      <div class="eev-header-divider"></div>
+    {%- endif -%}
+
+    {%- comment -%} Story Cards Grid {%- endcomment -%}
+    <div class="eev-grid {% if section.settings.mobile_layout == 'swipe' or section.settings.mobile_layout == blank %}eev-mobile-swipe{% endif %}">
+      {%- if section.blocks.size > 0 -%}
+        {%- for block in section.blocks -%}
+          {%- assign img = block.settings.image -%}
+          {%- assign index_num = forloop.index -%}
+          {%- if index_num < 10 -%}{%- assign index_str = '0' | append: index_num -%}{%- else -%}{%- assign index_str = index_num -%}{%- endif -%}
+
+          <div class="eev-card" {{ block.shopify_attributes }}>
+            <div class="eev-media-wrap">
+              {%- comment -%} 90-degree Rotated Vertical Index Number {%- endcomment -%}
+              {%- if section.settings.show_numbers -%}
+                <span class="eev-vertical-num">{{ index_str }}</span>
+              {%- endif -%}
+
+              {%- if img != blank -%}
+                <img src="{{ img | image_url: width: 1000 }}" alt="{{ block.settings.title | default: 'Story image' | escape }}" class="eev-image" loading="lazy">
+              {%- else -%}
+                {%- assign svg_index = forloop.index | modulo: 2 | plus: 1 -%}
+                {%- assign svg_name = 'lifestyle-' | append: svg_index -%}
+                {{ svg_name | placeholder_svg_tag: 'eev-image eev-placeholder-svg' }}
+              {%- endif -%}
+            </div>
+
+            <div class="eev-card-content">
+              {%- if block.settings.title != blank -%}
+                <h3 class="eev-card-title">
+                  {%- if block.settings.button_link != blank -%}
+                    <a href="{{ block.settings.button_link }}" class="eev-title-link">{{ block.settings.title | escape }}</a>
+                  {%- else -%}
+                    {{ block.settings.title | escape }}
+                  {%- endif -%}
+                </h3>
+              {%- endif -%}
+
+              {%- if block.settings.description != blank -%}
+                <p class="eev-card-description">{{ block.settings.description | escape }}</p>
+              {%- endif -%}
+
+              {%- if block.settings.button_label != blank -%}
+                <a href="{{ block.settings.button_link | default: '#' }}" class="eev-card-link">
+                  <span>{{ block.settings.button_label | escape }}</span>
+                  <span class="eev-link-arrow">→</span>
+                </a>
+              {%- endif -%}
+            </div>
+          </div>
+        {%- endfor -%}
+      {%- else -%}
+        {%- comment -%} Fallback cards if no blocks exist {%- endcomment -%}
+        <div class="eev-card">
+          <div class="eev-media-wrap">
+            <span class="eev-vertical-num">01</span>
+            {{ 'lifestyle-1' | placeholder_svg_tag: 'eev-image eev-placeholder-svg' }}
+          </div>
+          <div class="eev-card-content">
+            <h3 class="eev-card-title">Quiet Elegance</h3>
+            <p class="eev-card-description">Minimal forms crafted in 18K gold and sterling silver with a focus on balance, comfort, and wearability.</p>
+          </div>
+        </div>
+
+        <div class="eev-card">
+          <div class="eev-media-wrap">
+            <span class="eev-vertical-num">02</span>
+            {{ 'lifestyle-2' | placeholder_svg_tag: 'eev-image eev-placeholder-svg' }}
+          </div>
+          <div class="eev-card-content">
+            <h3 class="eev-card-title">Wearable Art</h3>
+            <p class="eev-card-description">Sculptural jewellery balancing light, polish, detail, and refined modern composition in every piece.</p>
+          </div>
+        </div>
+
+        <div class="eev-card">
+          <div class="eev-media-wrap">
+            <span class="eev-vertical-num">03</span>
+            {{ 'lifestyle-1' | placeholder_svg_tag: 'eev-image eev-placeholder-svg' }}
+          </div>
+          <div class="eev-card-content">
+            <h3 class="eev-card-title">Signature Details</h3>
+            <p class="eev-card-description">Every element is carefully shaped through handcrafted precision, timeless materials, and thoughtful finishing.</p>
+          </div>
+        </div>
+      {%- endif -%}
+    </div>
+
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "ASI - Editori Value #1",
+  "target": "section",
+  "stylesheet": "editorial-enduring-value-grid.css",
+  "javascript": "editorial-enduring-value-grid.js",
+  "available_if": "{{ app.metafields.purchases.editorial_enduring_value_grid }}",
+  "settings": [
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Header Subtitle / Category",
+      "default": "Designed To Last"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Header Main Title",
+      "default": "Fine Jewellery With Enduring Emotional Value"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_numbers",
+      "label": "Show Vertical Index Numbers (01, 02, 03)",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "header",
+      "content": "Section Layout & Spacing"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Enable Edge-To-Edge Full Width",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "mobile_layout",
+      "label": "Mobile View Layout",
+      "options": [
+        {
+          "value": "swipe",
+          "label": "Horizontal Swipe / Carousel (1 Card per Screen)"
+        },
+        {
+          "value": "grid",
+          "label": "Vertical Grid"
+        }
+      ],
+      "default": "swipe"
+    },
+    {
+      "type": "range",
+      "id": "column_gap",
+      "min": 16,
+      "max": 64,
+      "step": 4,
+      "unit": "px",
+      "label": "Column Gap",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "min": 1000,
+      "max": 1600,
+      "step": 40,
+      "unit": "px",
+      "label": "Container Max Width",
+      "default": 1320
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Top Padding",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom Padding",
+      "default": 60
+    }
+  ],
+  "blocks": [
+    {
+      "type": "story_card",
+      "name": "Story Card",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Featured Media Image",
+          "info": "800 x 1000px (4:5) recommended"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Card Title",
+          "default": "Quiet Elegance"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Card Description",
+          "default": "Minimal forms crafted in 18K gold and sterling silver with a focus on balance, comfort, and wearability."
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Optional Button Label"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "Optional Link URL"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "ASI - Editori Value #1",
+      "category": "Custom Sections",
+      "blocks": [
+        {
+          "type": "story_card",
+          "settings": {
+            "title": "Quiet Elegance",
+            "description": "Minimal forms crafted in 18K gold and sterling silver with a focus on balance, comfort, and wearability."
+          }
+        },
+        {
+          "type": "story_card",
+          "settings": {
+            "title": "Wearable Art",
+            "description": "Sculptural jewellery balancing light, polish, detail, and refined modern composition in every piece."
+          }
+        },
+        {
+          "type": "story_card",
+          "settings": {
+            "title": "Signature Details",
+            "description": "Every element is carefully shaped through handcrafted precision, timeless materials, and thoughtful finishing."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,855 @@
+{%- comment -%} Section: ASI - Tabbed Slider #1 | ID: release-tabbed-collection-slider {%- endcomment -%}
+{%- style -%}
+.rtcs-section-{{ section.id }} {
+  padding-top: {{ section.settings.padding_top }}px;
+  padding-bottom: {{ section.settings.padding_bottom }}px;
+  background-color: {{ section.settings.bg_color }};
+  font-family: var(--font-body-family, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
+  overflow: hidden;
+  position: relative;
+}
+
+.rtcs-container-{{ section.id }} {
+  max-width: {{ section.settings.container_width }}px;
+  margin: 0 auto;
+  padding: 0 24px;
+  box-sizing: border-box;
+}
+
+@media (max-width: 768px) {
+  .rtcs-container-{{ section.id }} {
+    padding: 0 16px;
+  }
+}
+
+/* Eyebrow Badge */
+.rtcs-eyebrow-wrap {
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.rtcs-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2.4px;
+  text-transform: uppercase;
+  color: {{ section.settings.eyebrow_color }};
+  background: {{ section.settings.eyebrow_bg }};
+  padding: 5px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.rtcs-eyebrow-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: currentColor;
+}
+
+/* Header & Tab Navigation */
+.rtcs-header {
+  text-align: center;
+  margin-bottom: 36px;
+  position: relative;
+}
+
+.rtcs-tabs-nav-wrap {
+  display: inline-block;
+  position: relative;
+  max-width: 100%;
+}
+
+.rtcs-tabs-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  position: relative;
+  z-index: 2;
+  flex-wrap: wrap;
+}
+
+.rtcs-tab-btn {
+  background: transparent;
+  border: none;
+  font-size: {{ section.settings.tab_font_size }}px;
+  font-weight: 600;
+  color: {{ section.settings.tab_inactive_color }};
+  cursor: pointer;
+  padding: 8px 12px;
+  position: relative;
+  transition: color 0.3s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  letter-spacing: -0.5px;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.rtcs-tab-btn:hover {
+  color: {{ section.settings.tab_active_color }};
+}
+
+.rtcs-tab-btn.active {
+  color: {{ section.settings.tab_active_color }};
+  font-weight: 800;
+}
+
+/* Mobile responsive tab bar */
+@media (max-width: 768px) {
+  .rtcs-header {
+    margin-bottom: 24px;
+  }
+  
+  .rtcs-tabs-nav-wrap {
+    width: 100%;
+    display: block;
+  }
+  
+  .rtcs-tabs-nav {
+    gap: 6px;
+    justify-content: center;
+    padding: 0 0 6px;
+    flex-wrap: nowrap;
+    width: 100%;
+  }
+  
+  .rtcs-tab-btn {
+    font-size: clamp(15px, 4.5vw, 22px) !important;
+    padding: 4px 4px;
+    flex: 1 1 0px;
+    text-align: center;
+    letter-spacing: -0.3px;
+  }
+}
+
+/* Sliding Active Indicator Bar */
+.rtcs-tab-indicator {
+  position: absolute;
+  bottom: 0;
+  height: 3px;
+  background-color: {{ section.settings.tab_active_color }};
+  border-radius: 3px;
+  transition: left 0.35s cubic-bezier(0.16, 1, 0.3, 1), width 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 1;
+}
+
+/* Tab Panels & Smooth Animation */
+.rtcs-panels-wrap {
+  position: relative;
+  min-height: 400px;
+}
+
+.rtcs-panel {
+  display: none;
+  width: 100%;
+}
+
+.rtcs-panel.active {
+  display: block;
+  animation: rtcsPanelSlideIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.rtcs-panel.active .rtcs-card {
+  animation: rtcsCardPop 0.5s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.rtcs-panel.active .rtcs-card:nth-child(1) { animation-delay: 0.04s; }
+.rtcs-panel.active .rtcs-card:nth-child(2) { animation-delay: 0.08s; }
+.rtcs-panel.active .rtcs-card:nth-child(3) { animation-delay: 0.12s; }
+.rtcs-panel.active .rtcs-card:nth-child(4) { animation-delay: 0.16s; }
+
+@keyframes rtcsPanelSlideIn {
+  0% {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes rtcsCardPop {
+  0% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Slider Track Wrapper */
+.rtcs-slider-wrap {
+  position: relative;
+  width: 100%;
+}
+
+.rtcs-track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - ({{ section.settings.card_gap }}px * 3)) / 4);
+  gap: {{ section.settings.card_gap }}px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 16px;
+  scrollbar-width: none;
+}
+
+.rtcs-track::-webkit-scrollbar {
+  display: none;
+}
+
+@media (max-width: 1024px) {
+  .rtcs-track {
+    grid-auto-columns: calc((100% - ({{ section.settings.card_gap }}px * 2)) / 3);
+  }
+}
+
+@media (max-width: 768px) {
+  .rtcs-track {
+    grid-auto-columns: calc(78% - {{ section.settings.card_gap }}px);
+    gap: 14px;
+    padding-bottom: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .rtcs-track {
+    grid-auto-columns: calc(85% - {{ section.settings.card_gap }}px);
+  }
+}
+
+/* Minimalist Product Card Architecture */
+.rtcs-card {
+  scroll-snap-align: start;
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  background: transparent;
+  border-radius: {{ section.settings.card_border_radius }}px;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.rtcs-card:hover {
+  transform: translateY(-4px);
+}
+
+.rtcs-card-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  background-color: {{ section.settings.card_bg_color }};
+  border-radius: {{ section.settings.card_border_radius }}px;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+/* Primary & Secondary Image Reveal on Hover */
+.rtcs-card-img-primary,
+.rtcs-card-img-secondary {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.rtcs-card-img-primary {
+  opacity: 1;
+  z-index: 1;
+}
+
+.rtcs-card-img-secondary {
+  opacity: 0;
+  z-index: 2;
+  transform: scale(1.05);
+}
+
+.rtcs-card:hover .rtcs-card-img-primary {
+  opacity: 0;
+}
+
+.rtcs-card:hover .rtcs-card-img-secondary {
+  opacity: 1;
+  transform: scale(1.02);
+}
+
+.rtcs-card-media.single-image:hover .rtcs-card-img-primary {
+  opacity: 1;
+  transform: scale(1.06);
+}
+
+/* Hover Add To Cart Button Overlay */
+.rtcs-quick-add {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 12px;
+  background: linear-gradient(to top, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0) 100%);
+  z-index: 4;
+  transform: translateY(100%);
+  opacity: 0;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rtcs-card:hover .rtcs-quick-add {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.rtcs-quick-btn {
+  width: 100%;
+  padding: 12px 0;
+  background: #ffffff;
+  color: #111827;
+  border: none;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.15);
+}
+
+.rtcs-quick-btn:hover {
+  background: #111827;
+  color: #ffffff;
+  transform: scale(1.02);
+}
+
+/* Minimalist Card Info - ONLY TITLE */
+.rtcs-card-info {
+  display: flex;
+  flex-direction: column;
+  padding: 4px 0;
+}
+
+.rtcs-card-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: {{ section.settings.title_color }};
+  line-height: 1.35;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Slider Controls */
+.rtcs-nav-btn {
+  position: absolute;
+  top: 42%;
+  transform: translateY(-50%);
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.98);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 5;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), background 0.2s ease;
+}
+
+.rtcs-nav-btn:hover {
+  background: #ffffff;
+  transform: translateY(-50%) scale(1.12);
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.16);
+}
+
+.rtcs-nav-prev {
+  left: -20px;
+}
+
+.rtcs-nav-next {
+  right: -20px;
+}
+
+@media (max-width: 768px) {
+  .rtcs-nav-btn {
+    display: none;
+  }
+}
+
+/* Footer Link */
+.rtcs-footer {
+  text-align: center;
+  margin-top: 32px;
+}
+
+.rtcs-view-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: {{ section.settings.link_color }};
+  text-decoration: none;
+  padding-bottom: 4px;
+  border-bottom: 2px solid {{ section.settings.link_color }};
+  transition: opacity 0.2s ease, letter-spacing 0.25s ease;
+}
+
+.rtcs-view-all:hover {
+  opacity: 0.75;
+  letter-spacing: 2.6px;
+}
+{%- endstyle -%}
+
+<div class="rtcs-section-{{ section.id }}" id="rtcs-{{ section.id }}">
+  <div class="rtcs-container-{{ section.id }}">
+    
+    <!-- Optional Eyebrow -->
+    {%- if section.settings.eyebrow_text != blank -%}
+      <div class="rtcs-eyebrow-wrap">
+        <span class="rtcs-eyebrow">
+          <span class="rtcs-eyebrow-dot"></span>
+          {{ section.settings.eyebrow_text }}
+        </span>
+      </div>
+    {%- endif -%}
+
+    <!-- Header with 3 Collection Tabs & Sliding Indicator -->
+    <div class="rtcs-header">
+      <div class="rtcs-tabs-nav-wrap">
+        <div class="rtcs-tabs-nav" role="tablist">
+          {%- for block in section.blocks -%}
+            <button 
+              type="button"
+              class="rtcs-tab-btn {% if forloop.first %}active{% endif %}" 
+              data-tab="tab-{{ section.id }}-{{ forloop.index0 }}"
+              role="tab"
+              aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+              {{ block.shopify_attributes }}
+            >
+              {{ block.settings.tab_label | default: block.settings.collection.title | default: 'Collection' }}
+            </button>
+          {%- endfor -%}
+        </div>
+        <div class="rtcs-tab-indicator" id="rtcs-indicator-{{ section.id }}"></div>
+      </div>
+    </div>
+
+    <!-- Tab Panels with Horizontal Sliders -->
+    <div class="rtcs-panels-wrap">
+      {%- for block in section.blocks -%}
+        {%- assign current_collection = block.settings.collection -%}
+        {%- assign tab_index = forloop.index0 -%}
+
+        <div 
+          class="rtcs-panel {% if forloop.first %}active{% endif %}" 
+          id="tab-{{ section.id }}-{{ tab_index }}"
+          role="tabpanel"
+        >
+          <div class="rtcs-slider-wrap">
+            <button type="button" class="rtcs-nav-btn rtcs-nav-prev" aria-label="Previous Products" onclick="rtcsSlide('{{ section.id }}-{{ tab_index }}', -1)">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+
+            <div class="rtcs-track" id="rtcs-track-{{ section.id }}-{{ tab_index }}">
+              {%- if current_collection != blank and current_collection.products.size > 0 -%}
+                {%- for product in current_collection.products limit: block.settings.products_count -%}
+                  {%- assign has_secondary = false -%}
+                  {%- if product.images.size > 1 -%}
+                    {%- assign has_secondary = true -%}
+                  {%- endif -%}
+
+                  <a href="{{ product.url }}" class="rtcs-card">
+                    <div class="rtcs-card-media {% unless has_secondary %}single-image{% endunless %}">
+                      <img 
+                        src="{{ product.featured_image | image_url: width: 600 }}" 
+                        alt="{{ product.title | escape }}" 
+                        class="rtcs-card-img-primary" 
+                        loading="lazy" 
+                      />
+
+                      {%- if has_secondary -%}
+                        <img 
+                          src="{{ product.images[1] | image_url: width: 600 }}" 
+                          alt="{{ product.title | escape }}" 
+                          class="rtcs-card-img-secondary" 
+                          loading="lazy" 
+                        />
+                      {%- endif -%}
+
+                      <div class="rtcs-quick-add">
+                        <button type="button" class="rtcs-quick-btn">+ ADD TO CART</button>
+                      </div>
+                    </div>
+
+                    <div class="rtcs-card-info">
+                      <span class="rtcs-card-title">{{ product.title }}</span>
+                    </div>
+                  </a>
+                {%- endfor -%}
+              {%- else -%}
+                <!-- High-Fashion Minimalist Demo Products per Category Tab -->
+                {%- if tab_index == 0 -%}
+                  <!-- JACKETS TAB DEMO -->
+                  {%- assign demo_titles = "AQUASHIELD WINDBREAKER JACKET,HEAVYWEIGHT WOOL TRENCH COAT,MATTE PUFFER QUILTED VEST,URBAN HYDRODOWN PARKA" | split: "," -%}
+                  {%- assign demo_img1 = "https://images.unsplash.com/photo-1544022613-e87ca75a784a?q=80&w=600&auto=format&fit=crop,https://images.unsplash.com/photo-1539533018447-63fcce2678e3?q=80&w=600&auto=format&fit=crop,https://images.unsplash.com/photo-1548883354-7622d03aca27?q=80&w=600&auto=format&fit=crop,https://images.unsplash.com/photo-1551028719-00167b16eac5?q=80&w=600&auto=format&fit=crop" | split: "," -%}
+                  {%- assign demo_img2 = "https://images.unsplash.com/photo-1551028719-00167b16eac5?q=80&w=600&auto=format&fit=crop,https://images.unsplash.com/photo-1548883354-7622d03aca27?q=80&w=600&auto=format&fit=crop,https://images.unsplash.com/photo-1544022613-e87ca75a784a?q=80&w=600&auto=format&fit=crop,https://images.unsplash.com/photo-1539533018447-63fcce2678e3?q=80&w=600&auto=format&fit=crop" | split: "," -%}
+                {%- elsif tab_index == 1 -%}
+                  <!-- HOODIES TAB DEMO -->
+                  {%- assign demo_titles = "HEAVYWEIGHT OVERSIZED HOODIE,VINTAGE LOOPBACK PULLOVER,EMBROIDERED LOGO HOODIE,TECH FLEECE ZIP HOODIE" | split: "," -%}
+                  {%- assign demo_img1 = "https://images.unsplash.com/photo-1556905055-8f358a7a47b2?q=80&w=600&auto=format&fit=crop,https://images.unsplash.com/photo-1578587018452-892bacefd3f2?q=80&w=600&auto=format&fit=crop,https://images.unsplash.com/photo-1509967419530-da38b4704bc6?q=80&w=600&auto=format&fit=crop,https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=600&auto=format&fit=crop" | split: "," -%}
+                  {%- assign demo_img2 = "https://images.unsplash.com/photo-1509967419530-da38b4704bc6?q=80&w=600&auto=format&fit=crop,https://images.unsplash.com/photo-1556905055-8f358a7a47b2?q=80&w=600&auto=format&fit=crop,https://images.unsplash.com/photo-1578587018452-892bacefd3f2?q=80&w=600&auto=format&fit=crop,https://images.unsplash.com/photo-1556905055-8f358a7a47b2?q=80&w=600&auto=format&fit=crop" | split: "," -%}
+                {%- else -%}
+                  <!-- T-SHIRTS TAB DEMO -->
+                  {%- assign demo_titles = "HEAVYWEIGHT 280GSM BOXY TEE,ACID WASH VINTAGE TEE,ORGANIC SLUB CREWNECK TEE,MINIMALIST EMBROIDERED TEE" | split: "," -%}
+                  {%- assign demo_img1 = "https://images.unsplash.com/photo-1521572267360-ee0c2909d518?q=80&w=600&auto=format&fit=crop,https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?q=80&w=600&auto=format&fit=crop,https://images.unsplash.com/photo-1618354691373-d851c5c3a990?q=80&w=600&auto=format&fit=crop,https://images.unsplash.com/photo-1562157873-818bc0726f68?q=80&w=600&auto=format&fit=crop" | split: "," -%}
+                  {%- assign demo_img2 = "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?q=80&w=600&auto=format&fit=crop,https://images.unsplash.com/photo-1521572267360-ee0c2909d518?q=80&w=600&auto=format&fit=crop,https://images.unsplash.com/photo-1521572267360-ee0c2909d518?q=80&w=600&auto=format&fit=crop,https://images.unsplash.com/photo-1618354691373-d851c5c3a990?q=80&w=600&auto=format&fit=crop" | split: "," -%}
+                {%- endif -%}
+
+                {%- for item_title in demo_titles -%}
+                  <a href="#" class="rtcs-card">
+                    <div class="rtcs-card-media">
+                      <img 
+                        src="{{ demo_img1[forloop.index0] }}" 
+                        alt="{{ item_title }}" 
+                        class="rtcs-card-img-primary" 
+                        loading="lazy" 
+                      />
+
+                      <img 
+                        src="{{ demo_img2[forloop.index0] }}" 
+                        alt="{{ item_title }}" 
+                        class="rtcs-card-img-secondary" 
+                        loading="lazy" 
+                      />
+
+                      <div class="rtcs-quick-add">
+                        <button type="button" class="rtcs-quick-btn">+ ADD TO CART</button>
+                      </div>
+                    </div>
+
+                    <div class="rtcs-card-info">
+                      <span class="rtcs-card-title">{{ item_title }}</span>
+                    </div>
+                  </a>
+                {%- endfor -%}
+              {%- endif -%}
+            </div>
+
+            <button type="button" class="rtcs-nav-btn rtcs-nav-next" aria-label="Next Products" onclick="rtcsSlide('{{ section.id }}-{{ tab_index }}', 1)">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </div>
+
+          <!-- Bottom View All CTA -->
+          {%- if block.settings.show_view_all -%}
+            <div class="rtcs-footer">
+              <a href="{{ current_collection.url | default: '#' }}" class="rtcs-view-all">
+                <span>{{ block.settings.view_all_label | default: 'DISCOVER COLLECTION' }}</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </a>
+            </div>
+          {%- endif -%}
+        </div>
+      {%- endfor -%}
+    </div>
+
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    var container = document.getElementById('rtcs-{{ section.id }}');
+    if (!container || container.dataset.initialized === 'true') return;
+    container.dataset.initialized = 'true';
+
+    var tabButtons = container.querySelectorAll('.rtcs-tab-btn');
+    var tabPanels = container.querySelectorAll('.rtcs-panel');
+    var indicator = document.getElementById('rtcs-indicator-{{ section.id }}');
+
+    function updateIndicator(activeBtn) {
+      if (!indicator || !activeBtn) return;
+      var btnRect = activeBtn.getBoundingClientRect();
+      var navWrapRect = activeBtn.parentElement.getBoundingClientRect();
+      indicator.style.left = (btnRect.left - navWrapRect.left) + 'px';
+      indicator.style.width = btnRect.width + 'px';
+    }
+
+    var initialActive = container.querySelector('.rtcs-tab-btn.active');
+    if (initialActive) {
+      setTimeout(function() {
+        updateIndicator(initialActive);
+      }, 50);
+    }
+
+    tabButtons.forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var targetId = btn.getAttribute('data-tab');
+        
+        tabButtons.forEach(function(b) {
+          b.classList.remove('active');
+          b.setAttribute('aria-selected', 'false');
+        });
+        tabPanels.forEach(function(p) {
+          p.classList.remove('active');
+        });
+
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+        updateIndicator(btn);
+        
+        var targetPanel = document.getElementById(targetId);
+        if (targetPanel) {
+          targetPanel.classList.add('active');
+        }
+      });
+    });
+
+    var onResize = function() {
+      var currentActive = container.querySelector('.rtcs-tab-btn.active');
+      if (currentActive) updateIndicator(currentActive);
+    };
+    window.addEventListener('resize', onResize, { passive: true });
+
+    container._cleanup = function() {
+      window.removeEventListener('resize', onResize);
+      delete container.dataset.initialized;
+    };
+  });
+
+  document.addEventListener('shopify:section:unload', function(e) {
+    if (e.detail && e.detail.sectionId === '{{ section.id }}') {
+      var container = document.getElementById('rtcs-{{ section.id }}');
+      if (container && container._cleanup) container._cleanup();
+    }
+  });
+
+  function rtcsSlide(id, direction) {
+    var track = document.getElementById('rtcs-track-' + id);
+    if (!track) return;
+    var card = track.querySelector('.rtcs-card');
+    var slideAmount = card ? (card.offsetWidth + 14) * 2 : 400;
+    track.scrollBy({ left: slideAmount * direction, behavior: 'smooth' });
+  }
+</script>
+
+{% schema %}
+{
+  "name": "ASI - Tabbed Slider #1",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Header & Badges"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow_text",
+      "label": "Eyebrow Badge Text",
+      "default": "RELEASE DROP 2026"
+    },
+    {
+      "type": "color",
+      "id": "eyebrow_color",
+      "label": "Eyebrow Text Color",
+      "default": "#111827"
+    },
+    {
+      "type": "color",
+      "id": "eyebrow_bg",
+      "label": "Eyebrow Background Color",
+      "default": "#f3f4f6"
+    },
+    {
+      "type": "range",
+      "id": "tab_font_size",
+      "min": 18,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "label": "Tab Font Size",
+      "default": 32
+    },
+    {
+      "type": "color",
+      "id": "tab_active_color",
+      "label": "Active Tab Color",
+      "default": "#111827"
+    },
+    {
+      "type": "color",
+      "id": "tab_inactive_color",
+      "label": "Inactive Tab Color",
+      "default": "#9ca3af"
+    },
+    {
+      "type": "header",
+      "content": "Card Styling"
+    },
+    {
+      "type": "color",
+      "id": "card_bg_color",
+      "label": "Card Canvas Background",
+      "default": "#f4f4f5"
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "Product Title Color",
+      "default": "#111827"
+    },
+    {
+      "type": "range",
+      "id": "card_border_radius",
+      "min": 0,
+      "max": 24,
+      "step": 2,
+      "unit": "px",
+      "label": "Card Corner Radius",
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "card_gap",
+      "min": 10,
+      "max": 36,
+      "step": 2,
+      "unit": "px",
+      "label": "Grid Gap",
+      "default": 20
+    },
+    {
+      "type": "header",
+      "content": "Layout & Spacing"
+    },
+    {
+      "type": "range",
+      "id": "container_width",
+      "min": 1000,
+      "max": 1800,
+      "step": 50,
+      "unit": "px",
+      "label": "Container Width",
+      "default": 1500
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Section Background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "link_color",
+      "label": "View All Link Color",
+      "default": "#111827"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 20,
+      "max": 120,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 20,
+      "max": 120,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 60
+    }
+  ],
+  "blocks": [
+    {
+      "type": "collection_tab",
+      "name": "Collection Tab",
+      "settings": [
+        {
+          "type": "text",
+          "id": "tab_label",
+          "label": "Tab Label",
+          "default": "Jackets"
+        },
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Select Collection"
+        },
+        {
+          "type": "range",
+          "id": "products_count",
+          "min": 4,
+          "max": 16,
+          "step": 1,
+          "label": "Maximum Products",
+          "default": 8
+        },
+        {
+          "type": "checkbox",
+          "id": "show_view_all",
+          "label": "Show View All Link",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "view_all_label",
+          "label": "View All Link Text",
+          "default": "DISCOVER COLLECTION"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "ASI - Tabbed Slider #1",
+      "category": "Custom Sections",
+      "blocks": [
+        {
+          "type": "collection_tab",
+          "settings": {
+            "tab_label": "Jackets"
+          }
+        },
+        {
+          "type": "collection_tab",
+          "settings": {
+            "tab_label": "Hoodies"
+          }
+        },
+        {
+          "type": "collection_tab",
+          "settings": {
+            "tab_label": "T-Shirts"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,547 @@
+/* ─── Top Selling Products Tabbed Showcase Stylesheet ─────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+.tsp-section {
+  width: 100%;
+  background-color: var(--tsp-bg, #ffffff);
+  padding-top: var(--tsp-pad-top, 40px);
+  padding-bottom: var(--tsp-pad-bottom, 60px);
+  box-sizing: border-box;
+  overflow: hidden;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.tsp-container {
+  max-width: var(--tsp-max-w, 1400px);
+  margin: 0 auto;
+  padding: 0 24px;
+  box-sizing: border-box;
+}
+
+/* ── Header & Tabs ── */
+.tsp-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+}
+
+.tsp-header__left {
+  display: flex;
+  flex-direction: column;
+  max-width: 600px;
+}
+
+.tsp-heading {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 38px;
+  color: var(--tsp-title-color, #98651e);
+  margin: 0 0 8px;
+  line-height: 1.2;
+}
+
+.tsp-subheading {
+  font-size: 14px;
+  color: #71717a;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.tsp-tabs-nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.tsp-tab-btn {
+  background: transparent;
+  border: none;
+  padding: 8px 4px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  color: #71717a;
+  cursor: pointer;
+  position: relative;
+  transition: color 0.25s ease;
+  white-space: nowrap;
+}
+
+.tsp-tab-btn::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: #18181b;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.25s ease;
+}
+
+.tsp-tab-btn--active {
+  color: #18181b;
+  font-weight: 600;
+}
+
+.tsp-tab-btn--active::after {
+  transform: scaleX(1);
+}
+
+/* ── Tab Panes ── */
+.tsp-tab-pane {
+  display: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.tsp-tab-pane--active {
+  display: block;
+  opacity: 1;
+}
+
+/* ── Showcase Grid ── */
+.tsp-showcase-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 4fr;
+  gap: 20px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* ── Left Spotlight Banner Card ── */
+.tsp-spotlight-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 440px;
+}
+
+.tsp-spotlight-inner {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  text-decoration: none;
+  background-color: #f6f6f7;
+  border-radius: var(--tsp-radius, 4px);
+}
+
+.tsp-spotlight-media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.tsp-spotlight-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.tsp-spotlight-inner:hover .tsp-spotlight-img {
+  transform: scale(1.05);
+}
+
+.tsp-spotlight-pill {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  pointer-events: none;
+}
+
+.tsp-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #ffffff;
+  color: #18181b;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 12px 28px;
+  border-radius: 999px;
+  white-space: nowrap;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  pointer-events: auto;
+}
+
+.tsp-spotlight-inner:hover .tsp-pill-btn {
+  background-color: #18181b;
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+
+/* ── Product Cards Grid / Slider ── */
+.tsp-products-slider {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.tsp-product-card {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  width: 100%;
+}
+
+.tsp-card-media-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background-color: #f6f6f7;
+  border-radius: var(--tsp-radius, 4px);
+}
+
+.tsp-product-link {
+  display: block;
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ── Primary & Secondary Hover Image Slide-in from Left ── */
+.tsp-img--primary {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: 1;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease;
+}
+
+.tsp-img--hover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: 2;
+  transform: translateX(-100%);
+  opacity: 0;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease;
+}
+
+/* Desktop Hover */
+.tsp-product-card:hover .tsp-img--hover,
+.tsp-card-media-wrap.is-flipped .tsp-img--hover {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+.tsp-product-card:hover .tsp-img--primary,
+.tsp-card-media-wrap.is-flipped .tsp-img--primary {
+  transform: scale(1.03);
+}
+
+/* Mobile Quick Flip Button */
+.tsp-mobile-flip-btn {
+  display: none;
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  color: #18181b;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  font-size: 13px;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+/* ── Placeholder SVG Fallback ── */
+.tsp-placeholder-svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background-color: #f4f4f5;
+  fill: #71717a;
+  stroke: #71717a;
+  display: block;
+}
+
+/* ── Slide-up Add To Cart Button ── */
+.tsp-atc-wrapper {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 10px;
+  box-sizing: border-box;
+  z-index: 4;
+  transform: translateY(100%);
+  opacity: 0;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+}
+
+.tsp-product-card:hover .tsp-atc-wrapper {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.tsp-atc-btn {
+  width: 100%;
+  background-color: var(--tsp-btn-bg, #121212);
+  color: var(--tsp-btn-text, #ffffff);
+  border: none;
+  padding: 11px 14px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border-radius: 3px;
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.15s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tsp-atc-btn:hover {
+  background-color: var(--tsp-btn-hover-bg, #98651e);
+  color: var(--tsp-btn-hover-text, #ffffff);
+}
+
+.tsp-atc-btn:active {
+  transform: scale(0.98);
+}
+
+.tsp-atc-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ── Product Info ── */
+.tsp-product-info {
+  padding-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.tsp-product-title {
+  font-size: 14px;
+  font-weight: 500;
+  color: #18181b;
+  text-decoration: none;
+  line-height: 1.35;
+  transition: color 0.2s ease;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.tsp-product-title:hover {
+  text-decoration: underline;
+}
+
+.tsp-product-price {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.tsp-price-regular {
+  color: #18181b;
+}
+
+.tsp-price-regular.tsp-price--sale {
+  color: var(--tsp-accent-color, #d32f2f);
+}
+
+.tsp-price-compare {
+  font-size: 12px;
+  font-weight: 400;
+  color: #a1a1aa;
+  text-decoration: line-through;
+}
+
+/* ── Tablet Breakpoint (1024px) ── */
+@media screen and (max-width: 1024px) {
+  .tsp-showcase-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .tsp-spotlight-card {
+    min-height: 280px;
+    height: 280px;
+  }
+
+  .tsp-products-slider {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+  }
+}
+
+/* ── Mobile Breakpoint (768px & below) ── */
+@media screen and (max-width: 768px) {
+  .tsp-section {
+    padding-top: max(24px, calc(var(--tsp-pad-top, 40px) * 0.65));
+    padding-bottom: max(32px, calc(var(--tsp-pad-bottom, 60px) * 0.65));
+  }
+
+  .tsp-container {
+    padding: 0 16px;
+  }
+
+  .tsp-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  .tsp-heading {
+    font-size: 26px;
+    margin-bottom: 6px;
+  }
+
+  .tsp-subheading {
+    font-size: 13px;
+  }
+
+  /* Mobile Tabs Bar */
+  .tsp-tabs-nav {
+    overflow-x: auto;
+    width: 100%;
+    gap: 10px;
+    padding-bottom: 6px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .tsp-tabs-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .tsp-tab-btn {
+    padding: 8px 16px;
+    background: #f4f4f5;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #52525b;
+  }
+
+  .tsp-tab-btn::after {
+    display: none;
+  }
+
+  .tsp-tab-btn--active {
+    background: #18181b;
+    color: #ffffff;
+  }
+
+  /* Mobile Spotlight Card */
+  .tsp-spotlight-card {
+    min-height: 200px;
+    height: 200px;
+  }
+
+  .tsp-pill-btn {
+    padding: 9px 20px;
+    font-size: 12px;
+    bottom: 16px;
+  }
+
+  /* Mobile Horizontal Scroll Layout (User-friendly Snap Swipe) */
+  .tsp-products-slider--scroll {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 12px;
+    padding-bottom: 10px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    margin: 0 -16px;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .tsp-products-slider--scroll::-webkit-scrollbar {
+    display: none;
+  }
+
+  .tsp-products-slider--scroll .tsp-product-card {
+    flex: 0 0 54vw;
+    max-width: 220px;
+    min-width: 160px;
+    scroll-snap-align: start;
+  }
+
+  /* Mobile Grid Layout */
+  .tsp-products-slider--grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .tsp-products-slider--grid .tsp-product-card {
+    width: 100%;
+  }
+
+  /* Mobile ATC Button — Always Visible & Accessible */
+  .tsp-atc-wrapper {
+    position: static;
+    transform: translateY(0);
+    opacity: 1;
+    padding: 8px 0 0 0;
+  }
+
+  .tsp-atc-btn {
+    padding: 10px 12px;
+    font-size: 11px;
+    letter-spacing: 0.03em;
+    border-radius: 4px;
+  }
+
+  .tsp-mobile-flip-btn {
+    display: flex;
+  }
+
+  .tsp-product-info {
+    padding-top: 8px;
+  }
+
+  .tsp-product-title {
+    font-size: 13px;
+  }
+
+  .tsp-product-price {
+    font-size: 13px;
+  }
+}

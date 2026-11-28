@@ -1,0 +1,431 @@
+/*
+  Prime Section Hub — Animated Countdown Timer
+  Premium flip-card countdown with fire urgency effects
+*/
+
+/* ── Full-width breakout ── */
+.act-wrap {
+  width: 100vw;
+  margin-left: 50%;
+  transform: translateX(-50%);
+  position: relative;
+  overflow: hidden;
+  padding-top: var(--padding-desktop-top, 80px);
+  padding-bottom: var(--padding-desktop-bottom, 80px);
+  background-color: var(--bg-color, #f8fafc);
+  box-sizing: border-box;
+}
+
+.act-wrap * { box-sizing: border-box; }
+
+/* ── Background Image ── */
+.act-bg-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  filter: blur(calc(var(--blur-radius, 2) * 1px));
+  transform: scale(calc(1.0 + var(--blur-radius, 2) * 0.015)); /* Scales slightly to avoid showing blurred border-edges */
+  transition: filter 0.3s ease, transform 0.3s ease;
+}
+
+.act-overlay {
+  position: absolute;
+  inset: 0;
+  background-color: var(--overlay-color, #ffffff);
+  opacity: var(--overlay-opacity, 0.35);
+  backdrop-filter: blur(calc(var(--blur-radius, 2) * 1px));
+  -webkit-backdrop-filter: blur(calc(var(--blur-radius, 2) * 1px));
+  z-index: 1;
+  transition: opacity 0.3s ease, background-color 0.3s ease, backdrop-filter 0.3s ease, -webkit-backdrop-filter 0.3s ease;
+}
+
+/* ── Container ── */
+.act-container {
+  position: relative;
+  z-index: 2;
+  max-width: var(--container-width, 900px);
+  margin: 0 auto;
+  padding: 0 24px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ── Entrance Animation ── */
+.act-container {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.act-wrap.act-visible .act-container {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── Live Badge ── */
+.act-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  padding: 6px 18px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-color, #ffffff);
+  margin-bottom: 20px;
+  backdrop-filter: blur(10px);
+}
+
+.act-badge-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ef4444;
+  animation: actDotPulse 1.4s ease-in-out infinite;
+  flex-shrink: 0;
+}
+
+@keyframes actDotPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.3; transform: scale(0.6); }
+}
+
+/* ── Urgency Badge (fire mode < 1hr) ── */
+.act-urgency-badge {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  background: rgba(239, 68, 68, 0.18);
+  border: 1px solid rgba(239, 68, 68, 0.45);
+  border-radius: 999px;
+  padding: 8px 22px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #fca5a5;
+  margin-bottom: 20px;
+  animation: actUrgencyPulse 0.9s ease-in-out infinite alternate;
+}
+.act-wrap.act--fire .act-urgency-badge { display: inline-flex; }
+
+@keyframes actUrgencyPulse {
+  from { opacity: 0.75; transform: scale(0.99); }
+  to   { opacity: 1;    transform: scale(1.01); }
+}
+
+/* ── Heading ── */
+.act-heading {
+  font-size: var(--heading-size, 36px);
+  font-weight: 900;
+  color: var(--text-color, #ffffff);
+  letter-spacing: -0.02em;
+  margin: 0 0 14px;
+  line-height: 1.15;
+}
+
+.act-subheading {
+  font-size: 16px;
+  color: var(--text-color, #ffffff);
+  opacity: 0.72;
+  margin: 0 0 44px;
+  line-height: 1.65;
+  max-width: 540px;
+}
+
+/* ── Timer Row ── */
+.act-timer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--digit-gap, 16px);
+  flex-wrap: nowrap;
+  margin-bottom: 44px;
+}
+
+/* ── Separator ── */
+.act-separator {
+  font-size: 32px;
+  font-weight: 900;
+  color: var(--text-color, #ffffff);
+  opacity: 0.4;
+  line-height: var(--dh, 86px);
+  align-self: center;
+  user-select: none;
+}
+
+/* ── Digit Unit ── */
+.act-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ── Flip Card ── */
+.act-flip-card {
+  position: relative;
+  --dw: 76px;
+  --dh: 86px;
+  --digit-font-size: 44px;
+  width: var(--dw);
+  height: var(--dh);
+  perspective: 500px;
+}
+
+/* Static halves (always visible, show current value) */
+.act-card-top,
+.act-card-bot {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50%;
+  overflow: hidden;
+  background: var(--digit-bg, rgba(255, 255, 255, 0.65));
+  border: 1px solid var(--digit-border, rgba(15, 23, 42, 0.08));
+}
+
+.act-card-top {
+  top: 0;
+  border-radius: 10px 10px 0 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.25);
+}
+
+.act-card-bot {
+  bottom: 0;
+  border-radius: 0 0 10px 10px;
+  border-top: none;
+}
+
+/* Digit number text */
+.act-digit-num {
+  font-weight: 900;
+  color: var(--digit-color, #0f172a);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
+  text-align: center;
+  user-select: none;
+}
+
+/* Centered cropping for number text */
+.act-card-top .act-digit-num,
+.act-flap-top .act-digit-num {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 200%;
+  line-height: var(--dh);
+  font-size: var(--digit-font-size, 52px);
+}
+
+.act-card-bot .act-digit-num,
+.act-flap-bot .act-digit-num {
+  position: absolute;
+  top: -100%;
+  left: 0;
+  width: 100%;
+  height: 200%;
+  line-height: var(--dh);
+  font-size: var(--digit-font-size, 52px);
+}
+
+/* Animated flaps (positioned absolute, used for flip animation) */
+.act-flap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50%;
+  overflow: hidden;
+  background: var(--digit-bg, rgba(255, 255, 255, 0.65));
+  border: 1px solid var(--digit-border, rgba(15, 23, 42, 0.08));
+  z-index: 10;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Top flap — starts at normal (shows old value), flips DOWN to disappear */
+.act-flap-top {
+  top: 0;
+  border-radius: 10px 10px 0 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.25);
+  transform-origin: 50% 100%; /* pivot at bottom center */
+}
+
+/* Bottom flap — starts flipped (shows new value), flips UP to appear */
+.act-flap-bot {
+  bottom: 0;
+  border-radius: 0 0 10px 10px;
+  border-top: none;
+  transform-origin: 50% 0%; /* pivot at top center */
+  transform: rotateX(-90deg); /* starts hidden */
+}
+
+/* Shine effect on top flap */
+.act-flap-top::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(255,255,255,0.06) 0%, transparent 100%);
+  pointer-events: none;
+}
+
+/* ── Flip Animations ── */
+.act-flap-top.act-flipping {
+  animation: actFlipTopOut 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+.act-flap-bot.act-flipping {
+  animation: actFlipBotIn 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.08s forwards;
+}
+
+@keyframes actFlipTopOut {
+  0%   { transform: rotateX(0deg); filter: brightness(1); }
+  100% { transform: rotateX(-90deg); filter: brightness(0.65); }
+}
+
+@keyframes actFlipBotIn {
+  0%   { transform: rotateX(-90deg); filter: brightness(1.35); }
+  100% { transform: rotateX(0deg); filter: brightness(1); }
+}
+
+/* ── Unit Label ── */
+.act-label {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-color, #ffffff);
+  opacity: 0.55;
+}
+
+/* ── Fire/Urgency Glow ── */
+.act-wrap.act--fire .act-flip-card {
+  animation: actFireGlow 1s ease-in-out infinite alternate;
+}
+
+@keyframes actFireGlow {
+  from {
+    filter: drop-shadow(0 0 8px rgba(239, 68, 68, 0.35))
+            drop-shadow(0 0 20px rgba(251, 146, 60, 0.2));
+  }
+  to {
+    filter: drop-shadow(0 0 16px rgba(239, 68, 68, 0.65))
+            drop-shadow(0 0 40px rgba(251, 146, 60, 0.45));
+  }
+}
+
+/* ── Expired State ── */
+.act-expired {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 40px 32px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 24px;
+  backdrop-filter: blur(14px);
+  margin-bottom: 28px;
+  width: 100%;
+  max-width: 480px;
+}
+
+.act-expired-icon { font-size: 52px; }
+
+.act-expired-title {
+  font-size: 28px;
+  font-weight: 900;
+  color: var(--text-color, #ffffff);
+  margin: 0;
+}
+
+.act-expired-msg {
+  font-size: 15px;
+  color: var(--text-color, #ffffff);
+  opacity: 0.65;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.act-wrap.act--expired .act-timer { display: none !important; }
+.act-wrap.act--expired .act-urgency-badge { display: none !important; }
+.act-wrap.act--expired .act-badge { display: none !important; }
+.act-wrap.act--expired .act-expired { display: flex; }
+
+/* ── CTA Button ── */
+.act-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px 44px;
+  border-radius: 50px;
+  background: var(--cta-bg, #0f172a);
+  color: var(--cta-text, #ffffff);
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.22),
+              0 2px 8px rgba(0, 0, 0, 0.12);
+  border: 2px solid transparent;
+}
+
+.act-cta:hover {
+  transform: translateY(-4px) scale(1.03);
+  box-shadow: 0 18px 52px rgba(0, 0, 0, 0.3),
+              0 4px 14px rgba(0, 0, 0, 0.15);
+}
+
+.act-cta-arrow {
+  font-size: 17px;
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+
+.act-cta:hover .act-cta-arrow {
+  transform: translateX(6px);
+}
+
+/* ── Mobile ── */
+@media screen and (max-width: 768px) {
+  .act-wrap {
+    padding-top: var(--padding-mobile-top, 48px);
+    padding-bottom: var(--padding-mobile-bottom, 48px);
+  }
+
+  .act-heading {
+    font-size: clamp(22px, 6vw, calc(var(--heading-size, 36px) * 0.7));
+  }
+
+  .act-subheading { font-size: 14px; margin-bottom: 32px; }
+
+  .act-flip-card {
+    --dw: 60px;
+    --dh: 70px;
+    --digit-font-size: 34px;
+  }
+  .act-separator { font-size: 24px; line-height: var(--dh, 70px); }
+  .act-timer { gap: 8px; margin-bottom: 32px; }
+
+  .act-cta { padding: 14px 32px; font-size: 14px; }
+}
+
+@media screen and (max-width: 480px) {
+  .act-flip-card {
+    --dw: 44px;
+    --dh: 52px;
+    --digit-font-size: 24px;
+  }
+  .act-separator { font-size: 18px; line-height: var(--dh, 52px); }
+  .act-timer { gap: 4px; }
+  .act-label { font-size: 9px; }
+}

@@ -1,0 +1,533 @@
+/* ─── Omniva Luxury Mega Header Stylesheet ─────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+.lomh-section {
+  width: 100%;
+  background-color: var(--lomh-bg, #ffffff);
+  color: var(--lomh-text-color, #18181b);
+  box-sizing: border-box;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  border-bottom: 1px solid var(--lomh-border-color, #e4e4e7);
+  position: relative;
+  z-index: 100;
+  overflow: visible;
+}
+
+.lomh-sticky {
+  position: sticky;
+  top: 0;
+}
+
+.lomh-header {
+  width: 100%;
+  height: var(--lomh-height, 80px);
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.lomh-container {
+  max-width: 1440px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 20px;
+  box-sizing: border-box;
+}
+
+/* ── Mobile Menu Toggle ── */
+.lomh-mobile-toggle {
+  display: none;
+  background: transparent;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+  padding: 4px;
+}
+
+/* ── Navigation Links ── */
+.lomh-nav {
+  display: flex;
+  align-items: center;
+}
+
+.lomh-nav-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.lomh-nav-item {
+  position: static; /* Allows Mega Menu to align to full header section width */
+  height: var(--lomh-height, 80px);
+  display: flex;
+  align-items: center;
+}
+
+.lomh-nav-item.has-dropdown {
+  position: relative; /* Simple dropdown stays relative to item */
+}
+
+.lomh-nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--lomh-text-color, #18181b);
+  text-decoration: none;
+  position: relative;
+  padding: 6px 0;
+  transition: color 0.2s ease;
+  white-space: nowrap;
+}
+
+.lomh-nav-link:after {
+  content: '';
+  position: absolute;
+  bottom: 0px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--lomh-text-color, #18181b);
+  transition: width 0.25s ease;
+}
+
+.lomh-nav-item:hover .lomh-nav-link:after {
+  width: 100%;
+}
+
+.lomh-arrow {
+  margin-left: 2px;
+  flex-shrink: 0;
+  display: inline-block;
+  opacity: 0.7;
+  transition: transform 0.25s ease;
+}
+
+.lomh-nav-item:hover .lomh-arrow {
+  transform: rotate(180deg);
+}
+
+/* ── Mega Menu Dropdown Box (Clean Full Width Alignment) ── */
+.lomh-mega-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  width: 100%;
+  background: #ffffff;
+  border-top: 1px solid #f4f4f5;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.08);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition: opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1), transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.25s;
+  pointer-events: none;
+  z-index: 1000;
+  box-sizing: border-box;
+}
+
+.lomh-nav-item:hover .lomh-mega-dropdown {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.lomh-mega-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 36px 24px;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 50px;
+  box-sizing: border-box;
+}
+
+.lomh-mega-cols {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+
+.lomh-mega-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.lomh-mega-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: #18181b;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin: 0 0 16px 0;
+  white-space: nowrap;
+}
+
+.lomh-mega-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lomh-mega-links a {
+  font-size: 13px;
+  color: #52525b;
+  text-decoration: none;
+  transition: color 0.2s ease, transform 0.2s ease;
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.lomh-mega-links a:hover {
+  color: #18181b;
+  transform: translateX(3px);
+}
+
+/* ── Mega Menu Promos (Men / Women) ── */
+.lomh-mega-promos {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.lomh-promo-card {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  height: 280px;
+  text-decoration: none;
+  display: block;
+  background: #f4f4f5;
+}
+
+.lomh-promo-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.lomh-promo-card:hover img {
+  transform: scale(1.04);
+}
+
+.lomh-promo-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e4e4e7;
+}
+
+.lomh-svg-placeholder {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  fill: #a1a1aa;
+  stroke: #71717a;
+  background: #f4f4f5;
+}
+
+.lomh-promo-pill {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #ffffff;
+  color: #18181b;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 24px;
+  border-radius: 30px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+  transition: background 0.2s ease, color 0.2s ease;
+  white-space: nowrap;
+}
+
+.lomh-promo-card:hover .lomh-promo-pill {
+  background: #18181b;
+  color: #ffffff;
+}
+
+/* ── Mega Menu Products (T-Shirt / Cap Cards) ── */
+.lomh-mega-products {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.lomh-prod-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.lomh-prod-img-wrap {
+  width: 100%;
+  height: 200px;
+  border-radius: 12px;
+  overflow: hidden;
+  position: relative;
+  margin-bottom: 12px;
+  background: #f4f4f5;
+}
+
+.lomh-prod-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.lomh-prod-placeholder {
+  width: 100%;
+  height: 100%;
+}
+
+.lomh-sale-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: #ef4444;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 4px;
+  z-index: 2;
+}
+
+.lomh-prod-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #18181b;
+  margin: 0 0 4px 0;
+  line-height: 1.35;
+}
+
+.lomh-prod-price {
+  font-size: 13px;
+  font-weight: 700;
+  color: #18181b;
+  margin: 0 0 8px 0;
+}
+
+.lomh-swatches {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.lomh-swatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  display: inline-block;
+  cursor: pointer;
+}
+
+/* ── Simple Dropdown (Blog / Pages) ── */
+.lomh-simple-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 180px;
+  background: #ffffff;
+  border-radius: 8px;
+  padding: 12px 0;
+  margin: 0;
+  list-style: none;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+  border: 1px solid #f4f4f5;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition: all 0.2s ease;
+  pointer-events: none;
+  z-index: 1000;
+}
+
+.lomh-nav-item.has-dropdown:hover .lomh-simple-dropdown {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.lomh-simple-dropdown a {
+  display: block;
+  padding: 8px 20px;
+  font-size: 13px;
+  color: #52525b;
+  text-decoration: none;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.lomh-simple-dropdown a:hover {
+  color: #18181b;
+  background: #fafafa;
+}
+
+/* ── Brand Logo Center ── */
+.lomh-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lomh-brand-link {
+  text-decoration: none;
+  color: inherit;
+}
+
+.lomh-brand-title {
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--lomh-text-color, #18181b);
+  margin: 0;
+}
+
+.lomh-logo-img {
+  max-height: 40px;
+  width: auto;
+}
+
+/* ── Actions Right ── */
+.lomh-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 18px;
+}
+
+.lomh-action-btn {
+  background: transparent;
+  border: none;
+  color: var(--lomh-text-color, #18181b);
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+.lomh-action-btn:hover {
+  opacity: 0.75;
+}
+
+.lomh-badge-count {
+  position: absolute;
+  top: -4px;
+  right: -6px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background-color: var(--lomh-accent-color, #991b1b);
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── Mobile Drawer ── */
+.lomh-drawer-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 2000;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+}
+
+.lomh-drawer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 300px;
+  height: 100vh;
+  background: #ffffff;
+  z-index: 2001;
+  transform: translateX(-100%);
+  transition: transform 0.3s ease;
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+.lomh-drawer.is-active {
+  transform: translateX(0);
+}
+
+.lomh-drawer-overlay.is-active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.lomh-drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.lomh-drawer-brand {
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.lomh-drawer-close {
+  background: transparent;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+.lomh-drawer-menu {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.lomh-drawer-menu a {
+  font-size: 16px;
+  font-weight: 600;
+  color: #18181b;
+  text-decoration: none;
+}
+
+/* ── Mobile Breakpoint (1024px & below) ── */
+@media screen and (max-width: 1024px) {
+  .lomh-nav {
+    display: none;
+  }
+
+  .lomh-mobile-toggle {
+    display: block;
+  }
+
+  .lomh-container {
+    grid-template-columns: auto 1fr auto;
+  }
+}

@@ -1,0 +1,517 @@
+/* ─── Prestige Luxury Dark Footer — plf- prefix ────────────────────────── */
+
+.plf-footer {
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+  background-color: var(--plf-bg, #22332a);
+  color: var(--plf-text, #ffffff);
+  padding-top: var(--plf-pt, 72px);
+  padding-bottom: var(--plf-pb, 36px);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  overflow: hidden;
+}
+
+.plf-container {
+  width: 100%;
+  max-width: var(--plf-max-w, 1400px);
+  margin: 0 auto;
+  padding-left: 28px;
+  padding-right: 28px;
+  box-sizing: border-box;
+}
+
+/* ─── Main Columns Flex / Grid (Desktop) ───────────────────────────────── */
+.plf-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 40px 32px;
+  margin-bottom: 60px;
+}
+
+.plf-col {
+  box-sizing: border-box;
+}
+
+/* Column Specifics for Desktop */
+.plf-col--newsletter {
+  flex: 1 1 280px;
+  max-width: 340px;
+  min-width: 250px;
+}
+
+.plf-col--link_list {
+  flex: 0 1 auto;
+  min-width: 140px;
+}
+
+.plf-col--text {
+  flex: 1 1 280px;
+  max-width: 360px;
+  min-width: 250px;
+}
+
+/* Headings */
+.plf-heading {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--plf-heading-color, #ffffff);
+  margin: 0 0 20px 0;
+  line-height: 1.3;
+}
+
+/* ─── Inline Brand Logo / Name ─────────────────────────────────────────── */
+.plf-col-brand {
+  margin-bottom: 20px;
+  display: block;
+}
+
+.plf-brand-logo {
+  height: auto;
+  display: block;
+  max-width: 100%;
+}
+
+.plf-brand-text {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--plf-heading-color, #ffffff);
+  display: block;
+}
+
+/* ─── Desktop Viewport (> 768px) ───────────────────────────────────────── */
+@media (min-width: 769px) {
+  .plf-accordion-trigger {
+    display: block;
+    background: none;
+    border: none;
+    padding: 0;
+    margin: 0;
+    width: auto;
+    text-align: left;
+    cursor: default;
+    outline: none;
+    pointer-events: none;
+  }
+
+  .plf-accordion-icon {
+    display: none !important;
+  }
+
+  .plf-accordion-content {
+    max-height: none !important;
+    overflow: visible !important;
+    opacity: 1 !important;
+    display: block !important;
+    visibility: visible !important;
+  }
+}
+
+/* ─── Newsletter Column ────────────────────────────────────────────────── */
+.plf-newsletter-desc {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--plf-muted-color, rgba(255, 255, 255, 0.72));
+  margin: 0 0 18px 0;
+  max-width: 320px;
+}
+
+.plf-form {
+  display: flex;
+  flex-direction: column;
+  max-width: 320px;
+  width: 100%;
+}
+
+.plf-footer .plf-input {
+  width: 100% !important;
+  max-width: 320px !important;
+  padding: 12px 14px !important;
+  background-color: transparent !important;
+  background: transparent !important;
+  border: 1px solid var(--plf-border-color, rgba(255, 255, 255, 0.25)) !important;
+  color: #ffffff !important;
+  font-size: 13px !important;
+  border-radius: 0 !important;
+  outline: none !important;
+  margin-bottom: 12px !important;
+  box-sizing: border-box !important;
+  box-shadow: none !important;
+  -webkit-appearance: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.plf-footer .plf-input::placeholder {
+  color: rgba(255, 255, 255, 0.5) !important;
+  opacity: 1 !important;
+}
+
+.plf-footer .plf-input:focus {
+  border-color: #ffffff !important;
+  background-color: rgba(255, 255, 255, 0.05) !important;
+}
+
+.plf-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 28px;
+  background-color: var(--plf-btn-bg, #ffffff);
+  color: var(--plf-btn-text, #1e2d27);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  border: none;
+  border-radius: 0;
+  cursor: pointer;
+  width: fit-content;
+  transition: background-color 0.25s ease, opacity 0.2s ease, transform 0.2s ease;
+}
+
+.plf-btn:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+.plf-form-message {
+  font-size: 12px;
+  color: #a7f3d0;
+  margin-top: 8px;
+}
+
+/* Social Icons */
+.plf-socials {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  margin-top: 24px;
+}
+
+.plf-social-link {
+  color: var(--plf-muted-color, rgba(255, 255, 255, 0.75));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.plf-social-link:hover {
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.plf-social-icon {
+  width: 17px;
+  height: 17px;
+  fill: currentColor;
+}
+
+/* ─── Navigation Lists ─────────────────────────────────────────────────── */
+.plf-nav-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.plf-nav-link {
+  font-size: 13.5px;
+  color: var(--plf-muted-color, rgba(255, 255, 255, 0.78));
+  text-decoration: none;
+  transition: color 0.2s ease, padding-left 0.2s ease;
+  display: inline-block;
+}
+
+.plf-nav-link:hover {
+  color: #ffffff;
+  padding-left: 2px;
+}
+
+/* ─── Text / Story Column ──────────────────────────────────────────────── */
+.plf-text-content {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--plf-muted-color, rgba(255, 255, 255, 0.72));
+  margin: 0;
+  max-width: 420px;
+}
+
+/* ─── Sub-Footer Bottom Bar ────────────────────────────────────────────── */
+.plf-bottom {
+  padding-top: 32px;
+  border-top: 1px solid var(--plf-border-color, rgba(255, 255, 255, 0.1));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.plf-localization {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--plf-muted-color, rgba(255, 255, 255, 0.85));
+  cursor: pointer;
+  user-select: none;
+}
+
+.plf-flag {
+  font-size: 14px;
+}
+
+.plf-copyright {
+  font-size: 11.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--plf-muted-color, rgba(255, 255, 255, 0.65));
+}
+
+.plf-payment-list {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.plf-payment-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 24px;
+  border-radius: 3px;
+  background: #ffffff;
+  padding: 2px 6px;
+  box-sizing: border-box;
+}
+
+.plf-payment-icon {
+  height: 18px;
+  width: auto;
+  display: block;
+}
+
+/* ─── Mobile Viewport (<= 768px) ───────────────────────────────────────── */
+@media (max-width: 768px) {
+  .plf-footer {
+    padding-top: calc(var(--plf-pt, 72px) * 0.6);
+    padding-bottom: calc(var(--plf-pb, 36px) * 0.7);
+  }
+
+  .plf-container {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .plf-grid {
+    flex-direction: column !important;
+    gap: 0 !important;
+    margin-bottom: 24px !important;
+    align-items: stretch !important;
+  }
+
+  /* Reset all flex stretch so columns take exact height with 0 empty space */
+  .plf-col,
+  .plf-col--newsletter,
+  .plf-col--link_list,
+  .plf-col--text {
+    flex: none !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    height: auto !important;
+  }
+
+  /* Inline Brand Logo on Mobile */
+  .plf-col-brand--newsletter {
+    display: flex !important;
+    justify-content: center !important;
+    margin-bottom: 16px !important;
+    width: 100% !important;
+  }
+
+  .plf-col-brand--about {
+    display: flex !important;
+    justify-content: flex-start !important;
+    margin-bottom: 12px !important;
+    width: 100% !important;
+  }
+
+  /* Newsletter Centered on Mobile */
+  .plf-col--newsletter {
+    text-align: center;
+    padding-bottom: 24px;
+    margin-bottom: 4px;
+    border-bottom: 1px solid var(--plf-border-color, rgba(255, 255, 255, 0.12));
+  }
+
+  .plf-newsletter-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    width: 100%;
+  }
+
+  .plf-newsletter-heading {
+    text-align: center;
+    margin: 0 auto 10px auto;
+  }
+
+  .plf-newsletter-desc {
+    text-align: center;
+    margin: 0 auto 16px auto;
+    font-size: 12.5px;
+    max-width: 320px;
+  }
+
+  .plf-form {
+    align-items: center;
+    margin: 0 auto;
+    width: 100%;
+    max-width: 320px;
+  }
+
+  .plf-footer .plf-input {
+    text-align: center;
+    width: 100% !important;
+    max-width: 320px !important;
+  }
+
+  .plf-btn {
+    width: 100% !important;
+    max-width: 320px;
+    justify-content: center;
+    padding: 13px 20px;
+  }
+
+  .plf-socials {
+    justify-content: center;
+    margin-top: 20px;
+    gap: 20px;
+  }
+
+  /* Accordion Dropdowns on Mobile */
+  .plf-accordion-item {
+    width: 100%;
+    border-bottom: 1px solid var(--plf-border-color, rgba(255, 255, 255, 0.12));
+    height: auto !important;
+    min-height: 0 !important;
+  }
+
+  .plf-accordion-trigger {
+    display: flex !important;
+    width: 100% !important;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 0;
+    cursor: pointer !important;
+    user-select: none;
+    background: none;
+    border: none;
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .plf-accordion-trigger .plf-heading {
+    margin: 0;
+    font-size: 11.5px;
+  }
+
+  .plf-accordion-icon {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    color: var(--plf-muted-color, rgba(255, 255, 255, 0.7));
+  }
+
+  .plf-icon-plus,
+  .plf-icon-minus {
+    width: 14px;
+    height: 14px;
+    fill: currentColor;
+  }
+
+  .plf-icon-minus {
+    display: none;
+  }
+
+  .plf-accordion-item.is-open .plf-icon-plus {
+    display: none;
+  }
+
+  .plf-accordion-item.is-open .plf-icon-minus {
+    display: block;
+  }
+
+  /* BY DEFAULT CLOSED ON MOBILE */
+  .plf-accordion-content {
+    max-height: 0 !important;
+    overflow: hidden !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    padding-bottom: 0 !important;
+    transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease, padding 0.3s ease;
+  }
+
+  /* WHEN CLICKED / OPEN ON MOBILE */
+  .plf-accordion-item.is-open .plf-accordion-content {
+    max-height: 800px !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    padding-bottom: 16px !important;
+  }
+
+  .plf-nav-list {
+    gap: 10px;
+  }
+
+  .plf-nav-link {
+    font-size: 13px;
+    padding: 3px 0;
+  }
+
+  .plf-text-content {
+    font-size: 12.5px;
+    line-height: 1.6;
+    padding-top: 4px;
+  }
+
+  /* Sub-Footer on Mobile */
+  .plf-bottom {
+    padding-top: 20px;
+    border-top: none;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 14px;
+  }
+
+  .plf-localization {
+    justify-content: center;
+  }
+
+  .plf-payment-list {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+}

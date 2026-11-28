@@ -1,0 +1,292 @@
+{%- comment -%} Section: ASI - Arch Category #1 | ID: arch-category-hover-showcase {%- endcomment -%}
+{%- style -%}
+  .ach-section-{{ section.id }} {
+    --ach-bg: {{ section.settings.bg_color | default: '#ffffff' }};
+    --ach-heading-color: {{ section.settings.heading_color | default: '#111111' }};
+    --ach-desc-color: {{ section.settings.desc_color | default: '#666666' }};
+    --ach-item-color: {{ section.settings.item_color | default: '#111111' }};
+    --ach-active-color: {{ section.settings.active_color | default: '#c46b2b' }};
+    --ach-arch-border: {{ section.settings.arch_border_color | default: '#b67b4b' }};
+    --ach-padding-top: {{ section.settings.padding_top | default: 80 }}px;
+    --ach-padding-bottom: {{ section.settings.padding_bottom | default: 80 }}px;
+  }
+{%- endstyle -%}
+
+<div class="ach-section ach-section-{{ section.id }} {% if section.settings.enable_full_width %}ach-full-width{% endif %}" data-section-id="{{ section.id }}">
+  <div class="ach-container">
+    <div class="ach-grid">
+      
+      <!-- Left Visual Column: Dynamic Arch Frame -->
+      <div class="ach-visual-col">
+        <div class="ach-arch-wrapper">
+          <div class="ach-arch-outline"></div>
+          <div class="ach-arch-inner">
+            
+            {%- assign first_block = section.blocks | first -%}
+            
+            <div class="ach-main-image-container" data-ach-main-container>
+              {%- for block in section.blocks -%}
+                <div class="ach-main-image-slide {% if forloop.first %}is-active{% endif %}" data-ach-slide-id="{{ block.id }}" {{ block.shopify_attributes }}>
+                  {%- if block.settings.main_image != blank -%}
+                    <img
+                      src="{{ block.settings.main_image | image_url: width: 1200 }}"
+                      alt="{{ block.settings.title | escape }}"
+                      loading="lazy"
+                      width="600"
+                      height="800"
+                      class="ach-img-main"
+                    >
+                  {%- else -%}
+                    <div class="ach-placeholder-wrapper">
+                      {{ 'lifestyle-1' | placeholder_svg_tag: 'ach-placeholder-svg' }}
+                    </div>
+                  {%- endif -%}
+                </div>
+              {%- endfor -%}
+
+              {%- if section.blocks.size == 0 -%}
+                <div class="ach-main-image-slide is-active">
+                  <div class="ach-placeholder-wrapper">
+                    {{ 'lifestyle-1' | placeholder_svg_tag: 'ach-placeholder-svg' }}
+                  </div>
+                </div>
+              {%- endif -%}
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Content & Interactive Category List Column -->
+      <div class="ach-content-col">
+        <div class="ach-content-inner">
+          
+          {%- if section.settings.heading != blank -%}
+            <h2 class="ach-heading">{{ section.settings.heading }}</h2>
+          {%- endif -%}
+
+          {%- if section.settings.description != blank -%}
+            <p class="ach-description">{{ section.settings.description }}</p>
+          {%- endif -%}
+
+          <!-- Category List -->
+          <div class="ach-category-list" data-ach-list>
+            {%- for block in section.blocks -%}
+              <a
+                href="{{ block.settings.link | default: '#' }}"
+                class="ach-category-item {% if forloop.first %}is-active{% endif %}"
+                data-ach-target="{{ block.id }}"
+                {{ block.shopify_attributes }}
+              >
+                <span class="ach-item-title">{{ block.settings.title | escape }}</span>
+                
+                <div class="ach-item-hover-wrap">
+                  <!-- Mini Thumbnail Preview Pill -->
+                  <div class="ach-item-thumb">
+                    {%- if block.settings.thumb_image != blank -%}
+                      <img
+                        src="{{ block.settings.thumb_image | image_url: width: 300 }}"
+                        alt="{{ block.settings.title | escape }}"
+                        loading="lazy"
+                        width="100"
+                        height="100"
+                        class="ach-img-thumb"
+                      >
+                    {%- elsif block.settings.main_image != blank -%}
+                      <img
+                        src="{{ block.settings.main_image | image_url: width: 300 }}"
+                        alt="{{ block.settings.title | escape }}"
+                        loading="lazy"
+                        width="100"
+                        height="100"
+                        class="ach-img-thumb"
+                      >
+                    {%- else -%}
+                      {{ 'lifestyle-2' | placeholder_svg_tag: 'ach-thumb-placeholder-svg' }}
+                    {%- endif -%}
+                  </div>
+
+                  <!-- Arrow Indicator -->
+                  <div class="ach-item-arrow">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <line x1="5" y1="12" x2="19" y2="12"></line>
+                      <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                  </div>
+                </div>
+              </a>
+            {%- endfor -%}
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "ASI - Arch Category #1",
+  "target": "section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enable_full_width",
+      "label": "Enable Full Width",
+      "default": false
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Trending Beauty Collection"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Explore our trend-inspired collection, thoughtfully curated to capture modern beauty movements with clean formulas, refined textures, and effortless elegance for everyday routines."
+    },
+    {
+      "type": "header",
+      "content": "Color Customization"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Section Background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Color",
+      "default": "#111111"
+    },
+    {
+      "type": "color",
+      "id": "desc_color",
+      "label": "Description Color",
+      "default": "#666666"
+    },
+    {
+      "type": "color",
+      "id": "item_color",
+      "label": "Category Item Color",
+      "default": "#111111"
+    },
+    {
+      "type": "color",
+      "id": "active_color",
+      "label": "Active / Hover Color",
+      "default": "#c46b2b"
+    },
+    {
+      "type": "color",
+      "id": "arch_border_color",
+      "label": "Arch Outline Accent Color",
+      "default": "#b67b4b"
+    },
+    {
+      "type": "header",
+      "content": "Section Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 20,
+      "max": 120,
+      "step": 5,
+      "unit": "px",
+      "label": "Top Padding",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 20,
+      "max": 120,
+      "step": 5,
+      "unit": "px",
+      "label": "Bottom Padding",
+      "default": 80
+    }
+  ],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Category Item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Category Title",
+          "default": "Facial Cream"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Category Link"
+        },
+        {
+          "type": "image_picker",
+          "id": "main_image",
+          "label": "Main Arch Image",
+          "info": "800 x 1000px (4:5) recommended"
+        },
+        {
+          "type": "image_picker",
+          "id": "thumb_image",
+          "label": "Mini Hover Thumbnail Image",
+          "info": "800 x 1000px (4:5) recommended"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "ASI - Arch Category #1",
+      "category": "Collections",
+      "blocks": [
+        {
+          "type": "category",
+          "settings": {
+            "title": "Masks"
+          }
+        },
+        {
+          "type": "category",
+          "settings": {
+            "title": "Facial Cream"
+          }
+        },
+        {
+          "type": "category",
+          "settings": {
+            "title": "Serum"
+          }
+        },
+        {
+          "type": "category",
+          "settings": {
+            "title": "Oil Cleansers"
+          }
+        },
+        {
+          "type": "category",
+          "settings": {
+            "title": "Body Care"
+          }
+        },
+        {
+          "type": "category",
+          "settings": {
+            "title": "Lipstick"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

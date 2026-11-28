@@ -1,0 +1,125 @@
+/*
+  Prime Section Hub - Custom Elephant Newsletter Stylesheet
+*/
+
+.custom-elephant-newsletter {
+  background-color: var(--bg-color);
+  width: 100vw;
+  margin-left: 50%;
+  transform: translateX(-50%);
+  display: block;
+  margin-top: 0;
+  margin-bottom: 0;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.cen-border {
+  width: 100%;
+  height: calc(var(--border-height) * 1px);
+  background-repeat: repeat-x;
+  background-position: center;
+  background-size: auto 100%;
+}
+
+.cen-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 85%;
+  margin: 0 auto;
+  padding: 20px;
+  width: 100%;
+}
+
+.cen-image {
+  flex: 0 0 auto;
+  width: 20%;
+  max-width: 250px;
+  display: flex;
+}
+
+.cen-image img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.cen-content {
+  flex: 1 1 auto;
+  text-align: center;
+  padding: 0 30px;
+}
+
+.cen-content h2 {
+  font-family: "Times New Roman", serif;
+  font-size: 32px;
+  color: var(--heading-color);
+  margin-top: 0;
+  margin-bottom: 10px;
+  font-weight: 400;
+  letter-spacing: 1px;
+}
+
+.cen-content p {
+  font-family: sans-serif;
+  font-size: 15px;
+  color: var(--text-color);
+  margin-bottom: 25px;
+  line-height: 1.5;
+}
+
+.cen-form {
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.cen-form-group {
+  display: flex;
+  border: 1px solid #D4AF37;
+  background: transparent;
+}
+
+.cen-form-group input[type="email"] {
+  flex: 1;
+  padding: 12px 15px;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text-color);
+  font-size: 16px;
+}
+
+.cen-form-group input[type="email"]::placeholder {
+  color: #b59b73;
+}
+
+.cen-form-group button {
+  background-color: var(--button-bg-color);
+  color: var(--button-text-color);
+  border: none;
+  padding: 12px 35px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: opacity 0.3s ease;
+}
+
+.cen-form-group button:hover {
+  opacity: 0.9;
+}
+
+@media (max-width: 768px) {
+  .cen-wrapper {
+    flex-direction: column;
+    padding: 30px 15px;
+  }
+  .cen-image {
+    display: none;
+  }
+  .cen-content {
+    padding: 0;
+  }
+  .cen-content h2 {
+    font-size: 24px;
+  }
+}

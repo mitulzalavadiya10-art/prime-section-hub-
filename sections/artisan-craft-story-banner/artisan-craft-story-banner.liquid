@@ -1,0 +1,315 @@
+{%- comment -%} Section: ASI - Artisan Story #1 | ID: artisan-craft-story-banner {%- endcomment -%}
+{% comment %}
+  Prime Section Hub — Artisan Craft Story Banner
+  Luxury full-width background banner with centered/floating story narrative card.
+{% endcomment %}
+
+{%- assign overlay_decimal = section.settings.overlay_opacity | divided_by: 100.0 -%}
+
+<div
+  class="acsb-section acsb-section--{{ section.settings.section_height }}"
+  id="acsb-{{ section.id }}"
+  data-parallax="{{ section.settings.enable_parallax }}"
+  style="
+    --acsb-card-bg: {{ section.settings.card_bg_color }};
+    --acsb-card-w: {{ section.settings.card_width }}px;
+    --acsb-card-radius: {{ section.settings.border_radius }}px;
+    --acsb-eyebrow-color: {{ section.settings.eyebrow_color }};
+    --acsb-text-color: {{ section.settings.text_color }};
+    --acsb-link-color: {{ section.settings.link_color }};
+    --acsb-link-hover-color: {{ section.settings.link_hover_color }};
+    --acsb-btn-bg: {{ section.settings.link_color }};
+    --acsb-btn-text: {{ section.settings.card_bg_color }};
+    --acsb-btn-hover: {{ section.settings.link_hover_color }};
+    --acsb-overlay-color: {{ section.settings.overlay_color }};
+    --acsb-overlay-opacity: {{ overlay_decimal }};
+    {% if section.settings.padding_top > 0 %}padding-top: {{ section.settings.padding_top }}px;{% endif %}
+    {% if section.settings.padding_bottom > 0 %}padding-bottom: {{ section.settings.padding_bottom }}px;{% endif %}
+  "
+>
+  {% comment %} ─── Background Media ─── {% endcomment %}
+  <div class="acsb-bg-media">
+    {%- if section.settings.video_url != blank -%}
+      <video
+        class="acsb-bg-video"
+        autoplay
+        loop
+        muted
+        playsinline
+        src="{{ section.settings.video_url }}"
+      ></video>
+    {%- elsif section.settings.image != blank -%}
+      {{ section.settings.image | image_url: width: 2400 | image_tag:
+        loading: 'lazy',
+        class: 'acsb-bg-img',
+        sizes: '100vw',
+        widths: '600, 900, 1200, 1600, 2000, 2400'
+      }}
+    {%- else -%}
+      <div class="acsb-placeholder-bg" style="width:100%;height:100%;background:#222;display:flex;align-items:center;justify-content:center;">
+        {{ 'lifestyle-2' | placeholder_svg_tag: 'placeholder-svg' }}
+      </div>
+    {%- endif -%}
+
+    <div class="acsb-bg-overlay"></div>
+  </div>
+
+  {% comment %} ─── Content Container & Floating Card ─── {% endcomment %}
+  <div class="acsb-container acsb-container--{{ section.settings.card_position }}">
+    <div class="acsb-card">
+      {%- if section.settings.eyebrow != blank -%}
+        <span class="acsb-eyebrow">{{ section.settings.eyebrow | escape }}</span>
+      {%- endif -%}
+
+      {%- if section.settings.text != blank -%}
+        <p class="acsb-text">{{ section.settings.text | escape }}</p>
+      {%- endif -%}
+
+      {%- if section.settings.link_label != blank -%}
+        <div class="acsb-cta-wrap">
+          {%- if section.settings.cta_style == 'button' -%}
+            <a href="{{ section.settings.link_url | default: '#' }}" class="acsb-btn">
+              {{ section.settings.link_label | escape }}
+            </a>
+          {%- else -%}
+            <a href="{{ section.settings.link_url | default: '#' }}" class="acsb-link">
+              {{ section.settings.link_label | escape }}
+            </a>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "ASI - Artisan Story #1",
+  "tag": "section",
+  "class": "section-artisan-craft-story-banner",
+  "stylesheet": "artisan-craft-story-banner.css",
+  "javascript": "artisan-craft-story-banner.js",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Background Media"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Background Image (Desktop & Tablet)",
+      "info": "1920 x 1080px (16:9) recommended"
+    },
+    {
+      "type": "url",
+      "id": "video_url",
+      "label": "Direct MP4 Video URL (Optional)",
+      "info": "Overrides image when provided"
+    },
+    {
+      "type": "select",
+      "id": "section_height",
+      "label": "Banner Height",
+      "options": [
+        {
+          "value": "small",
+          "label": "Small (440px)"
+        },
+        {
+          "value": "medium",
+          "label": "Medium (560px)"
+        },
+        {
+          "value": "large",
+          "label": "Large (700px)"
+        },
+        {
+          "value": "fullscreen",
+          "label": "Full Screen (100vh)"
+        }
+      ],
+      "default": "medium"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_parallax",
+      "label": "Enable Subtle Parallax Scroll",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "overlay_color",
+      "label": "Background Overlay Color",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "min": 0,
+      "max": 90,
+      "step": 5,
+      "unit": "%",
+      "label": "Overlay Opacity",
+      "default": 20
+    },
+    {
+      "type": "header",
+      "content": "Story Card Content"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow / Heading",
+      "default": "HANDMADE WITH PASSION AND EXPERTISE"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Narrative Story Text",
+      "default": "From design to manufacturing, our collections are entirely made in our Parisian workshop."
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "Call-to-Action Link Text",
+      "default": "Learn more"
+    },
+    {
+      "type": "url",
+      "id": "link_url",
+      "label": "Call-to-Action URL"
+    },
+    {
+      "type": "select",
+      "id": "cta_style",
+      "label": "Call-to-Action Style",
+      "options": [
+        {
+          "value": "link",
+          "label": "Underlined Luxury Link"
+        },
+        {
+          "value": "button",
+          "label": "Solid Button"
+        }
+      ],
+      "default": "link"
+    },
+    {
+      "type": "header",
+      "content": "Card Placement & Style"
+    },
+    {
+      "type": "select",
+      "id": "card_position",
+      "label": "Card Position",
+      "options": [
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "range",
+      "id": "card_width",
+      "min": 320,
+      "max": 720,
+      "step": 20,
+      "unit": "px",
+      "label": "Card Max Width",
+      "default": 480
+    },
+    {
+      "type": "range",
+      "id": "border_radius",
+      "min": 0,
+      "max": 30,
+      "step": 2,
+      "unit": "px",
+      "label": "Card Corner Radius",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "card_bg_color",
+      "label": "Card Background Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "eyebrow_color",
+      "label": "Eyebrow Text Color",
+      "default": "#2d3748"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Story Body Text Color",
+      "default": "#4a5568"
+    },
+    {
+      "type": "color",
+      "id": "link_color",
+      "label": "Link / Button Color",
+      "default": "#1a202c"
+    },
+    {
+      "type": "color",
+      "id": "link_hover_color",
+      "label": "Link / Button Hover Color",
+      "default": "#000000"
+    },
+    {
+      "type": "header",
+      "content": "Section Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 140,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 140,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 0
+    }
+  ],
+  "presets": [
+    {
+      "name": "ASI - Artisan Story #1",
+      "category": "Hero Banners",
+      "settings": {
+        "eyebrow": "HANDMADE WITH PASSION AND EXPERTISE",
+        "text": "From design to manufacturing, our collections are entirely made in our Parisian workshop.",
+        "link_label": "Learn more",
+        "section_height": "medium",
+        "card_position": "center"
+      }
+    }
+  ]
+}
+{% endschema %}

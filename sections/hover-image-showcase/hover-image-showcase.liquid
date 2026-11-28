@@ -1,0 +1,255 @@
+{%- comment -%} Section: ASI - Hover Image #1 | ID: hover-image-showcase {%- endcomment -%}
+<div class="his-wrap his-entrance-anim {% if block.settings.full_width%}his-full-width{% endif%}" id="his-{{block.id}}" style=" --bg-color-default: {{block.settings.bg_color|default:'#fdfbf7'}}; --bg-color: {{block.settings.bg_color|default:'#fdfbf7'}}; --heading-color: {{block.settings.heading_color|default:'#0f263c'}}; --text-color: {{block.settings.text_color|default:'#1a1a1a'}}; --accent-color: {{block.settings.accent_color|default:'#b7945d'}}; --border-radius: {{block.settings.border_radius|default:32}}px; --container-width: {{block.settings.container_width|default:1400}}px; --desktop-height: {{block.settings.desktop_height|default:520}}px; --mobile-height: {{block.settings.mobile_height|default:340}}px; --padding-desktop-top: {{block.settings.padding_desktop_top|default:80}}px; --padding-desktop-bottom: {{block.settings.padding_desktop_bottom|default:80}}px; --padding-mobile-top: {{block.settings.padding_mobile_top|default:40}}px; --padding-mobile-bottom: {{block.settings.padding_mobile_bottom|default:40}}px; " {{block.shopify_attributes}}><div class="his-container"><div class="his-content-col"><div class="his-header-block">{% if block.settings.subheading!=blank%}<p class="his-subheading">{{block.settings.subheading|escape}}</p>{% endif%}<h2 class="his-heading">{{block.settings.heading|default:"THE EDITS"}}</h2>{% if block.settings.description!=blank%}<p class="his-desc">{{block.settings.description|escape}}</p>{% endif%}</div>{% assign labels = "ESSENTIALS,SIGNATURES,ARCHIVES,BRIDAL EDIT,THE GIFT SHOP" | split: "," %}{% assign colors = "#fdfbf7,#f7f6fd,#fcfbf7,#fdf7f7,#f7fdfb" | split: "," %}<nav class="his-menu">{% for i in (1..5) %}{% capture lbl_key %}label_{{ i }}{% endcapture %}{% capture url_key %}url_{{ i }}{% endcapture %}{% capture bg_key %}hover_bg_{{ i }}{% endcapture %}{% assign lbl = block.settings[lbl_key] | default: labels[forloop.index0] %}{% assign url = block.settings[url_key] | default: '#' %}{% assign bg = block.settings[bg_key] | default: colors[forloop.index0] %}<a href="{{ url }}" class="his-menu-item{% if i == 1 %} active{% endif %}" data-index="{{ i }}" data-bg-color="{{ bg }}"><span class="his-item-num">0{{ i }}</span>{{ lbl | escape }}</a>{% endfor %}</nav></div>{% assign quotes = "Discover everyday jewelry essentials designed to be worn always.,Our timeless signature pieces represent the pinnacle of luxury statement.,Step into the past with classics from our historical design archives.,Celebrate love with bridal rings and ceremony accessories.,Find the perfect expression of appreciation with luxury jewelry gifts." | split: "," %}<div class="his-quote-col"><div class="his-quote-box">{% for i in (1..5) %}{% capture q_key %}quote_{{ i }}{% endcapture %}{% assign q = block.settings[q_key] | default: quotes[forloop.index0] %}<div class="his-quote-wrap{% if i == 1 %} active{% endif %}" data-quote-index="{{ i }}"><p class="his-quote-text">“{{ q | escape }}”</p></div>{% endfor %}</div></div><div class="his-image-col"><div class="his-image-box">{% assign fallbacks = "https://images.unsplash.com/photo-1605100804763-247f67b3557e?q=80&w=800&auto=format&fit=crop,https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?q=80&w=800&auto=format&fit=crop,https://images.unsplash.com/photo-1617038260897-41a1f14a8ca0?q=80&w=800&auto=format&fit=crop,https://images.unsplash.com/photo-1611591437281-460bfbe1220a?q=80&w=800&auto=format&fit=crop,https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?q=80&w=800&auto=format&fit=crop" | split: "," %}{% for i in (1..5) %}{% capture img_key %}image_{{ i }}{% endcapture %}{% assign img = block.settings[img_key] %}<div class="his-img-wrap{% if i == 1 %} active{% endif %}" data-image-index="{{ i }}">{% if img != blank %}{{ img | image_url: width: 800 | image_tag: loading: 'lazy', class: 'his-img', sizes: '(min-width:769px) 45vw,90vw', widths: '375,550,750,900' }}{% else %}<img class="his-img" src="{{ fallbacks[forloop.index0] }}" alt="Collection Image" loading="lazy" width="800" height="1000">{% endif %}</div>{% endfor %}</div></div></div></div> {% schema %}
+{
+  "name": "ASI - Hover Image #1",
+  "target": "section",
+  "stylesheet": "hover-image-showcase.css",
+  "javascript": "hover-image-showcase.js",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Hdg"
+    },
+    {
+      "type": "text",
+      "id": "description",
+      "label": "Desc SubTxt"
+    },
+    {
+      "type": "text",
+      "id": "label_1",
+      "label": "Lnk Lbl"
+    },
+    {
+      "type": "url",
+      "id": "url_1",
+      "label": "Lnk URL"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_1",
+      "label": "Shwc Img",
+      "info": "800 x 1200px (2:3) recommended"
+    },
+    {
+      "type": "color",
+      "id": "hover_bg_1",
+      "label": "Hvr BG Clr"
+    },
+    {
+      "type": "textarea",
+      "id": "quote_1",
+      "label": "Coll Quote/Desc"
+    },
+    {
+      "type": "text",
+      "id": "label_2",
+      "label": "Lnk Lbl"
+    },
+    {
+      "type": "url",
+      "id": "url_2",
+      "label": "Lnk URL"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_2",
+      "label": "Shwc Img",
+      "info": "800 x 1200px (2:3) recommended"
+    },
+    {
+      "type": "color",
+      "id": "hover_bg_2",
+      "label": "Hvr BG Clr"
+    },
+    {
+      "type": "textarea",
+      "id": "quote_2",
+      "label": "Coll Quote/Desc"
+    },
+    {
+      "type": "text",
+      "id": "label_3",
+      "label": "Lnk Lbl"
+    },
+    {
+      "type": "url",
+      "id": "url_3",
+      "label": "Lnk URL"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_3",
+      "label": "Shwc Img",
+      "info": "800 x 1200px (2:3) recommended"
+    },
+    {
+      "type": "color",
+      "id": "hover_bg_3",
+      "label": "Hvr BG Clr"
+    },
+    {
+      "type": "textarea",
+      "id": "quote_3",
+      "label": "Coll Quote/Desc"
+    },
+    {
+      "type": "text",
+      "id": "label_4",
+      "label": "Lnk Lbl"
+    },
+    {
+      "type": "url",
+      "id": "url_4",
+      "label": "Lnk URL"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_4",
+      "label": "Shwc Img",
+      "info": "800 x 1200px (2:3) recommended"
+    },
+    {
+      "type": "color",
+      "id": "hover_bg_4",
+      "label": "Hvr BG Clr"
+    },
+    {
+      "type": "textarea",
+      "id": "quote_4",
+      "label": "Coll Quote/Desc"
+    },
+    {
+      "type": "text",
+      "id": "label_5",
+      "label": "Lnk Lbl"
+    },
+    {
+      "type": "url",
+      "id": "url_5",
+      "label": "Lnk URL"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_5",
+      "label": "Shwc Img",
+      "info": "800 x 1200px (2:3) recommended"
+    },
+    {
+      "type": "color",
+      "id": "hover_bg_5",
+      "label": "Hvr BG Clr"
+    },
+    {
+      "type": "textarea",
+      "id": "quote_5",
+      "label": "Coll Quote/Desc"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Make Sec Full Wdt"
+    },
+    {
+      "type": "range",
+      "id": "container_width",
+      "min": 1000,
+      "max": 1800,
+      "step": 50,
+      "label": "Container Max Wdt",
+      "default": 1200
+    },
+    {
+      "type": "range",
+      "id": "desktop_height",
+      "min": 400,
+      "max": 800,
+      "step": 10,
+      "label": "Desk Img Hgt",
+      "default": 520
+    },
+    {
+      "type": "range",
+      "id": "mobile_height",
+      "min": 200,
+      "max": 600,
+      "step": 10,
+      "label": "Mob Img Hgt",
+      "default": 340
+    },
+    {
+      "type": "range",
+      "id": "border_radius",
+      "min": 0,
+      "max": 50,
+      "step": 2,
+      "label": "Img Rounded Corners",
+      "default": 32
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Sec BG"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Hdg Clr"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Txt Clr"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent / Highlight Clr"
+    },
+    {
+      "type": "range",
+      "id": "padding_desktop_top",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "label": "Top Spc",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_desktop_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "label": "Bottom Spc",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_mobile_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "label": "Top Spc",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_mobile_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "label": "Bottom Spc",
+      "default": 40
+    }
+  ],
+  "available_if": "{{ app.metafields.purchases.hover_image_showcase }}",
+  "presets": [
+    {
+      "name": "ASI - Hover Image #1",
+      "category": "Custom Sections"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,246 @@
+{%- comment -%} Section: ASI - Purevea Glass #1 | ID: purevea-glass-split {%- endcomment -%}
+{%- style -%}
+  .pgs-container-{{ section.id }} {
+    --pgs-section-bg: {{ section.settings.section_bg }};
+    --pgs-overlay-bg: {{ section.settings.overlay_bg }};
+    --pgs-text-color: {{ section.settings.text_color }};
+    --pgs-aspect-ratio: {{ section.settings.aspect_ratio }}%;
+    --pgs-radius: {{ section.settings.corner_radius }}px;
+    --pgs-gap: {{ section.settings.gap }}px;
+  }
+{%- endstyle -%}
+
+<div class="pgs-container pgs-container-{{ section.id }}">
+  <div class="pgs-grid">
+    
+    <!-- Block 1 -->
+    <div class="pgs-block">
+      <div class="pgs-image-wrapper">
+        {%- if section.settings.image_1 != blank -%}
+          <img src="{{ section.settings.image_1 | image_url: width: 800 }}" alt="{{ section.settings.heading_1 | escape }}" class="pgs-image" loading="lazy">
+        {%- else -%}
+          {{ 'collection-1' | placeholder_svg_tag: 'pgs-image' }}
+        {%- endif -%}
+      </div>
+      
+      {%- if section.settings.show_overlay_1 -%}
+        <div class="pgs-overlay-box">
+          {%- if section.settings.subtitle_1 != blank -%}
+            <p class="pgs-subtitle">{{ section.settings.subtitle_1 }}</p>
+          {%- endif -%}
+          
+          {%- if section.settings.heading_1 != blank -%}
+            <h3 class="pgs-heading">{{ section.settings.heading_1 }}</h3>
+          {%- endif -%}
+
+          {%- if section.settings.desc_1 != blank -%}
+            <p class="pgs-desc">{{ section.settings.desc_1 }}</p>
+          {%- endif -%}
+          
+          {%- if section.settings.btn_label_1 != blank -%}
+            <a href="{{ section.settings.btn_link_1 | default: '#' }}" class="pgs-btn">{{ section.settings.btn_label_1 }}</a>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    <!-- Block 2 -->
+    <div class="pgs-block">
+      <div class="pgs-image-wrapper">
+        {%- if section.settings.image_2 != blank -%}
+          <img src="{{ section.settings.image_2 | image_url: width: 800 }}" alt="{{ section.settings.heading_2 | escape }}" class="pgs-image" loading="lazy">
+        {%- else -%}
+          {{ 'collection-2' | placeholder_svg_tag: 'pgs-image' }}
+        {%- endif -%}
+      </div>
+      
+      {%- if section.settings.show_overlay_2 -%}
+        <div class="pgs-overlay-box">
+          {%- if section.settings.subtitle_2 != blank -%}
+            <p class="pgs-subtitle">{{ section.settings.subtitle_2 }}</p>
+          {%- endif -%}
+          
+          {%- if section.settings.heading_2 != blank -%}
+            <h3 class="pgs-heading">{{ section.settings.heading_2 }}</h3>
+          {%- endif -%}
+
+          {%- if section.settings.desc_2 != blank -%}
+            <p class="pgs-desc">{{ section.settings.desc_2 }}</p>
+          {%- endif -%}
+          
+          {%- if section.settings.btn_label_2 != blank -%}
+            <a href="{{ section.settings.btn_link_2 | default: '#' }}" class="pgs-btn">{{ section.settings.btn_label_2 }}</a>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "ASI - Purevea Glass #1",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Design Settings"
+    },
+    {
+      "type": "color",
+      "id": "section_bg",
+      "label": "Section Background Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "overlay_bg",
+      "label": "Overlay Glass Background",
+      "default": "rgba(0, 0, 0, 0.4)",
+      "info": "Use a semi-transparent color for the best glassmorphism effect."
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Overlay Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "corner_radius",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "label": "Image Corner Radius",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "gap",
+      "min": 0,
+      "max": 60,
+      "step": 5,
+      "unit": "px",
+      "label": "Gap between columns",
+      "default": 15
+    },
+    {
+      "type": "select",
+      "id": "aspect_ratio",
+      "label": "Image Aspect Ratio",
+      "options": [
+        {
+          "value": "75",
+          "label": "Landscape (4:3)"
+        },
+        {
+          "value": "100",
+          "label": "Square (1:1)"
+        },
+        {
+          "value": "125",
+          "label": "Portrait (4:5)"
+        }
+      ],
+      "default": "100"
+    },
+    {
+      "type": "header",
+      "content": "Left Block"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_1",
+      "label": "Image",
+      "info": "1200 x 1200px (1:1) recommended"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_overlay_1",
+      "label": "Show Glass Overlay Box",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "subtitle_1",
+      "label": "Subtitle",
+      "default": "HYDRA BOOST"
+    },
+    {
+      "type": "textarea",
+      "id": "heading_1",
+      "label": "Heading",
+      "default": "Green Beauty Ritual"
+    },
+    {
+      "type": "textarea",
+      "id": "desc_1",
+      "label": "Description",
+      "default": "Upgrade your routine with a clean, minimalist collection that delivers real results, naturally."
+    },
+    {
+      "type": "text",
+      "id": "btn_label_1",
+      "label": "Button Label",
+      "default": "Explore Now"
+    },
+    {
+      "type": "url",
+      "id": "btn_link_1",
+      "label": "Button Link"
+    },
+    {
+      "type": "header",
+      "content": "Right Block"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_2",
+      "label": "Image",
+      "info": "1200 x 1200px (1:1) recommended"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_overlay_2",
+      "label": "Show Glass Overlay Box",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "subtitle_2",
+      "label": "Subtitle",
+      "default": "SKINCARE"
+    },
+    {
+      "type": "textarea",
+      "id": "heading_2",
+      "label": "Heading",
+      "default": "Pure Radiance"
+    },
+    {
+      "type": "textarea",
+      "id": "desc_2",
+      "label": "Description",
+      "default": "Discover the secret to a flawless glow."
+    },
+    {
+      "type": "text",
+      "id": "btn_label_2",
+      "label": "Button Label",
+      "default": "Shop Now"
+    },
+    {
+      "type": "url",
+      "id": "btn_link_2",
+      "label": "Button Link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "ASI - Purevea Glass #1",
+      "category": "Promo"
+    }
+  ]
+}
+{% endschema %}

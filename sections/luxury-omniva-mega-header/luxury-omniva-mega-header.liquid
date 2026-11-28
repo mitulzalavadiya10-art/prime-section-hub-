@@ -1,0 +1,926 @@
+{%- comment -%} Section: ASI - Omniva Mega #1 | ID: luxury-omniva-mega-header {%- endcomment -%}
+{% comment %}
+  Omniva Luxury Mega Header Section
+  Prime Section Hub
+  A world-class luxury header featuring left-aligned navigation with full-width Mega Menus (Category Columns + Featured Promo Cards / Product Cards with Swatches), centered brand logo, right action icons with badge counters, and mobile drawer menu.
+{% endcomment %}
+
+<div
+  class="lomh-section lomh-section-{{ section.id }} {% if section.settings.enable_sticky %}lomh-sticky{% endif %}"
+  id="lomh-section-{{ section.id }}"
+  style="
+    --lomh-bg: {{ section.settings.bg_color }};
+    --lomh-text-color: {{ section.settings.text_color }};
+    --lomh-accent-color: {{ section.settings.accent_color }};
+    --lomh-border-color: {{ section.settings.border_color }};
+    --lomh-height: {{ section.settings.header_height }}px;
+  "
+>
+  <header class="lomh-header">
+    <div class="lomh-container">
+      {% comment %} Mobile Drawer Toggle Button {% endcomment %}
+      <button type="button" class="lomh-mobile-toggle" aria-label="Open Navigation Menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+
+      {% comment %} Left Navigation Links {% endcomment %}
+      <nav class="lomh-nav" aria-label="Primary Navigation">
+        <ul class="lomh-nav-list">
+          {% if section.blocks.size > 0 %}
+            {% for block in section.blocks %}
+              {% case block.type %}
+                {% when 'mega_menu_shop' %}
+                  <li class="lomh-nav-item has-mega" {{ block.shopify_attributes }}>
+                    <a href="{{ block.settings.url | default: '#' }}" class="lomh-nav-link">
+                      <span>{{ block.settings.title | default: 'Shop' }}</span>
+                      <svg class="lomh-arrow" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </a>
+
+                    {% comment %} Full Width Mega Menu Dropdown {% endcomment %}
+                    <div class="lomh-mega-dropdown">
+                      <div class="lomh-mega-container">
+                        {% comment %} 3 Sub Columns {% endcomment %}
+                        <div class="lomh-mega-cols">
+                          {% comment %} Col 1 {% endcomment %}
+                          <div class="lomh-mega-col">
+                            <h4 class="lomh-mega-title">{{ block.settings.col1_title | default: 'SHOP LAYOUT' }}</h4>
+                            <ul class="lomh-mega-links">
+                              {%- assign linklist1 = block.settings.col1_menu -%}
+                              {% if linklist1 != blank and linklist1.links.size > 0 %}
+                                {% for l in linklist1.links %}
+                                  <li><a href="{{ l.url }}">{{ l.title }}</a></li>
+                                {% endfor %}
+                              {% else %}
+                                <li><a href="#">Default</a></li>
+                                <li><a href="#">Filter Left Sidebar</a></li>
+                                <li><a href="#">Filter Right Sidebar</a></li>
+                                <li><a href="#">Shop List</a></li>
+                                <li><a href="#">Collection List</a></li>
+                                <li><a href="#">Sub Collection 1</a></li>
+                                <li><a href="#">Sub Collection 2</a></li>
+                              {% endif %}
+                            </ul>
+                          </div>
+
+                          {% comment %} Col 2 {% endcomment %}
+                          <div class="lomh-mega-col">
+                            <h4 class="lomh-mega-title">{{ block.settings.col2_title | default: 'SHOP LISTS' }}</h4>
+                            <ul class="lomh-mega-links">
+                              {%- assign linklist2 = block.settings.col2_menu -%}
+                              {% if linklist2 != blank and linklist2.links.size > 0 %}
+                                {% for l in linklist2.links %}
+                                  <li><a href="{{ l.url }}">{{ l.title }}</a></li>
+                                {% endfor %}
+                              {% else %}
+                                <li><a href="#">Pagination Links</a></li>
+                                <li><a href="#">Load More Button</a></li>
+                                <li><a href="#">Infinity Scroll</a></li>
+                                <li><a href="#">Filter Sidebar</a></li>
+                                <li><a href="#">Filter Hidden</a></li>
+                                <li><a href="#">Filter Drawer</a></li>
+                                <li><a href="#">Horizontal Filter</a></li>
+                              {% endif %}
+                            </ul>
+                          </div>
+
+                          {% comment %} Col 3 {% endcomment %}
+                          <div class="lomh-mega-col">
+                            <h4 class="lomh-mega-title">{{ block.settings.col3_title | default: 'PRODUCT STYLES' }}</h4>
+                            <ul class="lomh-mega-links">
+                              {%- assign linklist3 = block.settings.col3_menu -%}
+                              {% if linklist3 != blank and linklist3.links.size > 0 %}
+                                {% for l in linklist3.links %}
+                                  <li><a href="{{ l.url }}">{{ l.title }}</a></li>
+                                {% endfor %}
+                              {% else %}
+                                <li><a href="#">Product Style 1</a></li>
+                                <li><a href="#">Product Style 2</a></li>
+                                <li><a href="#">Newsletter Popup 1</a></li>
+                                <li><a href="#">Newsletter Popup 2</a></li>
+                                <li><a href="#">Before Leave</a></li>
+                              {% endif %}
+                            </ul>
+                          </div>
+                        </div>
+
+                        {% comment %} Right 2 Promo Cards with Native Shopify Vector Placeholder SVGs {% endcomment %}
+                        <div class="lomh-mega-promos">
+                          {% comment %} Promo 1 {% endcomment %}
+                          <a href="{{ block.settings.promo1_link | default: '#' }}" class="lomh-promo-card">
+                            {% if block.settings.promo1_image != blank %}
+                              <img src="{{ block.settings.promo1_image | image_url: width: 500 }}" alt="{{ block.settings.promo1_label }}" loading="lazy">
+                            {% else %}
+                              <div class="lomh-promo-placeholder">
+                                {{ 'collection-1' | placeholder_svg_tag: 'lomh-svg-placeholder' }}
+                              </div>
+                            {% endif %}
+                            <span class="lomh-promo-pill">{{ block.settings.promo1_label | default: 'Men' }}</span>
+                          </a>
+
+                          {% comment %} Promo 2 {% endcomment %}
+                          <a href="{{ block.settings.promo2_link | default: '#' }}" class="lomh-promo-card">
+                            {% if block.settings.promo2_image != blank %}
+                              <img src="{{ block.settings.promo2_image | image_url: width: 500 }}" alt="{{ block.settings.promo2_label }}" loading="lazy">
+                            {% else %}
+                              <div class="lomh-promo-placeholder">
+                                {{ 'collection-2' | placeholder_svg_tag: 'lomh-svg-placeholder' }}
+                              </div>
+                            {% endif %}
+                            <span class="lomh-promo-pill">{{ block.settings.promo2_label | default: 'Women' }}</span>
+                          </a>
+                        </div>
+                      </div>
+                    </div>
+                  </li>
+
+                {% when 'mega_menu_products' %}
+                  <li class="lomh-nav-item has-mega" {{ block.shopify_attributes }}>
+                    <a href="{{ block.settings.url | default: '#' }}" class="lomh-nav-link">
+                      <span>{{ block.settings.title | default: 'Products' }}</span>
+                      <svg class="lomh-arrow" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </a>
+
+                    {% comment %} Full Width Mega Menu Dropdown {% endcomment %}
+                    <div class="lomh-mega-dropdown">
+                      <div class="lomh-mega-container">
+                        {% comment %} 3 Sub Columns {% endcomment %}
+                        <div class="lomh-mega-cols">
+                          <div class="lomh-mega-col">
+                            <h4 class="lomh-mega-title">{{ block.settings.col1_title | default: 'PRODUCT LAYOUTS' }}</h4>
+                            <ul class="lomh-mega-links">
+                              {%- assign linklist1 = block.settings.col1_menu -%}
+                              {% if linklist1 != blank and linklist1.links.size > 0 %}
+                                {% for l in linklist1.links %}
+                                  <li><a href="{{ l.url }}">{{ l.title }}</a></li>
+                                {% endfor %}
+                              {% else %}
+                                <li><a href="#">Default</a></li>
+                                <li><a href="#">Right Thumbnail</a></li>
+                                <li><a href="#">Bottom Thumbnail</a></li>
+                                <li><a href="#">Product Grid</a></li>
+                                <li><a href="#">Product Grid 2</a></li>
+                                <li><a href="#">Description Accordions</a></li>
+                                <li><a href="#">Description Tabs</a></li>
+                              {% endif %}
+                            </ul>
+                          </div>
+
+                          <div class="lomh-mega-col">
+                            <h4 class="lomh-mega-title">{{ block.settings.col2_title | default: 'PRODUCT DETAILS' }}</h4>
+                            <ul class="lomh-mega-links">
+                              {%- assign linklist2 = block.settings.col2_menu -%}
+                              {% if linklist2 != blank and linklist2.links.size > 0 %}
+                                {% for l in linklist2.links %}
+                                  <li><a href="{{ l.url }}">{{ l.title }}</a></li>
+                                {% endfor %}
+                              {% else %}
+                                <li><a href="#">Inner Zoom</a></li>
+                                <li><a href="#">Inner Circle Zoom</a></li>
+                                <li><a href="#">No Zoom</a></li>
+                                <li><a href="#">External Zoom</a></li>
+                                <li><a href="#">Open Lightbox</a></li>
+                                <li><a href="#">Product Video</a></li>
+                                <li><a href="#">Product 3D/AR</a></li>
+                                <li><a href="#">Product Deal</a></li>
+                                <li><a href="#">Out of Stock</a></li>
+                              {% endif %}
+                            </ul>
+                          </div>
+
+                          <div class="lomh-mega-col">
+                            <h4 class="lomh-mega-title">{{ block.settings.col3_title | default: 'PRODUCT FEATURES' }}</h4>
+                            <ul class="lomh-mega-links">
+                              {%- assign linklist3 = block.settings.col3_menu -%}
+                              {% if linklist3 != blank and linklist3.links.size > 0 %}
+                                {% for l in linklist3.links %}
+                                  <li><a href="{{ l.url }}">{{ l.title }}</a></li>
+                                {% endfor %}
+                              {% else %}
+                                <li><a href="#">Buy Together 1</a></li>
+                                <li><a href="#">Buy Together 2</a></li>
+                                <li><a href="#">Countdown Timer</a></li>
+                                <li><a href="#">Countdown Timer 2</a></li>
+                                <li><a href="#">Volume Discount</a></li>
+                                <li><a href="#">Volume Discount Thumbnail</a></li>
+                                <li><a href="#">Swatch Dropdown</a></li>
+                                <li><a href="#">Swatch Image</a></li>
+                              {% endif %}
+                            </ul>
+                          </div>
+                        </div>
+
+                        {% comment %} Right 2 Product Cards with Native Shopify Vector Placeholder SVGs {% endcomment %}
+                        <div class="lomh-mega-products">
+                          {% comment %} Product Card 1 {% endcomment %}
+                          <div class="lomh-prod-card">
+                            <div class="lomh-prod-img-wrap">
+                              {% if block.settings.prod1_image != blank %}
+                                <img src="{{ block.settings.prod1_image | image_url: width: 400 }}" alt="{{ block.settings.prod1_title }}" loading="lazy">
+                              {% else %}
+                                <div class="lomh-prod-placeholder">
+                                  {{ 'product-1' | placeholder_svg_tag: 'lomh-svg-placeholder' }}
+                                </div>
+                              {% endif %}
+                            </div>
+                            <h5 class="lomh-prod-title">{{ block.settings.prod1_title | default: 'Short Sleeve Crew Neck Basic T-Shirt' }}</h5>
+                            <p class="lomh-prod-price">{{ block.settings.prod1_price | default: '$193' }}</p>
+                            <div class="lomh-swatches">
+                              <span class="lomh-swatch" style="background:#ffffff; border:1px solid #18181b;"></span>
+                              <span class="lomh-swatch" style="background:#f5f3e9;"></span>
+                              <span class="lomh-swatch" style="background:#52525b;"></span>
+                            </div>
+                          </div>
+
+                          {% comment %} Product Card 2 {% endcomment %}
+                          <div class="lomh-prod-card">
+                            <div class="lomh-prod-img-wrap">
+                              {% if block.settings.prod2_sale_badge != blank %}
+                                <span class="lomh-sale-badge">{{ block.settings.prod2_sale_badge }}</span>
+                              {% endif %}
+                              {% if block.settings.prod2_image != blank %}
+                                <img src="{{ block.settings.prod2_image | image_url: width: 400 }}" alt="{{ block.settings.prod2_title }}" loading="lazy">
+                              {% else %}
+                                <div class="lomh-prod-placeholder">
+                                  {{ 'product-2' | placeholder_svg_tag: 'lomh-svg-placeholder' }}
+                                </div>
+                              {% endif %}
+                            </div>
+                            <h5 class="lomh-prod-title">{{ block.settings.prod2_title | default: 'Wholesale Baseball Cap' }}</h5>
+                            <p class="lomh-prod-price">{{ block.settings.prod2_price | default: '$141' }}</p>
+                            <div class="lomh-swatches">
+                              <span class="lomh-swatch" style="background:#4a2c11;"></span>
+                              <span class="lomh-swatch" style="background:#648eb5;"></span>
+                              <span class="lomh-swatch" style="background:#fbb6ce;"></span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </li>
+
+                {% when 'simple_dropdown' %}
+                  <li class="lomh-nav-item has-dropdown" {{ block.shopify_attributes }}>
+                    <a href="{{ block.settings.url | default: '#' }}" class="lomh-nav-link">
+                      <span>{{ block.settings.title }}</span>
+                      <svg class="lomh-arrow" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </a>
+
+                    <ul class="lomh-simple-dropdown">
+                      {%- assign simple_linklist = block.settings.menu -%}
+                      {% if simple_linklist != blank and simple_linklist.links.size > 0 %}
+                        {% for l in simple_linklist.links %}
+                          <li><a href="{{ l.url }}">{{ l.title }}</a></li>
+                        {% endfor %}
+                      {% else %}
+                        <li><a href="#">Right sidebar</a></li>
+                        <li><a href="#">Left sidebar</a></li>
+                        <li><a href="#">Single post</a></li>
+                      {% endif %}
+                    </ul>
+                  </li>
+
+                {% when 'simple_link' %}
+                  <li class="lomh-nav-item" {{ block.shopify_attributes }}>
+                    <a href="{{ block.settings.url | default: '#' }}" class="lomh-nav-link">
+                      <span>{{ block.settings.title }}</span>
+                    </a>
+                  </li>
+              {% endcase %}
+            {% endfor %}
+          {% else %}
+            {% comment %} Default Preset Nav Links {% endcomment %}
+            <li class="lomh-nav-item">
+              <a href="#" class="lomh-nav-link"><span>Home</span></a>
+            </li>
+            <li class="lomh-nav-item has-mega">
+              <a href="#" class="lomh-nav-link">
+                <span>Shop</span>
+                <svg class="lomh-arrow" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+              </a>
+
+              <div class="lomh-mega-dropdown">
+                <div class="lomh-mega-container">
+                  <div class="lomh-mega-cols">
+                    <div class="lomh-mega-col">
+                      <h4 class="lomh-mega-title">SHOP LAYOUT</h4>
+                      <ul class="lomh-mega-links">
+                        <li><a href="#">Default</a></li>
+                        <li><a href="#">Filter Left Sidebar</a></li>
+                        <li><a href="#">Filter Right Sidebar</a></li>
+                        <li><a href="#">Shop List</a></li>
+                        <li><a href="#">Collection List</a></li>
+                        <li><a href="#">Sub Collection 1</a></li>
+                        <li><a href="#">Sub Collection 2</a></li>
+                      </ul>
+                    </div>
+                    <div class="lomh-mega-col">
+                      <h4 class="lomh-mega-title">SHOP LISTS</h4>
+                      <ul class="lomh-mega-links">
+                        <li><a href="#">Pagination Links</a></li>
+                        <li><a href="#">Load More Button</a></li>
+                        <li><a href="#">Infinity Scroll</a></li>
+                        <li><a href="#">Filter Sidebar</a></li>
+                        <li><a href="#">Filter Hidden</a></li>
+                        <li><a href="#">Filter Drawer</a></li>
+                        <li><a href="#">Horizontal Filter</a></li>
+                      </ul>
+                    </div>
+                    <div class="lomh-mega-col">
+                      <h4 class="lomh-mega-title">PRODUCT STYLES</h4>
+                      <ul class="lomh-mega-links">
+                        <li><a href="#">Product Style 1</a></li>
+                        <li><a href="#">Product Style 2</a></li>
+                        <li><a href="#">Newsletter Popup 1</a></li>
+                        <li><a href="#">Newsletter Popup 2</a></li>
+                        <li><a href="#">Before Leave</a></li>
+                      </ul>
+                    </div>
+                  </div>
+                  <div class="lomh-mega-promos">
+                    <a href="#" class="lomh-promo-card">
+                      <div class="lomh-promo-placeholder">
+                        {{ 'collection-1' | placeholder_svg_tag: 'lomh-svg-placeholder' }}
+                      </div>
+                      <span class="lomh-promo-pill">Men</span>
+                    </a>
+                    <a href="#" class="lomh-promo-card">
+                      <div class="lomh-promo-placeholder">
+                        {{ 'collection-2' | placeholder_svg_tag: 'lomh-svg-placeholder' }}
+                      </div>
+                      <span class="lomh-promo-pill">Women</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+            <li class="lomh-nav-item has-mega">
+              <a href="#" class="lomh-nav-link">
+                <span>Products</span>
+                <svg class="lomh-arrow" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+              </a>
+
+              <div class="lomh-mega-dropdown">
+                <div class="lomh-mega-container">
+                  <div class="lomh-mega-cols">
+                    <div class="lomh-mega-col">
+                      <h4 class="lomh-mega-title">PRODUCT LAYOUTS</h4>
+                      <ul class="lomh-mega-links">
+                        <li><a href="#">Default</a></li>
+                        <li><a href="#">Right Thumbnail</a></li>
+                        <li><a href="#">Bottom Thumbnail</a></li>
+                        <li><a href="#">Product Grid</a></li>
+                        <li><a href="#">Product Grid 2</a></li>
+                        <li><a href="#">Description Accordions</a></li>
+                        <li><a href="#">Description Tabs</a></li>
+                      </ul>
+                    </div>
+                    <div class="lomh-mega-col">
+                      <h4 class="lomh-mega-title">PRODUCT DETAILS</h4>
+                      <ul class="lomh-mega-links">
+                        <li><a href="#">Inner Zoom</a></li>
+                        <li><a href="#">Inner Circle Zoom</a></li>
+                        <li><a href="#">No Zoom</a></li>
+                        <li><a href="#">External Zoom</a></li>
+                        <li><a href="#">Open Lightbox</a></li>
+                        <li><a href="#">Product Video</a></li>
+                        <li><a href="#">Product 3D/AR</a></li>
+                        <li><a href="#">Product Deal</a></li>
+                        <li><a href="#">Out of Stock</a></li>
+                      </ul>
+                    </div>
+                    <div class="lomh-mega-col">
+                      <h4 class="lomh-mega-title">PRODUCT FEATURES</h4>
+                      <ul class="lomh-mega-links">
+                        <li><a href="#">Buy Together 1</a></li>
+                        <li><a href="#">Buy Together 2</a></li>
+                        <li><a href="#">Countdown Timer</a></li>
+                        <li><a href="#">Countdown Timer 2</a></li>
+                        <li><a href="#">Volume Discount</a></li>
+                        <li><a href="#">Volume Discount Thumbnail</a></li>
+                        <li><a href="#">Swatch Dropdown</a></li>
+                        <li><a href="#">Swatch Image</a></li>
+                      </ul>
+                    </div>
+                  </div>
+                  <div class="lomh-mega-products">
+                    <div class="lomh-prod-card">
+                      <div class="lomh-prod-img-wrap">
+                        <div class="lomh-prod-placeholder">
+                          {{ 'product-1' | placeholder_svg_tag: 'lomh-svg-placeholder' }}
+                        </div>
+                      </div>
+                      <h5 class="lomh-prod-title">Short Sleeve Crew Neck Basic T-Shirt</h5>
+                      <p class="lomh-prod-price">$193</p>
+                      <div class="lomh-swatches">
+                        <span class="lomh-swatch" style="background:#ffffff; border:1px solid #18181b;"></span>
+                        <span class="lomh-swatch" style="background:#f5f3e9;"></span>
+                        <span class="lomh-swatch" style="background:#52525b;"></span>
+                      </div>
+                    </div>
+                    <div class="lomh-prod-card">
+                      <div class="lomh-prod-img-wrap">
+                        <span class="lomh-sale-badge">-21%</span>
+                        <div class="lomh-prod-placeholder">
+                          {{ 'product-2' | placeholder_svg_tag: 'lomh-svg-placeholder' }}
+                        </div>
+                      </div>
+                      <h5 class="lomh-prod-title">Wholesale Baseball Cap</h5>
+                      <p class="lomh-prod-price">$141</p>
+                      <div class="lomh-swatches">
+                        <span class="lomh-swatch" style="background:#4a2c11;"></span>
+                        <span class="lomh-swatch" style="background:#648eb5;"></span>
+                        <span class="lomh-swatch" style="background:#fbb6ce;"></span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+            <li class="lomh-nav-item has-dropdown">
+              <a href="#" class="lomh-nav-link">
+                <span>Pages</span>
+                <svg class="lomh-arrow" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+              </a>
+              <ul class="lomh-simple-dropdown">
+                <li><a href="#">About Us</a></li>
+                <li><a href="#">Contact Us</a></li>
+                <li><a href="#">FAQ's</a></li>
+              </ul>
+            </li>
+
+            <li class="lomh-nav-item has-dropdown">
+              <a href="#" class="lomh-nav-link">
+                <span>Blog</span>
+                <svg class="lomh-arrow" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+              </a>
+              <ul class="lomh-simple-dropdown">
+                <li><a href="#">Right sidebar</a></li>
+                <li><a href="#">Left sidebar</a></li>
+                <li><a href="#">Single post</a></li>
+              </ul>
+            </li>
+          {% endif %}
+        </ul>
+      </nav>
+
+      {% comment %} Center Brand Logo {% endcomment %}
+      <div class="lomh-brand">
+        <a href="{{ routes.root_url | default: '/' }}" class="lomh-brand-link">
+          {% if section.settings.logo_image != blank %}
+            <img src="{{ section.settings.logo_image | image_url: width: 400 }}" alt="{{ shop.name | escape }}" class="lomh-logo-img">
+          {% else %}
+            <h1 class="lomh-brand-title">{{ section.settings.brand_name | default: shop.name | default: 'Omniva' }}</h1>
+          {% endif %}
+        </a>
+      </div>
+
+      {% comment %} Right Action Icons (Search, Account, Wishlist, Cart) {% endcomment %}
+      <div class="lomh-actions">
+        {% if section.settings.show_search %}
+          <button type="button" class="lomh-action-btn" aria-label="Search Store">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+          </button>
+        {% endif %}
+
+        {% if section.settings.show_account %}
+          <a href="{{ routes.account_url | default: '/account' }}" class="lomh-action-btn" aria-label="User Account">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+              <circle cx="12" cy="7" r="4"/>
+            </svg>
+          </a>
+        {% endif %}
+
+        {% if section.settings.show_wishlist %}
+          <a href="#" class="lomh-action-btn lomh-wishlist-btn" aria-label="Wishlist">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+            </svg>
+            <span class="lomh-badge-count">{{ section.settings.wishlist_count | default: 2 }}</span>
+          </a>
+        {% endif %}
+
+        {% if section.settings.show_cart %}
+          <a href="{{ routes.cart_url | default: '/cart' }}" class="lomh-action-btn lomh-cart-btn" aria-label="Shopping Cart">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+              <line x1="3" y1="6" x2="21" y2="6"/>
+              <path d="M16 10a4 4 0 0 1-8 0"/>
+            </svg>
+            <span class="lomh-badge-count">{{ cart.item_count | default: 2 }}</span>
+          </a>
+        {% endif %}
+      </div>
+    </div>
+  </header>
+
+  {% comment %} Mobile Drawer Overlay Navigation {% endcomment %}
+  <div class="lomh-drawer-overlay"></div>
+  <div class="lomh-drawer">
+    <div class="lomh-drawer-header">
+      <h3 class="lomh-drawer-brand">{{ section.settings.brand_name | default: 'Omniva' }}</h3>
+      <button type="button" class="lomh-drawer-close" aria-label="Close Drawer">&times;</button>
+    </div>
+    <div class="lomh-drawer-content">
+      <ul class="lomh-drawer-menu">
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Shop</a></li>
+        <li><a href="#">Products</a></li>
+        <li><a href="#">Pages</a></li>
+        <li><a href="#">Blog</a></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "ASI - Omniva Mega #1",
+  "tag": "section",
+  "class": "section-omniva-mega-header",
+  "enabled_on": {
+    "templates": [
+      "*"
+    ],
+    "groups": [
+      "header"
+    ]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "Brand & Header Colors"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Header Background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Nav Text & Icon Color",
+      "default": "#18181b"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Badge Accent Color",
+      "default": "#991b1b"
+    },
+    {
+      "type": "color",
+      "id": "border_color",
+      "label": "Bottom Border Color",
+      "default": "#e4e4e7"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_sticky",
+      "label": "Enable Sticky Header",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "header_height",
+      "label": "Header Height",
+      "min": 60,
+      "max": 110,
+      "step": 5,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "header",
+      "content": "Brand Logo"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo_image",
+      "label": "Brand Logo Image",
+      "info": "300 x 100px (PNG with transparent background) recommended"
+    },
+    {
+      "type": "text",
+      "id": "brand_name",
+      "label": "Brand Name (If no logo)",
+      "default": "Omniva"
+    },
+    {
+      "type": "header",
+      "content": "Header Action Icons"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_search",
+      "label": "Show Search Button",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_account",
+      "label": "Show Account Link",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_wishlist",
+      "label": "Show Wishlist Icon & Badge",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "wishlist_count",
+      "label": "Demo Wishlist Badge Count",
+      "min": 0,
+      "max": 99,
+      "step": 1,
+      "default": 2
+    },
+    {
+      "type": "checkbox",
+      "id": "show_cart",
+      "label": "Show Cart Icon & Badge",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "simple_link",
+      "name": "Single Navigation Link",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Link Label",
+          "default": "Home"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Link URL"
+        }
+      ]
+    },
+    {
+      "type": "mega_menu_shop",
+      "name": "Shop Mega Menu",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Nav Title",
+          "default": "Shop"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Title Link URL"
+        },
+        {
+          "type": "text",
+          "id": "col1_title",
+          "label": "Column 1 Heading",
+          "default": "SHOP LAYOUT"
+        },
+        {
+          "type": "link_list",
+          "id": "col1_menu",
+          "label": "Column 1 Shopify Menu"
+        },
+        {
+          "type": "text",
+          "id": "col2_title",
+          "label": "Column 2 Heading",
+          "default": "SHOP LISTS"
+        },
+        {
+          "type": "link_list",
+          "id": "col2_menu",
+          "label": "Column 2 Shopify Menu"
+        },
+        {
+          "type": "text",
+          "id": "col3_title",
+          "label": "Column 3 Heading",
+          "default": "PRODUCT STYLES"
+        },
+        {
+          "type": "link_list",
+          "id": "col3_menu",
+          "label": "Column 3 Shopify Menu"
+        },
+        {
+          "type": "image_picker",
+          "id": "promo1_image",
+          "label": "Promo Card 1 Image",
+          "info": "1200 x 800px (3:2) recommended"
+        },
+        {
+          "type": "text",
+          "id": "promo1_label",
+          "label": "Promo Card 1 Label",
+          "default": "Men"
+        },
+        {
+          "type": "url",
+          "id": "promo1_link",
+          "label": "Promo Card 1 Link"
+        },
+        {
+          "type": "image_picker",
+          "id": "promo2_image",
+          "label": "Promo Card 2 Image",
+          "info": "1200 x 800px (3:2) recommended"
+        },
+        {
+          "type": "text",
+          "id": "promo2_label",
+          "label": "Promo Card 2 Label",
+          "default": "Women"
+        },
+        {
+          "type": "url",
+          "id": "promo2_link",
+          "label": "Promo Card 2 Link"
+        }
+      ]
+    },
+    {
+      "type": "mega_menu_products",
+      "name": "Products Mega Menu",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Nav Title",
+          "default": "Products"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Title Link URL"
+        },
+        {
+          "type": "text",
+          "id": "col1_title",
+          "label": "Column 1 Heading",
+          "default": "PRODUCT LAYOUTS"
+        },
+        {
+          "type": "link_list",
+          "id": "col1_menu",
+          "label": "Column 1 Shopify Menu"
+        },
+        {
+          "type": "text",
+          "id": "col2_title",
+          "label": "Column 2 Heading",
+          "default": "PRODUCT DETAILS"
+        },
+        {
+          "type": "link_list",
+          "id": "col2_menu",
+          "label": "Column 2 Shopify Menu"
+        },
+        {
+          "type": "text",
+          "id": "col3_title",
+          "label": "Column 3 Heading",
+          "default": "PRODUCT FEATURES"
+        },
+        {
+          "type": "link_list",
+          "id": "col3_menu",
+          "label": "Column 3 Shopify Menu"
+        },
+        {
+          "type": "image_picker",
+          "id": "prod1_image",
+          "label": "Product 1 Image",
+          "info": "1200 x 800px (3:2) recommended"
+        },
+        {
+          "type": "text",
+          "id": "prod1_title",
+          "label": "Product 1 Title",
+          "default": "Short Sleeve Crew Neck Basic T-Shirt"
+        },
+        {
+          "type": "text",
+          "id": "prod1_price",
+          "label": "Product 1 Price",
+          "default": "$193"
+        },
+        {
+          "type": "image_picker",
+          "id": "prod2_image",
+          "label": "Product 2 Image",
+          "info": "1200 x 800px (3:2) recommended"
+        },
+        {
+          "type": "text",
+          "id": "prod2_title",
+          "label": "Product 2 Title",
+          "default": "Wholesale Baseball Cap"
+        },
+        {
+          "type": "text",
+          "id": "prod2_price",
+          "label": "Product 2 Price",
+          "default": "$141"
+        },
+        {
+          "type": "text",
+          "id": "prod2_sale_badge",
+          "label": "Product 2 Sale Badge",
+          "default": "-21%"
+        }
+      ]
+    },
+    {
+      "type": "simple_dropdown",
+      "name": "Simple Dropdown Menu",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Nav Title",
+          "default": "Blog"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Title Link URL"
+        },
+        {
+          "type": "link_list",
+          "id": "menu",
+          "label": "Shopify Menu Linklist"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "ASI - Omniva Mega #1",
+      "category": "Hero Banners",
+      "blocks": [
+        {
+          "type": "simple_link",
+          "settings": {
+            "title": "Home"
+          }
+        },
+        {
+          "type": "mega_menu_shop",
+          "settings": {
+            "title": "Shop",
+            "col1_title": "SHOP LAYOUT",
+            "col2_title": "SHOP LISTS",
+            "col3_title": "PRODUCT STYLES",
+            "promo1_label": "Men",
+            "promo2_label": "Women"
+          }
+        },
+        {
+          "type": "mega_menu_products",
+          "settings": {
+            "title": "Products",
+            "col1_title": "PRODUCT LAYOUTS",
+            "col2_title": "PRODUCT DETAILS",
+            "col3_title": "PRODUCT FEATURES",
+            "prod1_title": "Short Sleeve Crew Neck Basic T-Shirt",
+            "prod1_price": "$193",
+            "prod2_title": "Wholesale Baseball Cap",
+            "prod2_price": "$141",
+            "prod2_sale_badge": "-21%"
+          }
+        },
+        {
+          "type": "simple_dropdown",
+          "settings": {
+            "title": "Pages"
+          }
+        },
+        {
+          "type": "simple_dropdown",
+          "settings": {
+            "title": "Blog"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

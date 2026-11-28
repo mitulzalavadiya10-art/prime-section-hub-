@@ -1,0 +1,310 @@
+{%- comment -%} Section: ASI - Instagr Mosaic #1 | ID: instagram-connect-mosaic {%- endcomment -%}
+{% comment %}
+  Instagram Connect Mosaic Grid
+  Prime Section Hub
+  5-column mosaic grid matching reference design with 12 tiles
+{% endcomment %}
+
+<section
+  class="icm-section icm-section-{{ section.id }}"
+  id="icm-section-{{ section.id }}"
+  style="
+    --icm-bg: {{ section.settings.bg_color | default: '#ffffff' }};
+    --icm-heading-color: {{ section.settings.heading_color | default: '#2c1a10' }};
+    --icm-btn-bg: {{ section.settings.btn_bg | default: '#2c1a10' }};
+    --icm-btn-text: {{ section.settings.btn_text_color | default: '#ffffff' }};
+    --icm-gap: {{ section.settings.grid_gap | default: 7 }}px;
+    --icm-radius: {{ section.settings.image_radius | default: 12 }}px;
+    --icm-pt: {{ section.settings.padding_top | default: 60 }}px;
+    --icm-pb: {{ section.settings.padding_bottom | default: 60 }}px;
+    --icm-mw: {{ section.settings.max_width | default: 1280 }}px;
+  "
+>
+  <div class="icm-container {% if section.settings.full_width %}icm-full{% endif %}">
+
+    {% if section.settings.eyebrow != blank or section.settings.heading != blank %}
+    <div class="icm-heading-wrap">
+      {% if section.settings.eyebrow != blank %}
+        <p class="icm-eyebrow">{{ section.settings.eyebrow }}</p>
+      {% endif %}
+      {% if section.settings.heading != blank %}
+        <h2 class="icm-heading">{{ section.settings.heading }}</h2>
+      {% endif %}
+    </div>
+    {% endif %}
+
+    <div class="icm-grid">
+      {% assign image_blocks = section.blocks | where: "type", "grid_image" %}
+      {% if image_blocks.size > 0 %}
+        {% for block in image_blocks %}
+          {% if forloop.index <= 12 %}
+          <a
+            class="icm-item icm-item--{{ forloop.index }}"
+            {% if block.settings.link != blank %}href="{{ block.settings.link }}"{% else %}href="#"{% endif %}
+            aria-label="Instagram post {{ forloop.index }}"
+            {{ block.shopify_attributes }}
+          >
+            {% if block.settings.image != blank %}
+              <img
+                src="{{ block.settings.image | image_url: width: 800 }}"
+                alt="{{ block.settings.alt_text | default: 'Instagram post' | escape }}"
+                loading="{% if forloop.index <= 4 %}eager{% else %}lazy{% endif %}"
+                class="icm-img"
+              >
+            {% else %}
+              <div class="icm-placeholder">
+                <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg" width="32" height="32">
+                  <rect x="4" y="4" width="52" height="52" rx="8" stroke="currentColor" stroke-width="1.5" opacity="0.35"/>
+                  <circle cx="22" cy="22" r="6" stroke="currentColor" stroke-width="1.5" opacity="0.35"/>
+                  <path d="M4 42l14-12 10 9 10-8 18 13" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" opacity="0.35"/>
+                </svg>
+                <span>Tile {{ forloop.index }}</span>
+              </div>
+            {% endif %}
+            <div class="icm-overlay">
+              <svg class="icm-ig-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="22" height="22">
+                <rect x="2" y="2" width="20" height="20" rx="5" stroke="white" stroke-width="1.8"/>
+                <circle cx="12" cy="12" r="4.5" stroke="white" stroke-width="1.8"/>
+                <circle cx="17.5" cy="6.5" r="1" fill="white"/>
+              </svg>
+            </div>
+          </a>
+          {% endif %}
+        {% endfor %}
+      {% else %}
+        {% for i in (1..12) %}
+          <a class="icm-item icm-item--{{ i }}" href="#" aria-label="Instagram post {{ i }}">
+            <div class="icm-placeholder">
+              <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg" width="32" height="32">
+                <rect x="4" y="4" width="52" height="52" rx="8" stroke="currentColor" stroke-width="1.5" opacity="0.35"/>
+                <circle cx="22" cy="22" r="6" stroke="currentColor" stroke-width="1.5" opacity="0.35"/>
+                <path d="M4 42l14-12 10 9 10-8 18 13" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" opacity="0.35"/>
+              </svg>
+              <span>Tile {{ i }}</span>
+            </div>
+            <div class="icm-overlay">
+              <svg class="icm-ig-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="22" height="22">
+                <rect x="2" y="2" width="20" height="20" rx="5" stroke="white" stroke-width="1.8"/>
+                <circle cx="12" cy="12" r="4.5" stroke="white" stroke-width="1.8"/>
+                <circle cx="17.5" cy="6.5" r="1" fill="white"/>
+              </svg>
+            </div>
+          </a>
+        {% endfor %}
+      {% endif %}
+    </div>
+
+    {% if section.settings.btn_text != blank %}
+    <div class="icm-btn-wrap">
+      <a
+        href="{{ section.settings.btn_link | default: '#' }}"
+        class="icm-btn"
+        {% if section.settings.btn_link contains 'http' %}target="_blank" rel="noopener noreferrer"{% endif %}
+      >
+        {{ section.settings.btn_text }}
+      </a>
+    </div>
+    {% endif %}
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "ASI - Instagr Mosaic #1",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Heading"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow Text (Italic)",
+      "default": "Connect with Us"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Main Heading",
+      "default": "On Instagram"
+    },
+    {
+      "type": "header",
+      "content": "Button"
+    },
+    {
+      "type": "text",
+      "id": "btn_text",
+      "label": "Button Label",
+      "default": "Follow Us"
+    },
+    {
+      "type": "url",
+      "id": "btn_link",
+      "label": "Button Link (Instagram URL)"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Full Width",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "min": 900,
+      "max": 1600,
+      "step": 50,
+      "unit": "px",
+      "label": "Max Width",
+      "default": 1300
+    },
+    {
+      "type": "range",
+      "id": "grid_gap",
+      "min": 2,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Grid Gap",
+      "default": 7
+    },
+    {
+      "type": "range",
+      "id": "image_radius",
+      "min": 0,
+      "max": 24,
+      "step": 2,
+      "unit": "px",
+      "label": "Image Border Radius",
+      "default": 12
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Section Background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Color",
+      "default": "#2c1a10"
+    },
+    {
+      "type": "color",
+      "id": "btn_bg",
+      "label": "Button Background",
+      "default": "#2c1a10"
+    },
+    {
+      "type": "color",
+      "id": "btn_text_color",
+      "label": "Button Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Top Padding",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom Padding",
+      "default": 60
+    }
+  ],
+  "blocks": [
+    {
+      "type": "grid_image",
+      "name": "Grid Image",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image",
+          "info": "1000 x 1000px (1:1) recommended"
+        },
+        {
+          "type": "text",
+          "id": "alt_text",
+          "label": "Alt Text",
+          "default": "Instagram post"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link URL (optional)"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "ASI - Instagr Mosaic #1",
+      "category": "Gallery",
+      "blocks": [
+        {
+          "type": "grid_image"
+        },
+        {
+          "type": "grid_image"
+        },
+        {
+          "type": "grid_image"
+        },
+        {
+          "type": "grid_image"
+        },
+        {
+          "type": "grid_image"
+        },
+        {
+          "type": "grid_image"
+        },
+        {
+          "type": "grid_image"
+        },
+        {
+          "type": "grid_image"
+        },
+        {
+          "type": "grid_image"
+        },
+        {
+          "type": "grid_image"
+        },
+        {
+          "type": "grid_image"
+        },
+        {
+          "type": "grid_image"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

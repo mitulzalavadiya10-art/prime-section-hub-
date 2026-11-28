@@ -1,0 +1,142 @@
+.bsg-section {
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.bsg-container {
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 32px;
+  box-sizing: border-box;
+}
+
+.bsg-header {
+  text-align: center;
+  margin-bottom: 56px;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.bsg-heading {
+  font-family: var(--font-heading-family, var(--heading-font-family, "Playfair Display", "Cormorant Garamond", Georgia, serif));
+  font-weight: 400;
+  line-height: 1.25;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.bsg-heading i,
+.bsg-heading em {
+  font-style: italic;
+  font-family: inherit;
+}
+
+.bsg-subheading {
+  font-size: 14px;
+  margin-top: 14px;
+  margin-bottom: 0;
+  line-height: 1.6;
+}
+
+.bsg-grid {
+  display: grid;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.bsg-card {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+  box-sizing: border-box;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.bsg-card-img-wrapper {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+  background-color: #f4f4f4;
+  margin-bottom: 20px;
+}
+
+.bsg-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.bsg-card:hover .bsg-card-img {
+  transform: scale(1.06);
+}
+
+.bsg-card-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.bsg-card-title {
+  font-family: var(--font-heading-family, var(--heading-font-family, "Playfair Display", "Cormorant Garamond", Georgia, serif));
+  font-weight: 400;
+  line-height: 1.3;
+  margin: 0 0 8px 0;
+  transition: opacity 0.25s ease;
+}
+
+.bsg-card:hover .bsg-card-title {
+  opacity: 0.75;
+}
+
+.bsg-card-desc {
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  line-height: 1.5;
+  margin: 0;
+}
+
+@media (max-width: 1024px) {
+  .bsg-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+  .bsg-container {
+    padding: 0 24px;
+  }
+}
+
+@media (max-width: 749px) {
+  .bsg-container {
+    padding: 0 20px;
+  }
+  .bsg-header {
+    margin-bottom: 36px;
+  }
+  .bsg-grid {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    gap: 16px;
+    padding-bottom: 12px;
+    scrollbar-width: none;
+  }
+  .bsg-grid::-webkit-scrollbar {
+    display: none;
+  }
+  .bsg-card {
+    flex: 0 0 78%;
+    min-width: 240px;
+    scroll-snap-align: start;
+  }
+}

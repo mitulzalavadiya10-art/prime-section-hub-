@@ -1,0 +1,882 @@
+{%- comment -%} Section: ASI - Shimmer Edge #1 | ID: shop-by-shape {%- endcomment -%}
+{%- comment -%}
+  Prime Section Hub - Shimmer Edge Slider (Shop by Shape)
+  An ultra-clean, minimal horizontal shape selector with brilliant diamond visuals, crisp typography, and smooth marquee or row layout.
+{%- endcomment -%}
+
+{%- style -%}
+.ses-wrap-{{ section.id }} {
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+  background-color: {{ section.settings.bg_color }};
+  padding-top: {{ section.settings.padding_top }}px;
+  padding-bottom: {{ section.settings.padding_bottom }}px;
+}
+
+.ses-header-{{ section.id }} {
+  max-width: 900px;
+  margin: 0 auto {{ section.settings.header_margin_bottom }}px auto;
+  padding: 0 20px;
+  box-sizing: border-box;
+  text-align: {{ section.settings.header_alignment }};
+}
+
+.ses-eyebrow-{{ section.id }} {
+  display: inline-block;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  font-size: {{ section.settings.eyebrow_font_size }}px !important;
+  font-weight: 600 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.22em !important;
+  color: {{ section.settings.eyebrow_color }} !important;
+  margin: 0 0 8px 0 !important;
+  line-height: 1.2 !important;
+}
+
+.ses-heading-{{ section.id }} {
+  font-family: var(--font-heading-family, var(--heading-font-family, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif)) !important;
+  font-size: clamp(20px, 3vw, {{ section.settings.heading_font_size }}px) !important;
+  font-weight: {{ section.settings.heading_font_weight }} !important;
+  text-transform: {{ section.settings.heading_text_transform }} !important;
+  letter-spacing: {{ section.settings.heading_letter_spacing }}px !important;
+  line-height: 1.2 !important;
+  color: {{ section.settings.heading_color }} !important;
+  margin: 0 0 8px 0 !important;
+}
+
+.ses-subheading-{{ section.id }} {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  font-size: clamp(12px, 1.4vw, {{ section.settings.subheading_font_size }}px) !important;
+  font-weight: 400 !important;
+  line-height: 1.5 !important;
+  color: {{ section.settings.subheading_color }} !important;
+  margin: 0 !important;
+  opacity: 0.8;
+}
+
+/* Track Container */
+.ses-slider-container-{{ section.id }} {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  user-select: none;
+}
+
+{% if section.settings.enable_edge_fade %}
+.ses-slider-container-{{ section.id }}::before,
+.ses-slider-container-{{ section.id }}::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: clamp(30px, 6vw, 80px);
+  z-index: 2;
+  pointer-events: none;
+}
+.ses-slider-container-{{ section.id }}::before {
+  left: 0;
+  background: linear-gradient(to right, {{ section.settings.bg_color }}, transparent);
+}
+.ses-slider-container-{{ section.id }}::after {
+  right: 0;
+  background: linear-gradient(to left, {{ section.settings.bg_color }}, transparent);
+}
+{% endif %}
+
+/* Marquee Track */
+.ses-track-{{ section.id }} {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  flex-shrink: 0;
+  gap: {{ section.settings.item_gap }}px;
+  padding: 10px {{ section.settings.item_gap | divided_by: 2 }}px;
+  {% if section.settings.layout_mode == 'marquee' %}
+    animation: sesMarqueeAnim-{{ section.id }} {{ section.settings.marquee_speed }}s linear infinite;
+    {% if section.settings.marquee_direction == 'right' %}
+      animation-direction: reverse;
+    {% endif %}
+  {% else %}
+    justify-content: center;
+    width: 100%;
+    flex-wrap: wrap;
+  {% endif %}
+}
+
+{% if section.settings.pause_on_hover and section.settings.layout_mode == 'marquee' %}
+.ses-slider-container-{{ section.id }}:hover .ses-track-{{ section.id }} {
+  animation-play-state: paused;
+}
+{% endif %}
+
+@keyframes sesMarqueeAnim-{{ section.id }} {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+/* Minimal Shape Item */
+.ses-item-{{ section.id }} {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  background: transparent;
+  padding: 8px 12px;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+}
+
+.ses-item-{{ section.id }}:hover {
+  transform: translateY(-4px);
+}
+
+/* Diamond Visual Icon / Image */
+.ses-visual-{{ section.id }} {
+  position: relative;
+  width: {{ section.settings.icon_size }}px;
+  height: {{ section.settings.icon_size }}px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ses-item-{{ section.id }}:hover .ses-visual-{{ section.id }} {
+  transform: scale(1.12);
+}
+
+.ses-visual-{{ section.id }} img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.06));
+}
+
+.ses-visual-{{ section.id }} svg {
+  width: 100%;
+  height: 100%;
+  stroke: {{ section.settings.icon_color }};
+  stroke-width: 1.2;
+  transition: stroke 0.3s ease;
+}
+
+.ses-item-{{ section.id }}:hover .ses-visual-{{ section.id }} svg {
+  stroke: {{ section.settings.icon_hover_color }};
+}
+
+/* Shape Title */
+.ses-title-{{ section.id }} {
+  font-family: var(--font-heading-family, var(--heading-font-family, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif)) !important;
+  font-size: {{ section.settings.title_font_size }}px !important;
+  font-weight: {{ section.settings.title_font_weight }} !important;
+  text-transform: uppercase !important;
+  letter-spacing: {{ section.settings.title_letter_spacing }}px !important;
+  color: {{ section.settings.title_color }} !important;
+  margin: 0 !important;
+  text-align: center;
+  white-space: nowrap;
+  line-height: 1.2 !important;
+  transition: color 0.3s ease;
+}
+
+.ses-item-{{ section.id }}:hover .ses-title-{{ section.id }} {
+  color: {{ section.settings.title_hover_color }} !important;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .ses-wrap-{{ section.id }} {
+    padding-top: {{ section.settings.padding_top_mobile }}px;
+    padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+  }
+
+  .ses-track-{{ section.id }} {
+    gap: {{ section.settings.item_gap_mobile }}px;
+  }
+
+  .ses-visual-{{ section.id }} {
+    width: {{ section.settings.icon_size_mobile }}px;
+    height: {{ section.settings.icon_size_mobile }}px;
+    margin-bottom: 8px;
+  }
+
+  .ses-title-{{ section.id }} {
+    font-size: {{ section.settings.title_font_size_mobile }}px !important;
+    letter-spacing: {{ section.settings.title_letter_spacing | times: 0.8 }}px !important;
+  }
+
+  .ses-item-{{ section.id }} {
+    padding: 6px 8px;
+  }
+}
+{%- endstyle -%}
+
+<div class="ses-wrap-{{ section.id }}" id="ses-wrap-{{ section.id }}">
+  <!-- Optional Header -->
+  {% if section.settings.heading != blank or section.settings.eyebrow != blank or section.settings.subheading != blank %}
+    <div class="ses-header-{{ section.id }}">
+      {% if section.settings.eyebrow != blank %}
+        <div class="ses-eyebrow-{{ section.id }}">{{ section.settings.eyebrow }}</div>
+      {% endif %}
+
+      {% if section.settings.heading != blank %}
+        <h2 class="ses-heading-{{ section.id }}">{{ section.settings.heading }}</h2>
+      {% endif %}
+
+      {% if section.settings.subheading != blank %}
+        <p class="ses-subheading-{{ section.id }}">{{ section.settings.subheading }}</p>
+      {% endif %}
+    </div>
+  {% endif %}
+
+  <!-- Shapes Row / Marquee Slider -->
+  <div class="ses-slider-container-{{ section.id }}">
+    <div class="ses-track-{{ section.id }}">
+      
+      {% assign loop_times = 1 %}
+      {% if section.settings.layout_mode == 'marquee' %}
+        {% assign loop_times = 2 %}
+      {% endif %}
+
+      {% for loop_i in (1..loop_times) %}
+        {% if section.blocks.size > 0 %}
+          {% for block in section.blocks %}
+            <a 
+              href="{{ block.settings.link | default: '#' }}" 
+              class="ses-item-{{ section.id }}" 
+              {{ block.shopify_attributes }}
+              {% if loop_i == 2 %}aria-hidden="true" tabindex="-1"{% endif %}
+            >
+              <div class="ses-visual-{{ section.id }}">
+                {% if block.settings.image != blank %}
+                  <img 
+                    src="{{ block.settings.image | image_url: width: 200 }}" 
+                    alt="{{ block.settings.title | default: 'Diamond Shape' | escape }}" 
+                    loading="lazy" 
+                  />
+                {% else %}
+                  {% case block.settings.icon_shape %}
+                    {% when 'princess' %}
+                      <svg viewBox="0 0 100 100" fill="none"><rect x="15" y="15" width="70" height="70" rx="2"></rect><line x1="15" y1="15" x2="85" y2="85"></line><line x1="85" y1="15" x2="15" y2="85"></line><polygon points="50,15 85,50 50,85 15,50"></polygon><polygon points="50,28 72,50 50,72 28,50"></polygon></svg>
+                    {% when 'marquise' %}
+                      <svg viewBox="0 0 100 100" fill="none"><path d="M50,6 C74,32 74,68 50,94 C26,68 26,32 50,6 Z"></path><line x1="50" y1="6" x2="50" y2="94"></line><line x1="26" y1="50" x2="74" y2="50"></line><polygon points="50,22 66,50 50,78 34,50"></polygon></svg>
+                    {% when 'asscher' %}
+                      <svg viewBox="0 0 100 100" fill="none"><polygon points="26,14 74,14 86,26 86,74 74,86 26,86 14,74 14,26"></polygon><polygon points="34,22 66,22 78,34 78,66 66,78 34,78 22,64 22,34"></polygon><rect x="36" y="36" width="28" height="28"></rect><rect x="43" y="43" width="14" height="14"></rect></svg>
+                    {% when 'heart' %}
+                      <svg viewBox="0 0 100 100" fill="none"><path d="M50,28 C50,28 38,12 24,12 C12,12 6,24 6,36 C6,60 50,88 50,88 C50,88 94,60 94,36 C94,24 88,12 76,12 C62,12 50,28 50,28 Z"></path><polygon points="50,34 68,52 50,74 32,52"></polygon><circle cx="50" cy="52" r="10"></circle></svg>
+                    {% when 'round' %}
+                      <svg viewBox="0 0 100 100" fill="none"><circle cx="50" cy="50" r="42"></circle><polygon points="50,8 92,50 50,92 8,50"></polygon><polygon points="50,22 78,50 50,78 22,50"></polygon><line x1="50" y1="8" x2="50" y2="92"></line><line x1="8" y1="50" x2="92" y2="50"></line></svg>
+                    {% when 'oval' %}
+                      <svg viewBox="0 0 100 100" fill="none"><ellipse cx="50" cy="50" rx="28" ry="42"></ellipse><line x1="50" y1="8" x2="50" y2="92"></line><line x1="22" y1="50" x2="78" y2="50"></line><polygon points="50,20 72,50 50,80 28,50"></polygon></svg>
+                    {% when 'emerald' %}
+                      <svg viewBox="0 0 100 100" fill="none"><polygon points="32,15 68,15 85,32 85,68 68,85 32,85 15,68 15,32"></polygon><polygon points="36,22 64,22 78,36 78,64 64,78 36,78 22,64 22,36"></polygon><rect x="40" y="32" width="20" height="36"></rect></svg>
+                    {% when 'cushion' %}
+                      <svg viewBox="0 0 100 100" fill="none"><rect x="15" y="15" width="70" height="70" rx="22"></rect><polygon points="50,16 84,50 50,84 16,50"></polygon><circle cx="50" cy="50" r="16"></circle></svg>
+                    {% when 'pear' %}
+                      <svg viewBox="0 0 100 100" fill="none"><path d="M50,8 C68,38 82,62 74,80 C66,94 34,94 26,80 C18,62 32,38 50,8 Z"></path><line x1="50" y1="8" x2="50" y2="92"></line><line x1="30" y1="72" x2="70" y2="72"></line><circle cx="50" cy="62" r="12"></circle></svg>
+                    {% when 'radiant' %}
+                      <svg viewBox="0 0 100 100" fill="none"><polygon points="30,12 70,12 88,30 88,70 70,88 30,88 12,70 12,30"></polygon><polygon points="50,12 88,50 50,88 12,50"></polygon><rect x="34" y="34" width="32" height="32"></rect></svg>
+                    {% else %}
+                      <svg viewBox="0 0 100 100" fill="none"><circle cx="50" cy="50" r="42"></circle><polygon points="50,8 92,50 50,92 8,50"></polygon></svg>
+                  {% endcase %}
+                {% endif %}
+              </div>
+
+              {% if block.settings.title != blank %}
+                <span class="ses-title-{{ section.id }}">{{ block.settings.title }}</span>
+              {% endif %}
+            </a>
+          {% endfor %}
+        {% else %}
+          {%- comment -%} Default Minimal Fallback Items {%- endcomment -%}
+          {% assign default_items = "PRINCESS:princess,MARQUISE:marquise,ASSCHER:asscher,HEART:heart,ROUND:round,OVAL:oval,EMERALD:emerald,CUSHION:cushion,PEAR:pear,RADIANT:radiant" | split: "," %}
+          {% for def in default_items %}
+            {% assign def_data = def | split: ":" %}
+            {% assign def_title = def_data[0] %}
+            {% assign def_shape = def_data[1] %}
+            <div class="ses-item-{{ section.id }}" {% if loop_i == 2 %}aria-hidden="true" tabindex="-1"{% endif %}>
+              <div class="ses-visual-{{ section.id }}">
+                {% case def_shape %}
+                  {% when 'princess' %}
+                    <svg viewBox="0 0 100 100" fill="none"><rect x="15" y="15" width="70" height="70" rx="2"></rect><line x1="15" y1="15" x2="85" y2="85"></line><line x1="85" y1="15" x2="15" y2="85"></line><polygon points="50,15 85,50 50,85 15,50"></polygon><polygon points="50,28 72,50 50,72 28,50"></polygon></svg>
+                  {% when 'marquise' %}
+                    <svg viewBox="0 0 100 100" fill="none"><path d="M50,6 C74,32 74,68 50,94 C26,68 26,32 50,6 Z"></path><line x1="50" y1="6" x2="50" y2="94"></line><line x1="26" y1="50" x2="74" y2="50"></line><polygon points="50,22 66,50 50,78 34,50"></polygon></svg>
+                  {% when 'asscher' %}
+                    <svg viewBox="0 0 100 100" fill="none"><polygon points="26,14 74,14 86,26 86,74 74,86 26,86 14,74 14,26"></polygon><polygon points="34,22 66,22 78,34 78,66 66,78 34,78 22,64 22,34"></polygon><rect x="36" y="36" width="28" height="28"></rect><rect x="43" y="43" width="14" height="14"></rect></svg>
+                  {% when 'heart' %}
+                    <svg viewBox="0 0 100 100" fill="none"><path d="M50,28 C50,28 38,12 24,12 C12,12 6,24 6,36 C6,60 50,88 50,88 C50,88 94,60 94,36 C94,24 88,12 76,12 C62,12 50,28 50,28 Z"></path><polygon points="50,34 68,52 50,74 32,52"></polygon><circle cx="50" cy="52" r="10"></circle></svg>
+                  {% when 'round' %}
+                    <svg viewBox="0 0 100 100" fill="none"><circle cx="50" cy="50" r="42"></circle><polygon points="50,8 92,50 50,92 8,50"></polygon><polygon points="50,22 78,50 50,78 22,50"></polygon><line x1="50" y1="8" x2="50" y2="92"></line><line x1="8" y1="50" x2="92" y2="50"></line></svg>
+                  {% when 'oval' %}
+                    <svg viewBox="0 0 100 100" fill="none"><ellipse cx="50" cy="50" rx="28" ry="42"></ellipse><line x1="50" y1="8" x2="50" y2="92"></line><line x1="22" y1="50" x2="78" y2="50"></line><polygon points="50,20 72,50 50,80 28,50"></polygon></svg>
+                  {% when 'emerald' %}
+                    <svg viewBox="0 0 100 100" fill="none"><polygon points="32,15 68,15 85,32 85,68 68,85 32,85 15,68 15,32"></polygon><polygon points="36,22 64,22 78,36 78,64 64,78 36,78 22,64 22,36"></polygon><rect x="40" y="32" width="20" height="36"></rect></svg>
+                  {% when 'cushion' %}
+                    <svg viewBox="0 0 100 100" fill="none"><rect x="15" y="15" width="70" height="70" rx="22"></rect><polygon points="50,16 84,50 50,84 16,50"></polygon><circle cx="50" cy="50" r="16"></circle></svg>
+                  {% when 'pear' %}
+                    <svg viewBox="0 0 100 100" fill="none"><path d="M50,8 C68,38 82,62 74,80 C66,94 34,94 26,80 C18,62 32,38 50,8 Z"></path><line x1="50" y1="8" x2="50" y2="92"></line><line x1="30" y1="72" x2="70" y2="72"></line><circle cx="50" cy="62" r="12"></circle></svg>
+                  {% when 'radiant' %}
+                    <svg viewBox="0 0 100 100" fill="none"><polygon points="30,12 70,12 88,30 88,70 70,88 30,88 12,70 12,30"></polygon><polygon points="50,12 88,50 50,88 12,50"></polygon><rect x="34" y="34" width="32" height="32"></rect></svg>
+                {% endcase %}
+              </div>
+              <span class="ses-title-{{ section.id }}">{{ def_title }}</span>
+            </div>
+          {% endfor %}
+        {% endif %}
+      {% endfor %}
+
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "ASI - Shimmer Edge #1",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Layout Mode"
+    },
+    {
+      "type": "select",
+      "id": "layout_mode",
+      "label": "Layout Display Style",
+      "options": [
+        {
+          "value": "marquee",
+          "label": "Infinite Marquee Slider"
+        },
+        {
+          "value": "grid",
+          "label": "Static Centered Row"
+        }
+      ],
+      "default": "marquee"
+    },
+    {
+      "type": "range",
+      "id": "marquee_speed",
+      "min": 10,
+      "max": 80,
+      "step": 5,
+      "unit": "s",
+      "default": 25,
+      "label": "Marquee Speed (Lower is Faster)"
+    },
+    {
+      "type": "select",
+      "id": "marquee_direction",
+      "label": "Marquee Scroll Direction",
+      "options": [
+        {
+          "value": "left",
+          "label": "Scroll Left"
+        },
+        {
+          "value": "right",
+          "label": "Scroll Right"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "checkbox",
+      "id": "pause_on_hover",
+      "label": "Pause Slider on Hover",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_edge_fade",
+      "label": "Enable Soft Side Gradient Fades",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Diamond Icon & Typography Sizing"
+    },
+    {
+      "type": "range",
+      "id": "icon_size",
+      "min": 30,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 48,
+      "label": "Diamond Image / Icon Size (Desktop)"
+    },
+    {
+      "type": "range",
+      "id": "icon_size_mobile",
+      "min": 24,
+      "max": 70,
+      "step": 2,
+      "unit": "px",
+      "default": 36,
+      "label": "Diamond Image / Icon Size (Mobile)"
+    },
+    {
+      "type": "range",
+      "id": "item_gap",
+      "min": 16,
+      "max": 90,
+      "step": 2,
+      "unit": "px",
+      "default": 44,
+      "label": "Gap Between Shapes (Desktop)"
+    },
+    {
+      "type": "range",
+      "id": "item_gap_mobile",
+      "min": 12,
+      "max": 50,
+      "step": 2,
+      "unit": "px",
+      "default": 24,
+      "label": "Gap Between Shapes (Mobile)"
+    },
+    {
+      "type": "range",
+      "id": "title_font_size",
+      "min": 9,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "default": 11,
+      "label": "Shape Name Font Size (Desktop)"
+    },
+    {
+      "type": "range",
+      "id": "title_font_size_mobile",
+      "min": 8,
+      "max": 14,
+      "step": 1,
+      "unit": "px",
+      "default": 10,
+      "label": "Shape Name Font Size (Mobile)"
+    },
+    {
+      "type": "select",
+      "id": "title_font_weight",
+      "label": "Shape Name Font Weight",
+      "options": [
+        {
+          "value": "400",
+          "label": "Regular"
+        },
+        {
+          "value": "500",
+          "label": "Medium"
+        },
+        {
+          "value": "600",
+          "label": "Semi Bold"
+        },
+        {
+          "value": "700",
+          "label": "Bold"
+        }
+      ],
+      "default": "500"
+    },
+    {
+      "type": "range",
+      "id": "title_letter_spacing",
+      "min": 0,
+      "max": 6,
+      "step": 1,
+      "unit": "px",
+      "default": 2,
+      "label": "Shape Name Letter Spacing"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "Shape Name Color",
+      "default": "#333333"
+    },
+    {
+      "type": "color",
+      "id": "title_hover_color",
+      "label": "Shape Name Hover Color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "icon_color",
+      "label": "Icon Stroke Color (If Vector)",
+      "default": "#222222"
+    },
+    {
+      "type": "color",
+      "id": "icon_hover_color",
+      "label": "Icon Hover Color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Section Background Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Optional Section Header"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow Text"
+    },
+    {
+      "type": "range",
+      "id": "eyebrow_font_size",
+      "min": 9,
+      "max": 16,
+      "step": 1,
+      "unit": "px",
+      "default": 11,
+      "label": "Eyebrow Font Size"
+    },
+    {
+      "type": "color",
+      "id": "eyebrow_color",
+      "label": "Eyebrow Color",
+      "default": "#777777"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading Text"
+    },
+    {
+      "type": "range",
+      "id": "heading_font_size",
+      "min": 18,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "default": 28,
+      "label": "Heading Font Size"
+    },
+    {
+      "type": "select",
+      "id": "heading_font_weight",
+      "label": "Heading Font Weight",
+      "options": [
+        {
+          "value": "400",
+          "label": "Regular"
+        },
+        {
+          "value": "500",
+          "label": "Medium"
+        },
+        {
+          "value": "600",
+          "label": "Semi Bold"
+        },
+        {
+          "value": "700",
+          "label": "Bold"
+        }
+      ],
+      "default": "500"
+    },
+    {
+      "type": "select",
+      "id": "heading_text_transform",
+      "label": "Heading Text Transform",
+      "options": [
+        {
+          "value": "none",
+          "label": "Normal"
+        },
+        {
+          "value": "uppercase",
+          "label": "UPPERCASE"
+        },
+        {
+          "value": "capitalize",
+          "label": "Title Case"
+        }
+      ],
+      "default": "uppercase"
+    },
+    {
+      "type": "range",
+      "id": "heading_letter_spacing",
+      "min": 0,
+      "max": 6,
+      "step": 1,
+      "unit": "px",
+      "default": 2,
+      "label": "Heading Letter Spacing"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Color",
+      "default": "#111111"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading Text"
+    },
+    {
+      "type": "range",
+      "id": "subheading_font_size",
+      "min": 12,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "default": 14,
+      "label": "Subheading Font Size"
+    },
+    {
+      "type": "color",
+      "id": "subheading_color",
+      "label": "Subheading Color",
+      "default": "#666666"
+    },
+    {
+      "type": "select",
+      "id": "header_alignment",
+      "label": "Header Alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "range",
+      "id": "header_margin_bottom",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "unit": "px",
+      "default": 25,
+      "label": "Header Margin Bottom"
+    },
+    {
+      "type": "header",
+      "content": "Section Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 10,
+      "max": 120,
+      "step": 5,
+      "unit": "px",
+      "default": 35,
+      "label": "Desktop Padding Top"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 10,
+      "max": 120,
+      "step": 5,
+      "unit": "px",
+      "default": 35,
+      "label": "Desktop Padding Bottom"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "min": 10,
+      "max": 80,
+      "step": 5,
+      "unit": "px",
+      "default": 25,
+      "label": "Mobile Padding Top"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "min": 10,
+      "max": 80,
+      "step": 5,
+      "unit": "px",
+      "default": 25,
+      "label": "Mobile Padding Bottom"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "shape",
+      "name": "Diamond Shape",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Shape Name",
+          "default": "ROUND"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Diamond Image (Recommended)",
+          "info": "1000 x 1000px (1:1) recommended"
+        },
+        {
+          "type": "select",
+          "id": "icon_shape",
+          "label": "Preset Vector (If no image uploaded)",
+          "options": [
+            {
+              "value": "princess",
+              "label": "Princess"
+            },
+            {
+              "value": "marquise",
+              "label": "Marquise"
+            },
+            {
+              "value": "asscher",
+              "label": "Asscher"
+            },
+            {
+              "value": "heart",
+              "label": "Heart"
+            },
+            {
+              "value": "round",
+              "label": "Round"
+            },
+            {
+              "value": "oval",
+              "label": "Oval"
+            },
+            {
+              "value": "emerald",
+              "label": "Emerald"
+            },
+            {
+              "value": "cushion",
+              "label": "Cushion"
+            },
+            {
+              "value": "pear",
+              "label": "Pear"
+            },
+            {
+              "value": "radiant",
+              "label": "Radiant"
+            }
+          ],
+          "default": "round"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Click URL Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "ASI - Shimmer Edge #1",
+      "category": "Slider",
+      "blocks": [
+        {
+          "type": "shape",
+          "settings": {
+            "title": "PRINCESS",
+            "icon_shape": "princess"
+          }
+        },
+        {
+          "type": "shape",
+          "settings": {
+            "title": "MARQUISE",
+            "icon_shape": "marquise"
+          }
+        },
+        {
+          "type": "shape",
+          "settings": {
+            "title": "ASSCHER",
+            "icon_shape": "asscher"
+          }
+        },
+        {
+          "type": "shape",
+          "settings": {
+            "title": "HEART",
+            "icon_shape": "heart"
+          }
+        },
+        {
+          "type": "shape",
+          "settings": {
+            "title": "ROUND",
+            "icon_shape": "round"
+          }
+        },
+        {
+          "type": "shape",
+          "settings": {
+            "title": "OVAL",
+            "icon_shape": "oval"
+          }
+        },
+        {
+          "type": "shape",
+          "settings": {
+            "title": "EMERALD",
+            "icon_shape": "emerald"
+          }
+        },
+        {
+          "type": "shape",
+          "settings": {
+            "title": "CUSHION",
+            "icon_shape": "cushion"
+          }
+        },
+        {
+          "type": "shape",
+          "settings": {
+            "title": "PEAR",
+            "icon_shape": "pear"
+          }
+        },
+        {
+          "type": "shape",
+          "settings": {
+            "title": "RADIANT",
+            "icon_shape": "radiant"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

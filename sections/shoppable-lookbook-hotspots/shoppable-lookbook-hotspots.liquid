@@ -1,0 +1,466 @@
+{%- comment -%} Section: ASI - Shop Lookbook #1 | ID: shoppable-lookbook-hotspots {%- endcomment -%}
+{%- style -%}
+  .slh-section-{{ section.id }} {
+    --slh-bg: {{ section.settings.bg_color | default: '#e8e6e3' }};
+    --slh-heading-color: {{ section.settings.heading_color | default: '#111111' }};
+    --slh-eyebrow-color: {{ section.settings.eyebrow_color | default: '#666666' }};
+    --slh-btn-bg: {{ section.settings.btn_bg | default: '#ffffff' }};
+    --slh-btn-text: {{ section.settings.btn_text | default: '#111111' }};
+    --slh-pin-color: {{ section.settings.pin_color | default: '#ffffff' }};
+    --slh-pin-dot: {{ section.settings.pin_dot_color | default: '#111111' }};
+    --slh-height: {{ section.settings.banner_height | default: 600 }}px;
+    --slh-padding-top: {{ section.settings.padding_top | default: 0 }}px;
+    --slh-padding-bottom: {{ section.settings.padding_bottom | default: 0 }}px;
+  }
+{%- endstyle -%}
+
+<div class="slh-section slh-section-{{ section.id }} {% if section.settings.enable_full_width %}slh-full-width{% endif %}" data-section-id="{{ section.id }}">
+  <div class="slh-banner-wrapper">
+    
+    <!-- Background Media / Image Frame -->
+    <div class="slh-bg-frame">
+      {%- if section.settings.bg_image != blank -%}
+        <img
+          src="{{ section.settings.bg_image | image_url: width: 2200 }}"
+          alt="{{ section.settings.heading | strip_html | escape }}"
+          loading="lazy"
+          width="1920"
+          height="800"
+          class="slh-bg-img"
+        >
+      {%- else -%}
+        <!-- Clean Luxury Neutral Background SVG Placeholder -->
+        <div class="slh-placeholder-wrapper">
+          <svg class="slh-placeholder-svg" viewBox="0 0 1600 800" xmlns="http://www.w3.org/2000/svg" fill="none">
+            <rect width="1600" height="800" fill="#e8e6e3"/>
+            <!-- Stone Mockup Vector Art -->
+            <ellipse cx="620" cy="690" rx="180" ry="60" fill="#c8c4bc"/>
+            <ellipse cx="920" cy="710" rx="160" ry="50" fill="#bbb7ad"/>
+            <!-- Bottles Line Art -->
+            <rect x="660" y="320" width="150" height="360" rx="40" fill="#2b2b2b" stroke="#111111" stroke-width="4"/>
+            <rect x="710" y="240" width="50" height="80" rx="10" fill="#3a3a3a"/>
+            <rect x="800" y="160" width="160" height="420" rx="45" fill="#7a8c6e" stroke="#586a4c" stroke-width="4"/>
+            <rect x="855" y="90" width="50" height="70" rx="10" fill="#586a4c"/>
+          </svg>
+        </div>
+      {%- endif -%}
+    </div>
+
+    <!-- Left Editorial Content Overlay -->
+    <div class="slh-content-overlay">
+      <div class="slh-content-inner">
+        {%- if section.settings.eyebrow_text != blank -%}
+          <span class="slh-eyebrow">{{ section.settings.eyebrow_text | escape }}</span>
+        {%- endif -%}
+
+        {%- if section.settings.heading != blank -%}
+          <h2 class="slh-heading">{{ section.settings.heading }}</h2>
+        {%- endif -%}
+
+        {%- assign default_btn_label = section.settings.button_label | default: 'Shop Now' -%}
+        {%- if default_btn_label != blank -%}
+          <div class="slh-btn-wrapper">
+            <a href="{{ section.settings.button_link | default: '#' }}" class="slh-btn">
+              <span>{{ default_btn_label | escape }}</span>
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="7" y1="17" x2="17" y2="7"></line>
+                <polyline points="7 7 17 7 17 17"></polyline>
+              </svg>
+            </a>
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+
+    <!-- Interactive Hotspot Pins & Popovers -->
+    <div class="slh-hotspots-container">
+      {%- if section.blocks.size > 0 -%}
+        {%- for block in section.blocks -%}
+          {%- assign p = block.settings.product -%}
+          {%- assign x_pos = block.settings.x_position | default: 50 -%}
+          {%- assign y_pos = block.settings.y_position | default: 50 -%}
+
+          <div
+            class="slh-hotspot-item js-slh-hotspot"
+            style="--slh-x: {{ x_pos }}%; --slh-y: {{ y_pos }}%;"
+            data-index="{{ forloop.index0 }}"
+            {{ block.shopify_attributes }}
+          >
+            <!-- Pulsing Pin Trigger Button -->
+            <button type="button" class="slh-pin-btn js-slh-pin-trigger" aria-label="View product details">
+              <span class="slh-pin-ring"></span>
+              <span class="slh-pin-dot"></span>
+            </button>
+
+            <!-- Floating Shoppable Product Card Popover -->
+            <div class="slh-popover-card">
+              <div class="slh-popover-inner">
+                
+                <!-- Product Image Thumbnail -->
+                <div class="slh-popover-thumb">
+                  {%- if p != blank and p.featured_image != blank -%}
+                    <img src="{{ p.featured_image | image_url: width: 300 }}" alt="{{ p.title | escape }}" width="150" height="150" loading="lazy">
+                  {%- elsif block.settings.custom_image != blank -%}
+                    <img src="{{ block.settings.custom_image | image_url: width: 300 }}" alt="{{ block.settings.custom_title | escape }}" width="150" height="150" loading="lazy">
+                  {%- else -%}
+                    <!-- Line Art Product SVG Placeholder -->
+                    <svg viewBox="0 0 200 200" fill="none" class="slh-thumb-placeholder">
+                      <rect width="200" height="200" fill="#f8f8f8"/>
+                      <rect x="70" y="60" width="60" height="100" rx="12" stroke="#aaaaaa" stroke-width="2" fill="#eeeeee"/>
+                      <rect x="90" y="38" width="20" height="22" rx="4" fill="#dddddd"/>
+                    </svg>
+                  {%- endif -%}
+                </div>
+
+                <!-- Product Details -->
+                <div class="slh-popover-info">
+                  
+                  <!-- 5 Star Rating -->
+                  <div class="slh-stars">
+                    {%- assign rating_val = block.settings.custom_rating | default: 5 -%}
+                    {%- for i in (1..5) -%}
+                      <svg viewBox="0 0 24 24" width="12" height="12" fill="{% if i <= rating_val %}#111111{% else %}#dddddd{% endif %}">
+                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                      </svg>
+                    {%- endfor -%}
+                  </div>
+
+                  <!-- Title -->
+                  <a href="{% if p != blank %}{{ p.url }}{% else %}{{ block.settings.custom_url | default: '#' }}{% endif %}" class="slh-product-title">
+                    {%- if p != blank -%}
+                      {{ p.title | escape }}
+                    {%- else -%}
+                      {{ block.settings.custom_title | default: 'Organic Body Wash' | escape }}
+                    {%- endif -%}
+                  </a>
+
+                  <!-- Price & Compare Price -->
+                  <div class="slh-product-price">
+                    {%- if p != blank -%}
+                      <span class="slh-current-price">{{ p.price | money }}</span>
+                      {%- if p.compare_at_price > p.price -%}
+                        <span class="slh-compare-price">{{ p.compare_at_price | money }}</span>
+                      {%- endif -%}
+                    {%- else -%}
+                      <span class="slh-current-price">{{ block.settings.custom_price | default: '$35.00' }}</span>
+                      {%- if block.settings.custom_compare_price != blank -%}
+                        <span class="slh-compare-price">{{ block.settings.custom_compare_price | default: '$37.00' }}</span>
+                      {%- endif -%}
+                    {%- endif -%}
+                  </div>
+
+                </div>
+
+              </div>
+            </div>
+
+          </div>
+        {%- endfor -%}
+      {%- else -%}
+        <!-- Preset Default 2 Hotspots Matching Reference Images -->
+        <div class="slh-hotspot-item js-slh-hotspot" style="--slh-x: 46%; --slh-y: 58%;" data-index="0">
+          <button type="button" class="slh-pin-btn js-slh-pin-trigger" aria-label="View product details">
+            <span class="slh-pin-ring"></span>
+            <span class="slh-pin-dot"></span>
+          </button>
+          <div class="slh-popover-card">
+            <div class="slh-popover-inner">
+              <div class="slh-popover-thumb">
+                <svg viewBox="0 0 200 200" fill="none" class="slh-thumb-placeholder">
+                  <rect width="200" height="200" fill="#f8f8f8"/>
+                  <rect x="70" y="60" width="60" height="100" rx="12" stroke="#aaaaaa" stroke-width="2" fill="#eeeeee"/>
+                  <rect x="90" y="38" width="20" height="22" rx="4" fill="#dddddd"/>
+                </svg>
+              </div>
+              <div class="slh-popover-info">
+                <div class="slh-stars">
+                  {%- for i in (1..5) -%}
+                    <svg viewBox="0 0 24 24" width="12" height="12" fill="#111111">
+                      <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                    </svg>
+                  {%- endfor -%}
+                </div>
+                <a href="#" class="slh-product-title">Organic Body Wash</a>
+                <div class="slh-product-price">
+                  <span class="slh-current-price">$35.00</span>
+                  <span class="slh-compare-price">$37.00</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="slh-hotspot-item js-slh-hotspot" style="--slh-x: 56%; --slh-y: 42%;" data-index="1">
+          <button type="button" class="slh-pin-btn js-slh-pin-trigger" aria-label="View product details">
+            <span class="slh-pin-ring"></span>
+            <span class="slh-pin-dot"></span>
+          </button>
+          <div class="slh-popover-card">
+            <div class="slh-popover-inner">
+              <div class="slh-popover-thumb">
+                <svg viewBox="0 0 200 200" fill="none" class="slh-thumb-placeholder">
+                  <rect width="200" height="200" fill="#f8f8f8"/>
+                  <rect x="65" y="70" width="70" height="90" rx="10" stroke="#aaaaaa" stroke-width="2" fill="#eeeeee"/>
+                  <rect x="85" y="48" width="30" height="22" rx="4" fill="#dddddd"/>
+                </svg>
+              </div>
+              <div class="slh-popover-info">
+                <div class="slh-stars">
+                  {%- for i in (1..5) -%}
+                    <svg viewBox="0 0 24 24" width="12" height="12" fill="#111111">
+                      <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                    </svg>
+                  {%- endfor -%}
+                </div>
+                <a href="#" class="slh-product-title">Veliora Spray Bottle</a>
+                <div class="slh-product-price">
+                  <span class="slh-current-price">$42.00</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      {%- endif -%}
+    </div>
+
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "ASI - Shop Lookbook #1",
+  "target": "section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enable_full_width",
+      "label": "Enable Full Width Layout",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Editorial Content Overlay"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow_text",
+      "label": "Eyebrow Tag",
+      "default": "Lookbook"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Section Heading",
+      "default": "Timeless Beauty Edit Collection"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "CTA Button Label",
+      "default": "Shop Now"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "CTA Button Link"
+    },
+    {
+      "type": "header",
+      "content": "Background Media"
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_image",
+      "label": "Full-Bleed Background Image",
+      "info": "1000 x 1000px (1:1) recommended"
+    },
+    {
+      "type": "range",
+      "id": "banner_height",
+      "min": 450,
+      "max": 850,
+      "step": 10,
+      "unit": "px",
+      "label": "Banner Height",
+      "default": 620
+    },
+    {
+      "type": "header",
+      "content": "Styling & Colors"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Section Background",
+      "default": "#e8e6e3"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Text Color",
+      "default": "#111111"
+    },
+    {
+      "type": "color",
+      "id": "eyebrow_color",
+      "label": "Eyebrow Text Color",
+      "default": "#666666"
+    },
+    {
+      "type": "color",
+      "id": "btn_bg",
+      "label": "CTA Button Background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "btn_text",
+      "label": "CTA Button Text Color",
+      "default": "#111111"
+    },
+    {
+      "type": "color",
+      "id": "pin_color",
+      "label": "Pin Outer Ring Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "pin_dot_color",
+      "label": "Pin Inner Dot Color",
+      "default": "#111111"
+    },
+    {
+      "type": "header",
+      "content": "Section Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 5,
+      "unit": "px",
+      "label": "Top Padding",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 5,
+      "unit": "px",
+      "label": "Bottom Padding",
+      "default": 0
+    }
+  ],
+  "blocks": [
+    {
+      "type": "hotspot",
+      "name": "Hotspot Pin",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Shopify Product",
+          "info": "Select product for automatic title, price & image"
+        },
+        {
+          "type": "header",
+          "content": "Pin Position on Image"
+        },
+        {
+          "type": "range",
+          "id": "x_position",
+          "min": 5,
+          "max": 95,
+          "step": 1,
+          "unit": "%",
+          "label": "Horizontal Position (X)",
+          "default": 46
+        },
+        {
+          "type": "range",
+          "id": "y_position",
+          "min": 5,
+          "max": 95,
+          "step": 1,
+          "unit": "%",
+          "label": "Vertical Position (Y)",
+          "default": 58
+        },
+        {
+          "type": "header",
+          "content": "Custom Fallbacks (Used if no product selected)"
+        },
+        {
+          "type": "text",
+          "id": "custom_title",
+          "label": "Custom Product Title",
+          "default": "Organic Body Wash"
+        },
+        {
+          "type": "text",
+          "id": "custom_price",
+          "label": "Custom Price",
+          "default": "$35.00"
+        },
+        {
+          "type": "text",
+          "id": "custom_compare_price",
+          "label": "Custom Compare Price",
+          "default": "$37.00"
+        },
+        {
+          "type": "range",
+          "id": "custom_rating",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "label": "Star Rating",
+          "default": 5
+        },
+        {
+          "type": "image_picker",
+          "id": "custom_image",
+          "label": "Custom Product Image",
+          "info": "1000 x 1000px (1:1) recommended"
+        },
+        {
+          "type": "url",
+          "id": "custom_url",
+          "label": "Custom Product Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "ASI - Shop Lookbook #1",
+      "category": "Features",
+      "blocks": [
+        {
+          "type": "hotspot",
+          "settings": {
+            "x_position": 46,
+            "y_position": 58,
+            "custom_title": "Organic Body Wash",
+            "custom_price": "$35.00",
+            "custom_compare_price": "$37.00"
+          }
+        },
+        {
+          "type": "hotspot",
+          "settings": {
+            "x_position": 56,
+            "y_position": 42,
+            "custom_title": "Veliora Spray Bottle",
+            "custom_price": "$42.00"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

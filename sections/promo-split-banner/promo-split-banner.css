@@ -1,0 +1,224 @@
+/* Promo Split Banner - Stylesheet */
+
+.psb-slider-instance {
+  position: relative;
+  width: 100vw;
+  margin-left: 50% !important;
+  transform: translateX(-50%) !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  overflow: hidden;
+  padding-top: var(--padding-mobile-top, 0);
+  padding-bottom: var(--padding-mobile-bottom, 0);
+}
+@media screen and (min-width: 750px) {
+  .psb-slider-instance {
+    padding-top: var(--padding-desktop-top, 0);
+    padding-bottom: var(--padding-desktop-bottom, 0);
+  }
+}
+
+.psb-grid {
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.psb-card {
+  flex: 0 0 100%;
+  width: 100%;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  min-height: var(--slider-height-mobile, 100vh);
+  height: var(--slider-height-mobile, 100vh);
+  overflow: hidden;
+}
+
+@media screen and (min-width: 750px) {
+  .psb-card {
+    min-height: var(--slider-height-desktop, 100vh);
+    height: var(--slider-height-desktop, 100vh);
+  }
+}
+
+.psb-card-bg {
+  position: absolute;
+  inset: 0;
+  background-image: var(--bg-image-mobile);
+  background-size: cover;
+  background-position: var(--bg-image-position-mobile, center) !important;
+  background-repeat: no-repeat;
+  z-index: 1;
+  transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.psb-card:hover .psb-card-bg {
+  transform: scale(1.05);
+}
+
+.psb-placeholder-svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background-color: #f4f4f5;
+  fill: #71717a;
+  display: block;
+}
+
+.psb-card-overlay {
+  position: absolute;
+  inset: 0;
+  background-color: var(--overlay-color);
+  opacity: var(--overlay-opacity);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.psb-card-content {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+/* Alignments (Desktop & Mobile defaults) */
+.pos-top-left .psb-card-content { justify-content: flex-start; align-items: flex-start; text-align: left; }
+.pos-top-center .psb-card-content { justify-content: flex-start; align-items: center; text-align: center; }
+.pos-top-right .psb-card-content { justify-content: flex-start; align-items: flex-end; text-align: right; }
+
+.pos-center-left .psb-card-content { justify-content: center; align-items: flex-start; text-align: left; }
+.pos-center-center .psb-card-content { justify-content: center; align-items: center; text-align: center; }
+.pos-center-right .psb-card-content { justify-content: center; align-items: flex-end; text-align: right; }
+
+.pos-bottom-left .psb-card-content { justify-content: flex-end; align-items: flex-start; text-align: left; }
+.pos-bottom-center .psb-card-content { justify-content: flex-end; align-items: center; text-align: center; }
+.pos-bottom-right .psb-card-content { justify-content: flex-end; align-items: flex-end; text-align: right; }
+
+.psb-heading {
+  font-family: 'Cormorant Garamond', 'Times New Roman', Times, serif;
+  font-weight: 400;
+  margin: 0 0 20px;
+  line-height: 1.2;
+  color: var(--heading-color);
+  font-size: calc(var(--heading-size-desktop, 36px) * 0.75);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+}
+@media screen and (min-width: 750px) {
+  .psb-heading {
+    font-size: var(--heading-size-desktop);
+  }
+}
+
+.psb-btn {
+  display: inline-block;
+  padding: 12px 36px;
+  font-weight: 500;
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  border-radius: 0;
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  background-color: var(--btn-bg-color, #ffffff);
+  color: var(--btn-text-color, #000000);
+  font-size: calc(var(--btn-size-desktop, 14px) * 0.85);
+  border: 1px solid var(--btn-bg-color, #ffffff);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  cursor: pointer;
+}
+.psb-btn:hover {
+  background-color: var(--btn-hover-bg-color, #000000) !important;
+  color: var(--btn-hover-text-color, #ffffff) !important;
+  border-color: var(--btn-hover-bg-color, #000000) !important;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  opacity: 1;
+}
+@media screen and (min-width: 750px) {
+  .psb-btn {
+    font-size: var(--btn-size-desktop);
+  }
+}
+
+/* Mobile Scroll Snapping styles */
+@media screen and (max-width: 749px) {
+  .psb-grid {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .psb-grid::-webkit-scrollbar {
+    display: none;
+  }
+  .psb-card {
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+}
+
+/* Desktop Split layout style overrides */
+@media screen and (min-width: 750px) {
+  .psb-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+  .psb-card {
+    min-height: var(--slider-height-desktop);
+    height: var(--slider-height-desktop);
+  }
+  .psb-card-bg {
+    background-image: var(--bg-image-desktop);
+    background-position: var(--bg-image-position-desktop, center) !important;
+  }
+}
+
+/* Mobile Alignment Overrides */
+@media screen and (max-width: 749px) {
+  .psb-card.has-mobile-pos .psb-card-content {
+    justify-content: var(--pos-mobile-justify) !important;
+    align-items: var(--pos-mobile-align) !important;
+    text-align: var(--pos-mobile-text-align) !important;
+  }
+}
+
+/* Dot Indicators */
+.psb-dots {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  z-index: 10;
+}
+@media screen and (min-width: 750px) {
+  .psb-dots {
+    display: none;
+  }
+}
+.psb-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.4);
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: all 0.3s ease;
+}
+.psb-dot.active {
+  background: #ffffff;
+  transform: scale(1.25);
+}

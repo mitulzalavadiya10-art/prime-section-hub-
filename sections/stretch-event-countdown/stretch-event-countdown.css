@@ -1,0 +1,267 @@
+/* Stretch Event Countdown CSS */
+
+.sec-wrapper {
+  display: flex;
+  flex-direction: row;
+  width: 100vw;
+  position: relative;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+  min-height: 600px;
+  background-color: var(--sec-bg, #3b2621);
+  color: var(--sec-text, #ffffff);
+  font-family: var(--font-body-family, sans-serif);
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.sec-image-col {
+  width: 50%;
+  position: relative;
+  overflow: hidden;
+}
+
+.sec-image-col img,
+.sec-image-col svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Vertical Marquee */
+.sec-marquee-container {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 40px;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+}
+
+.sec-marquee-content {
+  display: flex;
+  flex-direction: column;
+  animation: sec-marquee-scroll 20s linear infinite;
+}
+
+.sec-marquee-text {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  white-space: nowrap;
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 20px 0;
+  color: #fff;
+  opacity: 0.8;
+}
+
+@keyframes sec-marquee-scroll {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-50%); }
+}
+
+/* Content Area */
+.sec-content-col {
+  width: 50%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 60px 40px;
+  box-sizing: border-box;
+}
+
+.sec-content-inner {
+  max-width: 500px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* Badge */
+.sec-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  text-transform: lowercase;
+  letter-spacing: 1px;
+  margin-bottom: 30px;
+}
+
+.sec-badge-dot {
+  width: 6px;
+  height: 6px;
+  background-color: var(--sec-text, #ffffff);
+  border-radius: 50%;
+  animation: sec-pulse 2s infinite ease-in-out;
+}
+
+@keyframes sec-pulse {
+  0% { transform: scale(0.8); opacity: 0.5; }
+  50% { transform: scale(1.2); opacity: 1; }
+  100% { transform: scale(0.8); opacity: 0.5; }
+}
+
+/* Heading & SVG Underline */
+.sec-heading-wrapper {
+  position: relative;
+  margin-bottom: 25px;
+}
+
+.sec-heading {
+  font-family: var(--font-heading-family, sans-serif);
+  font-size: clamp(32px, 5vw, 64px);
+  line-height: 1.1;
+  font-weight: 400;
+  margin: 0;
+  letter-spacing: -1px;
+}
+
+.sec-underline-svg {
+  position: absolute;
+  bottom: -10px;
+  left: 0;
+  width: 100%;
+  height: auto;
+  stroke: var(--sec-accent, #e5a93d);
+  stroke-width: 3;
+  stroke-dasharray: 400;
+  stroke-dashoffset: 400;
+  fill: none;
+}
+
+.sec-wrapper.is-visible .sec-underline-svg {
+  animation: sec-draw-line 1.5s ease-out forwards;
+  animation-delay: 0.3s;
+}
+
+@keyframes sec-draw-line {
+  to { stroke-dashoffset: 0; }
+}
+
+/* Description */
+.sec-desc {
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 50px;
+  opacity: 0.9;
+}
+
+/* Countdown Timer */
+.sec-timer-wrapper {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  padding: 30px 0;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.sec-timer-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+}
+
+.sec-timer-num {
+  font-family: var(--font-heading-family, sans-serif);
+  font-size: clamp(36px, 6vw, 60px);
+  line-height: 1;
+  margin-bottom: 8px;
+  font-weight: 300;
+  display: inline-block;
+  min-width: 1.2em; /* Keep width stable */
+}
+
+/* Flip animation when number changes */
+.sec-timer-num.tick {
+  animation: sec-tick 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+@keyframes sec-tick {
+  0% { transform: translateY(-10px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+.sec-timer-label {
+  font-size: 12px;
+  text-transform: lowercase;
+  letter-spacing: 1px;
+  opacity: 0.7;
+}
+
+/* Call To Action Button */
+.sec-cta-wrapper {
+  margin-top: 32px;
+  text-align: center;
+}
+
+.sec-cta-btn {
+  display: inline-block;
+  padding: 14px 36px;
+  background-color: var(--sec-btn-bg, #e5a93d);
+  color: var(--sec-btn-text, #111111);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  border-radius: 4px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+}
+
+.sec-cta-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+  opacity: 0.95;
+}
+
+/* Mobile Responsive */
+@media screen and (max-width: 768px) {
+  .sec-wrapper {
+    flex-direction: column;
+  }
+  .sec-image-col {
+    width: 100%;
+    height: 400px;
+  }
+  .sec-content-col {
+    width: 100%;
+    padding: 50px 20px;
+  }
+  .sec-marquee-container {
+    width: 100%;
+    height: 30px;
+    top: auto;
+    bottom: 0;
+    right: 0;
+    border-left: none;
+    border-top: none;
+  }
+  .sec-marquee-content {
+    flex-direction: row;
+    animation: sec-marquee-scroll-horiz 20s linear infinite;
+  }
+  .sec-marquee-text {
+    writing-mode: horizontal-tb;
+    padding: 0 20px;
+  }
+}
+
+@keyframes sec-marquee-scroll-horiz {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}

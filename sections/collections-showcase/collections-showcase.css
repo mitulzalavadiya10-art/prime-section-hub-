@@ -1,0 +1,225 @@
+/*
+  Prime Section Hub - Collections Showcase Stylesheet
+  Clean image-grid collection slider matching the reference design.
+*/
+
+.cust-hide {
+  overflow: hidden !important;
+}
+
+.cs-wrapper {
+  background-color: var(--cs-bg);
+  padding-top: var(--cs-pt);
+  padding-bottom: var(--cs-pb);
+  box-sizing: border-box;
+  position: relative;
+  width: 100vw;
+  left: 50%;
+  transform: translateX(-50%);
+  display: block;
+  overflow: clip;
+}
+
+.cs-wrapper * {
+  box-sizing: border-box;
+}
+
+/* ── Inner container ── */
+.cs-inner {
+  max-width: var(--cs-container);
+  margin: 0 auto;
+  padding: 0 var(--cs-side-pad);
+}
+
+/* ── Header ── */
+.cs-header {
+  margin-bottom: 24px;
+}
+
+.cs-heading {
+  font-size: var(--cs-heading-size-d);
+  color: var(--cs-heading-color);
+  font-weight: 600;
+  margin: 0 0 6px;
+  line-height: 1.2;
+  font-family: var(--font-heading-family, inherit);
+  letter-spacing: -0.01em;
+}
+
+.cs-subtitle {
+  font-size: var(--cs-subtitle-size);
+  color: var(--cs-subtitle-color);
+  margin: 0;
+  line-height: 1.5;
+  font-style: italic;
+}
+
+/* ── Slider wrapper ── */
+.cs-slider-wrap {
+  position: relative;
+}
+
+/* ── Track (scrollable row) ── */
+.cs-track {
+  display: flex;
+  gap: var(--cs-gap);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  scroll-behavior: smooth;
+  padding-bottom: 4px;
+}
+
+.cs-track::-webkit-scrollbar {
+  display: none;
+}
+
+/* ── Card ── */
+.cs-card {
+  flex: 0 0 calc(100% / var(--cs-cols-d) - var(--cs-gap) * (var(--cs-cols-d) - 1) / var(--cs-cols-d));
+  scroll-snap-align: start;
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+.cs-card:hover .cs-card-img {
+  transform: scale(1.04);
+}
+
+/* ── Card image ── */
+.cs-card-img-wrap {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: var(--cs-img-radius);
+  background: #f0f0f0;
+  position: relative;
+}
+
+.cs-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.45s ease;
+}
+
+.cs-card-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cs-placeholder-svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* ── Card info ── */
+.cs-card-info {
+  padding: 10px 2px 0;
+}
+
+.cs-card-title {
+  display: block;
+  font-size: var(--cs-card-title-size);
+  color: var(--cs-title-color);
+  font-weight: 500;
+  line-height: 1.4;
+  font-family: var(--font-body-family, inherit);
+}
+
+.cs-card-desc {
+  display: block;
+  font-size: var(--cs-card-desc-size);
+  color: var(--cs-desc-color);
+  margin-top: 3px;
+  line-height: 1.4;
+}
+
+/* ── Arrows ── */
+.cs-arrow {
+  position: absolute;
+  top: calc(50% - 24px);
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--cs-arrow-bg);
+  color: var(--cs-arrow-icon);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 5;
+  transition: opacity 0.25s ease, box-shadow 0.25s ease;
+  opacity: 0;
+}
+
+.cs-arrow svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.cs-slider-wrap:hover .cs-arrow,
+.cs-arrow:focus-visible {
+  opacity: 1;
+}
+
+.cs-arrow:hover {
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+}
+
+.cs-arrow.cs-hidden {
+  opacity: 0 !important;
+  pointer-events: none;
+}
+
+.cs-arrow-prev {
+  left: -20px;
+}
+
+.cs-arrow-next {
+  right: -20px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 767px) {
+  .cs-inner {
+    padding: 0 var(--cs-side-pad-m);
+  }
+
+  .cs-heading {
+    font-size: var(--cs-heading-size-m);
+  }
+
+  .cs-card {
+    flex: 0 0 calc(100% / var(--cs-cols-m) - var(--cs-gap) * (var(--cs-cols-m) - 1) / var(--cs-cols-m));
+  }
+
+  .cs-arrow-prev {
+    left: 0;
+  }
+
+  .cs-arrow-next {
+    right: 0;
+  }
+
+  .cs-arrow {
+    width: 32px;
+    height: 32px;
+    opacity: 1;
+  }
+
+  .cs-arrow svg {
+    width: 14px;
+    height: 14px;
+  }
+}

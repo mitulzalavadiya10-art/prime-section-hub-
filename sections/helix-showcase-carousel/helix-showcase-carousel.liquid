@@ -1,0 +1,336 @@
+{%- comment -%} Section: ASI - Helix Showcase #1 | ID: helix-showcase-carousel {%- endcomment -%}
+<div class="hsc2-section" id="hsc2-{{ section.id }}" style="--hsc2-bg-color: {{ section.settings.bg_color | default: '#ffffff' }}; --hsc2-card-bg: {{ section.settings.card_bg_color | default: '#eeeff1' }}; --hsc2-text-color: {{ section.settings.text_color | default: '#0f172a' }}; --hsc2-highlight-bg: {{ section.settings.highlight_bg_color | default: '#c5f015' }}; --hsc2-pt: {{ section.settings.padding_top | default: 50 }}px; --hsc2-pb: {{ section.settings.padding_bottom | default: 60 }}px;">
+  <div class="hsc2-container">
+    <div class="hsc2-card" data-hsc2-card>
+
+      <!-- Floating Magnetic Cursor Arrow -->
+      <div class="hsc2-cursor-arrow" data-hsc2-cursor-arrow aria-hidden="true">
+        <svg class="hsc2-arrow-svg hsc2-arrow-prev" width="20" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="19" y1="12" x2="5" y2="12"></line>
+          <polyline points="12 19 5 12 12 5"></polyline>
+        </svg>
+        <svg class="hsc2-arrow-svg hsc2-arrow-next" width="20" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+          <polyline points="12 5 19 12 12 19"></polyline>
+        </svg>
+      </div>
+
+      <!-- Mobile Touch Navigation Arrow Buttons -->
+      <button type="button" class="hsc2-nav-btn hsc2-nav-prev" data-hsc2-prev aria-label="Previous Slide">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </button>
+      <button type="button" class="hsc2-nav-btn hsc2-nav-next" data-hsc2-next aria-label="Next Slide">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </button>
+
+      <!-- Header -->
+      {% if section.settings.title != blank %}
+        <div class="hsc2-header">
+          {% if section.settings.subheading != blank %}
+            <span class="hsc2-subheading">{{ section.settings.subheading }}</span>
+          {% endif %}
+          <h2 class="hsc2-title">
+            {% assign title_parts = section.settings.title | split: section.settings.highlight_text %}
+            {% if section.settings.highlight_text != blank and title_parts.size > 1 %}
+              {{ title_parts[0] }}<span class="hsc2-highlight-pill">{{ section.settings.highlight_text }}</span>{{ title_parts[1] }}
+            {% else %}
+              {{ section.settings.title }}
+            {% endif %}
+          </h2>
+        </div>
+      {% endif %}
+
+      <!-- Viewport -->
+      <div class="hsc2-viewport" data-hsc2-viewport>
+        <!-- Track scrolls horizontally -->
+        <div class="hsc2-track" data-hsc2-track>
+
+          {% if section.blocks.size > 0 %}
+            {% for block in section.blocks %}
+              {% assign p_idx = forloop.index | modulo: 4 | plus: 1 %}
+              <div class="hsc2-slide {% if forloop.first %}hsc2-slide-active{% endif %}" data-hsc2-slide data-hsc2-index="{{ forloop.index0 }}" {{ block.shopify_attributes }}>
+                <div class="hsc2-slide-media">
+                  <div class="hsc2-dashed-ring"></div>
+                  <div class="hsc2-circle-disc" style="--disc-bg: {{ block.settings.bg_gradient | default: 'linear-gradient(180deg, #ead9cd, #caa896)' }};"></div>
+                  <div class="hsc2-img-container">
+                    {% if block.settings.image != blank %}
+                      <img src="{{ block.settings.image | image_url: width: 1000 }}" alt="{{ block.settings.title | default: 'Product' | escape }}" class="hsc2-shoe-img" loading="lazy" width="600" height="400" />
+                    {% else %}
+                      <div class="hsc2-placeholder-wrapper">
+                        {{ 'product-' | append: p_idx | placeholder_svg_tag: 'hsc2-placeholder-svg' }}
+                      </div>
+                    {% endif %}
+                  </div>
+                </div>
+                <div class="hsc2-slide-content">
+                  {% if block.settings.title != blank %}<h3 class="hsc2-slide-title">{{ block.settings.title }}</h3>{% endif %}
+                  {% if block.settings.subtitle != blank %}<div class="hsc2-slide-subtitle">{{ block.settings.subtitle }}</div>{% endif %}
+                  <div class="hsc2-btn-group">
+                    {% if block.settings.button_1_text != blank %}<a href="{{ block.settings.button_1_link | default: '#' }}" class="hsc2-btn"><span>{{ block.settings.button_1_text }}</span></a>{% endif %}
+                    {% if block.settings.button_2_text != blank %}<a href="{{ block.settings.button_2_link | default: '#' }}" class="hsc2-btn"><span>{{ block.settings.button_2_text }}</span></a>{% endif %}
+                  </div>
+                </div>
+              </div>
+            {% endfor %}
+
+          {% else %}
+            <!-- Default Slides -->
+            <div class="hsc2-slide hsc2-slide-active" data-hsc2-slide data-hsc2-index="0">
+              <div class="hsc2-slide-media">
+                <div class="hsc2-dashed-ring"></div>
+                <div class="hsc2-circle-disc" style="--disc-bg: linear-gradient(180deg, #ead9cd, #caa896);"></div>
+                <div class="hsc2-img-container">
+                  <div class="hsc2-placeholder-wrapper">{{ 'product-1' | placeholder_svg_tag: 'hsc2-placeholder-svg' }}</div>
+                </div>
+              </div>
+              <div class="hsc2-slide-content">
+                <h3 class="hsc2-slide-title">Nova edge</h3>
+                <div class="hsc2-slide-subtitle"><p>Off-white upper with warm terracotta accents — <strong>$150</strong></p></div>
+                <div class="hsc2-btn-group">
+                  <a href="#" class="hsc2-btn"><span>Shop women</span></a>
+                  <a href="#" class="hsc2-btn"><span>Shop men</span></a>
+                </div>
+              </div>
+            </div>
+
+            <div class="hsc2-slide" data-hsc2-slide data-hsc2-index="1">
+              <div class="hsc2-slide-media">
+                <div class="hsc2-dashed-ring"></div>
+                <div class="hsc2-circle-disc" style="--disc-bg: linear-gradient(180deg, #eae5e0, #cfc9c1);"></div>
+                <div class="hsc2-img-container">
+                  <div class="hsc2-placeholder-wrapper">{{ 'product-2' | placeholder_svg_tag: 'hsc2-placeholder-svg' }}</div>
+                </div>
+              </div>
+              <div class="hsc2-slide-content">
+                <h3 class="hsc2-slide-title">Loop core</h3>
+                <div class="hsc2-slide-subtitle"><p>Beige upper with grey overlays and a black sole — <strong>$150</strong></p></div>
+                <div class="hsc2-btn-group">
+                  <a href="#" class="hsc2-btn"><span>Shop women</span></a>
+                  <a href="#" class="hsc2-btn"><span>Shop men</span></a>
+                </div>
+              </div>
+            </div>
+
+            <div class="hsc2-slide" data-hsc2-slide data-hsc2-index="2">
+              <div class="hsc2-slide-media">
+                <div class="hsc2-dashed-ring"></div>
+                <div class="hsc2-circle-disc" style="--disc-bg: linear-gradient(180deg, #f4dbdd, #dca8ab);"></div>
+                <div class="hsc2-img-container">
+                  <div class="hsc2-placeholder-wrapper">{{ 'product-3' | placeholder_svg_tag: 'hsc2-placeholder-svg' }}</div>
+                </div>
+              </div>
+              <div class="hsc2-slide-content">
+                <h3 class="hsc2-slide-title">Sync core</h3>
+                <div class="hsc2-slide-subtitle"><p>Soft pink upper with clean beige overlays — <strong>$150</strong></p></div>
+                <div class="hsc2-btn-group">
+                  <a href="#" class="hsc2-btn"><span>Shop women</span></a>
+                  <a href="#" class="hsc2-btn"><span>Shop men</span></a>
+                </div>
+              </div>
+            </div>
+
+            <div class="hsc2-slide" data-hsc2-slide data-hsc2-index="3">
+              <div class="hsc2-slide-media">
+                <div class="hsc2-dashed-ring"></div>
+                <div class="hsc2-circle-disc" style="--disc-bg: linear-gradient(180deg, #dce6d5, #adbf9e);"></div>
+                <div class="hsc2-img-container">
+                  <div class="hsc2-placeholder-wrapper">{{ 'product-4' | placeholder_svg_tag: 'hsc2-placeholder-svg' }}</div>
+                </div>
+              </div>
+              <div class="hsc2-slide-content">
+                <h3 class="hsc2-slide-title">Core nova</h3>
+                <div class="hsc2-slide-subtitle"><p>Beige upper with olive panels and a light grey sole — <strong>$150</strong></p></div>
+                <div class="hsc2-btn-group">
+                  <a href="#" class="hsc2-btn"><span>Shop women</span></a>
+                  <a href="#" class="hsc2-btn"><span>Shop men</span></a>
+                </div>
+              </div>
+            </div>
+          {% endif %}
+
+        </div>
+      </div>
+
+      <!-- Nav Dots -->
+      <div class="hsc2-dots" data-hsc2-dots></div>
+
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "ASI - Helix Showcase #1",
+  "tag": "section",
+  "class": "section-helix-showcase-carousel",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section Title & Decorator"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Main Heading Title",
+      "default": "New colors 2026"
+    },
+    {
+      "type": "text",
+      "id": "highlight_text",
+      "label": "Word to Highlight with Pill",
+      "default": "colors 2026"
+    },
+    {
+      "type": "color",
+      "id": "highlight_bg_color",
+      "label": "Highlight Pill Color",
+      "default": "#c5f015"
+    },
+    {
+      "type": "header",
+      "content": "Colors & Spacing"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Section Background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "card_bg_color",
+      "label": "Card Background",
+      "default": "#eeeff1"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#0f172a"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 140,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 140,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 60
+    }
+  ],
+  "blocks": [
+    {
+      "type": "product_slide",
+      "name": "Product Color Slide",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Product Name",
+          "default": "Nova edge"
+        },
+        {
+          "type": "richtext",
+          "id": "subtitle",
+          "label": "Product Subtitle",
+          "default": "<p>Off-white upper with warm terracotta accents — <strong>$150</strong></p>"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Product Image",
+          "info": "1000 x 1000px (1:1) recommended"
+        },
+        {
+          "type": "color_background",
+          "id": "bg_gradient",
+          "label": "Circle Gradient",
+          "default": "linear-gradient(180deg, #ead9cd, #caa896)"
+        },
+        {
+          "type": "text",
+          "id": "button_1_text",
+          "label": "Button 1 Text",
+          "default": "Shop women"
+        },
+        {
+          "type": "url",
+          "id": "button_1_link",
+          "label": "Button 1 Link"
+        },
+        {
+          "type": "text",
+          "id": "button_2_text",
+          "label": "Button 2 Text",
+          "default": "Shop men"
+        },
+        {
+          "type": "url",
+          "id": "button_2_link",
+          "label": "Button 2 Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "ASI - Helix Showcase #1",
+      "category": "Slider",
+      "blocks": [
+        {
+          "type": "product_slide",
+          "settings": {
+            "title": "Nova edge",
+            "button_1_text": "Shop women",
+            "button_2_text": "Shop men"
+          }
+        },
+        {
+          "type": "product_slide",
+          "settings": {
+            "title": "Loop core",
+            "button_1_text": "Shop women",
+            "button_2_text": "Shop men"
+          }
+        },
+        {
+          "type": "product_slide",
+          "settings": {
+            "title": "Sync core",
+            "button_1_text": "Shop women",
+            "button_2_text": "Shop men"
+          }
+        },
+        {
+          "type": "product_slide",
+          "settings": {
+            "title": "Core nova",
+            "button_1_text": "Shop women",
+            "button_2_text": "Shop men"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

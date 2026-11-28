@@ -1,0 +1,316 @@
+/* ─── Luxury Instagram Gallery — lig- prefix ──────────────────────────── */
+
+.lig-section {
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+  background-color: var(--lig-bg, #ffffff);
+  padding-top: var(--lig-pt, 64px);
+  padding-bottom: var(--lig-pb, 80px);
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* ─── Header & Nav Controls Wrap ───────────────────────────────────────── */
+.lig-header-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  max-width: var(--lig-max-w, 1440px);
+  margin: 0 auto 36px auto;
+  padding-left: 24px;
+  padding-right: 24px;
+  box-sizing: border-box;
+}
+
+.lig-header {
+  text-align: center;
+}
+
+.lig-eyebrow {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--lig-eyebrow-color, #64748b);
+  margin-bottom: 8px;
+}
+
+.lig-handle-link {
+  display: inline-block;
+  font-size: clamp(20px, 2.4vw, 28px);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--lig-handle-color, #1e293b);
+  text-decoration: none;
+  transition: color 0.25s ease, opacity 0.25s ease, transform 0.25s ease;
+  margin: 0;
+}
+
+.lig-handle-link:hover {
+  color: var(--lig-handle-hover, #000000);
+  opacity: 0.85;
+  transform: translateY(-1px);
+}
+
+.lig-nav-controls {
+  position: absolute;
+  right: 24px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.lig-nav-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  color: #1e293b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+.lig-nav-btn:hover {
+  background: #1e293b;
+  border-color: #1e293b;
+  color: #ffffff;
+}
+
+/* ─── Gallery Grid / Single-Row Horizontal Track ───────────────────────── */
+.lig-grid {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  gap: var(--lig-gap, 16px);
+  width: 100%;
+  max-width: var(--lig-max-w, 1440px);
+  margin: 0 auto;
+  padding-left: var(--lig-px, 24px);
+  padding-right: var(--lig-px, 24px);
+  padding-bottom: 8px;
+  box-sizing: border-box;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.lig-grid::-webkit-scrollbar {
+  display: none;
+}
+
+.lig-grid--full-width {
+  max-width: 100%;
+  padding-left: var(--lig-gap, 16px);
+  padding-right: var(--lig-gap, 16px);
+}
+
+/* ─── Card Item ────────────────────────────────────────────────────────── */
+.lig-card {
+  position: relative;
+  flex: 0 0 calc((100% - (var(--lig-gap, 16px) * (var(--lig-cols, 5) - 1))) / var(--lig-cols, 5));
+  min-width: 180px;
+  aspect-ratio: var(--lig-aspect-ratio, 1 / 1);
+  overflow: hidden;
+  border-radius: var(--lig-radius, 0px);
+  background-color: #f1f5f9;
+  scroll-snap-align: start;
+  box-sizing: border-box;
+}
+
+.lig-card-link {
+  display: block;
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  text-decoration: none;
+  color: #ffffff;
+}
+
+.lig-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.lig-card:hover .lig-img {
+  transform: scale(1.06);
+}
+
+.lig-placeholder-svg {
+  width: 100%;
+  height: 100%;
+  background: #f8fafc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lig-placeholder-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ─── Hover Overlay & Instagram Icon ───────────────────────────────────── */
+.lig-overlay {
+  position: absolute;
+  inset: 0;
+  background-color: var(--lig-overlay-bg, rgba(0, 0, 0, 0.32));
+  backdrop-filter: blur(2px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.lig-card:hover .lig-overlay {
+  opacity: 1;
+}
+
+.lig-icon-wrap {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s ease;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+}
+
+.lig-icon-svg {
+  width: 22px;
+  height: 22px;
+  fill: currentColor;
+}
+
+.lig-card:hover .lig-icon-wrap {
+  transform: scale(1.12);
+  background-color: rgba(255, 255, 255, 0.38);
+}
+
+.lig-caption {
+  margin-top: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: #ffffff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+}
+
+/* ─── Tablet Viewport (1024px) ─── */
+@media (max-width: 1024px) {
+  .lig-card {
+    flex: 0 0 calc((100% - (var(--lig-gap, 16px) * 2)) / 3);
+    min-width: 220px;
+  }
+}
+
+/* ─── Mobile Viewport (768px & below) — Dynamic 100% Single-Row Slider ─── */
+@media (max-width: 768px) {
+  .lig-section {
+    padding-top: calc(var(--lig-pt, 64px) * 0.75);
+    padding-bottom: calc(var(--lig-pb, 80px) * 0.75);
+  }
+
+  .lig-header-wrap {
+    margin-bottom: 24px;
+  }
+
+  .lig-nav-controls {
+    display: none;
+  }
+
+  .lig-handle-link {
+    font-size: 20px;
+    letter-spacing: 0.12em;
+  }
+
+  /* Single-Row Touch Scroll Track */
+  .lig-grid--scroll {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 12px;
+    margin: 0;
+    padding-left: 16px;
+    padding-right: 16px;
+    padding-bottom: 12px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  /* 1 Photo Per Screen (100% Full Width) */
+  .lig-grid--m-cols-1 .lig-card {
+    flex: 0 0 100% !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 100% !important;
+    scroll-snap-align: center;
+  }
+
+  /* 1.5 Photos Per Screen (Peek Carousel) */
+  .lig-grid--m-cols-1-5 .lig-card {
+    flex: 0 0 calc(78vw - 6px) !important;
+    width: calc(78vw - 6px) !important;
+    max-width: 320px !important;
+    min-width: 240px !important;
+    scroll-snap-align: start;
+  }
+
+  /* 2 Photos Per Screen (Side-by-Side 2 per view) */
+  .lig-grid--m-cols-2 .lig-card {
+    flex: 0 0 calc(50% - 6px) !important;
+    width: calc(50% - 6px) !important;
+    max-width: calc(50% - 6px) !important;
+    min-width: calc(50% - 6px) !important;
+    scroll-snap-align: start;
+  }
+
+  /* Grid Layout Fallback Option */
+  .lig-grid--grid {
+    display: grid;
+    gap: 12px;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .lig-grid--grid.lig-grid--m-cols-1 {
+    grid-template-columns: 1fr;
+  }
+
+  .lig-grid--grid.lig-grid--m-cols-1-5,
+  .lig-grid--grid.lig-grid--m-cols-2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .lig-grid--grid .lig-card {
+    flex: initial !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 100% !important;
+  }
+}

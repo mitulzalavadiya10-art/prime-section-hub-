@@ -1,0 +1,397 @@
+{%- comment -%} Section: ASI - Shop Reel #1 | ID: shoppable-video-reels-feed {%- endcomment -%}
+{% comment %}
+  Section Name: Shoppable Video Reels Feed
+  Description: Interactive video reel carousel with hover play, sound toggle, and floating product info pill cards.
+{% endcomment %}
+
+<div class="svrf-section{% if section.settings.enable_full_width %} svrf-full-width{% endif %}" id="shopify-section-{{ section.id }}" style="--svrf-bg: {{ section.settings.bg_color | default: '#ffffff' }}; --svrf-text: {{ section.settings.text_color | default: '#111827' }}; --svrf-subtext: {{ section.settings.subtext_color | default: '#6b7280' }}; --svrf-radius: {{ section.settings.border_radius | default: 16 }}px; --svrf-cols-desktop: {{ section.settings.reels_per_row | default: 5 }}; --svrf-gap: {{ section.settings.grid_gap | default: 16 }}px; --svrf-padding-top: {{ section.settings.padding_top | default: 60 }}px; --svrf-padding-bottom: {{ section.settings.padding_bottom | default: 60 }}px; --svrf-max-width: {{ section.settings.max_width | default: 1400 }}px; --svrf-header-align: {{ section.settings.header_alignment | default: 'center' }};">
+  <div class="svrf-container">
+    {% if section.settings.heading != blank or section.settings.subheading != blank %}
+      <div class="svrf-header">
+        {% if section.settings.heading != blank %}
+          <h2 class="svrf-heading">{{ section.settings.heading | escape }}</h2>
+        {% endif %}
+        {% if section.settings.subheading != blank %}
+          <p class="svrf-subheading">{{ section.settings.subheading | escape }}</p>
+        {% endif %}
+      </div>
+    {% endif %}
+
+    <div class="svrf-track-wrapper">
+      <div class="svrf-grid">
+        {% assign total_blocks = 0 %}
+
+        {% for block in section.blocks %}
+          {% assign total_blocks = total_blocks | plus: 1 %}
+          {% assign p = block.settings.product %}
+          {% assign video_url = block.settings.video_url %}
+
+          <div class="svrf-card" {{ block.shopify_attributes }}>
+            <!-- Media Container -->
+            <div class="svrf-media-wrap">
+              {% assign poster_src = '' %}
+              {% if block.settings.poster_image != blank %}
+                {% assign poster_src = block.settings.poster_image | image_url: width: 600 %}
+              {% elsif block.settings.video != blank and block.settings.video.preview_image != blank %}
+                {% assign poster_src = block.settings.video.preview_image | image_url: width: 600 %}
+              {% elsif p != blank and p.featured_image != blank %}
+                {% assign poster_src = p.featured_image | image_url: width: 600 %}
+              {% endif %}
+
+              {% if poster_src != blank %}
+                <img
+                  src="{{ poster_src }}"
+                  alt="{{ block.settings.title | default: p.title | escape }}"
+                  class="svrf-poster-img"
+                  loading="lazy"
+                >
+              {% else %}
+                {% assign svg_index = forloop.index | modulo: 6 | plus: 1 %}
+                {{ 'product-' | append: svg_index | placeholder_svg_tag: 'svrf-poster-img placeholder-svg' }}
+              {% endif %}
+
+              {% if block.settings.video != blank %}
+                {{ block.settings.video | video_tag: autoplay: false, loop: true, muted: true, controls: false, class: 'svrf-video', playsinline: true, poster: poster_src }}
+              {% elsif video_url != blank %}
+                <video
+                  class="svrf-video"
+                  src="{{ video_url }}"
+                  loop
+                  muted
+                  playsinline
+                  preload="metadata"
+                  {% if poster_src != blank %}poster="{{ poster_src }}"{% endif %}
+                ></video>
+              {% else %}
+                <video
+                  class="svrf-video"
+                  src="https://cdn.shopify.com/videos/c/o/v/61099e09d1e44a7f85bc17e8ec5d1d6a.mp4"
+                  loop
+                  muted
+                  playsinline
+                  preload="metadata"
+                  {% if poster_src != blank %}poster="{{ poster_src }}"{% endif %}
+                ></video>
+              {% endif %}
+            </div>
+
+            <!-- Gradient Overlay -->
+            <div class="svrf-overlay-gradient"></div>
+
+            <!-- Play Button Overlay -->
+            <div class="svrf-play-btn">
+              <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            </div>
+
+            <!-- Mute / Sound Toggle Button -->
+            <button class="svrf-sound-btn" aria-label="Toggle Sound">
+              <!-- Muted Icon -->
+              <svg class="svrf-icon-muted" viewBox="0 0 24 24"><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/></svg>
+              <!-- Unmuted Icon -->
+              <svg class="svrf-icon-unmuted" style="display: none;" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+            </button>
+
+            <!-- Floating Bottom Product Pill -->
+            <a href="{{ p.url | default: '#' }}" class="svrf-product-pill">
+              {% if p != blank and p.featured_image != blank %}
+                <img
+                  src="{{ p.featured_image | image_url: width: 100 }}"
+                  alt="{{ p.title | escape }}"
+                  class="svrf-product-thumb"
+                  loading="lazy"
+                >
+              {% elsif block.settings.custom_product_image != blank %}
+                <img
+                  src="{{ block.settings.custom_product_image | image_url: width: 100 }}"
+                  alt="{{ block.settings.title | escape }}"
+                  class="svrf-product-thumb"
+                  loading="lazy"
+                >
+              {% else %}
+                {% assign prod_index = forloop.index | modulo: 5 | plus: 1 %}
+                {{ 'product-' | append: prod_index | placeholder_svg_tag: 'svrf-product-thumb placeholder-svg' }}
+              {% endif %}
+
+              <div class="svrf-product-info">
+                <span class="svrf-product-title">
+                  {{ p.title | default: block.settings.title | default: 'Daily Fluid Serum' }}
+                </span>
+                <span class="svrf-product-price">
+                  {% if p != blank %}
+                    {{ p.price | money }}
+                  {% else %}
+                    {{ block.settings.price | default: 'Rs. 3,300.00' }}
+                  {% endif %}
+                </span>
+              </div>
+            </a>
+          </div>
+        {% endfor %}
+
+        {% if total_blocks == 0 %}
+          {% for i in (1..5) %}
+            <div class="svrf-card">
+              <div class="svrf-media-wrap">
+                {{ 'product-' | append: i | placeholder_svg_tag: 'svrf-poster-img placeholder-svg' }}
+              </div>
+              <div class="svrf-overlay-gradient"></div>
+              <div class="svrf-play-btn">
+                <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              </div>
+              <button class="svrf-sound-btn" aria-label="Toggle Sound">
+                <svg class="svrf-icon-muted" viewBox="0 0 24 24"><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/></svg>
+                <svg class="svrf-icon-unmuted" style="display: none;" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+              </button>
+              <a href="#" class="svrf-product-pill">
+                {{ 'product-' | append: i | placeholder_svg_tag: 'svrf-product-thumb placeholder-svg' }}
+                <div class="svrf-product-info">
+                  <span class="svrf-product-title">
+                    {% case i %}
+                      {% when 1 %}Daily Fluid
+                      {% when 2 %}Hydrating Toner
+                      {% when 3 %}Facial Oil
+                      {% when 4 %}Barrier Cream
+                      {% when 5 %}Gel Cleanser
+                    {% endcase %}
+                  </span>
+                  <span class="svrf-product-price">
+                    {% case i %}
+                      {% when 1 %}Rs. 3,300.00
+                      {% when 2 %}Rs. 2,600.00
+                      {% when 3 %}Rs. 3,900.00
+                      {% when 4 %}Rs. 3,700.00
+                      {% when 5 %}Rs. 2,800.00
+                    {% endcase %}
+                  </span>
+                </div>
+              </a>
+            </div>
+          {% endfor %}
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "ASI - Shop Reel #1",
+  "tag": "section",
+  "class": "section-shoppable-video-reels-feed",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section Header"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Shoppable feed"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading / Handle",
+      "default": "@Routine"
+    },
+    {
+      "type": "select",
+      "id": "header_alignment",
+      "label": "Header Alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "header",
+      "content": "Colors & Layout"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_full_width",
+      "label": "Enable Full Width Layout",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#111827"
+    },
+    {
+      "type": "color",
+      "id": "subtext_color",
+      "label": "Subtext Color",
+      "default": "#6b7280"
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "min": 1000,
+      "max": 1600,
+      "step": 50,
+      "unit": "px",
+      "label": "Container Max Width",
+      "default": 1400
+    },
+    {
+      "type": "range",
+      "id": "reels_per_row",
+      "min": 3,
+      "max": 6,
+      "step": 1,
+      "label": "Reels Per Screen View (Desktop)",
+      "default": 5
+    },
+    {
+      "type": "range",
+      "id": "grid_gap",
+      "min": 10,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "label": "Space Between Reels",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "border_radius",
+      "min": 0,
+      "max": 32,
+      "step": 2,
+      "unit": "px",
+      "label": "Card Border Radius",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 20,
+      "max": 120,
+      "step": 10,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 20,
+      "max": 120,
+      "step": 10,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 60
+    }
+  ],
+  "blocks": [
+    {
+      "type": "reel_item",
+      "name": "Reel Video Item",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Select Shopify Product"
+        },
+        {
+          "type": "video",
+          "id": "video",
+          "label": "Upload Shopify Native Video"
+        },
+        {
+          "type": "url",
+          "id": "video_url",
+          "label": "Or External MP4 Video URL"
+        },
+        {
+          "type": "image_picker",
+          "id": "poster_image",
+          "label": "Custom Video Poster Image",
+          "info": "1080 x 1920px (9:16) recommended"
+        },
+        {
+          "type": "header",
+          "content": "Fallback Custom Product"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Custom Product Title",
+          "default": "Daily Fluid"
+        },
+        {
+          "type": "text",
+          "id": "price",
+          "label": "Custom Price",
+          "default": "Rs. 3,300.00"
+        },
+        {
+          "type": "image_picker",
+          "id": "custom_product_image",
+          "label": "Custom Product Image",
+          "info": "1080 x 1920px (9:16) recommended"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "ASI - Shop Reel #1",
+      "category": "Reels & Video",
+      "blocks": [
+        {
+          "type": "reel_item",
+          "settings": {
+            "title": "Daily Fluid",
+            "price": "Rs. 3,300.00"
+          }
+        },
+        {
+          "type": "reel_item",
+          "settings": {
+            "title": "Hydrating Toner",
+            "price": "Rs. 2,600.00"
+          }
+        },
+        {
+          "type": "reel_item",
+          "settings": {
+            "title": "Facial Oil",
+            "price": "Rs. 3,900.00"
+          }
+        },
+        {
+          "type": "reel_item",
+          "settings": {
+            "title": "Barrier Cream",
+            "price": "Rs. 3,700.00"
+          }
+        },
+        {
+          "type": "reel_item",
+          "settings": {
+            "title": "Gel Cleanser",
+            "price": "Rs. 2,800.00"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

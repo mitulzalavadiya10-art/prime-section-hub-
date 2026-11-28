@@ -1,0 +1,1765 @@
+{
+  "nav": {
+    "explore": "Explorar Secciones",
+    "homepage_templates": "Plantillas de Inicio",
+    "ai_studio": "Estudio IA",
+    "grow": "Crecimiento y Recompensas",
+    "instagram": "Feed de Instagram Reels",
+    "help": "Ayuda y Secciones Guardadas",
+    "admin": "Panel de Administración"
+  },
+  "common": {
+    "loading": "Cargando...",
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "search": "Buscar secciones...",
+    "filter": "Filtrar",
+    "all": "Todos",
+    "installed": "Instaladas",
+    "not_installed": "No instaladas",
+    "install": "Instalar sección",
+    "installing": "Instalando...",
+    "installed_badge": "Instalada en el tema",
+    "preview": "Demo en vivo",
+    "view_details": "Ver detalles",
+    "free": "Gratis",
+    "premium": "De primera calidad",
+    "pro": "Profesional",
+    "unlimited": "Ilimitado",
+    "upgrade": "Mejorar plan",
+    "language": "Idioma",
+    "select_language": "Seleccionar idioma",
+    "close": "Cerrar",
+    "back": "Volver",
+    "success": "Éxito",
+    "error": "Error",
+    "copy": "Copiar",
+    "view": "Ver",
+    "uninstall": "Desinstalar",
+    "delete": "Eliminar",
+    "try_again": "Por favor, inténtelo de nuevo.",
+    "skip": "Omitir"
+  },
+  "errors": {
+    "title": "Algo salió mal",
+    "message": "Ocurrió un error inesperado. Estamos trabajando para solucionarlo.",
+    "dev_server_title": "Conexión con el servidor interrumpida",
+    "dev_server_message": "El túnel de desarrollo local se ha reiniciado o detenido.",
+    "offline_title": "Conexión interrumpida",
+    "offline_message": "Parece que no hay conexión a internet. Verifique su red.",
+    "retry": "Reintentar",
+    "check_connection": "Verificar conexión",
+    "something_went_wrong": "Algo salió mal. Por favor, inténtelo de nuevo.",
+    "page_not_found_title": "Página no encontrada",
+    "page_not_found_message": "No pudimos encontrar la página que estabas buscando.",
+    "unexpected_reload": "Se produjo un error inesperado. Intente recargar la página."
+  },
+  "toasts": {
+    "asset_submitted": "¡Solicitud de diseño enviada con éxito!",
+    "section_unlocked": "¡Sección desbloqueada! Ya puede añadirla a su tema.",
+    "plan_downgraded": "Plan cambiado a Gratis.",
+    "plan_activated": "¡Plan Pro activado! Todas las secciones premium desbloqueadas.",
+    "sub_declined": "Suscripción rechazada.",
+    "payment_declined": "Pago rechazado.",
+    "fetching_reels": "Obteniendo Reels de Instagram...",
+    "enter_valid_username": "Ingrese un usuario de Instagram válido.",
+    "enter_step1_first": "Ingrese primero su nombre de usuario en el Paso 1.",
+    "paste_valid_reel": "Pegue una URL válida de Reel de Instagram.",
+    "adding_reel": "Añadiendo Reel a su biblioteca...",
+    "screenshot_uploaded": "¡Captura de pantalla subida con éxito!",
+    "ref_image_uploaded": "¡Imagen de referencia subida con éxito!",
+    "upload_failed": "Error de carga: {{error}}",
+    "upload_error": "Error de carga: {{message}}",
+    "request_submitted": "¡Solicitud enviada con éxito!",
+    "sample_prompt_loaded": "¡Prompt de ejemplo cargado!",
+    "copied_recommendation": "¡Recomendación copiada al Creador de Secciones!",
+    "code_copied": "¡Código copiado!",
+    "account_saved": "¡Cuenta guardada! Conectado como @{{username}}.",
+    "sync_reels_limited": "{{count}} Reels importados desde @{{username}}.",
+    "sync_reels_success": "{{count}} Reels importados desde @{{username}}.",
+    "reel_added": "¡Reel añadido a su biblioteca!",
+    "reel_deleted": "Reel eliminado.",
+    "all_reels_cleared": "Todos los Reels eliminados.",
+    "section_added_editor_ext": "¡añadida! Abriendo editor de tema...",
+    "section_added_editor": "¡añadida! Abriendo editor de tema...",
+    "section_removed": "Sección eliminada.",
+    "saved_for_later": "¡Guardado para más tarde!",
+    "removed_from_saved": "Eliminado de guardados."
+  },
+  "dashboard": {
+    "welcome": "Bienvenido a Prime Section Hub",
+    "subtitle": "Cree páginas de Shopify de alta conversión con secciones Liquid nativas de 0 ms y herramientas de Estudio IA.",
+    "banner_title": "Novedades: Muestrario Rutina Botánica, Acordeón de Belleza, Hotspots de Lookbook & Cuadrícula de Categoría de Lujo",
+    "banner_desc": "Acabamos de lanzar 4 nuevas secciones premium con videos de demostración en vivo y ajustes personalizables.",
+    "banner_btn": "Explorar nuevas secciones →",
+    "setup_guide": "Guía de Configuración",
+    "setup_guide_sub": "Comience con Prime Section Hub.",
+    "completed_count": "{{completed}} / {{total}} completados",
+    "menu_video_tutorials": "Guías en Video y Tutoriales",
+    "menu_help_docs": "Ayuda y Documentación",
+    "menu_dismiss_guide": "Ocultar guía de configuración",
+    "step_add_title": "Añada su primera sección",
+    "step_add_desc": "Explore nuestra biblioteca de más de {{count}} secciones Liquid premium y añádalas a su tema activo con 1 clic.",
+    "step_add_action": "Explorar secciones",
+    "step_customize_title": "Personalice su primera sección",
+    "step_customize_desc": "Abra el editor de tema y añada la nueva sección a cualquier página. Ajuste fuentes, colores y diseños.",
+    "step_customize_action": "Abrir editor de tema",
+    "step_ai_title": "Cree contenido con Estudio IA",
+    "step_ai_desc": "Utilice Estudio IA para generar títulos impactantes de productos, textos de sección y frases promocionales.",
+    "step_ai_action": "Abrir Estudio IA",
+    "step_grow_title": "Desbloquee Crecimiento y Recompensas",
+    "step_grow_desc": "Descubra herramientas para acelerar ventas, aumentar conversiones y ganar recompensas.",
+    "step_grow_action": "Ver Crecimiento y Recompensas",
+    "step_templates_title": "Explorar plantillas de inicio",
+    "step_templates_desc": "Examine diseños completos para la página de inicio creados por expertos en comercio electrónico.",
+    "step_templates_action": "Explorar plantillas",
+    "metrics_installed": "Instaladas",
+    "view_all": "Ver todo →",
+    "metrics_total_sections": "Total de Secciones",
+    "explore_library": "Explorar biblioteca →",
+    "metrics_templates": "Plantillas de Inicio",
+    "explore_templates": "Explorar plantillas →",
+    "quick_video_guides": "Guías Rápidas en Video",
+    "view_all_tutorials": "Ver todos los tutoriales en video →",
+    "video1_overlay": "¿Cómo añadir una sección?",
+    "video1_title": "Nuestra colección de secciones",
+    "video2_overlay": "Configuración Bloque IA",
+    "video2_title": "Caja de compra impulsada por IA",
+    "video3_overlay": "Carrito Desplegable IA",
+    "video3_title": "Carrito desplegable inteligente",
+    "try_it": "Probar",
+    "support_title": "¿Necesita ayuda? ¡Estamos para servirle!",
+    "direct_support_badge": "Soporte Directo",
+    "support_sub": "¿Necesita una sección personalizada, reportar un problema o darnos su opinión? Conéctese directamente con nuestro equipo técnico.",
+    "request_section_title": "Solicitar sección personalizada",
+    "request_section_desc": "¿Necesita una sección Liquid exclusiva para su marca? ¡Cuéntenos su idea!",
+    "submit_request": "Enviar solicitud →",
+    "report_bug_title": "Reportar un problema / error",
+    "report_bug_desc": "¿Encontró un error en alguna sección? Lo solucionaremos de inmediato.",
+    "report_bug_btn": "Reportar error →",
+    "contact_founder_title": "Contactar al fundador y soporte",
+    "contact_founder_desc": "¿Tiene dudas sobre la instalación, CSS o su plan? Escríbanos directamente.",
+    "send_message_btn": "Enviar mensaje →",
+    "help_docs_title": "Ayuda y Documentación",
+    "help_docs_desc": "Consulte guías paso a paso, preguntas frecuentes, videos y documentación.",
+    "view_docs_btn": "Ver documentación →",
+    "explore_library_card": "Explorar Biblioteca",
+    "explore_library_desc": "Explore más de {{count}} secciones Liquid premium para su tienda.",
+    "explore_library_btn": "Explorar biblioteca",
+    "templates_card": "Plantillas de Inicio",
+    "templates_card_desc": "{{count}} colecciones editoriales completas para su tienda.",
+    "view_templates_btn": "Ver plantillas",
+    "ai_studio_card": "Estudio IA",
+    "ai_studio_card_desc": "Genere descripciones, títulos, preguntas frecuentes y paletas con IA.",
+    "open_ai_studio_btn": "Abrir Estudio IA",
+    "grow_card": "Crecimiento y Recompensas",
+    "grow_card_desc": "Desbloquee impulsadores de ventas y herramientas de conversión.",
+    "view_growth_tools_btn": "Ver herramientas de crecimiento",
+    "footer_version": "Centro de sección de IA v1.0.0",
+    "footer_library": "Biblioteca de Secciones",
+    "footer_templates": "Plantillas de Inicio",
+    "footer_help": "Centro de Ayuda",
+    "footer_videos": "Tutoriales en Video",
+    "footer_contact": "Contactar a Soporte",
+    "modal_custom_section": "Solicitar desarrollo de sección personalizada",
+    "modal_report_bug": "Reportar problema o error de sección",
+    "modal_contact_founder": "Contactar al fundador y equipo de soporte",
+    "modal_msg_received_title": "¡Mensaje recibido!",
+    "modal_msg_received_desc": "¡Gracias! Nuestro equipo revisará su solicitud y responderá al correo electrónico de su tienda ({{shop}}).",
+    "modal_custom_sub": "Describa el diseño, la distribución o las funciones que necesita.",
+    "modal_bug_sub": "Describa el error encontrado (nombre de sección, tema o mensaje de error).",
+    "modal_contact_sub": "¿Tiene dudas sobre la instalación, CSS personalizado o su suscripción?",
+    "modal_label_msg": "Su mensaje / Detalles",
+    "modal_ph_custom": "ej. Necesito una sección interactiva de hotspots con video de fondo...",
+    "modal_ph_bug": "ej. La alineación de la sección Botanical Routine está mal en móviles...",
+    "modal_ph_contact": "Describa su consulta o requerimiento...",
+    "modal_support_email": "Correo de soporte:",
+    "modal_lead_email": "Correo del desarrollador principal:",
+    "modal_send_btn": "Enviar solicitud",
+    "modal_watch_yt": "Ver en YouTube",
+    "checklist_title": "Lista de Verificación de Tienda",
+    "checklist_desc": "Siga estos sencillos pasos para personalizar sus secciones.",
+    "explore_catalog": "Explorar biblioteca de secciones",
+    "view_templates": "Explorar plantillas de inicio",
+    "ai_tools": "Generar textos con Estudio IA",
+    "stats_installed": "Secciones Instaladas",
+    "stats_templates": "Plantillas Disponibles",
+    "stats_total": "Total en Biblioteca"
+  },
+  "sections": {
+    "title": "Biblioteca de Secciones",
+    "subtitle": "Explore secciones Liquid nativas diseñadas para convertir más sin afectar la velocidad de su tienda.",
+    "search_placeholder": "Explorar 100+ secciones",
+    "search_input_placeholder": "Explorar 100+ secciones",
+    "all_categories": "Todas las categorías",
+    "installed_tab": "Secciones Instaladas",
+    "no_sections_found": "No se encontraron secciones para su búsqueda.",
+    "clear_search": "Limpiar búsqueda",
+    "install_to_theme": "Añadir al tema",
+    "preview_section": "Vista previa",
+    "custom_css": "CSS Personalizado",
+    "copy_liquid": "Copiar código Liquid",
+    "installed_success_title": "¡Sección añadida con éxito a su tienda!",
+    "installed_success_desc": "Ahora puede personalizarla en el editor de temas de Shopify.",
+    "details_heading": "Detalles:",
+    "one_time_charge": "Pago único",
+    "free_section": "Sección Gratuita",
+    "saved": "Guardado",
+    "save_for_later": "Guardar para después",
+    "opening_editor": "Abriendo editor...",
+    "open_in_theme_editor": "↗ Abrir en editor de tema",
+    "purchase_and_add": "Comprar y añadir ahora",
+    "adding_to_theme": "Añadiendo al tema...",
+    "add_to_theme": "Añadir sección al tema",
+    "trust_payment": "Pago seguro mediante Shopify",
+    "trust_fees": "Sin tarifas recurrentes",
+    "trust_lifetime": "Acceso de por vida y actualizaciones gratis",
+    "trust_works": "Funciona con cualquier tema de Shopify",
+    "video_walkthrough": "Demostración en video",
+    "customizer_controls": "Controles del Editor de Tema",
+    "customizer_sub": "Ajustes dinámicos disponibles en el Editor de Shopify:",
+    "filter_all": "Todos",
+    "filter_installed": "Instaladas",
+    "filter_saved": "Guardadas",
+    "no_sections_sub": "Intente ajustar los filtros o el término de búsqueda",
+    "reset_filters": "Restablecer filtros",
+    "request_card_title": "Solicitar una sección a medida",
+    "request_card_desc": "¿Necesita una plantilla en específico? ¡Dígannos qué busca y la crearemos gratis!",
+    "request_card_btn": "Sugerir una idea 💡",
+    "request_assets_title": "Solicitar imágenes o banners",
+    "request_assets_desc": "¿Necesita diseños de banners o fotos de productos estilizadas? ¡Describa sus necesidades!",
+    "request_assets_btn": "Solicitar gráficos 🖼️",
+    "overview_title": "Resumen y Descripción",
+    "placement_title": "Ubicación e Integración",
+    "placement_extension_desc": "Se integra perfectamente en el Editor de Tema bajo 'Añadir sección -> Apps -> {{name}}'.",
+    "placement_native_desc": "Se integra directamente como sección Liquid nativa bajo 'Añadir sección -> {{name}}'.",
+    "capabilities_title": "Características clave",
+    "styling_title": "Controles de estilo",
+    "styling_desc": "Personalice tipografías, colores de texto, colores de fondo y espaciados.",
+    "responsiveness_title": "Adaptabilidad móvil",
+    "responsiveness_desc": "Diseño 100% optimizado para móviles, tabletas y computadoras.",
+    "sort_default": "Orden: Predeterminado",
+    "sort_name_asc": "Nombre A → Z",
+    "sort_name_desc": "Nombre Z → A",
+    "free_badge": "Todas las secciones gratis por ahora",
+    "inspired_by": "Inspirado por:",
+    "made_by": "Creado por:",
+    "opening": "Abriendo...",
+    "preview_n": "Vista previa {{n}}",
+    "live_preview_editor": "Vista previa en vivo en el Editor de temas",
+    "mobile_layout": "Diseño de escaparate móvil",
+    "in_development": "En desarrollo",
+    "installed_badge": "Instalado",
+    "purchased_badge": "Comprado",
+    "quick_mobile_preview": "Vista previa móvil rápida",
+    "quick_preview": "Vista previa rápida",
+    "remove_saved_title": "Eliminar de guardados",
+    "close_modal": "Cerrar modal",
+    "clear_search_title": "Borrar búsqueda",
+    "remove_saved": "Quitar de guardado",
+    "uninstall_title": "Desinstalar",
+    "one_time_purchase": "Compra única",
+    "redirecting_checkout": "Redirigiendo al pago...",
+    "buy_section": "Sección de compra (${{price}} única vez)",
+    "secure_checkout": "Pago seguro a través de Shopify Billing",
+    "downgrade_title": "¿Bajar de categoría al plan gratuito?",
+    "keep_pro": "Manténgase profesional",
+    "pro_tier_active": "Nivel PRO activo",
+    "subscription_success": "¡Suscripción exitosa!",
+    "installing": "Instalando...",
+    "dont_close": "Por favor no cierres esta página",
+    "request_modal_title": "Solicitar una sección personalizada",
+    "asset_modal_title": "Solicitar imágenes/recursos personalizados"
+  },
+  "templates": {
+    "modals": {
+      "video_walkthrough_title": "Tutorial en vídeo de plantilla",
+      "uninstalled_title": "Plantilla desinstalada",
+      "auto_injected_title": "¡Suite de plantillas inyectada!",
+      "request_title_label": "Solicitar conjunto de plantillas personalizadas",
+      "request_desc_placeholder": "Describe el nicho o estética que necesitas...",
+      "upgrade_to_growth": "Actualice al plan de crecimiento para desbloquear todas las plantillas",
+      "uninstall_confirm": "¿Está seguro de que desea desinstalar este conjunto de plantillas?"
+    },
+    "title": "Plantillas de página de inicio con 1 clic",
+    "subtitle": "Pilas de plantillas de página de inicio prediseñadas y de alta conversión diseñadas para industrias específicas.",
+    "import_template": "Importar pila de plantillas",
+    "preview_template": "Vista previa del diseño",
+    "all_niches": "Todas las industrias",
+    "sections_count": "secciones en esta pila",
+    "hero_badge": "COMPLETA TU TIENDA EN MINUTOS",
+    "categories": "Categorías",
+    "all_templates": "Todas las plantillas",
+    "soon": "Pronto",
+    "all_homepage_templates": "Todas las plantillas de página de inicio",
+    "niche_templates": "{{nombre}} Plantillas",
+    "all_desc": "Explore e instale pilas completas de plantillas de página de inicio con 1 clic en cada nicho de tienda.",
+    "niche_desc": "Seleccione un estilo de plantilla a continuación. Pase el cursor sobre la vista previa de la plantilla para desplazarse automáticamente por el diseño de página completo.",
+    "hover_hint": "Pase el cursor para desplazarse Vista previa completa ↓",
+    "growth_required": "Se requiere un plan de crecimiento para esta variante de plantilla premium.",
+    "waiting": "Esperando",
+    "included_sections_count": "SECCIONES INCLUIDAS ({{count}})",
+    "installed_badge": "INSTALADO"
+  },
+  "instagram": {
+    "tutorial": {
+      "title": "Guía de configuración del feed de Instagram",
+      "subtitle": "Conecte su cuenta de Instagram y presente reels en vivo directamente en su tienda.",
+      "step1": "Conectar cuenta",
+      "step2": "Seleccionar carretes",
+      "step3": "Insertar sección"
+    },
+    "stats": {
+      "total_reels": "Total de carretes recuperados",
+      "on_storefront": "Feed de escaparate activo",
+      "views_count": "Vistas totales"
+    },
+    "placeholder": {
+      "username": "@tumarca",
+      "hashtag": "#tuhashtag"
+    },
+    "title": "Feed de carretes de Instagram",
+    "subtitle": "Muestre reels, videos y feeds UGC de Instagram que se puedan comprar en su tienda para impulsar las ventas.",
+    "connect_handle": "Conectar el identificador de Instagram",
+    "sync_reels": "Sincronizar los últimos carretes",
+    "add_to_theme": "Agregar feed de carretes al tema",
+    "stat_account": "Cuenta",
+    "not_connected": "No conectado",
+    "connected": "Conectado",
+    "stat_total_reels": "Total de carretes",
+    "imported": "Importado",
+    "stat_on_storefront": "En escaparate",
+    "live_ready": "Listo para vivir",
+    "stat_theme_block": "Bloque temático",
+    "not_added": "No agregado",
+    "published": "Publicado",
+    "connect_desc": "Ingrese su nombre de usuario público de Instagram o la URL de su perfil, luego haga clic en Guardar."
+  },
+  "chatbot": {
+    "title": "Asistente IA de Tienda",
+    "placeholder": "Pregunte sobre secciones, conversión o diseño...",
+    "suggestion_1": "¿Qué sección aumenta mejor las conversiones?",
+    "suggestion_2": "¿Cómo añado secciones a mi tema?",
+    "suggestion_3": "¿Puedo cambiar colores sin programar?",
+    "teaser_1": "¡Pregúnteme sobre secciones, precios o diseños! 💡",
+    "teaser_2": "¡Instale carruseles deslizantes en su tema! 🚀",
+    "teaser_3": "¡Configure multiplicadores de puntos y programas de referidos! ✨",
+    "welcome_msg": "¡Bienvenido a Prime Section Hub! Soy su asistente de diseño y conversión. ¡Pregúnteme lo que necesite!",
+    "teaser_tooltip": "¡Hola! ¿Cómo le podemos ayudar?",
+    "feedback_positive": "¡Gracias por sus comentarios!",
+    "feedback_negative": "Tomamos nota. Le conectamos con los recursos de ayuda.",
+    "pricing_title": "Secciones Premium (Pago único)",
+    "starter_plan": "Starter (Marca)",
+    "starter_desc": "Eliminar marca de agua del pie de página",
+    "reels_title": "Reels Comprables",
+    "shape_title": "Comprar por Forma",
+    "ig_feed_title": "Feed de Instagram",
+    "arch_slider_title": "Carrusel Arco",
+    "one_time": "Compra única",
+    "view_pricing_btn": "Ver secciones y precios",
+    "install_guide_title": "Guía visual: Configuración",
+    "install_step1_title": "Instalar sección",
+    "install_step1_desc": "Haga clic en 'Instalar' en la biblioteca de secciones.",
+    "install_step2_title": "Activar App Embed",
+    "install_step2_desc": "Active App Embed en el Editor de Tema.",
+    "install_step3_title": "Personalizar",
+    "install_step3_desc": "Añada 'Prime Section Hub - Layout' y ajuste estilos.",
+    "go_to_explore": "Ir a biblioteca de secciones",
+    "how_else_help": "¿En qué más puedo ayudarte? Selecciona una opción a continuación:",
+    "explore_sections": "Explorar secciones",
+    "explore_sections_desc": "Prime Section Hub agrega secciones Shopify premium directamente a tu tema.",
+    "main_capabilities": "Funcionalidades principales:",
+    "cap_1": "Carruseles en arco y circulares",
+    "cap_2": "Banners en cuadrícula y testimonios",
+    "cap_3": "Bloques HTML / Liquid 100% personalizables",
+    "what_more": "¿Sobre qué te gustaría saber más?",
+    "grow_rewards": "Crecimiento y Recompensas",
+    "grow_rewards_desc": "Impulsa compras recurrentes y referencias con un programa de puntos.",
+    "features_label": "Características:",
+    "feat_1": "Puntos de recompensa por registro, compras y reseñas",
+    "feat_2": "Enlaces de referencia de clientes",
+    "feat_3": "Niveles VIP y widget de recompensas personalizable",
+    "pricing_billing_title": "Precios y Facturación",
+    "pricing_free_desc": "Ofrecemos muchas secciones 100% gratuitas.",
+    "pricing_paid_desc": "Las secciones premium están disponibles mediante pago único desde solo $1. Sin suscripciones mensuales: solo pagas una vez por lo que usas.",
+    "troubleshoot_title": "Solución de problemas y Centro de ayuda",
+    "troubleshoot_desc": "La mayoría de los problemas de visualización se solucionan activando el App Embed en Shopify.",
+    "troubleshoot_sub": "Si necesitas contactarnos o ver video tutoriales, visita la sección 'Ayuda y Recursos'.",
+    "chip_sections": "Secciones e Instalación",
+    "chip_grow": "Crecimiento y Recompensas",
+    "chip_pricing": "Precios y Facturación",
+    "chip_support": "Ayuda y Soporte",
+    "chip_real_person": "Hablar con una persona",
+    "chip_how_install": "¿Cómo instalar secciones?",
+    "chip_slow_speed": "¿Afectará la velocidad de mi tienda?",
+    "chip_back_menu": "Volver al menú",
+    "chip_setup_loyalty": "¿Cómo configurar el widget de fidelización?",
+    "thinking": "Pensando...",
+    "online": "EN LÍNEA",
+    "tab_home": "Resumen principal",
+    "tab_assistant": "Asistente IA",
+    "home_hero_title": "Maximizar conversiones de la tienda",
+    "home_hero_desc": "Aumenta el valor promedio del pedido (AOV) utilizando secciones personalizables, paquetes de descuento y programas de lealtad.",
+    "home_modules_title": "Módulos y Configuración",
+    "home_help_title": "Centro de ayuda",
+    "home_pricing_link": "Ver precios premium y secciones",
+    "home_guides_link": "Guías de instalación y solución de problemas",
+    "talk_real_person": "Hablar con un agente",
+    "chat_live_sub": "Chatea en vivo con nuestro equipo de soporte",
+    "app_name": "Prime Section Hub",
+    "disable_sounds": "Desactivar sonidos",
+    "enable_sounds": "Habilitar sonidos",
+    "helpful": "Útil",
+    "not_helpful": "No es útil",
+    "suggested_questions": "Preguntas sugeridas"
+  },
+  "billing": {
+    "title": "Planes y Precios",
+    "subtitle": "Elija el mejor plan para su tienda. Aumente sus conversiones con instalaciones ilimitadas.",
+    "current_plan": "Plan Actual",
+    "active": "Activo",
+    "upgrade": "Mejorar ahora",
+    "downgrade": "Cambiar a plan inferior",
+    "monthly": "Facturación Mensual",
+    "annual": "Facturación Anual (Ahorre 20%)",
+    "features": "Características del plan",
+    "free_desc": "Perfecto para comenzar con secciones básicas.",
+    "pro_desc": "Ideal para tiendas en crecimiento que buscan más conversiones.",
+    "unlimited_desc": "Para marcas consolidadas que necesitan acceso ilimitado y soporte prioritario.",
+    "contact_support": "¿Necesita un plan corporativo a la medida? Contacte a soporte.",
+    "plan_free": "Gratis",
+    "plan_starter": "Motor de arranque",
+    "plan_growth": "Crecimiento",
+    "plan_all_access": "Acceso total",
+    "plan_free_desc": "Secciones esenciales para empezar",
+    "plan_starter_desc": "Elimine la marca del pie de página y desbloquee funciones básicas",
+    "plan_growth_desc": "Animaciones avanzadas, feeds de carretes y reclamos mensuales",
+    "plan_all_access_desc": "Todas las secciones premium, solicitudes personalizadas y soporte dedicado",
+    "cancel_plan_question": "¿Cancelar tu plan?",
+    "switch_plan_question": "¿Cambiar a {{plan}}?",
+    "downgrade_warning": "Todas las secciones premium se eliminarán de su editor de temas. Puedes actualizar nuevamente en cualquier momento.",
+    "go_back": "Volver",
+    "processing": "Tratamiento...",
+    "confirm": "Confirmar",
+    "confirm_plan_change": "Confirmar cambio de plan",
+    "always_free": "Siempre gratis",
+    "per_month": "${{precio}}/mes",
+    "most_popular": "Más Popular",
+    "required_for_section": "Requerido para la Sección",
+    "whats_included": "¿Qué está incluido?",
+    "cancel_plan": "Cancelar plan",
+    "upgrade_to": "Actualízate a {{plan}}",
+    "switch_to": "Cambiar a {{plan}}",
+    "footer_note": "Todos los planes se facturan mensualmente · Cancelar en cualquier momento · Funciona con cualquier tema de Shopify 2.0",
+    "back_to_dashboard": "Volver al panel",
+    "your_plan": "Tu plan:",
+    "per_month_short": "${{price}}/mes · Cancelar en cualquier momento",
+    "sections_unlocked_title": "Secciones desbloqueadas con tu plan",
+    "sections_unlocked_sub": "Haga clic para ver todas las secciones desbloqueadas",
+    "upgrade_unlock_desc": "Desbloquearás nuevas secciones inmediatamente después de cambiar a {{plan}} (${{price}}/mes).",
+    "downgrade_remove_desc": "Cambiar a {{plan}} eliminará el acceso a secciones de nivel superior.",
+    "plan_updated_toast": "¡Plan actualizado a {{plan}}! Secciones sincronizadas.",
+    "no_matching_faq": "No se encontraron preguntas coincidentes.",
+    "unlocks": {
+      "free": [
+        "Amado por los clientes",
+        "Barra de insignias de confianza",
+        "Preguntas frecuentes sobre acordeón",
+        "Estandarte dividido de héroe",
+        "Suscripción al boletín",
+        "Funciona con cualquier tema de Shopify 2.0"
+      ],
+      "starter": [
+        "Quitar la insignia de marca del pie de página",
+        "Todo gratis",
+        "Apoyo prioritario"
+      ],
+      "growth": [
+        "Todo en arranque",
+        "Control deslizante de arco de colección",
+        "Feed de carretes de Instagram",
+        "animaciones avanzadas",
+        "Acceso temprano a nuevas secciones"
+      ],
+      "all_access": [
+        "Todo en crecimiento",
+        "Todas las secciones actuales y futuras",
+        "Solicitudes de sección personalizada",
+        "Soporte dedicado"
+      ]
+    },
+    "premium_unlocks": [
+      "Control deslizante de arco de colección",
+      "Feed de carretes de Instagram",
+      "Todas las secciones actuales y futuras"
+    ]
+  },
+  "help": {
+    "title": "Centro de Ayuda y Secciones Guardadas",
+    "subtitle": "Obtenga ayuda, vea tutoriales en video o gestione sus secciones guardadas.",
+    "faq_title": "Preguntas Frecuentes (FAQ)",
+    "saved_sections": "Mis Secciones Guardadas",
+    "live_chat": "Chat de Soporte en Vivo",
+    "contact_us": "Contactar al Equipo de Soporte",
+    "no_saved_sections": "Aún no hay secciones guardadas",
+    "search_questions": "Preguntas de búsqueda",
+    "search_placeholder": "Preguntas de búsqueda o palabras clave...",
+    "location_modal_title": "Ubicación de la sección y ruta de instalación",
+    "explore_catalog": "Explorar el catálogo de secciones",
+    "faq_cat_all": "Todas las preguntas",
+    "faq_cat_getting_started": "Empezando",
+    "faq_cat_sections": "Secciones y personalización",
+    "faq_cat_templates": "Plantillas de página de inicio",
+    "faq_cat_ai_studio": "Estudio de IA",
+    "faq_cat_instagram": "Carretes de Instagram",
+    "faq_cat_performance": "Velocidad y rendimiento",
+    "faq_cat_saved": "Secciones guardadas",
+    "faq_cat_billing": "Facturación y planes",
+    "faq_items": [
+      {
+        "cat": "getting-started",
+        "q": "¿Qué es AI Sección Hub?",
+        "a": "Prime Section Hub es una aplicación Shopify completa que le brinda a tu tienda acceso a más de 80 secciones de temas Liquid premium de alta conversión, plantillas de página de inicio prediseñadas, un generador de contenido AI Studio y feeds de Instagram Reels, todo personalizable directamente en tu Shopify Theme Editor sin escribir código."
+      },
+      {
+        "cat": "getting-started",
+        "q": "¿Cómo instalo una sección en mi tema activo de Shopify?",
+        "a": "Navegue hasta 'Explorar secciones' en la barra lateral de la aplicación, explore o busque una sección que le guste y haga clic en 'Agregar al tema'. La sección Archivo Liquid se inyectará automáticamente en su tema publicado activo. Haga clic en 'Abrir personalizador de temas' para colocarlo en cualquier página."
+      },
+      {
+        "cat": "getting-started",
+        "q": "¿Qué temas de Shopify son compatibles?",
+        "a": "Prime Section Hub admite el 100% de los temas de Shopify Online Store 2.0, incluidos Dawn, Sense, Craft, Refresh, Horizon, Spotlight, Impulse, Prestige, Focal, Motion y todos los temas personalizados con soporte para bloques de aplicaciones."
+      },
+      {
+        "cat": "getting-started",
+        "q": "¿Necesito algún conocimiento de codificación o ayuda de desarrollador?",
+        "a": "¡De nada! Cada sección es completamente configurable a través del editor de temas nativo de arrastrar y soltar de Shopify. Puede personalizar colores, tipografía, imágenes, texto, espaciado de diseño y botones con vista previa visual en vivo."
+      },
+      {
+        "cat": "getting-started",
+        "q": "¿Dónde encuentro las secciones instaladas en el Editor de temas de Shopify?",
+        "a": "En la barra lateral izquierda del Editor de temas, haga clic en 'Agregar sección' en cualquier página, luego busque en 'Aplicaciones' o en la lista de secciones principales el nombre de la sección instalada (por ejemplo, 'Luxury Editorial Hero', 'Shoppable Instagram Reels')."
+      },
+      {
+        "cat": "sections",
+        "q": "¿Cuántas secciones temáticas hay disponibles en el catálogo?",
+        "a": "Ofrecemos más de 80 secciones de Liquid seleccionadas y de alta conversión que abarcan más de 15 categorías, incluidas pancartas de héroe, exhibiciones de productos, insignias de confianza, controles deslizantes de testimonios, temporizadores de cuenta regresiva, tickers de marquesina, lookbooks, pies de página y barras de anuncios."
+      },
+      {
+        "cat": "sections",
+        "q": "¿Puedo personalizar los colores y fuentes de las secciones para que coincidan con la marca de mi tienda?",
+        "a": "¡Sí! Cada sección incluye controles nativos del editor de Shopify para colores de fondo, colores de texto, estilos de botones, relleno, tamaños de fuente, relaciones de aspecto de imágenes y capacidad de respuesta móvil."
+      },
+      {
+        "cat": "sections",
+        "q": "¿Puedo usar la misma sección varias veces en diferentes páginas?",
+        "a": "Absolutamente. Una vez que se agrega una sección a su tema, puede insertarla en páginas de productos, páginas de colección, páginas de destino o publicaciones de blog con contenido y configuraciones diferentes para cada instancia."
+      },
+      {
+        "cat": "sections",
+        "q": "¿Qué sucede si cambio el tema activo de mi tienda?",
+        "a": "Si publicas un nuevo tema de Shopify, simplemente regresa al Centro de secciones AI -> Secciones instaladas o Explorar secciones y haz clic en 'Agregar al tema' nuevamente para insertar tus secciones guardadas e instaladas en tu nuevo tema de forma gratuita."
+      },
+      {
+        "cat": "templates",
+        "q": "¿Qué son las plantillas de página de inicio?",
+        "a": "Las plantillas de página de inicio son diseños completos de páginas de inicio de tiendas diseñados profesionalmente y creados para industrias específicas (joyería, moda, belleza, tecnología, lujo, artesanía). Combinan múltiples secciones complementarias para crear un diseño de página de inicio completo y listo para la conversión."
+      },
+      {
+        "cat": "templates",
+        "q": "¿Cómo importo una plantilla de página de inicio completa?",
+        "a": "Navegue hasta 'Plantillas de página de inicio' en la barra lateral, seleccione su diseño preferido, haga clic en 'Importar plantilla' y elija qué secciones desea publicar directamente en su tema activo."
+      },
+      {
+        "cat": "ai-studio",
+        "q": "¿Cómo funciona AI Studio?",
+        "a": "AI Studio utiliza modelos de IA integrados para generar titulares promocionales de alta conversión, textos del cuerpo de la sección, viñetas de beneficios del producto, botones de llamado a la acción y anuncios de marketing adaptados específicamente al nicho de su producto y al público objetivo."
+      },
+      {
+        "cat": "ai-studio",
+        "q": "¿Puedo generar contenido para secciones específicas directamente?",
+        "a": "Sí. En AI Studio, escriba el nombre de su producto, el ambiente objetivo y el tipo de sección deseado (por ejemplo, 'Título de banner de héroe para el cuidado de la piel orgánico') y AI Studio generará instantáneamente texto formateado listo para copiar para sus secciones."
+      },
+      {
+        "cat": "instagram",
+        "q": "¿Cómo funciona la función Instagram Reels Feed?",
+        "a": "La función Instagram Reels Feed le permite mostrar atractivos carretes de video verticales, widgets de mini carretes flotantes y carruseles de videos que se pueden comprar directamente en las páginas de su tienda, lo que aumenta la participación del comprador y el tiempo en el sitio."
+      },
+      {
+        "cat": "instagram",
+        "q": "¿Están Instagram Reels optimizados para dispositivos móviles?",
+        "a": "¡Sí! Todas las transmisiones de video y widgets de carretes cuentan con gestos táctiles, alternancia de silencio/activación de silencio, expansión de pantalla completa y superposiciones de etiquetas de productos diseñadas específicamente para compradores móviles."
+      },
+      {
+        "cat": "performance",
+        "q": "¿Las secciones instaladas ralentizarán el tiempo de carga de mi tienda?",
+        "a": "No. Todas las secciones están escritas en Liquid, HTML y Vanilla CSS nativo, puro y ultralimpio, sin marcos de JavaScript pesados ​​de terceros ni exceso de secuencias de comandos de seguimiento externo, lo que preserva tu puntuación de velocidad de Shopify Lighthouse superior a 90."
+      },
+      {
+        "cat": "performance",
+        "q": "¿Prime Section Hub deja código sobrante si desinstalo una sección?",
+        "a": "No. Puedes eliminar cualquier sección en cualquier momento desde las 'Secciones instaladas' o tu Editor de temas de Shopify, que elimina limpiamente el archivo de sección de tu tema sin dejar código huérfano."
+      },
+      {
+        "cat": "saved",
+        "q": "¿Cómo puedo marcar una sección para instalarla más tarde?",
+        "a": "En cualquier tarjeta de sección en Explorar secciones o Ayuda y secciones guardadas, haga clic en el ícono del corazón (♥) para marcarla como favorita. Sus secciones marcadas aparecerán instantáneamente en la pestaña 'Secciones guardadas' para un acceso rápido en cualquier momento."
+      },
+      {
+        "cat": "billing",
+        "q": "¿Hay un plan gratuito disponible?",
+        "a": "¡Sí! Prime Section Hub incluye una generosa selección de secciones 100% gratuitas que puedes instalar y usar en tu tema activo para siempre sin ingresar los datos de tu tarjeta de crédito."
+      },
+      {
+        "cat": "billing",
+        "q": "¿Cómo funciona la facturación de suscripción Pro y desbloqueo único?",
+        "a": "Toda la facturación se maneja de forma segura y transparente a través de la API de facturación oficial de Shopify. Los desbloqueos de secciones únicos o las suscripciones Pro mensuales se cargan automáticamente en tu factura de Shopify."
+      }
+    ],
+    "tab_saved": "Secciones guardadas ({{count}})",
+    "tab_faq": "Ayuda y preguntas frecuentes",
+    "tab_privacy": "política de privacidad",
+    "tab_terms": "Términos de servicio",
+    "explore_catalog_btn": "Explorar catálogo",
+    "bookmarked": "Marcado como favorito ({{count}})",
+    "all_available": "Todo disponible ({{count}})",
+    "empty_saved_action": "Explorar el catálogo de secciones",
+    "empty_saved_desc": "Marque cualquier sección del catálogo Explorar secciones para acceder fácilmente a ella e instalarla más tarde.",
+    "location_go_templates": "Ir a Plantillas de página de inicio →",
+    "location_go_sections": "Ir a explorar secciones →",
+    "location_label": "Ubicación:",
+    "free_badge": "GRATIS",
+    "pro_badge": "PRO",
+    "privacy_sections": [
+      {
+        "num": "1",
+        "title": "Información que recopilamos",
+        "content": [
+          "Datos de la tienda Shopify: su dominio myshopify.com, nombre de la tienda, correo electrónico del propietario y detalles del tema activo.",
+          "Actividad de la aplicación y datos de sección: identificadores de secciones instaladas, secciones marcadas/guardadas y plantillas de página de inicio importadas.",
+          "Entradas de AI Studio: palabras clave de productos, nombres y mensajes de texto enviados en AI Studio (procesados ​​sin estado para generar una copia).",
+          "Datos de facturación y suscripción: nivel del plan de suscripción (Gratis o Pro) y estado de compra a través de la API de facturación oficial de Shopify."
+        ]
+      },
+      {
+        "num": "2",
+        "title": "Cómo utilizamos su información",
+        "content": [
+          "Para inyectar, instalar y actualizar secciones de temas de Liquid directamente en tus archivos de temas activos de Shopify a través de las API de administración de Shopify.",
+          "Para mantener su biblioteca de secciones marcadas/guardadas y ajustes de configuración personalizados en todos los cambios de tema.",
+          "Generar titulares promocionales de IA, viñetas de beneficios de productos y textos de marketing dentro de AI Studio.",
+          "Para administrar las funciones de su plan (Free vs Pro) y procesar consultas de atención al cliente."
+        ]
+      },
+      {
+        "num": "3",
+        "title": "Almacenamiento y seguridad de datos",
+        "content": "Todos los datos transferidos entre Shopify, su navegador web y los servidores de Prime Section Hub se cifran utilizando protocolos SSL/TLS estándar de la industria. Almacenamos solo los datos comerciales mínimos necesarios en bases de datos seguras de PostgreSQL y NUNCA vendemos, alquilamos ni intercambiamos datos personales de comerciantes o clientes a terceros."
+      },
+      {
+        "num": "4",
+        "title": "GDPR, CCPA y derechos de datos comerciales",
+        "content": [
+          "Derecho de acceso: los comerciantes pueden solicitar una copia completa de todos los datos de la tienda almacenados por AI Sección Hub.",
+          "Derecho de eliminación (derecho a ser olvidado): los comerciantes pueden solicitar la eliminación completa de los datos de la tienda al desinstalar la aplicación.",
+          "Limpieza automática: al desinstalar la aplicación, los registros de la tienda almacenados en caché y los registros de sección se eliminan automáticamente de acuerdo con los estándares de retención de datos de Shopify App Store."
+        ]
+      },
+      {
+        "num": "5",
+        "title": "Contacto y soporte de privacidad",
+        "content": "Si tiene alguna pregunta sobre esta Política de privacidad o desea enviar una solicitud de privacidad de datos, comuníquese con nuestro equipo de soporte en mitulzalavadiya10@gmail.com."
+      }
+    ],
+    "terms_sections": [
+      {
+        "num": "1",
+        "title": "Acuerdo y aceptación de términos",
+        "content": "Al instalar o usar Prime Section Hub desde Shopify App Store o dentro de tu Shopify Admin, aceptas estar sujeto a estos Términos de servicio. Si no está de acuerdo con estos términos, desinstale la aplicación inmediatamente."
+      },
+      {
+        "num": "2",
+        "title": "Descripción del servicio y concesión de licencia",
+        "content": [
+          "AI Sección Hub le otorga una licencia no exclusiva, intransferible y revocable para acceder, descargar e instalar nuestras secciones de temas de Liquid, plantillas de página de inicio y herramientas de inteligencia artificial en la tienda Shopify específica donde está instalada la aplicación.",
+          "Las secciones gratuitas están disponibles para todas las tiendas instaladas sin costo alguno.",
+          "Las secciones Pro, las plantillas y las funciones premium de IA se desbloquean mediante suscripciones Pro mensuales o compras únicas de secciones."
+        ]
+      },
+      {
+        "num": "3",
+        "title": "Propiedad intelectual y licencia de código",
+        "content": [
+          "Todo el código Liquid, CSS, scripts JS, sistemas de diseño, activos y plantillas proporcionados por Prime Section Hub siguen siendo propiedad intelectual exclusiva de Mitul Zalavadiya (Prime Section Hub).",
+          "Uso permitido: se le permite personalizar los colores, fuentes, texto, imágenes y configuraciones de las secciones para las operaciones comerciales de su tienda.",
+          "Uso prohibido: NO PUEDES revender, redistribuir, sublicenciar, compartir ni publicar el código, las plantillas o los activos de la sección Prime Section Hub Liquid a terceros, agencias u otras tiendas Shopify."
+        ]
+      },
+      {
+        "num": "4",
+        "title": "Facturación y cargos de Shopify",
+        "content": [
+          "Todas las transacciones financieras, suscripciones y desbloqueos únicos de secciones se facturan de forma segura y transparente a través de la API de facturación oficial de Shopify.",
+          "Los cargos aparecerán directamente en tu factura mensual habitual de Shopify."
+        ]
+      },
+      {
+        "num": "5",
+        "title": "Rendimiento de la tienda y compatibilidad de temas",
+        "content": "Nuestras secciones están diseñadas y probadas para cumplir con los estándares Shopify Online Store 2.0 y mantener altas puntuaciones de rendimiento de Lighthouse. Los comerciantes son responsables de garantizar que los scripts de aplicaciones de terceros en su tema no entren en conflicto con los diseños del tema."
+      },
+      {
+        "num": "6",
+        "title": "Desinstalación y cancelación",
+        "content": "Puedes cancelar tu suscripción y dejar de usar la aplicación en cualquier momento desinstalando Prime Section Hub desde tu menú Shopify Admin -> Aplicaciones. La facturación recurrente se detiene inmediatamente después de la desinstalación."
+      }
+    ]
+  },
+  "grow": {
+    "roadmap": {
+      "vote_success": "¡Voto registrado exitosamente!",
+      "vote_error": "No se pudo registrar la votación. Por favor inténtalo de nuevo.",
+      "upvoted": "Votado a favor",
+      "upvote": "Voto a favor",
+      "suggest_title": "Sugerir una nueva sección o característica",
+      "suggest_title_placeholder": "por ejemplo, Héroe del temporizador de cuenta regresiva dinámica",
+      "suggest_desc_placeholder": "Describe cómo debería funcionar esta sección...",
+      "submit_suggestion": "Enviar sugerencia"
+    },
+    "request": {
+      "title_placeholder": "Título de sección personalizada",
+      "desc_placeholder": "Explique sus requisitos de diseño...",
+      "submit_success": "¡Solicitud personalizada enviada! Nuestro equipo de diseño lo revisará."
+    },
+    "showcase": {
+      "store_url": "URL del escaparate (por ejemplo, store.com)",
+      "submit_success": "¡Tienda enviada para ser destacada!"
+    },
+    "agency": {
+      "brand_placeholder": "Nombre de la marca",
+      "budget_options": "Seleccionar rango de presupuesto mensual"
+    },
+    "title": "Crecer y recompensas",
+    "subtitle": "Desbloquee recompensas, recomiende a otros comerciantes y descubra estrategias de crecimiento para su tienda.",
+    "referral_program": "Programa de recomendación",
+    "earn_rewards": "Obtenga créditos gratis",
+    "tab_free": "Recompensa mensual",
+    "tab_speed": "Optimizador de velocidad",
+    "tab_roadmap": "Votación y hoja de ruta",
+    "tab_audit": "Revisor de páginas de IA",
+    "tab_request": "Solicitud personalizada",
+    "tab_agency": "Construcción de tienda Shopify",
+    "why_speed_title": "Por qué es importante la velocidad de la tienda",
+    "faster_loading_title": "Carga de página más rápida",
+    "faster_loading_desc": "Reduce el tiempo de carga inicial de ~3,8 segundos a ~1,4 segundos al cargar imágenes a medida que los clientes se desplazan.",
+    "higher_conversions_title": "Conversiones más altas",
+    "higher_conversions_desc": "Cada mejora de 1 segundo en la velocidad de carga aumenta las tasas de conversión de pago hasta en un 7%.",
+    "better_seo_title": "Mejor SEO en Google",
+    "better_seo_desc": "Google utiliza Core Web Vitals (LCP, CLS, FCP) como factor de clasificación clave para la búsqueda móvil.",
+    "lower_bounce_title": "Menor tasa de rebote",
+    "lower_bounce_desc": "El 53% de los visitantes móviles abandonan los sitios que tardan más de 3 segundos en abrirse.",
+    "how_works_title": "Cómo funciona (detrás de escena)",
+    "step1_title": "Paso 1: Escaneo del tema",
+    "step1_name": "Escanea los recursos del tema",
+    "step1_desc": "Identifica imágenes no optimizadas, videos pesados ​​y bloques de carga de fuentes en su tema.",
+    "step2_title": "Paso 2: Carga diferida",
+    "step2_name": "Aplica carga diferida nativa",
+    "step2_desc": "Las imágenes debajo de la página se cargan solo cuando el cliente se desplaza hacia abajo, lo que ahorra ancho de banda.",
+    "step3_title": "Paso 3: Conexión de fuente y CDN",
+    "step3_name": "Se preconecta a Shopify CDN",
+    "step3_desc": "Establece enlaces de preconexión DNS tempranos y reglas de intercambio de visualización de fuentes.",
+    "step4_title": "Paso 4: No rompible",
+    "step4_name": "100% seguro y reversible",
+    "step4_desc": "Inyecta un único fragmento que se puede eliminar por completo en cualquier momento con 1 clic.",
+    "test_verify_title": "Cómo probar y verificar su puntuación de velocidad",
+    "test_step1": "Haga clic en Activar Speed ​​Booster en Prime Section Hub.",
+    "test_step2": "Abra Google PageSpeed ​​Insights.",
+    "test_step3": "Ingrese el dominio de su tienda y compare sus puntajes de rendimiento en dispositivos móviles y de escritorio.",
+    "faqs_title": "Preguntas frecuentes",
+    "faq1_q": "¿Esto romperá el diseño de mi tienda?",
+    "faq1_a": "No. Utiliza API nativas del navegador e IntersectionObserver sin modificar los estilos de sección.",
+    "faq2_q": "¿Puedo revertirlo o eliminarlo en cualquier momento?",
+    "faq2_a": "¡Sí! Haga clic en 'Revertir código de tema' en cualquier momento para restaurar su código de tema original.",
+    "close_details": "Cerrar detalles",
+    "speed_title": "Optimizador de activos y velocidad de tienda",
+    "status_active": "ACTIVA Y ACELERADA",
+    "status_available": "OPTIMIZACIÓN DISPONIBLE",
+    "speed_desc": "Aumenta la velocidad de carga de la página de tu tienda Shopify hasta en un 60%. Prime Section Hub optimiza automáticamente las imágenes de temas fuera de la pantalla, las fuentes web y las conexiones CDN sin alterar el diseño de su tienda.",
+    "activate_btn": "Activar acelerador de velocidad",
+    "activating_btn": "Activando optimización...",
+    "revert_btn": "Revertir código de tema",
+    "reverting_btn": "Revertir código...",
+    "details_btn": "Cómo funciona y detalles",
+    "speed_score_label": "/ Puntuación de velocidad 100",
+    "peak_perf": "Máximo rendimiento",
+    "need_work": "Los activos necesitan trabajo",
+    "checklist_title": "Lista de verificación de optimización automatizada",
+    "checklist_guide_link": "Ver la guía completa de funciones y las preguntas frecuentes",
+    "image_lazy_title": "Carga diferida de imágenes y medios",
+    "image_lazy_desc": "Aplica los atributos nativos de carga=\"lazy\" y decoding=\"async\" en imágenes temáticas fuera de la pantalla.",
+    "font_swap_title": "Intercambio de visualización de fuentes (eliminación de CLS)",
+    "font_swap_desc": "Aplica visualización de fuentes: cambie a fuentes web personalizadas para evitar el cambio de diseño (CLS) y la representación en blanco.",
+    "cdn_connect_title": "Preconexión de CDN de Shopify",
+    "cdn_connect_desc": "Establece enlaces tempranos de preconexión de DNS a cdn.shopify.com para acelerar la descarga de activos.",
+    "script_defer_title": "Aplazamiento de la ejecución del guión",
+    "script_defer_desc": "Pospone scripts de análisis de terceros no críticos hasta que se complete la representación DOM inicial.",
+    "preview_template_btn": "Vista previa e instalar plantilla"
+  },
+  "ai_studio": {
+    "guide": {
+      "title": "Guía de funciones de AI Studio",
+      "subtitle": "Aprenda a generar textos, pancartas y combinaciones de colores de alta conversión para su tienda.",
+      "close": "Cerrar Guía",
+      "try_feature": "Pruebe la función ahora",
+      "inject_confirm_title": "Inyectar contenido de IA en la tienda",
+      "inject_confirm_desc": "¿Estás seguro de que deseas inyectar este contenido generado en tu tema activo?",
+      "injecting": "Inyectando contenido en el tema..."
+    },
+    "title": "Estudio de la sección AI",
+    "subtitle": "Genere secciones de Liquid personalizadas y variaciones de contenido adaptadas a su marca utilizando IA.",
+    "prompt_placeholder": "Describe la sección que deseas construir...",
+    "generate": "Generar sección con IA",
+    "brand_scanner_title": "Escáner de marca AI",
+    "brand_scanner_desc": "Escanee la configuración de su tienda activa para detectar su nicho y generar recomendaciones de diseño.",
+    "section_builder_title": "Generador de secciones de IA",
+    "section_builder_desc": "Describe cualquier diseño de sección personalizado y genera código Liquid adaptado a tu tema.",
+    "how_to_use": "Cómo utilizar el Generador de secciones",
+    "guide_step1_prefix": "Ingrese una solicitud de diseño claro en el",
+    "guide_step1_bold": "cuadro de descripción",
+    "guide_step1_suffix": "abajo.",
+    "guide_step2": "Elija una preferencia de estilo (Mínimo, Negrita, Lujo, Editorial).",
+    "guide_step3_prefix": "Haga clic",
+    "guide_step3_suffix": "Cuando esté completo, inspeccione el código modal o haga clic en Inyectar.",
+    "describe_label": "Describe tu sección",
+    "try_example": "Pruebe un ejemplo",
+    "textarea_placeholder": "p.ej. Un banner de héroe ligero con un título en negrita, subtexto y dos botones de CTA.",
+    "style_pref": "Preferencia de estilo",
+    "style_minimal": "Mínimo",
+    "style_bold": "Atrevido y vibrante",
+    "style_luxury": "Lujo",
+    "style_editorial": "Editorial",
+    "generating_section": "Sección generadora…",
+    "generate_liquid_btn": "Generar sección de líquido",
+    "section_generated": "Sección generada",
+    "inspect_code": "Inspeccionar código",
+    "inject_theme": "Inyectar en el tema",
+    "your_generated_sections": "Tus secciones generadas",
+    "manage_custom_sections_desc": "Administre todas las secciones personalizadas generadas por IA. Instálalos/desinstálalos para controlar su visibilidad en tu Personalizador de temas, o elimínalos permanentemente.",
+    "no_generated_sections": "Aún no se han generado secciones. ¡Utiliza el cuadro de descripción de arriba para construir uno!",
+    "confirm_delete": "¿Está seguro de que desea eliminar permanentemente \"{{name}}\"?",
+    "brand_scanner_how_to": "Cómo utilizar el escáner de marca AI",
+    "brand_scanner_step1_prefix": "Haga clic en",
+    "brand_scanner_step1_bold": "Escanear mi marca",
+    "brand_scanner_step1_suffix": "botón de abajo.",
+    "brand_scanner_step2": "El escáner consulta automáticamente las variables activas de los activos del archivo de tema de Shopify.",
+    "brand_scanner_step3": "Vea sus colores, variables tipográficas, resumen de estilo de tienda y consejos de copia personalizados.",
+    "theme_colors_title": "Colores del tema",
+    "theme_colors_desc": "Lee la configuración de tu tema activo automáticamente",
+    "product_analysis_title": "Análisis de producto",
+    "product_analysis_desc": "Analiza tus 3 principales productos y nicho",
+    "css_vars_title": "Variables CSS",
+    "css_vars_desc": "Genera fichas de colores coincidentes para las secciones",
+    "scanning_store": "Escaneando tu tienda…",
+    "scan_brand_btn": "Escanear mi marca",
+    "brand_analysis_complete": "Análisis de marca completo",
+    "tone_of_voice": "Tono de voz",
+    "recommended_sections_title": "Secciones personalizadas recomendadas (¡Haga clic para generar!)",
+    "build_btn": "Construir",
+    "copywriting_tips_title": "Consejos de redacción publicitaria de IA",
+    "recommender_title": "Recomendador de la sección de la tienda AI",
+    "recommender_desc": "Analiza el catálogo de su tienda y el flujo de clientes para recomendar secciones de alta conversión para agregar a continuación.",
+    "scanning_store_context": "Escaneo del contexto y análisis de la tienda…",
+    "scan_recommend_btn": "Escanear y recomendar secciones",
+    "recommendations_report": "Informe de recomendaciones de la sección AI",
+    "store_category": "Categoría de tienda",
+    "biggest_gap": "Mayor brecha de conversión",
+    "recommended_custom_sections": "Secciones personalizadas recomendadas",
+    "priority": "Prioridad",
+    "expected_impact": "Impacto esperado",
+    "color_palette_title": "Generador de paleta de colores AI",
+    "color_palette_desc": "Genera combinaciones de colores que combinen con la marca para tu tema de Shopify.",
+    "brand_niche_label": "Nicho y ambiente de marca",
+    "niche_placeholder": "p.ej. Cuidado de la piel orgánico y ecológico, ropa urbana de lujo minimalista y oscura",
+    "generating_palettes": "Generando paletas de colores…",
+    "generate_palettes_btn": "Generar paletas de colores",
+    "copy_ai_title": "Generador de textos de marketing de IA",
+    "copy_ai_desc": "Genere titulares, subtítulos, CTA y textos de anuncios personalizados para sus productos.",
+    "product_brand_label": "Enfoque en producto/marca",
+    "copy_focus_placeholder": "p.ej. Escritorio ergonómico de pie: trabaje de forma más saludable con ajuste eléctrico de altura",
+    "copy_type_label": "Tipo de copia",
+    "copy_type_hero": "Titular y subtexto del héroe",
+    "copy_type_cta": "Llamados a la acción (CTA) de alta conversión",
+    "copy_type_value": "Viñetas de la propuesta de valor",
+    "copy_type_ad": "Copia de anuncio de redes sociales (FB/IG/TikTok)",
+    "generating_copy": "Redacción de variantes del copywriting…",
+    "generate_copy_btn": "Escribir una copia de marketing",
+    "faq_generator_title": "Generador de preguntas frecuentes sobre IA",
+    "faq_generator_desc": "Genere preguntas frecuentes estructuradas, manejo de objeciones y políticas de envío para aumentar la confianza.",
+    "faq_product_label": "Nombre del producto / Categoría",
+    "faq_product_placeholder": "p.ej. Auriculares inalámbricos con cancelación de ruido",
+    "faq_target_label": "Abordar las preocupaciones de los clientes",
+    "faq_concerns_placeholder": "p.ej. Duración de la batería, garantía, política de devoluciones, compatibilidad",
+    "generating_faqs": "Generando preguntas frecuentes y objeciones…",
+    "generate_faqs_btn": "Generar preguntas frecuentes sobre la tienda",
+    "injected_sections_title": "Secciones de IA inyectadas",
+    "injected_sections_desc": "Administre todas las secciones de Liquid personalizadas creadas por AI Studio.",
+    "sections_list_title": "Secciones activas de IA en el tema",
+    "no_injected_sections": "Aún no se han generado secciones de IA personalizadas. Utilice Vision AI o Section Builder para crear uno.",
+    "meta_tags_title": "Generador de metaetiquetas y SEO con IA",
+    "meta_tags_desc": "Genere títulos de páginas y meta descripciones listos para clasificar para una alta visibilidad en la búsqueda de Google.",
+    "page_type_label": "Tipo de página",
+    "page_type_homepage": "Página de inicio",
+    "page_type_product": "Página del producto",
+    "page_type_collection": "Página de colección",
+    "page_type_blog": "Publicación de blog",
+    "keywords_label": "Palabras clave de destino (separadas por comas)",
+    "keywords_placeholder": "p.ej. granos de café orgánico, café recién tostado, mezcla de espresso",
+    "generating_meta": "Generando etiquetas SEO…",
+    "generate_meta_btn": "Generar SEO y metaetiquetas",
+    "product_desc_title": "Redactor de descripciones de productos de IA",
+    "product_desc_subtitle": "Genere descripciones de productos optimizadas para SEO y de alta conversión adaptadas a su catálogo.",
+    "how_to_use_btn": "Cómo utilizar",
+    "select_store_product": "Seleccionar producto de la tienda",
+    "click_card_choose": "Haga clic en una tarjeta de producto a continuación para seleccionarla.",
+    "no_products_found_title": "No se encontraron productos en el catálogo de la tienda",
+    "no_products_desc_warning": "Asegúrate de que los productos estén activos en tu administrador de Shopify.",
+    "all_products": "Todos los productos",
+    "top_selling": "Artículos del catálogo más vendidos",
+    "no_matching_products": "No se encontraron productos coincidentes.",
+    "brand_personality_label": "Personalidad de la marca / Características clave",
+    "brand_personality_placeholder": "p.ej. Algodón orgánico ecológico, transpirable, ajuste preencogido, garantía de por vida",
+    "writing_catalog_desc": "Redacción de descripciones de catálogos…",
+    "write_product_desc_btn": "Escribir descripción del producto",
+    "optimized_descriptions": "Descripciones de productos optimizadas",
+    "short_pitch_label": "Lanzamiento corto (por encima del pliegue)",
+    "long_desc_label": "Descripción completa y beneficios",
+    "push_notif": {
+      "title": "Copia de notificación push de IA",
+      "desc": "Escribe redacción push móvil. Cumple estrictas restricciones de hardware (título máximo 35 caracteres, cuerpo máximo 75 caracteres).",
+      "campaign_type_label": "Tipo de campaña",
+      "opt_abandoned_cart": "Recuperación de carrito abandonado",
+      "opt_flash_sale": "Venta flash por tiempo limitado",
+      "opt_new_arrival": "Lanzamiento de nuevo producto",
+      "opt_back_in_stock": "Notificación de nuevo disponible",
+      "opt_win_back": "Volver a atraer al comprador inactivo",
+      "opt_loyalty_reward": "Descuento en recompensas por fidelidad",
+      "discount_label": "Oferta de descuento / código (opcional)",
+      "discount_placeholder": "p.ej. 20% DE DESCUENTO o ENVÍO GRATIS",
+      "product_name_label": "Nombre del producto de enfoque",
+      "try_example": "Pruebe el ejemplo",
+      "product_name_placeholder": "p.ej. Botas de cuero",
+      "tone_label": "Tono de copia",
+      "tone_urgent": "urgente",
+      "tone_friendly": "amigable",
+      "tone_exclusive": "exclusivo",
+      "tone_curious": "curioso",
+      "compiling": "Compilando modelos de notificación…",
+      "submit_btn": "Escribir notificaciones automáticas",
+      "results_title": "Vistas previas móviles",
+      "store_app": "APLICACIÓN DE LA TIENDA",
+      "now": "ahora",
+      "title_limit": "Título: {{count}}/35",
+      "body_limit": "Cuerpo: {{count}}/75",
+      "tone_angle": "{{tono}} Ángulo",
+      "copy_notification": "Copiar notificación",
+      "why_label": "Por qué:",
+      "recommended_schedule": "Horario recomendado:",
+      "toast_example_loaded": "¡Muestras de configuración de notificaciones push cargadas!",
+      "toast_copied": "¡Copiado al portapapeles!"
+    },
+    "store_audit": {
+      "title": "Auditoría de tienda de IA (CRO)",
+      "desc": "Realice una auditoría completa de optimización de la tasa de conversión. Evalúe la experiencia del usuario, los sistemas de ingresos, los colores y los diseños.",
+      "crawling": "Rastreando páginas y recursos…",
+      "submit_btn": "Ejecutar auditoría CRO de tienda completa",
+      "browse_catalog": "O explore el catálogo de secciones de conversión ↗",
+      "score_label": "PUNTUACIÓN",
+      "grade_label": "Calificación: {{calificación}}",
+      "potential_identified": "Potencial identificado",
+      "category_ratings_title": "Calificaciones de categorías de auditoría",
+      "issues_label": "Problemas:",
+      "wins_label": "Victorias:",
+      "critical_items_title": "Elementos de acción críticos (clasificados por puntuación PIE)",
+      "category_item_label": "Categoría:",
+      "impact_label": "{{impacto}} Impacto",
+      "effort_label": "{{esfuerzo}} Esfuerzo",
+      "quick_wins_title": "Ganancias rápidas (implementar inmediatamente)"
+    },
+    "vision": {
+      "title": "Vision AI: captura de pantalla de la sección",
+      "desc": "Sube una captura de pantalla de cualquier diseño de página web y la IA la convertirá en una sección de Shopify Liquid.",
+      "guide_title": "Cómo utilizar Vision AI",
+      "step1": "Haga clic en el cuadro de carga para cargar una imagen de captura de pantalla (PNG/JPG) del diseño que le guste.",
+      "step2": "Haga clic en Convertir a sección líquida. Gemini Vision AI analizará los diseños estructurales.",
+      "step3": "Espere a que se genere el código, copie el resultado o haga clic en Inyectar para importar directamente.",
+      "change_image": "Haga clic para cambiar la imagen",
+      "upload_text": "Haga clic para cargar la captura de pantalla",
+      "upload_sub": "PNG, JPG hasta 5MB",
+      "instructions_label": "Instrucciones adicionales/detalles de estilo (opcional)",
+      "try_example": "⚡ Pruebe un ejemplo",
+      "instructions_placeholder": "p.ej. Conviértalo en modo oscuro, use colores primarios, agregue un efecto de transición de desplazamiento, etc.",
+      "analyzing": "Analizando imagen…",
+      "submit_btn": "Convertir a sección de líquido",
+      "results_title": "Diseño convertido",
+      "inspect_code": "Inspeccionar código",
+      "copy_code": "Copiar",
+      "inject_btn": "Inyectar en el tema",
+      "generated_sections_title": "Tus secciones generadas ({{count}})",
+      "generated_sections_desc": "Administre todas las secciones personalizadas generadas por IA. Instálalos/desinstálalos para controlar su visibilidad en tu Personalizador de temas, o elimínalos permanentemente.",
+      "empty_sections": "Aún no se han generado secciones. ¡Sube una captura de pantalla arriba para convertir!",
+      "installed": "Instalado",
+      "not_installed": "No instalado",
+      "file_label": "Archivo:",
+      "view": "Ver",
+      "uninstall": "Desinstalar",
+      "install": "Instalar",
+      "delete": "Eliminar",
+      "delete_confirm": "¿Está seguro de que desea eliminar permanentemente \"{{name}}\"?",
+      "toast_example_loaded": "⚡ ¡Se cargaron los detalles de Sample Vision!",
+      "toast_copied": "¡Código copiado!"
+    },
+    "coming_soon": "¡Esta característica estará disponible pronto!",
+    "code_instructions": "Aquí está tu código de sección de Shopify totalmente personalizado. Puede copiar el código para personalizarlo manualmente o inyectarlo directamente en los archivos de su tema activo.",
+    "cta_button_text_label": "Texto del botón CTA:",
+    "css_custom_props": "💻 Propiedades personalizadas de CSS",
+    "toast_error": "Algo salió mal",
+    "toast_brand_complete": "¡Análisis de marca completo!",
+    "toast_section_generated": "Sección generada!",
+    "toast_copy_ready": "¡Copia lista!",
+    "toast_copy_deleted": "¡Copia eliminada!",
+    "toast_section_injected": "¡Sección inyectada en tu tema!",
+    "toast_section_deleted": "¡Sección eliminada permanentemente!",
+    "toast_install_updated": "¡Estado de instalación de la sección actualizado!",
+    "toast_recommendations": "¡Escaneo de recomendaciones completo!",
+    "toast_palette": "¡Paleta de colores generada!",
+    "toast_faqs": "¡Las preguntas frecuentes se generaron exitosamente!",
+    "toast_product_desc": "¡Descripciones de productos completadas!",
+    "toast_meta": "¡Metaetiquetas escritas!",
+    "toast_audit": "¡Auditoría de tienda completada!",
+    "toast_push": "¡Notificaciones push generadas!",
+    "toast_enter_description": "Por favor introduce una descripción",
+    "toast_upload_image": "Por favor sube una imagen primero",
+    "toast_describe_product": "Por favor describa su tienda/producto",
+    "toast_no_code": "No hay código para inyectar",
+    "toast_code_copied": "¡Código copiado al portapapeles!",
+    "generate_ai": "Generar IA",
+    "clear_prompt": "Borrar mensaje",
+    "inspect_modal_title": "Inspeccionar la sección de líquido generado",
+    "injecting": "Inyectando...",
+    "overwrite_update": "Sobrescribir y actualizar",
+    "inject_section": "Sección de inyección",
+    "inject_warning": "Esto inyectará la sección Liquid generada directamente en su tema activo. Se sobrescribirán las secciones existentes con el mismo nombre de archivo."
+  },
+  "installed_page": {
+    "title": "Secciones instaladas",
+    "subtitle": "{{count}} sección activa en tu tienda",
+    "empty_heading": "Aún no hay secciones instaladas",
+    "empty_desc": "Explora nuestra biblioteca de secciones y agrega secciones a tu tema con un solo clic.",
+    "browse_btn": "Explorar secciones",
+    "col_section": "Sección",
+    "col_category": "Categoría",
+    "col_installed": "Instalada",
+    "col_actions": "Acciones",
+    "remove": "Eliminar",
+    "resource_singular": "sección",
+    "resource_plural": "secciones"
+  },
+  "categories": {
+    "hero": "Banners Principales",
+    "slider": "Carruseles y Sliders",
+    "gallery": "Galería y Lookbook",
+    "features": "Características Destacadas",
+    "trust": "Insignias de Confianza y Pago",
+    "reels": "Reels Comprables",
+    "testimonials": "Testimonios y Reseñas",
+    "countdown": "Cuenta Regresiva",
+    "newsletter": "Boletín Informativo"
+  },
+  "conversion_blocks": {
+    "wizard": {
+      "select_theme": "Seleccionar tema de destino",
+      "search_placeholder": "Buscar productos en tienda...",
+      "customize_title": "Personalizar el diseño de bloques y la marca",
+      "loading_step1": "Escaneando la estructura del tema...",
+      "loading_step2": "Generando código líquido...",
+      "loading_step3": "Inyectando tokens de estilo...",
+      "loading_step4": "Finalizando la configuración del personalizador...",
+      "loading_step5": "Implementando sección en tema...",
+      "success_title": "¡Bloque de conversión de IA inyectado!",
+      "success_desc": "Su bloque ha sido creado e inyectado en su tema objetivo.",
+      "style_modern": "Limpieza moderna",
+      "style_bold": "Negrita de alto contraste",
+      "style_luxury": "Serif de lujo",
+      "style_playful": "Juguetón redondeado"
+    },
+    "title": "Bloques de conversión",
+    "subtitle": "Agregue bloques de alta conversión al área de información de su producto.",
+    "section_store_plus": "Prime Section Hub Plus",
+    "tab_blocks": "Bloques de conversión",
+    "tab_subscribe": "Suscríbete",
+    "getting_started_title": "Comenzando con los bloques de productos",
+    "getting_started_desc": "Dedique 10 minutos una vez para aumentar su tasa de conversión para siempre.",
+    "watch_guide": "Ver guía de configuración",
+    "view_demo": "Ver tienda de demostración",
+    "included_sections": "SECCIONES INCLUIDAS",
+    "upgrade_to_unlock": "Actualice a Crecimiento para desbloquear",
+    "save": "Guardar",
+    "discard": "Descartar",
+    "settings_saved": "¡La configuración del bloque se guardó correctamente en el tema activo!",
+    "all_set_toast": "Listo. '{{name}}' ahora usa tus nuevos bloques.",
+    "ai_setup_title": "Configuración de bloques de conversión de IA",
+    "how_it_works": "Cómo funciona",
+    "how_it_works_toast": "La configuración de IA analiza tu tema activo de Shopify y configura una copia optimizada.",
+    "ai_setup_sub": "Obtenga una caja de compra optimizada para conversiones en 60 segundos.",
+    "setup_with_ai": "Configurar con IA",
+    "feat_brand_title": "Se adapta a tu marca",
+    "feat_brand_desc": "Extrae tus productos, colores y estilos automáticamente",
+    "feat_works_title": "Basado en lo que funciona",
+    "feat_works_desc": "Bloques probados en miles de tiendas",
+    "feat_control_title": "Nada funciona sin ti",
+    "feat_control_desc": "Edite todo antes de publicar",
+    "feat_style_title": "Elige tu estilo",
+    "feat_style_desc": "Mínimo, atrevido o editorial: tú decides",
+    "available_blocks": "Bloques de conversión disponibles",
+    "subscribe_unlock": "Suscríbete para desbloquear",
+    "active_plan_free": "Plan Activo: Gratis",
+    "upgrade_banner": "Actualice para desbloquear todos los bloques de conversión animados premium.",
+    "view_plans": "Ver planes de suscripción",
+    "loading_video": "Cargando guía en vídeo de Loom...",
+    "opening_demo": "Abriendo vista previa de la tienda de demostración...",
+    "free_plan_label": "Gratis",
+    "growth_plan_label": "Crecimiento"
+  },
+  "sections_catalog": {
+    "helix-showcase-carousel": {
+      "name": "ASI - Helix Showcase #1",
+      "description": "Carrusel de exhibición interactivo inspirado en el tema Helix Shopify. Presenta discos con forma de gradiente ambiental, barra resaltada de título de neón, seguimiento de flecha de cursor flotante magnético interactivo y botones CTA de producto dual."
+    },
+    "helix-stacking-cards": {
+      "name": "ASI - Stacking Cards #1",
+      "description": "Sección de tarjetas de funciones superpuestas adhesivas ultrapremium inspiradas en el tema Helix Shopify. Presenta un diseño dividido 50/50, insignias de píldoras de neón, un gráfico de título ondulado subrayado y física dinámica de profundidad de desplazamiento."
+    },
+    "egoiste-3d-lookbook": {
+      "name": "ASI - Egoiste 3D #1",
+      "description": "Sección de carrusel de ruedas verticales 3D ultralujosa inspirada en el tema Egoiste Shopify. Presenta fundidos cruzados de imágenes de fondo ambientales con sangrado completo y rotación interactiva de tarjetas cilíndricas en 3D."
+    },
+    "egoiste-duo-floating-spotlight": {
+      "name": "ASI - goste Duo #1",
+      "description": "Sección editorial ultralujosa con división dual 50/50 inspirada en el tema Égoïste Shopify. Presenta tarjetas de imagen de cursor con seguimiento fluido del mouse e interacciones de tipografía en expansión."
+    },
+    "whatsapp-chat-button": {
+      "name": "ASI - WhatsApp Chat #1",
+      "description": "Botón flotante de chat de WhatsApp de alta conversión con tarjeta emergente interactiva, avatar de agente, indicador de estado en línea, mensaje de bienvenida personalizable y enlace de chat instantáneo."
+    },
+    "product-trust-payment-badges": {
+      "name": "ASI - Product Trust #1",
+      "description": "Bloque y sección de extensión de aplicación temática ultranítidos para páginas de productos de Shopify, que permiten a los comerciantes arrastrar insignias de pago a cualquier lugar dentro de los detalles de información del producto."
+    },
+    "shoppable-video-reels-feed": {
+      "name": "ASI - Shop Reel #1",
+      "description": "Feed de carretes de video comprables de estilo Instagram ultralujoso donde, al pasar el mouse sobre las tarjetas, se reproduce video HTML5 con controles de sonido y tarjetas de productos de vidrio flotante."
+    },
+    "sticky-duo-hero-product-grid": {
+      "name": "ASI - Sticky Layered #1",
+      "description": "Sección editorial de alta gama que presenta un collage de imágenes adhesivas de doble capa en el lado izquierdo (imagen base + imagen superpuesta flotante) con una cuadrícula de 6 productos con desplazamiento de dos columnas en el lado derecho con insignias, precios y Agregar al carrito."
+    },
+    "shoppable-lookbook-hotspots": {
+      "name": "ASI - Shop Lookbook #1",
+      "description": "Un banner de lookbook editorial ultralujoso de ancho completo que presenta una copia editorial superpuesta a la izquierda junto con pines interactivos de puntos de acceso pulsantes que abren ventanas emergentes flotantes de tarjetas de productos que se pueden comprar."
+    },
+    "beauty-essentials-accordion": {
+      "name": "ASI - Accord FAQ #1",
+      "description": "Una sección editorial ultralujosa de estilo bento 50/50 que presenta un foco multimedia horizontal izquierdo con modo de botón de reproducción, combinado con una lista de acordeón expandible interactiva derecha y tarjetas con imágenes verticales flotantes."
+    },
+    "botanical-routine-showcase": {
+      "name": "ASI - Routine Grid #1",
+      "description": "Una sección de exhibición de rutina dividida de 3 columnas ultralujosa que presenta texto editorial izquierdo y botón CTA de píldora oscura, imagen principal redondeada en el centro con física de fundido cruzado de tabulación suave y emblema botánico personalizado derecho con lista de funciones interactivas."
+    },
+    "luxury-vertical-title-category-grid": {
+      "name": "ASI - Luxury Catego #1",
+      "description": "Una sección de exhibición de categorías ultralujosa que presenta tarjetas verticales altas con títulos serif verticales girados 90°, botones CTA en forma de pastilla en la parte inferior izquierda, física de zoom de imagen fluida y modos de cuadrícula/carrusel móvil responsivos."
+    },
+    "spa-beauty-service-showcase": {
+      "name": "ASI - Spa Beauty #1",
+      "description": "Una sección de exhibición de servicios de spa y belleza ultralujosa que presenta un diseño de mosaico de arco curvo asimétrico de 3 imágenes, una insignia botánica circular giratoria en el centro, una cuadrícula de marcas de verificación de funciones de 2x2 y una barra de acción de CTA dual."
+    },
+    "luxury-expandable-banner-grid": {
+      "name": "ASI - Expand Banner #1",
+      "description": "Una sección interactiva de exhibición de héroes de acordeón expandible donde al pasar el cursor o hacer clic en cualquier tarjeta, se expande suavemente hasta convertirse en un banner ancho destacado mientras se contraen otros."
+    },
+    "arch-category-hover-showcase": {
+      "name": "ASI - Arch Category #1",
+      "description": "Una sección de exhibición de categorías ultralujosa que presenta un marco de retrato en arco dinámico con desvanecimiento cruzado interactivo de la imagen al pasar el mouse, mini píldoras de vista previa en miniatura e indicadores de flecha."
+    },
+    "luxury-deals-countdown": {
+      "name": "ASI - Luxury Deals #1",
+      "description": "Una sección promocional animada de 2 capas ultralujosa con tarjetas de temporizador de cuenta regresiva en vivo, botella de producto flotante, pantalla de pincel y distintivo de sello circular."
+    },
+    "editorial-beauty-trio": {
+      "name": "ASI - Editori Beauty #1",
+      "description": "Una sección de exhibición de videos e historias de tres columnas ultralujosa con una insignia de reproducción de texto giratoria interactiva, foco multimedia de héroes y tarjeta de historia de la marca."
+    },
+    "nature-care-about-us": {
+      "name": "ASI - Nature Care #1",
+      "description": "Una sección de historias de cuidado de la piel ecológica ultralujosa con una cuadrícula de íconos de funciones de 2x2, un botón CTA de píldora y un marco de retrato en arco de doble capa."
+    },
+    "luxury-mosaic-categories": {
+      "name": "ASI - Glow Care #1",
+      "description": "Una cuadrícula de exhibición de categorías de lujo asimétrica de 3 columnas con barras blancas flotantes e insignias de recuento de productos de color rojo óxido."
+    },
+    "curated-category-mosaic": {
+      "name": "ASI - Curated Catego #1",
+      "description": "Una cuadrícula de mosaico de categorías de 3 columnas ultralujosa con botones blancos flotantes en la parte inferior (Novedades, Más vendidos, Colección de verano, Accesorios) con elevación flotante."
+    },
+    "product-video-showcase": {
+      "name": "ASI - Video Showcase #1",
+      "description": "Exhibición de carretes de video verticales ultra sensibles diseñados para páginas de productos debajo de los botones Agregar al carrito, con desplazamiento de vista móvil y modo de reproductor de video."
+    },
+    "editorial-craft-spotlight": {
+      "name": "ASI - Editori Craft #1",
+      "description": "Una sección de héroe dividida asimétrica ultralujosa que presenta tipografía de visualización serif editorial, insignia de texto circular giratoria flotante y botón CTA flotante en la parte inferior derecha."
+    },
+    "editorial-review-card-showcase": {
+      "name": "ASI - Review Cards #1",
+      "description": "Un control deslizante de testimonios de clientes dividido en dos columnas ultralujoso que presenta tarjetas de productos flotantes con agregación rápida, calificaciones de estrellas, citas serif, avatares de autores y paginación de puntos."
+    },
+    "editorial-enduring-value-grid": {
+      "name": "ASI - Editori Value #1",
+      "description": "Una sección de cuadrícula de historia de marca de tres columnas ultralujosa que incluye números de índice verticales de 90 grados, imágenes de retratos, títulos serif y texto del cuerpo."
+    },
+    "editorial-latest-stories-grid": {
+      "name": "ASI - Editori Latest #1",
+      "description": "Una cuadrícula de diario de blog ultralujosa de 4 columnas con sellos de fecha verticales de 90 grados, títulos de artículos, etiquetas de categorías, meta de autor y enlaces de flecha inferior."
+    },
+    "luxury-feelings-editorial-footer": {
+      "name": "ASI - Modern Footer #1",
+      "description": "Un pie de página editorial ultralujoso que presenta una enorme tipografía de marca (SENTIMIENTOS), retrato de medios adecuado, navegación de cinco columnas, íconos sociales, suscripción al boletín informativo e insignias de pago."
+    },
+    "editorial-category-hover-showcase": {
+      "name": "ASI - Category Hover #1",
+      "description": "Una lista de categorías editoriales en línea ultralujosa que presenta texto dinámico que se oscurece al pasar el mouse y una imagen flotante suave en el centro del escenario revela microinteracciones."
+    },
+    "luxury-omniva-mega-header": {
+      "name": "ASI - Omniva Mega #1",
+      "description": "Un encabezado de lujo de clase mundial que presenta navegación alineada a la izquierda con mega menús de ancho completo (columnas de categorías + tarjetas promocionales/tarjetas de productos con muestras), logotipo de marca centrado, íconos de acción hacia la derecha con contadores de insignias y cajón móvil."
+    },
+    "luxury-prestige-announcement-bar": {
+      "name": "ASI - Top Bar #1",
+      "description": "Un teletipo de anuncios giratorio de múltiples mensajes con transiciones de diapositivas suaves, enlaces de utilidades, insignias destacadas, selector de moneda y botón para descartar y cerrar."
+    },
+    "luxury-omniva-footer": {
+      "name": "ASI - Omniva Footer #1",
+      "description": "Un pie de página premium de varias columnas con detalles de marca y contacto, menús de navegación dinámicos, cuadro de boletín informativo, selectores de idioma/moneda e íconos de pago."
+    },
+    "luxury-trust-features-bar": {
+      "name": "ASI - Trust Features #1",
+      "description": "Una elegante insignia de confianza de lujo de 4 columnas y una barra de propuestas de valor con cargas de íconos/imágenes personalizadas, títulos serif en cursiva y descripciones de subtexto."
+    },
+    "luxury-editorial-blog-slider": {
+      "name": "ASI - Editorial Blog #1",
+      "description": "Un escaparate de blog y diario editorial de lujo de 3 columnas con metadatos de autor, extractos de artículos y controles de paginación."
+    },
+    "luxury-split-testimonial-cards": {
+      "name": "ASI - Split Quote #1",
+      "description": "Una sección editorial de reseñas de clientes que incluye imágenes divididas + tarjetas de cotización, calificaciones con estrellas, insignias de compradores verificados y etiquetas de artículos comprados."
+    },
+    "luxury-nouk-header": {
+      "name": "ASI - Luxury Mega #1",
+      "description": "Un encabezado de lujo empresarial unificado de 3 niveles con barra de anuncios superior, logotipo y utilidades de la marca, y mega menús interactivos enriquecidos con controles del Personalizador de temas en vivo."
+    },
+    "luxury-editorial-footer": {
+      "name": "ASI - Classic Footer #1",
+      "description": "Un pie de página de marca de lujo de 5 columnas con menús de navegación gemelos a la izquierda, logotipo central y bloque de suscripción al boletín, menús de navegación gemelos a la derecha, íconos de pago y un botón flotante para volver al principio."
+    },
+    "minimal-trust-features": {
+      "name": "ASI - Trust Features #2",
+      "description": "Una barra limpia de características y confianza de lujo minimalista de 3 columnas con cargas de imágenes de comerciantes, íconos vectoriales integrados y estilo de fondo de tarjeta."
+    },
+    "editorial-news-grid": {
+      "name": "ASI - Editorial News #1",
+      "description": "Una cuadrícula de blogs y noticias editoriales de lujo de 3 columnas que combina secciones de revistas de marcas de joyería de alta gama."
+    },
+    "trending-jewellery-hero": {
+      "name": "ASI - Jewel Hero #1",
+      "description": "Una sección de banner editorial de lujo de ancho completo, de borde a borde, que combina tipografía alineada a la izquierda con fotografías de estilo de vida de alta resolución."
+    },
+    "editorial-split-banner": {
+      "name": "ASI - Split Banner #1",
+      "description": "Una lujosa sección de banner dividida en dos columnas que combina contenido de texto editorial centrado con fotografías de productos de estudio."
+    },
+    "tiered-gift-promo-banner": {
+      "name": "ASI - Gift Promo #1",
+      "description": "Un banner de anuncio promocional de lujo con imágenes de regalos flotantes, ofertas destacadas llamativas y umbrales de varios niveles."
+    },
+    "shop-stud-showcase": {
+      "name": "ASI - Shop Stud #1",
+      "description": "Una cuadrícula limpia y minimalista de productos de joyería de lujo con carga de imágenes de comerciantes personalizadas, intercambio de imágenes secundarias, insignias personalizadas y enlaces directos a productos."
+    },
+    "scrolling-text-marquee": {
+      "name": "ASI - Text Marquee #1",
+      "description": "Un anuncio de bucle infinito continuo y una barra de marquesina con elementos de texto personalizados, íconos separadores, efectos de desplazamiento suaves y controles de diseño completos."
+    },
+    "editorial-minimal-hero": {
+      "name": "ASI - Minimal Hero #1",
+      "description": "Un banner de héroe panorámico de lujo con posicionamiento de contenido personalizable (arriba/centro/abajo, izquierda/centro/derecha), elementos visuales flotantes opcionales y animaciones de entrada escalonadas y suaves."
+    },
+    "editorial-newsletter": {
+      "name": "ASI - Email Signup #1",
+      "description": "Un lujoso banner cinematográfico de fondo con sangrado completo y tipografía serif, entrada de correo electrónico subrayada centrada y botón de suscripción."
+    },
+    "brand-story-grid": {
+      "name": "ASI - Brand Story #1",
+      "description": "Una cuadrícula de historias artesanales y editoriales de marca de lujo de 4 columnas con zoom fluido de imagen, títulos serif y desplazamiento móvil."
+    },
+    "interactive-story-tabs": {
+      "name": "ASI - Story Tabs #1",
+      "description": "Una sección de lujo de dos columnas 50/50 con cambio dinámico de pestañas, actualizaciones suaves de fondo de estilo de vida y filas interactivas de miniaturas de productos."
+    },
+    "editorial-press-quotes": {
+      "name": "ASI - Press Quote #1",
+      "description": "Un carrusel de testimonios y citas de prensa editorial de lujo con logotipos de publicaciones, citas serif y paginación mínima de flecha + punto."
+    },
+    "quiet-craft-editorial-split": {
+      "name": "ASI - Quiet Craft #1",
+      "description": "Un diseño editorial de lujo de dos columnas 50/50 con una imagen de estilo de vida a sangrado completo y un lienzo color crema cálido."
+    },
+    "timeless-collections-grid": {
+      "name": "ASI - Collect Grid #1",
+      "description": "Una cuadrícula de colección de lujo de 5 columnas con tarjetas cuadradas de color crema suave, animación con zoom flotante, tipografía serif y recuentos de productos."
+    },
+    "editorial-lookbook-slider": {
+      "name": "ASI - Look Slider #1",
+      "description": "Un control deslizante editorial continuo de borde a borde con flechas de navegación circulares, tarjetas de productos verticales altas y barra de leyendas de precios en la parte inferior."
+    },
+    "stretch-event-countdown": {
+      "name": "ASI - Stretch Event #1",
+      "description": "Una sección de diseño dividido con un marco de desplazamiento vertical y un temporizador de cuenta atrás dinámico."
+    },
+    "stiletto-chic-hero": {
+      "name": "ASI - Chic Hero #1",
+      "description": "Un banner de héroe elegante y premium con texto en la parte superior derecha y un widget flotante que se puede comprar en la parte inferior izquierda. Perfecto para exhibir un producto destacado."
+    },
+    "photo-review-carousel": {
+      "name": "ASI - Photo Review #1",
+      "description": "Carrusel de testimonios de imagen-fondo premium. El escritorio muestra 3 tarjetas con la tarjeta central elevada; el móvil muestra 1 tarjeta con deslizamiento suave y puntos. Incluye calificaciones de estrellas, información del revisor, insignia verificada, flechas anterior/siguiente y animaciones de desplazamiento."
+    },
+    "animated-countdown-timer": {
+      "name": "ASI - Timer Bar #1",
+      "description": "Temporizador de cuenta regresiva premium con efectos de urgencia de incendio. Perfecto para ventas flash, lanzamientos de productos y ofertas por tiempo limitado. Totalmente personalizable desde Theme Editor."
+    },
+    "premium-split-testimonials": {
+      "name": "ASI - Split Review #1",
+      "description": "Muestre testimonios de clientes con una imagen destacada y bloques de reseñas. Perfecto para generar confianza."
+    },
+    "hover-image-showcase": {
+      "name": "ASI - Hover Image #1",
+      "description": "Un lookbook editorial interactivo que presenta intercambios de imágenes de colecciones activados al pasar el mouse, transiciones suaves de color de fondo y enlaces de texto enfocados."
+    },
+    "staggered-reviews": {
+      "name": "ASI - Masonry Review #1",
+      "description": "Un elegante control deslizante de revisión escalonada que alterna tarjetas basadas en imágenes y solo texto, ajuste de desplazamiento nativo y controles de navegación de encabezado circular."
+    },
+    "luxury-story-parallax": {
+      "name": "ASI - Luxury Story #1",
+      "description": "Un diseño de historia elegante y premium que presenta imágenes dobles superpuestas con animaciones de cambio de paralaje enlazadas con desplazamiento, tipografía serif estilizada con acentos subrayados, elementos puntuales personalizables y estados de carga suaves."
+    },
+    "shop-by-shape": {
+      "name": "ASI - Shimmer Edge #1",
+      "description": "Control deslizante de marquesina continuo de ancho completo con efectos de desplazamiento brillantes. Perfecto para tiendas por forma, colecciones o logotipos de marcas."
+    },
+    "shop-by-category": {
+      "name": "ASI - Shop By #1",
+      "description": "Una pantalla de cuadrícula de categorías premium que presenta 1 tarjeta de diseño destacada grande junto con 6 elementos de categorías personalizables, que admite diseños de escritorio izquierdo/derecho, animaciones de zoom flotante y modos de vista móvil personalizados."
+    },
+    "promo-split-banner": {
+      "name": "ASI - Promo Split #1",
+      "description": "Un diseño de banner dividido premium que presenta dos tarjetas promocionales una al lado de la otra en el escritorio, que se convierte en un banner nativo con desplazamiento y deslizamiento en dispositivos móviles. Alineaciones, opacidad de superposición, alturas y puntos focales altamente personalizables."
+    },
+    "dynamic-hero-slider": {
+      "name": "ASI - Hero Slider #3",
+      "description": "Un banner de presentación de diapositivas elegante, premium y totalmente personalizable con bloques de diapositivas interactivos, controles de opacidad superpuestos, alineación de contenido de 9 puntos y controles de reproducción automática."
+    },
+    "collections-showcase": {
+      "name": "ASI - Collect Grid #2",
+      "description": "Control deslizante de colección de cuadrícula de imágenes limpio con encabezados, subtítulos alineados a la izquierda y navegación suave con flechas. Muestra hasta 8 colecciones con imagen, título y descripción. 6 por fila en computadora de escritorio, 2 en dispositivo móvil."
+    },
+    "trend-report-slider": {
+      "name": "ASI - Trend Report #1",
+      "description": "Control deslizante de cuadrícula de estilo editorial premium para tendencias o lookbooks destacados. Muestra 3 columnas en el escritorio y 1 columna de desplazamiento en dispositivos móviles, con texto personalizado superpuesto y botones de CTA de contorno."
+    },
+    "sticky-collection-slider": {
+      "name": "ASI - Sticky Slider #1",
+      "description": "Diseño premium de pantalla dividida con una imagen destacada adhesiva a la izquierda y una cuadrícula de colección horizontal deslizante a la derecha."
+    },
+    "collection-arch-slider": {
+      "name": "ASI - Collect Arch #1",
+      "description": "Elegante control deslizante de colección de arco flotante con animaciones fluidas. Las tarjetas se transforman en formas de arco al pasar el mouse con texto superpuesto y botones de CTA."
+    },
+    "fully-customizable-reels-section": {
+      "name": "ASI - Custom Reel #1",
+      "description": "Carretes de video verticales totalmente personalizables e insignias de historias redondas, con ventanas emergentes interactivas de productos que se pueden comprar y navegación deslizante automática."
+    },
+    "shoppable-reels": {
+      "name": "ASI - Story Reel #1",
+      "description": "Muestre carretes de video verticales con enlaces de productos que se pueden comprar. Los usuarios pueden subir vídeos y vincular productos."
+    },
+    "floating-mini-reel": {
+      "name": "ASI - Float Reel #1",
+      "description": "Mini widget de vídeo vertical flotante que se encuentra en la esquina inferior de la ventana gráfica. Al hacer clic en el widget, se expande una ventana emergente interactiva de productos que se pueden comprar."
+    },
+    "loved-by-customers": {
+      "name": "ASI - Star Rating #1",
+      "description": "Muestre testimonios de clientes con una imagen destacada y bloques de reseñas. Perfecto para generar confianza."
+    },
+    "before-after-slider": {
+      "name": "ASI - Before After #1",
+      "description": "Control deslizante de comparación interactivo premium que flanquea 4 funciones de confianza personalizables, círculo de soporte, rectángulo redondeado y formas de arco vertical."
+    },
+    "logo-marquee-ticker": {
+      "name": "ASI - Logo Marquee #1",
+      "description": "Marquesina de desplazamiento infinito ultra premium para logotipos de marcas o textos de confianza. Presenta modos de bucle continuo o deslizamiento con pausa, espaciado ajustable, dirección, pausa de desplazamiento, transiciones en escala de grises y soporte de respuesta total."
+    },
+    "jewelry-reveal-text": {
+      "name": "ASI - Premium Text #1",
+      "description": "Revelación de texto tipográfico ultra premium que se anima palabra por palabra a medida que se desplaza hacia abajo. Totalmente personalizado con fuentes serif, íconos y CTA de Cormorant Garamond."
+    },
+    "custom-about-excellence": {
+      "name": "ASI - About Excell #1",
+      "description": "Elegante banner de descripción alineado en el centro con un ícono superior superpuesto, encabezado tipográfico y un radio de borde flotante de fondo animado."
+    },
+    "custom-elephant-newsletter": {
+      "name": "ASI - Brand Signup #1",
+      "description": "Elegante sección de boletín con decoraciones con ilustraciones de elefantes, patrones de bordes superior e inferior personalizables, colores personalizados y campos de entrada dinámicos. (Para usar esta sección, debes tener imágenes tipo demostración para los bordes y todo, y si las tienes, puedes agregarlas en 2 o 3 segundos)."
+    },
+    "custom-features-bar": {
+      "name": "ASI - Luxury Icons #1",
+      "description": "Barra de funciones completamente dinámica donde puede cargar logotipos/íconos personalizados, escribir títulos dinámicos, configurar botones vectoriales personalizados y mostrar separadores elegantes. Incluye desplazamiento móvil automático."
+    },
+    "discover-shapes-slider": {
+      "name": "ASI - Discove Shapes #1",
+      "description": "Un elegante carrusel horizontal en modo central para mostrar productos, categorías o formas. La diapositiva central activa se amplía y resalta, mientras que el título y la descripción a continuación se funden suavemente para coincidir. Totalmente arrastrable, deslizable y accesible mediante teclado. Hasta 10 diapositivas, todas totalmente personalizables desde el Editor de temas."
+    },
+    "bulletproof-footer": {
+      "name": "ASI - Split Footer #1",
+      "description": "Una lujosa sección de pie de página en pantalla dividida con una declaración de misión, menús de navegación con pestañas, animación circular de video/logotipo, formulario de suscripción al boletín informativo, íconos de pago y acordeones móviles."
+    },
+    "grown-brilliance-footer": {
+      "name": "ASI - Mega Footer #1",
+      "description": "Una lujosa sección de pie de página de terracota inspirada en Grown Brilliance. Cuenta con una marca de agua con monograma de la marca, barra de suscripción al boletín de la lista de invitados, cuadrícula de menú de navegación de 5 columnas, acordeones móviles, enlaces a íconos sociales y personalización a todo color."
+    },
+    "build-your-ring-banner": {
+      "name": "ASI - Build Your #1",
+      "description": "Diseño interactivo de creación de anillos premium con animaciones de diamantes flotantes, bloques de texto personalizables y diseño totalmente responsivo que coincide con Keyzar."
+    },
+    "theory-hero-banner": {
+      "name": "ASI - Triple Hero #1",
+      "description": "Un banner de héroe moderno y responsivo de ancho completo que presenta texto superpuesto y dos botones CTA transparentes uno al lado del otro."
+    },
+    "alo-split-promo": {
+      "name": "ASI - Alo Split #1",
+      "description": "Una sección promocional premium de dos columnas con cuadros de texto superpuestos con un efecto recortado, inspirado en Alo Yoga."
+    },
+    "purevea-glass-split": {
+      "name": "ASI - Purevea Glass #1",
+      "description": "Una sección promocional dividida premium que presenta imágenes redondeadas y una hermosa superposición de texto en vidrio esmerilado, inspirada en Purevea."
+    },
+    "stiletto-dynamic-hero": {
+      "name": "ASI - Dynamic Hero #1",
+      "description": "Una sección de héroe dinámica en pantalla completa compatible con fondos de vídeo e imágenes, que presenta un elegante control deslizante de widget de producto flotante. Inspirado en Stiletto."
+    },
+    "editorial-image-ticker": {
+      "name": "ASI - Editori Image #1",
+      "description": "Un ticker de marquesina de moda ultra chic que presenta texto editorial repetido intercalado con elegantes miniaturas de imágenes."
+    },
+    "maison-editorial-mosaic": {
+      "name": "ASI - Maison Editor #1",
+      "description": "Un escaparate de categoría editorial de lujo que presenta un destacado banner de héroe izquierdo y tarjetas de colección secundaria apiladas con tipografía de titulares e íconos personalizados."
+    },
+    "release-tabbed-collection-slider": {
+      "name": "ASI - Tabbed Slider #1",
+      "description": "Un carrusel con pestañas interactivo de múltiples colecciones inspirado en el tema Release. Incluye cambio fluido de pestañas de colección, insignias de productos y desplazamiento horizontal fluido."
+    },
+    "scroll-before-after-transform": {
+      "name": "ASI - Before After #2",
+      "description": "Una lujosa sección de revelación vertical de antes y después con desplazamiento que incluye desplazamiento de página fijada, máscara de recorte animada, tarjeta de producto flotante y tipografía de marca de agua editorial."
+    },
+    "diff-shape-bubbles-slider": {
+      "name": "ASI - DIFF Shape #1",
+      "description": "Un control deslizante de burbujas de categoría icónico inspirado en DIFF Eyewear que presenta burbujas de imágenes circulares de doble anillo, intercambio suave de imágenes (foto del modelo a foto del producto) y flechas de desplazamiento táctiles."
+    },
+    "fj-split-duo-banner": {
+      "name": "ASI - Fernando Jorge #1",
+      "description": "Una vitrina de ultralujo dividida 50/50 inspirada en Fernando Jorge, que combina retratos editoriales de estilo de vida con macrofotografías de detalles artesanales de joyería."
+    },
+    "buccellati-category-carousel": {
+      "name": "ASI - Luxury Slider #1",
+      "description": "Un control deslizante de categoría de vista central 3D icónico inspirado en Buccellati que presenta un enfoque de categoría activo centrado prominente, tarjetas de vista lateral y puntos de paginación."
+    },
+    "debeers-collections-grid": {
+      "name": "ASI - Jewel Grid #1",
+      "description": "Una muestra de colección de 3 columnas de ultra lujo inspirada en De Beers, que admite imágenes de alta resolución, videos de reproducción automática HTML5 MP4, elegante tipografía serif y efectos de zoom flotante."
+    },
+    "celebshine-about-iconic": {
+      "name": "ASI - Iconic Story #1",
+      "description": "Una sección de historia editorial de lujo que presenta un título animado a máquina de escribir, una insignia con acento cursivo flotante (\"Acerca de nosotros\"), una insignia de sello con rotación continua de 360 ​​grados y filas de lista de aspectos destacados clave."
+    },
+    "botanical-brand-showcase": {
+      "name": "ASI - Brand Showcase #1",
+      "description": "Una franja de exhibición de imágenes y logotipos centrados en ultralujo que presenta opciones de fondo de ancho completo, tipografía botánica y autocentrado responsivo."
+    },
+    "inline-image-text": {
+      "name": "ASI - Inline Image #1",
+      "description": "Sección animada premium con imágenes en línea en forma de píldora incrustadas dentro de líneas de texto tipográfico, perfecta para marcas editoriales, de estilo de vida y de belleza."
+    },
+    "sticky-scroll-images": {
+      "name": "ASI - Sticky Scroll #2",
+      "description": "Sección de héroe editorial fijada en pantalla completa con una secuencia de imágenes duales eliminadas con desplazamiento inspirada en el tema Wonder."
+    },
+    "minimal-product-grid": {
+      "name": "ASI - Minimal Grid #1",
+      "description": "Una cuadrícula de productos de lujo de 4x2 ultra limpia que incluye un intercambio suave de imágenes secundarias al pasar el mouse, un botón de carrito para agregar rápidamente en las esquinas y tarjetas de productos manuales o de colección personalizables."
+    },
+    "brand-mission-statement": {
+      "name": "ASI - Brand Goal #1",
+      "description": "Un banner editorial elegante y minimalista con una ceja, una nítida ilustración del emblema del anillo de joyería (con el marcador de posición alternativo de Shopify) y una declaración de misión en el titular que respalda las alineaciones hacia la izquierda, el centro o la derecha."
+    },
+    "fj-trending-spotlight": {
+      "name": "ASI - Curated Trendi #1",
+      "description": "Un producto editorial de ultralujo que combina fotografías de joyería de estudio con fotografías de estilo de vida corporal en una cuadrícula de foco limpia de 2 columnas con fundido cruzado de imagen flotante."
+    },
+    "sticky-story-showcase": {
+      "name": "ASI - Sticky Story #1",
+      "description": "Una sección de narración editorial de lujo fijada con continuos fundidos cruzados de imágenes con desplazamiento y transiciones de texto verticales en un escenario orgánico de seda oscura."
+    },
+    "interactive-lookbook-hotspots": {
+      "name": "ASI - Shop The #1",
+      "description": "Un lookbook editorial interactivo que conecta pines pulsantes de joyería/moda con un control deslizante de tarjeta de producto responsivo con animaciones de diapositivas suaves."
+    },
+    "luxury-countdown-hero": {
+      "name": "ASI - Luxury Countd #1",
+      "description": "Un banner de héroe de ancho completo con un temporizador de cuenta regresiva animado. Presenta una imagen de fondo con superposición, texto en las cejas, título en negrita, descripción, botón CTA y una suave animación de números deslizables hacia arriba para días, horas, minutos y segundos."
+    },
+    "artisan-craft-story-banner": {
+      "name": "ASI - Artisan Story #1",
+      "description": "Una sección personalizada de banner de historia de artesanía artesanal para su tienda."
+    },
+    "editorial-magazine-grid": {
+      "name": "ASI - Magazine Grid #1",
+      "description": "Una sección de cuadrícula de revista editorial personalizada para su tienda."
+    },
+    "luxury-animated-announcement-bar": {
+      "name": "ASI - Top Marquee #1",
+      "description": "Una barra de anuncios animada de lujo con marquesina suave, carrusel de diapositivas, temporizador de cuenta regresiva en vivo y copia de cupón con 1 clic."
+    },
+    "luxury-avatar-quote-slider": {
+      "name": "ASI - Avatar Quote #1",
+      "description": "Una sección personalizada del control deslizante de cotización de avatar de lujo para su tienda."
+    },
+    "luxury-instagram-gallery": {
+      "name": "ASI - Insta Feed #1",
+      "description": "Una sección personalizada de Galería de Instagram de lujo para tu tienda."
+    },
+    "prestige-luxury-footer": {
+      "name": "ASI - Luxury Footer #1",
+      "description": "Una sección de pie de página de Prestige Luxury personalizada para su tienda."
+    },
+    "luxury-dynamic-header": {
+      "name": "ASI - Luxury Dynamic #1",
+      "description": "Un encabezado adhesivo dinámico de lujo con transiciones perfectas de transparente a sólido, menú de cajón deslizante de varios niveles, superposición de búsqueda en vivo y conmutador de moneda."
+    },
+    "scrolling-announcement-bar": {
+      "name": "ASI - Scroll Bar #1",
+      "description": "Una sección de barra de anuncios desplazable personalizada para su tienda."
+    },
+    "luxury-stroke-marquee": {
+      "name": "ASI - Stroke Marquee #1",
+      "description": "Un ticker de texto editorial de desplazamiento infinito que presenta tipografía Instrument Serif con alternancia de oro macizo y estilo de trazo delineado."
+    },
+    "luxury-tabbed-product-showcase": {
+      "name": "ASI - Top Selling #1",
+      "description": "Una exhibición de productos de lujo con pestañas de colección, tarjeta promocional destacada, imagen secundaria deslizable al pasar el mouse desde la izquierda y Agregar al carrito instantáneo."
+    },
+    "luxury-mix-match-bundle": {
+      "name": "ASI - Mix Match #1",
+      "description": "Una sección interactiva de paquetes de combinación y combinación que incluye un lookbook de modelos con pines de puntos de acceso numerados, una lista de productos conectados, menús desplegables de variantes y pago con 1 clic en \"Agregar todo al carrito\"."
+    },
+    "explore-icons-product-grid": {
+      "name": "ASI - Explore Icons #1",
+      "description": "Una sección personalizada de la cuadrícula de productos Explore Icons para su tienda."
+    },
+    "luxury-editorial-product-spotlight": {
+      "name": "ASI - Luxury Product #1",
+      "description": "Una sección destacada de productos editoriales de lujo personalizada para su tienda."
+    },
+    "interactive-scratch-modal-popup": {
+      "name": "ASI - Scratch Card #1",
+      "description": "Una sección emergente modal interactiva de Scratch personalizada para su tienda."
+    },
+    "instagram-connect-mosaic": {
+      "name": "ASI - Instagr Mosaic #1",
+      "description": "Una impresionante cuadrícula de mosaico de Instagram de 5 columnas con mosaicos de imágenes altos y cuadrados, encabezado y botón Síguenos."
+    },
+    "expandable-marquee-hero-banner": {
+      "name": "ASI - Video Marquee #1",
+      "description": "Una sección personalizada de banner de héroe de marquesina expandible para tu tienda."
+    },
+    "luxury-bento-hotspot-lookbook": {
+      "name": "ASI - Bento Hotspot #1",
+      "description": "Una sección personalizada del Lookbook de Luxury Bento Hotspot para su tienda."
+    },
+    "luxury-curved-arc-scroll-carousel": {
+      "name": "ASI - Curved Scroll #1",
+      "description": "Una sección de carrusel de desplazamiento de arco curvo de lujo personalizada para su tienda."
+    },
+    "luxury-expandable-activity-grid": {
+      "name": "ASI - Activity Grid #1",
+      "description": "Una sección de cuadrícula de actividades expandible de lujo personalizada para su tienda."
+    },
+    "luxury-numbered-faq-accordion": {
+      "name": "ASI - Numbered FAQ #1",
+      "description": "Una sección personalizada de acordeón de preguntas frecuentes numeradas de lujo para su tienda."
+    },
+    "luxury-split-countdown-banner": {
+      "name": "ASI - Luxury Split #1",
+      "description": "Una sección personalizada de banner de cuenta regresiva dividida de lujo para su tienda."
+    },
+    "shop-by-concern-tabs": {
+      "name": "ASI - Shop By #2",
+      "description": "Una sección personalizada de pestañas Comprar por preocupación para su tienda."
+    },
+    "stacked-deck-testimonial-slider": {
+      "name": "ASI - Stacked Review #1",
+      "description": "Una sección deslizante de testimonios de Stacked Deck personalizada para su tienda."
+    },
+    "floating-sticky-animated-header": {
+      "name": "ASI - Floatin Sticky #1",
+      "description": "Un encabezado de lujo que presenta un pastillero redondeado flotante que se transforma suavemente en un encabezado adhesivo de ancho completo en desplazamiento."
+    },
+    "luxury-hero-slider": {
+      "name": "ASI - Hero Slider #2",
+      "description": "An ultra-luxurious hero slideshow featuring creative 3D transitions, dual split columns, dynamic animated progress counter, and video controls."
+    },
+    "sticky-scroll-lookbook": {
+      "name": "ASI - Sticky Scroll #1",
+      "description": "A luxury editorial full-screen sticky lookbook featuring stacking cards, left dynamic index counter, and floating right interactive thumbnail dock."
+    },
+    "rotating-dial-hero": {
+      "name": "ASI - Rotating Dial #1",
+      "description": "A luxury editorial hero featuring an interactive continuously revolving radial treatment dial with glassmorphic cards and central arched hub."
+    },
+    "bouncing-image-hero": {
+      "name": "ASI - Bouncing Cards #1",
+      "description": "An interactive editorial hero where mouse movement drops floating image cards that drop with gravity and bounce with dynamic physics."
+    },
+    "cursor-trail-hero": {
+      "name": "ASI - Cursor Trail #1",
+      "description": "A high-impact editorial agency hero featuring massive fluid typography, three-column meta details, and a dynamic mouse cursor trail of floating showcase cards."
+    },
+    "telescope-brand-zoom": {
+      "name": "ASI - Telesco Brand #1",
+      "description": "A luxury editorial 3D telescopic zoom showcase featuring split brand titles, an expanding central hero card, and floating moodboard collage cards with depth perspective."
+    },
+    "editorial-story-stepper": {
+      "name": "ASI - Story Stepper #1",
+      "description": "A luxury editorial scroll-driven section featuring an expanding centered media card, progressive horizontal slide wipes, active step captions, and diamond bullet navigation."
+    },
+    "modern-brand-footer": {
+      "name": "ASI - Brand Footer #1",
+      "description": "Universal dark-theme storefront footer with newsletter banner, multi-column link navigation, Instagram photo grid, social pills, and payment badges."
+    },
+    "sticky-collection-reveal": {
+      "name": "ASI - Sticky Grid #1",
+      "description": "Staggered sticky scroll collection reveal showcase that animates room and category cards into position as users scroll."
+    },
+    "sticky-review-grid": {
+      "name": "ASI - Sticky Review #1",
+      "description": "Sticky central section heading surrounded by staggered scrolling customer review cards with author quotes and tagged product chips."
+    },
+    "stacked-card-deck": {
+      "name": "ASI - Stacked Card #1",
+      "description": "Interactive vertical card deck with smooth scroll stacking physics, floating decorative stickers, and customizable call-to-action buttons."
+    },
+    "product-comparison-table": {
+      "name": "ASI - Compare Table #1",
+      "description": "Side-by-side product comparison table matrix with feature checkmarks, column highlight options, and conclusion summary blocks."
+    },
+    "duo-media-product-spotlight": {
+      "name": "ASI - Duo Media #1",
+      "description": "A luxury 3-column product spotlight featuring dual media cards for image or video display alongside interactive product controls, swatches, and stock urgency."
+    }
+  },
+  "app": {
+    "loading": "Cargando Prime Section Hub...",
+    "logo_alt": "Logotipo dPrime Section Hub",
+    "service_error_title": "Error de servicio de aplicación",
+    "service_error_message": "Se produjo un error de servicio temporal al conectarse a la aplicación. Vuelva a cargar la página o comuníquese con el soporte técnico si el problema persiste.",
+    "growth_quote_1": "¡Las secciones de alta conversión pueden aumentar las conversiones de la tienda hasta en un 34%!",
+    "growth_quote_2": "Las secciones del tema Native Liquid se cargan con un impacto de 0 ms en la velocidad de la tienda.",
+    "growth_quote_3": "Agregar reseñas de clientes y pruebas sociales aumenta la intención de compra en un 40%.",
+    "growth_quote_4": "Más de 1200 comerciantes de Shopify construyen sus tiendas con Prime Section Hub.",
+    "growth_quote_5": "Consejo: ¡empareje temporizadores de cuenta regresiva con ofertas flash para máxima urgencia!",
+    "growth_quote_6": "Consejo profesional: pruebe diferentes colores de botones de CTA para obtener mayores tasas de clics."
+  },
+  "templates_catalog": {
+    "categories": {
+      "jewelry": {
+        "name": "Joyería y accesorios",
+        "description": "Diseños de lujo centrados en serif, diseñados para colecciones de joyas, relojes y reliquias tradicionales con alto AOV."
+      },
+      "clothing": {
+        "name": "Ropa y moda",
+        "description": "Páginas de inicio de alta conversión diseñadas para prendas de vestir, artículos de cuero y marcas de moda."
+      },
+      "skincare": {
+        "name": "Cuidado de la piel y belleza",
+        "description": "Diseños limpios y orgánicos que destacan los beneficios, los ingredientes y las reseñas del producto."
+      },
+      "home-decor": {
+        "name": "Hogar y estilo de vida",
+        "description": "Diseños cálidos y editoriales de lookbook para muebles, iluminación y decoración de interiores."
+      },
+      "luxury": {
+        "name": "Lujo y editorial",
+        "description": "Diseños editoriales ultra minimalistas y de alta gama para marcas boutique de lujo."
+      }
+    },
+    "variants": {
+      "jewelry-template-vogue": {
+        "name": "Suite insignia editorial de Vogue",
+        "badge": "Gratis",
+        "ribbonBadge": "NUEVO",
+        "description": "Un paquete de página de inicio editorial ultralujoso de 9 secciones que incluye control deslizante dinámico de héroes, cuadrícula de productos, foco editorial, escaparate de categoría, foco de artesanía, escaparate de tarjetas de revisión, grilla de valor duradero, últimas historias y pie de página editorial de sentimientos listo con 1 clic.",
+        "headerFooterNotice": "Héroe dinámico + 7 secciones de funciones + Pie de página de sentimientos incluido"
+      },
+      "jewelry-template-omniva": {
+        "name": "Suite insignia de lujo Omniva",
+        "badge": "Gratis",
+        "ribbonBadge": "NUEVO",
+        "description": "Una suite de página de inicio de lujo de élite de 14 secciones que incluye la barra de anuncios de prestigio superior, Omniva Mega Header con menús desplegables de ancho completo, banner promocional dividido, mosaico de categorías seleccionadas, escaparate de mayor venta, lookbook Mix & Match y pie de página de lujo Omniva listo con 1 clic.",
+        "headerFooterNotice": "Barra de anuncios + Mega encabezado + Mega menú + Pie de página incluido"
+      },
+      "jewelry-template-2": {
+        "name": "Casa clásica minimalista",
+        "badge": "Gratis",
+        "ribbonBadge": "POPULAR",
+        "description": "Un lookbook limpio de joyería y accesorios de lujo de 10 secciones con cuenta regresiva interactiva, puntos de acceso y control deslizante de reseñas de clientes.",
+        "headerFooterNotice": "Barra de anuncios + encabezado + pie de página incluidos"
+      },
+      "jewelry-template-1": {
+        "name": "Suite NOUK de Alta Joyería",
+        "badge": "Gratis",
+        "ribbonBadge": "NUEVO",
+        "description": "Una pila de página de inicio editorial y de joyería de alta conversión de ultralujo, 15 secciones que incluye mega menú dinámico, control deslizante de borde brillante interactivo y exhibiciones de productos de estudio listas con un solo clic.",
+        "headerFooterNotice": "Barra de anuncios + Encabezado + Mega Menú + Pie de página incluido"
+      },
+      "clothing-template-1": {
+        "name": "Atelier Quiet Craft",
+        "badge": "Gratis",
+        "ribbonBadge": "NUEVO",
+        "description": "Una página de inicio de artesanía en cuero y ropa editorial de lujo con 8 secciones seleccionadas listas con un solo clic.",
+        "headerFooterNotice": "Sin encabezado ni pie de página incluidos (pila segura para temas)"
+      }
+    }
+  }
+}

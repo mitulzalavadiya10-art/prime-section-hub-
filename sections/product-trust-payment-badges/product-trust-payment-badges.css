@@ -1,0 +1,53 @@
+/* Product Trust & Payment Badges Section Styles */
+.ptpb-section-wrapper {
+  width: 100%;
+  display: block;
+  box-sizing: border-box;
+  clear: both;
+}
+.ptpb-section-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 16px;
+  box-sizing: border-box;
+}
+.ptpb-main-box {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.ptpb-main-heading {
+  margin: 0;
+  padding: 0;
+  line-height: 1.4;
+  letter-spacing: 0.3px;
+}
+.ptpb-badges-grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+}
+.ptpb-badge-card {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+.ptpb-badge-card.has-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+}
+.ptpb-badge-svg-icon {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.ptpb-custom-badge-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}

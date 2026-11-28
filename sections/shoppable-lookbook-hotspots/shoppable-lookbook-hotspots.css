@@ -1,0 +1,330 @@
+/* Shoppable Lookbook Hotspots CSS */
+.slh-section {
+  width: 100%;
+  background-color: var(--slh-bg, #e8e6e3);
+  padding-top: var(--slh-padding-top, 0);
+  padding-bottom: var(--slh-padding-bottom, 0);
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.slh-banner-wrapper {
+  position: relative;
+  width: 100%;
+  height: var(--slh-height, 620px);
+  background-color: var(--slh-bg, #e8e6e3);
+  overflow: hidden;
+}
+
+/* Background Media */
+.slh-bg-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.slh-bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.slh-placeholder-wrapper {
+  width: 100%;
+  height: 100%;
+}
+
+.slh-placeholder-svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Left Editorial Content Overlay */
+.slh-content-overlay {
+  position: absolute;
+  top: 70px;
+  left: clamp(24px, 6vw, 90px);
+  z-index: 5;
+  max-width: 440px;
+  pointer-events: auto;
+}
+
+.slh-eyebrow {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--slh-eyebrow-color, #666666);
+  margin-bottom: 12px;
+  display: block;
+}
+
+.slh-heading {
+  font-family: "Playfair Display", "Didot", "Georgia", serif;
+  font-size: clamp(32px, 3.4vw, 50px);
+  font-weight: 500;
+  line-height: 1.16;
+  letter-spacing: -0.01em;
+  color: var(--slh-heading-color, #111111);
+  margin: 0 0 24px 0;
+}
+
+.slh-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: var(--slh-btn-bg, #ffffff);
+  color: var(--slh-btn-text, #111111);
+  padding: 11px 26px;
+  border-radius: 30px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.3s ease;
+}
+
+.slh-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.15);
+}
+
+.slh-btn svg {
+  transition: transform 0.3s ease;
+}
+
+.slh-btn:hover svg {
+  transform: translate(2px, -2px);
+}
+
+/* --- Hotspots Container & Pulsing Pins --- */
+.slh-hotspots-container {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.slh-hotspot-item {
+  position: absolute;
+  top: var(--slh-y, 50%);
+  left: var(--slh-x, 50%);
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  z-index: 10;
+}
+
+.slh-hotspot-item.is-active {
+  z-index: 30;
+}
+
+/* Pin Trigger Button */
+.slh-pin-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  outline: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.slh-pin-ring {
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  border: 2px solid var(--slh-pin-color, #ffffff);
+  animation: slhPulse 2.4s cubic-bezier(0.25, 1, 0.5, 1) infinite;
+}
+
+.slh-pin-dot {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background-color: var(--slh-pin-color, #ffffff);
+  border: 3px solid var(--slh-pin-dot, #111111);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.slh-pin-btn:hover .slh-pin-dot,
+.slh-hotspot-item.is-active .slh-pin-dot {
+  transform: scale(1.25);
+}
+
+@keyframes slhPulse {
+  0% {
+    transform: scale(0.7);
+    opacity: 0.95;
+  }
+  50% {
+    transform: scale(1.4);
+    opacity: 0.45;
+  }
+  100% {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+}
+
+/* --- Floating Shoppable Product Card Popover (Matching Image 2) --- */
+.slh-popover-card {
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 16px);
+  transform: translateY(-50%) scale(0.92);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.35s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.3s ease;
+  width: 215px;
+  background-color: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.14);
+  padding: 12px;
+  box-sizing: border-box;
+  z-index: 40;
+}
+
+.slh-popover-card::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 100%;
+  transform: translateY(-50%);
+  border-width: 8px;
+  border-style: solid;
+  border-color: transparent #ffffff transparent transparent;
+}
+
+.slh-hotspot-item:hover .slh-popover-card,
+.slh-hotspot-item:focus-within .slh-popover-card,
+.slh-hotspot-item.is-active .slh-popover-card {
+  opacity: 1;
+  transform: translateY(-50%) scale(1);
+  pointer-events: auto;
+}
+
+.slh-popover-inner {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.slh-popover-thumb {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 10px;
+  overflow: hidden;
+  background-color: #f8f8f8;
+  margin-bottom: 10px;
+}
+
+.slh-popover-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.slh-thumb-placeholder {
+  width: 100%;
+  height: 100%;
+}
+
+.slh-popover-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.slh-stars {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  margin-bottom: 6px;
+}
+
+.slh-product-title {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #111111;
+  text-decoration: none;
+  line-height: 1.35;
+  margin-bottom: 6px;
+  transition: color 0.2s ease;
+}
+
+.slh-product-title:hover {
+  color: #555555;
+}
+
+.slh-product-price {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #111111;
+}
+
+.slh-compare-price {
+  font-size: 12px;
+  font-weight: 400;
+  text-decoration: line-through;
+  color: #e54d42;
+}
+
+/* Positioning Flip for Hotspots near right edge */
+.slh-hotspot-item[style*="left: 7"],
+.slh-hotspot-item[style*="left: 8"],
+.slh-hotspot-item[style*="left: 9"] {
+  /* Flip popover to left side if pin is near right edge */
+}
+
+.slh-hotspot-item[style*="left: 7"] .slh-popover-card,
+.slh-hotspot-item[style*="left: 8"] .slh-popover-card,
+.slh-hotspot-item[style*="left: 9"] .slh-popover-card {
+  left: auto;
+  right: calc(100% + 16px);
+}
+
+.slh-hotspot-item[style*="left: 7"] .slh-popover-card::before,
+.slh-hotspot-item[style*="left: 8"] .slh-popover-card::before,
+.slh-hotspot-item[style*="left: 9"] .slh-popover-card::before {
+  right: auto;
+  left: 100%;
+  border-color: transparent transparent transparent #ffffff;
+}
+
+/* --- Mobile Responsive Layout --- */
+@media (max-width: 768px) {
+  .slh-banner-wrapper {
+    height: 520px;
+  }
+
+  .slh-content-overlay {
+    top: 40px;
+    left: 20px;
+    right: 20px;
+    max-width: 100%;
+  }
+
+  .slh-popover-card {
+    width: 185px;
+    padding: 10px;
+  }
+}

@@ -1,0 +1,1601 @@
+/* -----------------------------------------------------------------------------
+   Luxury Hero Slider — Prime Section Hub
+   World-Class Luxury Multi-Style Hero Slideshow
+   Isolated & Scoped Theme Section
+----------------------------------------------------------------------------- */
+
+.ash-slideshow-root {
+  display: block;
+  width: 100%;
+  position: relative;
+  overflow: clip;
+  box-sizing: border-box;
+  padding-top: var(--ash-offset-top-mob, 0px);
+  padding-bottom: var(--ash-offset-bottom-mob, 0px);
+}
+
+@media (min-width: 768px) {
+  .ash-slideshow-root {
+    padding-top: var(--ash-offset-top-desk, 0px);
+    padding-bottom: var(--ash-offset-bottom-desk, 0px);
+  }
+}
+
+.ash-slideshow {
+  min-height: var(--ash-slide-height-mob, 100vh);
+  background-color: var(--ash-slide-bg, #ffffff);
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+/* -----------------------------------------------------------------------------
+   Unified Luxury Navigation Dock (Bottom-Left)
+   Layout: [ < Prev Arrow ] [ 01 ] [ ──── Progress Bar ──── ] [ 04 ] [ Next Arrow > ]
+----------------------------------------------------------------------------- */
+
+.ash-slideshow .ash-slideshow__nav-dock {
+  position: absolute;
+  bottom: 35px;
+  left: var(--ash-pad-x-mob, 20px);
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  pointer-events: auto;
+  user-select: none;
+}
+
+@media (min-width: 768px) {
+  .ash-slideshow .ash-slideshow__nav-dock {
+    bottom: 55px;
+    left: max(var(--ash-pad-x-desk, 60px), calc((100vw - var(--ash-container-max-w, 100%)) / 2 + var(--ash-pad-x-desk, 60px)));
+    gap: 18px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .ash-slideshow .ash-slideshow__nav-dock {
+    bottom: 60px;
+    left: max(var(--ash-pad-x-desk, 60px), calc((100vw - var(--ash-container-max-w, 100%)) / 2 + var(--ash-pad-x-desk, 60px)));
+    gap: 20px;
+  }
+}
+
+.ash-slideshow .ash-slideshow__arrow {
+  display: inline-flex !important;
+  position: static !important;
+  top: auto !important;
+  left: auto !important;
+  right: auto !important;
+  margin: 0 !important;
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  min-height: 40px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--ash-slide-arrows-clr, #111111);
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  box-sizing: border-box;
+}
+
+.ash-slideshow .ash-slideshow__arrow svg {
+  width: 40px;
+  height: 40px;
+  display: block;
+}
+
+.ash-slideshow .ash-slideshow__arrow--prev {
+  transform: scaleX(-1);
+}
+
+.ash-slideshow .ash-slideshow__arrow--prev:hover {
+  opacity: 0.65;
+  transform: scaleX(-1) scale(1.08);
+}
+
+.ash-slideshow .ash-slideshow__arrow--next:hover {
+  opacity: 0.65;
+  transform: scale(1.08);
+}
+
+.ash-slideshow .ash-slideshow__arrow.swiper-button-disabled {
+  opacity: 0.25 !important;
+  pointer-events: none;
+  cursor: default;
+}
+
+.ash-slideshow .ash-slideshow__arrow:focus-visible {
+  outline: 2px solid var(--ash-slide-arrows-clr, #111111);
+  outline-offset: 2px;
+}
+
+.ash-slideshow .ash-slideshow__progress-wrap {
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+}
+
+.ash-slideshow .ash-slideshow__progress-label {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  line-height: 1 !important;
+  letter-spacing: 0.05em !important;
+  color: var(--ash-slide-progress-clr, #111111);
+}
+
+.ash-slideshow .ash-slideshow__progress-label--last {
+  opacity: 0.45 !important;
+}
+
+.ash-slideshow .ash-slideshow__progressbar {
+  position: relative;
+  width: 120px;
+  height: 3px !important;
+  margin: 0 14px;
+  background-color: var(--ash-slide-progress-track, rgba(0, 0, 0, 0.18));
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+@media (min-width: 768px) {
+  .ash-slideshow .ash-slideshow__progressbar {
+    width: 170px;
+    margin: 0 16px;
+  }
+}
+
+.ash-slideshow .ash-slideshow__progressbar-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0%;
+  height: 100%;
+  background-color: var(--ash-slide-progress-clr, #111111);
+  border-radius: 10px;
+  will-change: width;
+}
+
+.ash-slideshow .ash-slideshow__slide {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  height: unset;
+  background-color: var(--ash-slide-bg, #ffffff);
+  flex-direction: column;
+  min-height: var(--ash-slide-height-mob, 100vh);
+  box-sizing: border-box;
+}
+
+.ash-slideshow .ash-slideshow__slide::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  background: var(--ash-overlay-clr, none);
+  pointer-events: none;
+}
+
+.ash-slideshow .ash-slideshow__slider {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.ash-slideshow .ash-slideshow__slider:not(.swiper-initialized) .ash-slideshow__wrapper {
+  display: flex;
+  align-items: unset;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+}
+
+.ash-slideshow .ash-slideshow__slider:not(.swiper-initialized) .ash-slideshow__slide {
+  width: 100%;
+  flex-shrink: 0;
+  scroll-snap-align: center;
+}
+
+.ash-slideshow .ash-slideshow__slider:not(.swiper-initialized) .swiper-pagination {
+  display: none;
+}
+
+.ash-slideshow .ash-slideshow__link-full {
+  position: absolute;
+  z-index: 4;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+
+.ash-slideshow .ash-slideshow__content {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  opacity: 0;
+  width: 100%;
+  margin: 0 auto;
+  padding: 24px var(--ash-pad-x-mob, 20px);
+  text-align: var(--ash-text-align, left);
+  flex-direction: column;
+  min-height: calc(var(--ash-slide-height-mob, 100vh) * 0.85);
+  transition-property: opacity, visibility;
+  transition-duration: 0.5s;
+  transition-delay: calc(var(--ash-slide-speed, 500ms) / 2);
+  box-sizing: border-box;
+}
+
+/* Base / Mobile Vertical Alignments */
+.ash-slideshow .ash-slideshow__content--top-left,
+.ash-slideshow .ash-slideshow__content--top-center,
+.ash-slideshow .ash-slideshow__content--top-right {
+  justify-content: flex-start;
+  padding-top: 50px;
+  padding-bottom: 110px;
+}
+
+.ash-slideshow .ash-slideshow__content--middle-left,
+.ash-slideshow .ash-slideshow__content--left,
+.ash-slideshow .ash-slideshow__content--middle-center,
+.ash-slideshow .ash-slideshow__content--center,
+.ash-slideshow .ash-slideshow__content--middle-right,
+.ash-slideshow .ash-slideshow__content--right {
+  justify-content: center;
+  padding-top: 30px;
+  padding-bottom: 110px;
+}
+
+.ash-slideshow .ash-slideshow__content--bottom-left,
+.ash-slideshow .ash-slideshow__content--bottom-center,
+.ash-slideshow .ash-slideshow__content--bottom-right {
+  justify-content: flex-end;
+  padding-top: 30px;
+  padding-bottom: 110px;
+}
+
+/* Base / Mobile Horizontal Alignments */
+.ash-slideshow .ash-slideshow__content--top-left .ash-slideshow__content-inner,
+.ash-slideshow .ash-slideshow__content--middle-left .ash-slideshow__content-inner,
+.ash-slideshow .ash-slideshow__content--bottom-left .ash-slideshow__content-inner,
+.ash-slideshow .ash-slideshow__content--left .ash-slideshow__content-inner {
+  text-align: left;
+  margin-inline-start: 0;
+  margin-inline-end: auto;
+}
+.ash-slideshow .ash-slideshow__content--top-left .ash-slideshow__btn-wrapper,
+.ash-slideshow .ash-slideshow__content--middle-left .ash-slideshow__btn-wrapper,
+.ash-slideshow .ash-slideshow__content--bottom-left .ash-slideshow__btn-wrapper,
+.ash-slideshow .ash-slideshow__content--left .ash-slideshow__btn-wrapper {
+  justify-content: flex-start;
+}
+
+.ash-slideshow .ash-slideshow__content--top-center .ash-slideshow__content-inner,
+.ash-slideshow .ash-slideshow__content--middle-center .ash-slideshow__content-inner,
+.ash-slideshow .ash-slideshow__content--bottom-center .ash-slideshow__content-inner,
+.ash-slideshow .ash-slideshow__content--center .ash-slideshow__content-inner {
+  text-align: center;
+  margin-inline-start: auto;
+  margin-inline-end: auto;
+}
+.ash-slideshow .ash-slideshow__content--top-center .ash-slideshow__btn-wrapper,
+.ash-slideshow .ash-slideshow__content--middle-center .ash-slideshow__btn-wrapper,
+.ash-slideshow .ash-slideshow__content--bottom-center .ash-slideshow__btn-wrapper,
+.ash-slideshow .ash-slideshow__content--center .ash-slideshow__btn-wrapper {
+  justify-content: center;
+}
+
+.ash-slideshow .ash-slideshow__content--top-right .ash-slideshow__content-inner,
+.ash-slideshow .ash-slideshow__content--middle-right .ash-slideshow__content-inner,
+.ash-slideshow .ash-slideshow__content--bottom-right .ash-slideshow__content-inner,
+.ash-slideshow .ash-slideshow__content--right .ash-slideshow__content-inner {
+  text-align: right;
+  margin-inline-start: auto;
+  margin-inline-end: 0;
+}
+.ash-slideshow .ash-slideshow__content--top-right .ash-slideshow__btn-wrapper,
+.ash-slideshow .ash-slideshow__content--middle-right .ash-slideshow__btn-wrapper,
+.ash-slideshow .ash-slideshow__content--bottom-right .ash-slideshow__btn-wrapper,
+.ash-slideshow .ash-slideshow__content--right .ash-slideshow__btn-wrapper {
+  justify-content: flex-end;
+}
+
+.ash-slideshow .ash-slideshow__content-inner {
+  padding: 0;
+  background: var(--ash-bg-content, transparent);
+  border-radius: 4px;
+  width: 100%;
+  max-width: var(--ash-content-max-w, 640px);
+  box-sizing: border-box;
+}
+
+.ash-slideshow .ash-slideshow__content-inner[style*="--ash-bg-content"] {
+  padding: 24px;
+}
+
+.ash-slideshow .ash-slideshow__slide.swiper-slide-active .ash-slideshow__content,
+.ash-slideshow .ash-slideshow__slide.swiper-slide-duplicate-active .ash-slideshow__content,
+.ash-slideshow .ash-slideshow__slider:not(.swiper-initialized) .ash-slideshow__content,
+.ash-slideshow .ash-slideshow__slide:first-child .ash-slideshow__content {
+  opacity: 1;
+}
+
+.ash-slideshow .ash-slideshow__label {
+  display: block;
+  font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+  font-style: italic !important;
+  font-size: clamp(26px, 2.8vw, 38px);
+  font-weight: 400;
+  line-height: 1.25;
+  letter-spacing: 0.015em;
+  text-transform: none !important;
+  color: var(--ash-label-clr, #111111);
+  margin-bottom: 12px;
+  word-break: break-word;
+}
+
+.ash-slideshow .ash-slideshow__heading {
+  margin: 0 0 18px 0;
+  font-family: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(34px, 4.6vw, 64px);
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+  color: var(--ash-heading-clr, #111111);
+  word-break: break-word;
+  text-transform: none !important;
+}
+
+.ash-slideshow .ash-slideshow__description {
+  margin: 0 0 28px 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: clamp(14px, 1.1vw, 16px);
+  line-height: 1.65;
+  color: var(--ash-desc-clr, #444444);
+  max-width: 100%;
+  word-break: break-word;
+  text-transform: none !important;
+}
+
+/* Specific Pure White Typography for Image & HTML Video slides */
+.ash-slideshow .ash-slideshow__slide--image .ash-slideshow__label,
+.ash-slideshow .ash-slideshow__slide--html_video .ash-slideshow__label {
+  color: #ffffff !important;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+  font-style: italic !important;
+  font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+  text-transform: none !important;
+}
+
+.ash-slideshow .ash-slideshow__slide--image .ash-slideshow__heading,
+.ash-slideshow .ash-slideshow__slide--html_video .ash-slideshow__heading {
+  color: #ffffff !important;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.5);
+  font-family: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+  text-transform: none !important;
+}
+
+.ash-slideshow .ash-slideshow__slide--image .ash-slideshow__description,
+.ash-slideshow .ash-slideshow__slide--html_video .ash-slideshow__description {
+  color: rgba(255, 255, 255, 0.95) !important;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.4);
+  text-transform: none !important;
+}
+
+.ash-slideshow .ash-slideshow__description a {
+  color: currentColor;
+}
+
+.ash-slideshow .ash-slideshow__btn-wrapper {
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px;
+}
+
+/* =============================================================================
+   Awwwards & 21st.dev Grade Luxury Concentric Interactive Circle CTA
+   Features:
+   1. Expanding Radial Liquid Bubble Fill (scale 0 to 1 with exponential ease)
+   2. Concentric Ring Elastic Expansion (inset 8px -> 4px)
+   3. Iconic Staggered Vertical Rolling Text (Split Slide Animation)
+   ============================================================================= */
+
+.ash-slideshow .ash-slideshow__btn--circle {
+  width: 140px !important;
+  height: 140px !important;
+  min-width: 140px !important;
+  min-height: 140px !important;
+  border-radius: 50% !important;
+  border: 1px solid var(--ash-btn-border-clr, currentColor) !important;
+  background-color: transparent !important;
+  color: var(--ash-btn-txt-clr, currentColor) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  position: relative !important;
+  text-decoration: none !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.02em !important;
+  text-transform: none !important;
+  cursor: pointer !important;
+  box-sizing: border-box !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  flex-shrink: 0 !important;
+  overflow: hidden !important;
+  will-change: transform;
+  transition: border-color 0.4s cubic-bezier(0.19, 1, 0.22, 1),
+              box-shadow 0.4s cubic-bezier(0.19, 1, 0.22, 1) !important;
+}
+
+/* Slide 2 (Three Col - Light Slide) Circle Button */
+.ash-slideshow .ash-slideshow__slide--three_col .ash-slideshow__btn--circle {
+  border-color: #111111 !important;
+  color: #111111 !important;
+}
+
+.ash-slideshow .ash-slideshow__slide--three_col .ash-slideshow__btn--circle .ash-slideshow__btn-ring {
+  border-color: rgba(17, 17, 17, 0.4) !important;
+}
+
+.ash-slideshow .ash-slideshow__slide--three_col .ash-slideshow__btn--circle:hover .ash-slideshow__btn-fill {
+  background-color: #111111 !important;
+}
+
+.ash-slideshow .ash-slideshow__slide--three_col .ash-slideshow__btn--circle:hover .ash-slideshow__btn-text-hover {
+  color: #ffffff !important;
+}
+
+/* Media Slides (Image & HTML Video - Dark/Vibrant Slides) Circle Button */
+.ash-slideshow .ash-slideshow__slide--image .ash-slideshow__btn--circle,
+.ash-slideshow .ash-slideshow__slide--html_video .ash-slideshow__btn--circle {
+  border-color: rgba(255, 255, 255, 0.85) !important;
+  color: #ffffff !important;
+  background-color: transparent !important;
+}
+
+.ash-slideshow .ash-slideshow__slide--image .ash-slideshow__btn--circle .ash-slideshow__btn-ring,
+.ash-slideshow .ash-slideshow__slide--html_video .ash-slideshow__btn--circle .ash-slideshow__btn-ring {
+  border-color: rgba(255, 255, 255, 0.5) !important;
+}
+
+.ash-slideshow .ash-slideshow__slide--image .ash-slideshow__btn--circle:hover .ash-slideshow__btn-fill,
+.ash-slideshow .ash-slideshow__slide--html_video .ash-slideshow__btn--circle:hover .ash-slideshow__btn-fill {
+  background-color: #ffffff !important;
+}
+
+.ash-slideshow .ash-slideshow__slide--image .ash-slideshow__btn--circle:hover .ash-slideshow__btn-text-hover,
+.ash-slideshow .ash-slideshow__slide--html_video .ash-slideshow__btn--circle:hover .ash-slideshow__btn-text-hover {
+  color: #111111 !important;
+}
+
+/* 1. Liquid Bubble Fill (Blooms outward from center on hover) */
+.ash-slideshow .ash-slideshow__btn-fill {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background-color: var(--ash-btn-bg-hover-clr, #ffffff);
+  transform: scale(0);
+  transform-origin: center;
+  pointer-events: none;
+  z-index: 1;
+  transition: transform 0.55s cubic-bezier(0.19, 1, 0.22, 1);
+  will-change: transform;
+}
+
+.ash-slideshow .ash-slideshow__btn--circle:hover .ash-slideshow__btn-fill {
+  transform: scale(1.02);
+}
+
+/* 2. Concentric Inner Ring (Elastic expansion on hover) */
+.ash-slideshow .ash-slideshow__btn-ring {
+  position: absolute;
+  inset: 8px;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+  opacity: 0.6;
+  pointer-events: none;
+  z-index: 2;
+  transition: inset 0.45s cubic-bezier(0.19, 1, 0.22, 1),
+              border-color 0.45s cubic-bezier(0.19, 1, 0.22, 1),
+              opacity 0.45s cubic-bezier(0.19, 1, 0.22, 1),
+              transform 0.45s cubic-bezier(0.19, 1, 0.22, 1);
+  will-change: inset, transform;
+}
+
+.ash-slideshow .ash-slideshow__btn--circle:hover .ash-slideshow__btn-ring {
+  inset: 4px;
+  opacity: 0.85;
+  border-color: currentColor;
+  transform: scale(1.01);
+}
+
+/* 3. Awwwards Iconic Rolling Text (Split Vertical Stagger) */
+.ash-slideshow .ash-slideshow__btn-text-roll {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  height: 22px;
+  line-height: 22px;
+  text-align: center;
+  z-index: 3;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.ash-slideshow .ash-slideshow__btn-text-main {
+  display: block;
+  transform: translateY(0%);
+  color: inherit;
+  transition: transform 0.45s cubic-bezier(0.76, 0, 0.24, 1),
+              color 0.3s ease;
+  will-change: transform;
+}
+
+.ash-slideshow .ash-slideshow__btn-text-hover {
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  transform: translateY(125%);
+  color: var(--ash-btn-txt-hover-clr, #111111);
+  transition: transform 0.45s cubic-bezier(0.76, 0, 0.24, 1),
+              color 0.3s ease;
+  will-change: transform;
+}
+
+.ash-slideshow .ash-slideshow__btn--circle:hover .ash-slideshow__btn-text-main {
+  transform: translateY(-125%);
+}
+
+.ash-slideshow .ash-slideshow__btn--circle:hover .ash-slideshow__btn-text-hover {
+  transform: translateY(0%);
+}
+
+.ash-slideshow .ash-slideshow__btn--circle:hover {
+  border-color: var(--ash-btn-border-hover-clr, currentColor);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18) !important;
+}
+
+/* Secondary Minimalist Text Link */
+.ash-slideshow .ash-slideshow__btn--link {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.03em !important;
+  color: var(--ash-btn2-txt-clr, #ffffff) !important;
+  text-decoration: underline !important;
+  text-underline-offset: 6px !important;
+  text-transform: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  cursor: pointer !important;
+  box-shadow: none !important;
+  line-height: normal !important;
+  transition: opacity 0.25s ease, transform 0.25s ease !important;
+}
+
+.ash-slideshow .ash-slideshow__slide--image .ash-slideshow__btn--link,
+.ash-slideshow .ash-slideshow__slide--html_video .ash-slideshow__btn--link {
+  color: #ffffff !important;
+}
+
+.ash-slideshow .ash-slideshow__btn--link:hover {
+  opacity: 0.75 !important;
+  transform: translateX(4px) !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  color: currentColor !important;
+}
+
+/* Generic Rectangular Button (For Two-Col slide or fallback) */
+.ash-slideshow .ash-slideshow__btn:not(.ash-slideshow__btn--circle):not(.ash-slideshow__btn--link) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 10px 5px 0 5px;
+  padding: 12px 28px;
+  border-style: solid;
+  border-width: 1px;
+  border-color: var(--ash-btn-border-clr, currentColor);
+  background-color: var(--ash-btn-bg-clr, transparent);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  line-height: 1.375;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--ash-btn-txt-clr, currentColor);
+  transition: all 0.25s ease;
+  cursor: pointer;
+}
+
+.ash-slideshow .ash-slideshow__btn:not(.ash-slideshow__btn--circle):not(.ash-slideshow__btn--link):hover {
+  border-color: var(--ash-btn-border-hover-clr, currentColor);
+  background-color: var(--ash-btn-bg-hover-clr, currentColor);
+  color: var(--ash-btn-txt-hover-clr, #ffffff);
+}
+
+.ash-slideshow .ash-slideshow__poster {
+  z-index: 2;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.ash-slideshow .ash-slideshow__poster--desktop {
+  display: none;
+}
+
+.ash-slideshow .ash-slideshow__media {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--ash-img-mob-pos, center);
+}
+
+.ash-slideshow .ash-slideshow__media--desktop {
+  display: none;
+}
+
+.ash-slideshow .ash-slideshow__media--placeholder {
+  background-color: var(--ash-slide-bg, #f7f7f8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ash-slideshow .ash-slideshow__media--placeholder svg {
+  width: 100%;
+  height: 100%;
+  opacity: 0.65;
+}
+
+.ash-slideshow .ash-slideshow__media--youtube iframe {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  min-width: max(100vw, var(--ash-slide-height-mob, 100vh) * 1.7777);
+  min-height: calc(max(var(--ash-slide-height-mob, 100vh), 56.25vw) + 320px);
+  height: calc(100% + 320px);
+  transform: translate(-50%, -50%);
+  border: none;
+}
+
+.ash-slideshow .ash-slideshow__media--vimeo iframe {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  transform: translate(-50%, -50%) scale(var(--scale, 1), var(--scale, 1));
+  border: none;
+}
+
+
+
+.ash-slideshow .ash-slideshow__pagination {
+  bottom: 24px;
+  position: absolute;
+  z-index: 5;
+  text-align: center;
+  width: 100%;
+}
+
+.ash-slideshow .swiper-pagination-bullet {
+  opacity: 0.45;
+  background: var(--ash-slide-pagination-clr, #111111);
+  border: 1px solid var(--ash-slide-pagination-clr, #111111);
+  transition: all 0.25s ease;
+}
+
+.ash-slideshow .swiper-pagination-bullet-active {
+  opacity: 1;
+  background-color: var(--ash-slide-pagination-clr, #111111);
+  transform: scale(1.2);
+}
+
+/* Two-column split slide */
+.ash-slideshow .ash-slideshow__two-col {
+  display: flex;
+  flex-wrap: wrap;
+  height: 100%;
+  width: 100%;
+  position: relative;
+  z-index: 4;
+}
+
+.ash-slideshow .ash-slideshow__two-col-media {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  height: 360px;
+  order: -1;
+}
+
+.ash-slideshow .ash-slideshow__two-col-content {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  order: 1;
+  width: 100%;
+  height: calc(100% - 360px);
+  padding: 35px 20px;
+  background-color: var(--ash-slide-bg, #ffffff);
+  text-align: center;
+  box-sizing: border-box;
+}
+
+/* Three-column split slide (High-Fashion Triptych Layout) */
+.ash-slideshow .ash-slideshow__three-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  min-height: 100%;
+  position: relative;
+  z-index: 4;
+  background-color: var(--ash-slide-bg, #ffffff);
+  padding: 40px 24px;
+  box-sizing: border-box;
+}
+
+.ash-slideshow .ash-slideshow__three-col-col-1,
+.ash-slideshow .ash-slideshow__three-col-col-3 {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  max-width: 280px;
+}
+
+.ash-slideshow .ash-slideshow__three-col-arch {
+  width: 100%;
+  aspect-ratio: 3 / 4.4;
+  border-radius: 220px 220px 14px 14px;
+  overflow: hidden;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.06);
+  position: relative;
+}
+
+.ash-slideshow .ash-slideshow__three-col-rect {
+  width: 100%;
+  aspect-ratio: 3 / 3.8;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.06);
+  position: relative;
+}
+
+.ash-slideshow .ash-slideshow__three-col-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ash-slideshow .ash-slideshow__three-col-placeholder {
+  width: 100%;
+  height: 100%;
+  min-height: 260px;
+  background-color: #f3f4f6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ash-slideshow .ash-slideshow__three-col-placeholder svg {
+  width: 50%;
+  height: 50%;
+  opacity: 0.45;
+}
+
+.ash-slideshow .ash-slideshow__three-col-content {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  max-width: 580px;
+  padding: 30px 16px;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.ash-slideshow .ash-slideshow__three-col-content .ash-slideshow__label {
+  text-align: center;
+}
+
+.ash-slideshow .ash-slideshow__three-col-content .ash-slideshow__heading {
+  text-align: center;
+}
+
+.ash-slideshow .ash-slideshow__three-col-content .ash-slideshow__description {
+  text-align: center;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.ash-slideshow .ash-slideshow__three-col-content .ash-slideshow__btn-wrapper {
+  justify-content: center;
+}
+
+/* Desktop Breakpoints (>= 768px) */
+@media (min-width: 768px) {
+  .ash-slideshow {
+    min-height: var(--ash-slide-height-desk, 100vh);
+  }
+  .ash-slideshow .ash-slideshow__slide {
+    min-height: var(--ash-slide-height-desk, 100vh);
+  }
+  .ash-slideshow .ash-slideshow__slider--partial .ash-slideshow__slide {
+    width: 85.72%;
+  }
+
+  .ash-slideshow .ash-slideshow__content {
+    min-height: var(--ash-slide-height-desk, 100vh);
+    height: 100%;
+    width: 100%;
+    max-width: var(--ash-container-max-w, 100%);
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: var(--ash-pad-x-desk, 60px);
+    padding-right: var(--ash-pad-x-desk, 60px);
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Desktop Vertical Alignment */
+  .ash-slideshow .ash-slideshow__content--top-left,
+  .ash-slideshow .ash-slideshow__content--top-center,
+  .ash-slideshow .ash-slideshow__content--top-right {
+    justify-content: flex-start;
+    padding-top: clamp(60px, 8vh, 100px);
+    padding-bottom: 120px;
+  }
+
+  .ash-slideshow .ash-slideshow__content--middle-left,
+  .ash-slideshow .ash-slideshow__content--left,
+  .ash-slideshow .ash-slideshow__content--middle-center,
+  .ash-slideshow .ash-slideshow__content--center,
+  .ash-slideshow .ash-slideshow__content--middle-right,
+  .ash-slideshow .ash-slideshow__content--right {
+    justify-content: center;
+    padding-top: 60px;
+    padding-bottom: 90px;
+  }
+
+  .ash-slideshow .ash-slideshow__content--bottom-left,
+  .ash-slideshow .ash-slideshow__content--bottom-center,
+  .ash-slideshow .ash-slideshow__content--bottom-right {
+    justify-content: flex-end;
+    padding-top: 60px;
+    padding-bottom: 140px;
+  }
+
+  .ash-slideshow .ash-slideshow__content-inner {
+    width: 100%;
+    max-width: var(--ash-content-max-w, 640px);
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  /* Desktop Horizontal Alignment & Container Width */
+  .ash-slideshow .ash-slideshow__content--top-left .ash-slideshow__content-inner,
+  .ash-slideshow .ash-slideshow__content--middle-left .ash-slideshow__content-inner,
+  .ash-slideshow .ash-slideshow__content--bottom-left .ash-slideshow__content-inner,
+  .ash-slideshow .ash-slideshow__content--left .ash-slideshow__content-inner {
+    margin-inline-start: 0;
+    margin-inline-end: auto;
+    text-align: left;
+  }
+
+  .ash-slideshow .ash-slideshow__content--top-center .ash-slideshow__content-inner,
+  .ash-slideshow .ash-slideshow__content--middle-center .ash-slideshow__content-inner,
+  .ash-slideshow .ash-slideshow__content--bottom-center .ash-slideshow__content-inner,
+  .ash-slideshow .ash-slideshow__content--center .ash-slideshow__content-inner {
+    margin-inline-start: auto;
+    margin-inline-end: auto;
+    text-align: center;
+  }
+
+  .ash-slideshow .ash-slideshow__content--top-right .ash-slideshow__content-inner,
+  .ash-slideshow .ash-slideshow__content--middle-right .ash-slideshow__content-inner,
+  .ash-slideshow .ash-slideshow__content--bottom-right .ash-slideshow__content-inner,
+  .ash-slideshow .ash-slideshow__content--right .ash-slideshow__content-inner {
+    margin-inline-start: auto;
+    margin-inline-end: 0;
+    text-align: right;
+  }
+
+  /* Desktop Button Wrapper Alignments */
+  .ash-slideshow .ash-slideshow__content--top-left .ash-slideshow__btn-wrapper,
+  .ash-slideshow .ash-slideshow__content--middle-left .ash-slideshow__btn-wrapper,
+  .ash-slideshow .ash-slideshow__content--bottom-left .ash-slideshow__btn-wrapper,
+  .ash-slideshow .ash-slideshow__content--left .ash-slideshow__btn-wrapper {
+    justify-content: flex-start;
+  }
+
+  .ash-slideshow .ash-slideshow__content--top-center .ash-slideshow__btn-wrapper,
+  .ash-slideshow .ash-slideshow__content--middle-center .ash-slideshow__btn-wrapper,
+  .ash-slideshow .ash-slideshow__content--bottom-center .ash-slideshow__btn-wrapper,
+  .ash-slideshow .ash-slideshow__content--center .ash-slideshow__btn-wrapper {
+    justify-content: center;
+  }
+
+  .ash-slideshow .ash-slideshow__content--top-right .ash-slideshow__btn-wrapper,
+  .ash-slideshow .ash-slideshow__content--middle-right .ash-slideshow__btn-wrapper,
+  .ash-slideshow .ash-slideshow__content--bottom-right .ash-slideshow__btn-wrapper,
+  .ash-slideshow .ash-slideshow__content--right .ash-slideshow__btn-wrapper {
+    justify-content: flex-end;
+  }
+  .ash-slideshow .ash-slideshow__progressbar {
+    width: 210px;
+  }
+
+  .ash-slideshow .ash-slideshow__poster--desktop {
+    display: block;
+  }
+  .ash-slideshow .ash-slideshow__poster--mobile {
+    display: none;
+  }
+  .ash-slideshow .ash-slideshow__media {
+    object-position: var(--ash-img-desk-pos, center);
+  }
+  .ash-slideshow .ash-slideshow__media--desktop {
+    display: block;
+  }
+  .ash-slideshow .ash-slideshow__media--mobile {
+    display: none;
+  }
+  .ash-slideshow .ash-slideshow__media--youtube iframe {
+    width: max(var(--ash-slide-w-desk, 100vw), var(--ash-slide-height-desk, 100vh) * 1.7777);
+    height: max(var(--ash-slide-height-desk, 100vh) + 320px, var(--ash-slide-w-desk, 100vw) / 1.7777 + 320px);
+  }
+  .ash-slideshow .ash-slideshow__two-col {
+    flex-wrap: nowrap;
+  }
+  .ash-slideshow .ash-slideshow__two-col--reverse {
+    flex-direction: row-reverse;
+  }
+  .ash-slideshow .ash-slideshow__two-col-media {
+    order: unset;
+    width: 65%;
+    height: 100%;
+  }
+  .ash-slideshow .ash-slideshow__two-col-content {
+    order: unset;
+    width: 35%;
+    height: 100%;
+  }
+}
+
+/* Three-Column Editorial Triptych Desktop Layout (>= 768px) */
+@media (min-width: 768px) {
+  .ash-slideshow .ash-slideshow__three-col {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    align-items: stretch;
+    padding: 60px var(--ash-pad-x-desk, 60px);
+    height: 100%;
+    min-height: var(--ash-slide-height-desk, 100vh);
+    max-width: var(--ash-container-max-w, 100%);
+    margin: 0 auto;
+    box-sizing: border-box;
+  }
+
+  .ash-slideshow .ash-slideshow__three-col-col-1 {
+    width: 25%;
+    max-width: 320px;
+    align-self: flex-start;
+    margin-top: 25px;
+  }
+
+  .ash-slideshow .ash-slideshow__three-col-content {
+    width: 44%;
+    max-width: 540px;
+    align-self: center;
+    padding: 20px 30px;
+  }
+
+  .ash-slideshow .ash-slideshow__three-col-col-3 {
+    width: 25%;
+    max-width: 320px;
+    align-self: flex-end;
+    margin-bottom: 45px;
+  }
+}
+
+/* =============================================================================
+   Mobile Viewport & User-Friendliness Optimization (<= 767px)
+   Guarantees 100% Single-Screen Viewport Fit without Vertical Scrolling
+   ============================================================================= */
+@media (max-width: 767px) {
+  /* 1. Strictly Lock Hero Section to Single Screen (100dvh) */
+  .ash-slideshow-root {
+    max-height: 100dvh !important;
+    overflow: hidden !important;
+  }
+
+  .ash-slideshow {
+    height: 100dvh !important;
+    min-height: 100dvh !important;
+    max-height: 100dvh !important;
+    overflow: hidden !important;
+  }
+
+  .ash-slideshow .ash-slideshow__slider,
+  .ash-slideshow .ash-slideshow__wrapper,
+  .ash-slideshow .ash-slideshow__slide {
+    height: 100dvh !important;
+    min-height: 100dvh !important;
+    max-height: 100dvh !important;
+    overflow: hidden !important;
+  }
+
+  /* 2. Unified Navigation Dock on Mobile (Always Visible in 1 Screen) */
+  .ash-slideshow .ash-slideshow__nav-dock {
+    bottom: 20px !important;
+    left: 20px !important;
+    gap: 10px !important;
+    z-index: 60 !important;
+  }
+
+  .ash-slideshow .ash-slideshow__arrow {
+    width: 36px !important;
+    height: 36px !important;
+  }
+
+  .ash-slideshow .ash-slideshow__arrow svg {
+    width: 36px !important;
+    height: 36px !important;
+  }
+
+  .ash-slideshow .ash-slideshow__progressbar {
+    width: 100px !important;
+    height: 2.5px !important;
+  }
+
+  .ash-slideshow .ash-slideshow__progress-label {
+    font-size: 13px !important;
+    font-weight: 600 !important;
+  }
+
+  /* 3. Luxury Concentric Circular Button scaled for mobile thumb ergonomics */
+  .ash-slideshow .ash-slideshow__btn--circle {
+    width: 80px !important;
+    height: 80px !important;
+    min-width: 80px !important;
+    min-height: 80px !important;
+    font-size: 10.5px !important;
+    letter-spacing: 0.05em !important;
+  }
+
+  .ash-slideshow .ash-slideshow__btn--circle .ash-slideshow__btn-ring {
+    inset: 4px !important;
+  }
+
+  /* 4. Content Container & Vertical Safe Breathing Room (Above Nav Dock) */
+  .ash-slideshow .ash-slideshow__content {
+    height: 100% !important;
+    min-height: unset !important;
+    max-height: 100dvh !important;
+    padding: 16px var(--ash-pad-x-mob, 20px) 85px var(--ash-pad-x-mob, 20px) !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+    text-align: var(--ash-mob-text-align, var(--ash-text-align, left));
+  }
+
+  /* Base Desktop Alignment Fallbacks on Mobile */
+  .ash-slideshow .ash-slideshow__content--top-left,
+  .ash-slideshow .ash-slideshow__content--top-center,
+  .ash-slideshow .ash-slideshow__content--top-right {
+    justify-content: flex-start !important;
+    padding-top: 35px !important;
+    padding-bottom: 85px !important;
+  }
+
+  .ash-slideshow .ash-slideshow__content--middle-left,
+  .ash-slideshow .ash-slideshow__content--left,
+  .ash-slideshow .ash-slideshow__content--middle-center,
+  .ash-slideshow .ash-slideshow__content--center,
+  .ash-slideshow .ash-slideshow__content--middle-right,
+  .ash-slideshow .ash-slideshow__content--right {
+    justify-content: center !important;
+    padding-top: 15px !important;
+    padding-bottom: 85px !important;
+  }
+
+  .ash-slideshow .ash-slideshow__content--bottom-left,
+  .ash-slideshow .ash-slideshow__content--bottom-center,
+  .ash-slideshow .ash-slideshow__content--bottom-right {
+    justify-content: flex-end !important;
+    padding-top: 15px !important;
+    padding-bottom: 90px !important;
+  }
+
+  .ash-slideshow .ash-slideshow__content-inner {
+    padding: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .ash-slideshow .ash-slideshow__content--top-left .ash-slideshow__content-inner,
+  .ash-slideshow .ash-slideshow__content--middle-left .ash-slideshow__content-inner,
+  .ash-slideshow .ash-slideshow__content--bottom-left .ash-slideshow__content-inner,
+  .ash-slideshow .ash-slideshow__content--left .ash-slideshow__content-inner {
+    margin-inline-start: 0 !important;
+    margin-inline-end: auto !important;
+    text-align: left !important;
+  }
+  .ash-slideshow .ash-slideshow__content--top-left .ash-slideshow__btn-wrapper,
+  .ash-slideshow .ash-slideshow__content--middle-left .ash-slideshow__btn-wrapper,
+  .ash-slideshow .ash-slideshow__content--bottom-left .ash-slideshow__btn-wrapper,
+  .ash-slideshow .ash-slideshow__content--left .ash-slideshow__btn-wrapper {
+    justify-content: flex-start !important;
+  }
+
+  .ash-slideshow .ash-slideshow__content--top-center .ash-slideshow__content-inner,
+  .ash-slideshow .ash-slideshow__content--middle-center .ash-slideshow__content-inner,
+  .ash-slideshow .ash-slideshow__content--bottom-center .ash-slideshow__content-inner,
+  .ash-slideshow .ash-slideshow__content--center .ash-slideshow__content-inner {
+    margin-inline-start: auto !important;
+    margin-inline-end: auto !important;
+    text-align: center !important;
+  }
+  .ash-slideshow .ash-slideshow__content--top-center .ash-slideshow__btn-wrapper,
+  .ash-slideshow .ash-slideshow__content--middle-center .ash-slideshow__btn-wrapper,
+  .ash-slideshow .ash-slideshow__content--bottom-center .ash-slideshow__btn-wrapper,
+  .ash-slideshow .ash-slideshow__content--center .ash-slideshow__btn-wrapper {
+    justify-content: center !important;
+  }
+
+  .ash-slideshow .ash-slideshow__content--top-right .ash-slideshow__content-inner,
+  .ash-slideshow .ash-slideshow__content--middle-right .ash-slideshow__content-inner,
+  .ash-slideshow .ash-slideshow__content--bottom-right .ash-slideshow__content-inner,
+  .ash-slideshow .ash-slideshow__content--right .ash-slideshow__content-inner {
+    margin-inline-start: auto !important;
+    margin-inline-end: 0 !important;
+    text-align: right !important;
+  }
+  .ash-slideshow .ash-slideshow__content--top-right .ash-slideshow__btn-wrapper,
+  .ash-slideshow .ash-slideshow__content--middle-right .ash-slideshow__btn-wrapper,
+  .ash-slideshow .ash-slideshow__content--bottom-right .ash-slideshow__btn-wrapper,
+  .ash-slideshow .ash-slideshow__content--right .ash-slideshow__btn-wrapper {
+    justify-content: flex-end !important;
+  }
+
+  /* Dynamic Mobile Position on Screen Overrides (.ash-slideshow__content--mob-*) */
+  .ash-slideshow .ash-slideshow__content.ash-slideshow__content--mob-top-left,
+  .ash-slideshow .ash-slideshow__content.ash-slideshow__content--mob-top-center,
+  .ash-slideshow .ash-slideshow__content.ash-slideshow__content--mob-top-right {
+    justify-content: flex-start !important;
+    padding-top: 35px !important;
+    padding-bottom: 85px !important;
+  }
+
+  .ash-slideshow .ash-slideshow__content.ash-slideshow__content--mob-middle-left,
+  .ash-slideshow .ash-slideshow__content.ash-slideshow__content--mob-middle-center,
+  .ash-slideshow .ash-slideshow__content.ash-slideshow__content--mob-middle-right {
+    justify-content: center !important;
+    padding-top: 15px !important;
+    padding-bottom: 85px !important;
+  }
+
+  .ash-slideshow .ash-slideshow__content.ash-slideshow__content--mob-bottom-left,
+  .ash-slideshow .ash-slideshow__content.ash-slideshow__content--mob-bottom-center,
+  .ash-slideshow .ash-slideshow__content.ash-slideshow__content--mob-bottom-right {
+    justify-content: flex-end !important;
+    padding-top: 15px !important;
+    padding-bottom: 90px !important;
+  }
+
+  .ash-slideshow .ash-slideshow__content.ash-slideshow__content--mob-top-left .ash-slideshow__content-inner,
+  .ash-slideshow .ash-slideshow__content.ash-slideshow__content--mob-middle-left .ash-slideshow__content-inner,
+  .ash-slideshow .ash-slideshow__content.ash-slideshow__content--mob-bottom-left .ash-slideshow__content-inner {
+    margin-inline-start: 0 !important;
+    margin-inline-end: auto !important;
+    text-align: left !important;
+  }
+  .ash-slideshow .ash-slideshow__content.ash-slideshow__content--mob-top-left .ash-slideshow__btn-wrapper,
+  .ash-slideshow .ash-slideshow__content.ash-slideshow__content--mob-middle-left .ash-slideshow__btn-wrapper,
+  .ash-slideshow .ash-slideshow__content.ash-slideshow__content--mob-bottom-left .ash-slideshow__btn-wrapper {
+    justify-content: flex-start !important;
+  }
+
+  .ash-slideshow .ash-slideshow__content.ash-slideshow__content--mob-top-center .ash-slideshow__content-inner,
+  .ash-slideshow .ash-slideshow__content.ash-slideshow__content--mob-middle-center .ash-slideshow__content-inner,
+  .ash-slideshow .ash-slideshow__content.ash-slideshow__content--mob-bottom-center .ash-slideshow__content-inner {
+    margin-inline-start: auto !important;
+    margin-inline-end: auto !important;
+    text-align: center !important;
+  }
+  .ash-slideshow .ash-slideshow__content.ash-slideshow__content--mob-top-center .ash-slideshow__btn-wrapper,
+  .ash-slideshow .ash-slideshow__content.ash-slideshow__content--mob-middle-center .ash-slideshow__btn-wrapper,
+  .ash-slideshow .ash-slideshow__content.ash-slideshow__content--mob-bottom-center .ash-slideshow__btn-wrapper {
+    justify-content: center !important;
+  }
+
+  .ash-slideshow .ash-slideshow__content.ash-slideshow__content--mob-top-right .ash-slideshow__content-inner,
+  .ash-slideshow .ash-slideshow__content.ash-slideshow__content--mob-middle-right .ash-slideshow__content-inner,
+  .ash-slideshow .ash-slideshow__content.ash-slideshow__content--mob-bottom-right .ash-slideshow__content-inner {
+    margin-inline-start: auto !important;
+    margin-inline-end: 0 !important;
+    text-align: right !important;
+  }
+  .ash-slideshow .ash-slideshow__content.ash-slideshow__content--mob-top-right .ash-slideshow__btn-wrapper,
+  .ash-slideshow .ash-slideshow__content.ash-slideshow__content--mob-middle-right .ash-slideshow__btn-wrapper,
+  .ash-slideshow .ash-slideshow__content.ash-slideshow__content--mob-bottom-right .ash-slideshow__btn-wrapper {
+    justify-content: flex-end !important;
+  }
+
+  /* Specific Mobile Text Alignment Overrides via CSS Variable */
+  .ash-slideshow .ash-slideshow__slide[style*="--ash-mob-text-align: left"] .ash-slideshow__content-inner {
+    text-align: left !important;
+  }
+  .ash-slideshow .ash-slideshow__slide[style*="--ash-mob-text-align: left"] .ash-slideshow__label,
+  .ash-slideshow .ash-slideshow__slide[style*="--ash-mob-text-align: left"] .ash-slideshow__heading,
+  .ash-slideshow .ash-slideshow__slide[style*="--ash-mob-text-align: left"] .ash-slideshow__description {
+    text-align: left !important;
+  }
+  .ash-slideshow .ash-slideshow__slide[style*="--ash-mob-text-align: left"] .ash-slideshow__btn-wrapper {
+    justify-content: flex-start !important;
+  }
+
+  .ash-slideshow .ash-slideshow__slide[style*="--ash-mob-text-align: center"] .ash-slideshow__content-inner {
+    text-align: center !important;
+  }
+  .ash-slideshow .ash-slideshow__slide[style*="--ash-mob-text-align: center"] .ash-slideshow__label,
+  .ash-slideshow .ash-slideshow__slide[style*="--ash-mob-text-align: center"] .ash-slideshow__heading,
+  .ash-slideshow .ash-slideshow__slide[style*="--ash-mob-text-align: center"] .ash-slideshow__description {
+    text-align: center !important;
+  }
+  .ash-slideshow .ash-slideshow__slide[style*="--ash-mob-text-align: center"] .ash-slideshow__btn-wrapper {
+    justify-content: center !important;
+  }
+
+  .ash-slideshow .ash-slideshow__slide[style*="--ash-mob-text-align: right"] .ash-slideshow__content-inner {
+    text-align: right !important;
+  }
+  .ash-slideshow .ash-slideshow__slide[style*="--ash-mob-text-align: right"] .ash-slideshow__label,
+  .ash-slideshow .ash-slideshow__slide[style*="--ash-mob-text-align: right"] .ash-slideshow__heading,
+  .ash-slideshow .ash-slideshow__slide[style*="--ash-mob-text-align: right"] .ash-slideshow__description {
+    text-align: right !important;
+  }
+  .ash-slideshow .ash-slideshow__slide[style*="--ash-mob-text-align: right"] .ash-slideshow__btn-wrapper {
+    justify-content: flex-end !important;
+  }
+
+  /* 5. Compact Luxury Typography on Mobile (Never overflows screen) */
+  .ash-slideshow .ash-slideshow__label {
+    font-size: 18px !important;
+    line-height: 1.25 !important;
+    margin-bottom: 6px !important;
+  }
+
+  .ash-slideshow .ash-slideshow__heading {
+    font-size: clamp(23px, 6.5vw, 29px) !important;
+    line-height: 1.18 !important;
+    margin: 0 0 8px 0 !important;
+  }
+
+  .ash-slideshow .ash-slideshow__description {
+    font-size: 12.5px !important;
+    line-height: 1.45 !important;
+    margin: 0 0 14px 0 !important;
+    max-width: 320px !important;
+  }
+
+  .ash-slideshow .ash-slideshow__btn-wrapper {
+    margin-top: 6px !important;
+    gap: 12px !important;
+  }
+
+  /* 6. Three-Column Triptych Slide 2 (High-Fashion Dual Editorial Gallery on Mobile) */
+  .ash-slideshow .ash-slideshow__three-col {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    grid-template-areas:
+      "arch rect"
+      "text text" !important;
+    justify-items: center !important;
+    align-items: center !important;
+    align-content: space-evenly !important;
+    height: 100% !important;
+    min-height: 100% !important;
+    max-height: 100dvh !important;
+    padding: 16px 16px 85px 16px !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+    row-gap: 12px !important;
+  }
+
+  /* Position Variations for Three-Col on Mobile */
+  .ash-slideshow .ash-slideshow__three-col--pos-center {
+    align-content: space-evenly !important;
+    padding-top: 16px !important;
+    padding-bottom: 85px !important;
+  }
+
+  .ash-slideshow .ash-slideshow__three-col--pos-top {
+    align-content: flex-start !important;
+    padding-top: 28px !important;
+    padding-bottom: 85px !important;
+    row-gap: 16px !important;
+  }
+
+  .ash-slideshow .ash-slideshow__three-col--pos-bottom {
+    align-content: flex-end !important;
+    padding-top: 14px !important;
+    padding-bottom: 95px !important;
+    row-gap: 16px !important;
+  }
+
+  .ash-slideshow .ash-slideshow__three-col--pos-text_first {
+    grid-template-areas:
+      "text text"
+      "arch rect" !important;
+    align-content: space-evenly !important;
+    padding-top: 20px !important;
+    padding-bottom: 85px !important;
+  }
+
+  /* Dual Image Columns */
+  .ash-slideshow .ash-slideshow__three-col-col-1 {
+    grid-area: arch !important;
+    justify-self: end !important;
+    align-self: center !important;
+    width: auto !important;
+    max-width: none !important;
+    height: auto !important;
+    margin: 0 6px 0 0 !important;
+    flex-shrink: 0 !important;
+  }
+
+  .ash-slideshow .ash-slideshow__three-col-col-3 {
+    display: flex !important;
+    grid-area: rect !important;
+    justify-self: start !important;
+    align-self: center !important;
+    width: auto !important;
+    max-width: none !important;
+    height: auto !important;
+    margin: 0 0 0 6px !important;
+    flex-shrink: 0 !important;
+  }
+
+  /* Default Image Size: Large (Prominent Editorial) */
+  .ash-slideshow .ash-slideshow__three-col-arch {
+    width: clamp(142px, 43vw, 178px) !important;
+    height: clamp(195px, 28vh, 245px) !important;
+    border-radius: clamp(90px, 24vw, 120px) clamp(90px, 24vw, 120px) 16px 16px !important;
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.1) !important;
+    overflow: hidden !important;
+    position: relative !important;
+  }
+
+  .ash-slideshow .ash-slideshow__three-col-rect {
+    width: clamp(138px, 41vw, 172px) !important;
+    height: clamp(185px, 26vh, 235px) !important;
+    border-radius: 18px !important;
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.1) !important;
+    overflow: hidden !important;
+    position: relative !important;
+  }
+
+  /* Size Modifier: Medium */
+  .ash-slideshow .ash-slideshow__three-col--size-medium .ash-slideshow__three-col-arch {
+    width: clamp(126px, 38vw, 152px) !important;
+    height: clamp(170px, 24vh, 210px) !important;
+    border-radius: clamp(75px, 20vw, 100px) clamp(75px, 20vw, 100px) 14px 14px !important;
+  }
+  .ash-slideshow .ash-slideshow__three-col--size-medium .ash-slideshow__three-col-rect {
+    width: clamp(122px, 36vw, 146px) !important;
+    height: clamp(160px, 22vh, 200px) !important;
+    border-radius: 15px !important;
+  }
+
+  /* Size Modifier: Small / Compact */
+  .ash-slideshow .ash-slideshow__three-col--size-small .ash-slideshow__three-col-arch {
+    width: 116px !important;
+    height: 156px !important;
+    border-radius: 116px 116px 12px 12px !important;
+  }
+  .ash-slideshow .ash-slideshow__three-col--size-small .ash-slideshow__three-col-rect {
+    width: 112px !important;
+    height: 146px !important;
+    border-radius: 14px !important;
+  }
+
+  .ash-slideshow .ash-slideshow__three-col-content {
+    grid-area: text !important;
+    width: 100% !important;
+    max-width: 350px !important;
+    padding: 0 8px !important;
+    text-align: var(--ash-mob-text-align, center) !important;
+    margin: 0 auto !important;
+  }
+
+  .ash-slideshow .ash-slideshow__three-col-content .ash-slideshow__label {
+    font-size: 17px !important;
+    line-height: 1.25 !important;
+    margin-bottom: 5px !important;
+    text-align: var(--ash-mob-text-align, center) !important;
+  }
+
+  .ash-slideshow .ash-slideshow__three-col-content .ash-slideshow__heading {
+    font-size: clamp(22px, 5.8vw, 26px) !important;
+    line-height: 1.18 !important;
+    margin: 0 0 6px 0 !important;
+    text-align: var(--ash-mob-text-align, center) !important;
+  }
+
+  .ash-slideshow .ash-slideshow__three-col-content .ash-slideshow__description {
+    font-size: 12px !important;
+    line-height: 1.42 !important;
+    margin: 0 auto 12px auto !important;
+    max-width: 310px !important;
+    text-align: var(--ash-mob-text-align, center) !important;
+  }
+
+  .ash-slideshow .ash-slideshow__three-col-content .ash-slideshow__btn-wrapper {
+    margin-top: 4px !important;
+  }
+
+  /* 7. Two-Column Slide on Mobile */
+  .ash-slideshow .ash-slideshow__two-col {
+    height: 100% !important;
+    max-height: 100dvh !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+  }
+
+  .ash-slideshow .ash-slideshow__two-col--mob-media_first {
+    flex-direction: column !important;
+  }
+  .ash-slideshow .ash-slideshow__two-col--mob-media_first .ash-slideshow__two-col-media {
+    order: 1 !important;
+  }
+  .ash-slideshow .ash-slideshow__two-col--mob-media_first .ash-slideshow__two-col-content {
+    order: 2 !important;
+  }
+
+  .ash-slideshow .ash-slideshow__two-col--mob-text_first {
+    flex-direction: column !important;
+  }
+  .ash-slideshow .ash-slideshow__two-col--mob-text_first .ash-slideshow__two-col-content {
+    order: 1 !important;
+  }
+  .ash-slideshow .ash-slideshow__two-col--mob-text_first .ash-slideshow__two-col-media {
+    order: 2 !important;
+  }
+
+  .ash-slideshow .ash-slideshow__two-col-media {
+    height: 40% !important;
+    max-height: 240px !important;
+    width: 100% !important;
+  }
+
+  .ash-slideshow .ash-slideshow__two-col-content {
+    height: 60% !important;
+    padding: 14px 20px 85px 20px !important;
+    justify-content: center !important;
+    text-align: var(--ash-mob-text-align, var(--ash-text-align, left)) !important;
+  }
+
+  .ash-slideshow .ash-slideshow__two-col-content .ash-slideshow__label,
+  .ash-slideshow .ash-slideshow__two-col-content .ash-slideshow__heading,
+  .ash-slideshow .ash-slideshow__two-col-content .ash-slideshow__description {
+    text-align: var(--ash-mob-text-align, var(--ash-text-align, left)) !important;
+  }
+}
+
+/* Dynamic UI controls contrast based on active slide */
+.ash-slideshow-root.ash-slideshow--light-active {
+  --ash-slide-arrows-clr: #111111 !important;
+  --ash-slide-progress-clr: #111111 !important;
+  --ash-slide-progress-track: rgba(17, 17, 17, 0.2) !important;
+  --ash-slide-pagination-clr: #111111 !important;
+}
+
+.ash-slideshow-root.ash-slideshow--dark-active {
+  --ash-slide-arrows-clr: #ffffff !important;
+  --ash-slide-progress-clr: #ffffff !important;
+  --ash-slide-progress-track: rgba(255, 255, 255, 0.3) !important;
+  --ash-slide-pagination-clr: #ffffff !important;
+}
+
+/* Light Active (Slide 2: Three Columns - White Background) */
+.ash-slideshow-root.ash-slideshow--light-active .ash-slideshow__nav-dock,
+.ash-slideshow-root.ash-slideshow--light-active .ash-slideshow__arrow,
+.ash-slideshow-root.ash-slideshow--light-active .ash-slideshow__progress-label {
+  color: #111111 !important;
+}
+.ash-slideshow-root.ash-slideshow--light-active .ash-slideshow__arrow svg circle {
+  stroke: #111111 !important;
+}
+.ash-slideshow-root.ash-slideshow--light-active .ash-slideshow__arrow svg path {
+  fill: #111111 !important;
+}
+.ash-slideshow-root.ash-slideshow--light-active .ash-slideshow__progressbar-fill {
+  background-color: #111111 !important;
+}
+.ash-slideshow-root.ash-slideshow--light-active .ash-slideshow__progressbar {
+  background-color: rgba(17, 17, 17, 0.22) !important;
+}
+
+/* Dark Active (Slides 1, 3, 4: Video and Photo Slides) */
+.ash-slideshow-root.ash-slideshow--dark-active .ash-slideshow__nav-dock,
+.ash-slideshow-root.ash-slideshow--dark-active .ash-slideshow__arrow,
+.ash-slideshow-root.ash-slideshow--dark-active .ash-slideshow__progress-label {
+  color: #ffffff !important;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.5) !important;
+}
+.ash-slideshow-root.ash-slideshow--dark-active .ash-slideshow__arrow svg circle {
+  stroke: #ffffff !important;
+}
+.ash-slideshow-root.ash-slideshow--dark-active .ash-slideshow__arrow svg path {
+  fill: #ffffff !important;
+}
+.ash-slideshow-root.ash-slideshow--dark-active .ash-slideshow__progressbar-fill {
+  background-color: #ffffff !important;
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.8) !important;
+}
+.ash-slideshow-root.ash-slideshow--dark-active .ash-slideshow__progressbar {
+  background-color: rgba(255, 255, 255, 0.32) !important;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* Subtle cinematic gradient overlay for media slides (Slide 1 & Slide 4) */
+.ash-slideshow .ash-slideshow__slide--image::before,
+.ash-slideshow .ash-slideshow__slide--html_video::before {
+  display: none !important; /* Prevent double dark sheet covering photo/video */
+}
+
+.ash-slideshow .ash-slideshow__slide--image::after,
+.ash-slideshow .ash-slideshow__slide--html_video::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0.12) 42%, rgba(0, 0, 0, 0) 80%);
+  pointer-events: none;
+}

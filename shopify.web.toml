@@ -1,0 +1,6 @@
+[roles]
+roles = ["backend", "frontend"]
+
+[commands]
+dev = "npm run dev:vite"
+build = "npm run build"

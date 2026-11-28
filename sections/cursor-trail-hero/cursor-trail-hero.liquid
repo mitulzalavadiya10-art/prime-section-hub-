@@ -1,0 +1,515 @@
+{%- comment -%} Section: ASI - Cursor Trail #1 | ID: cursor-trail-hero {%- endcomment -%}
+{% comment %}
+  ============================================================================
+  Cursor Trail Hero
+  Prime Section Hub
+  A high-impact agency hero featuring massive fluid typography, three-column
+  editorial meta details, and a dynamic mouse cursor trail of floating cards.
+  ============================================================================
+{% endcomment %}
+
+{%- style -%}
+  #cth-section-{{ section.id }} {
+    background-color: {{ section.settings.bg_color }};
+    min-height: {{ section.settings.min_height }}vh;
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+  }
+
+  #cth-section-{{ section.id }} .cth-title-line {
+    color: {{ section.settings.text_color }};
+    font-size: {{ section.settings.title_size_desktop }}vw;
+    text-align: {{ section.settings.text_alignment }};
+  }
+
+  #cth-section-{{ section.id }} .cth-headline-wrap {
+    align-items: {{ section.settings.text_alignment }};
+    text-align: {{ section.settings.text_alignment }};
+  }
+
+  #cth-section-{{ section.id }} .cth-eyebrow {
+    color: {{ section.settings.sub_text_color }};
+  }
+
+  #cth-section-{{ section.id }} .cth-meta-text,
+  #cth-section-{{ section.id }} .cth-meta-link {
+    color: {{ section.settings.sub_text_color }};
+  }
+
+  #cth-section-{{ section.id }} .cth-trail-card {
+    width: {{ section.settings.card_width }}px;
+    border-radius: {{ section.settings.card_radius }}px;
+    {% if section.settings.card_ratio == 'square' %}
+      aspect-ratio: 1 / 1;
+    {% elsif section.settings.card_ratio == 'portrait' %}
+      aspect-ratio: 3 / 4;
+    {% else %}
+      aspect-ratio: 3 / 2;
+    {% endif %}
+  }
+
+  @media (max-width: 768px) {
+    #cth-section-{{ section.id }} .cth-title-line {
+      font-size: {{ section.settings.title_size_mobile }}vw;
+    }
+    #cth-section-{{ section.id }} .cth-trail-card {
+      width: {{ section.settings.card_width_mobile }}px;
+    }
+  }
+{%- endstyle -%}
+
+<section
+  class="cth-section cth-section-{{ section.id }} {% if section.settings.full_width %}cth-section--full-width{% endif %}"
+  id="cth-section-{{ section.id }}"
+  data-section-id="{{ section.id }}"
+  data-distance-threshold="{{ section.settings.trail_distance }}"
+  data-card-lifetime="{{ section.settings.trail_duration }}"
+  data-max-cards="{{ section.settings.max_trail_cards }}"
+  data-rotation-range="{{ section.settings.rotation_range }}"
+>
+  <div class="cth-container">
+    {% comment %} Optional Top Eyebrow / Tagline {% endcomment %}
+    {% if section.settings.eyebrow != blank %}
+      <div class="cth-eyebrow-wrap">
+        <span class="cth-eyebrow">{{ section.settings.eyebrow }}</span>
+      </div>
+    {% endif %}
+
+    {% comment %} Massive Center Editorial Headline {% endcomment %}
+    <div class="cth-headline-wrap">
+      {% if section.settings.title_line_1 != blank %}
+        <h1 class="cth-title-line cth-title-line--1">
+          <span class="cth-title-text">{{ section.settings.title_line_1 }}</span>
+        </h1>
+      {% endif %}
+      {% if section.settings.title_line_2 != blank %}
+        <h1 class="cth-title-line cth-title-line--2">
+          <span class="cth-title-text">{{ section.settings.title_line_2 }}</span>
+        </h1>
+      {% endif %}
+    </div>
+
+    {% comment %} 3-Column Bottom Editorial Meta Bar {% endcomment %}
+    <div class="cth-bottom-bar">
+      <div class="cth-bottom-col cth-bottom-col--left">
+        {% if section.settings.meta_left != blank %}
+          {% if section.settings.meta_left_url != blank %}
+            <a href="{{ section.settings.meta_left_url }}" class="cth-meta-link">
+              <span>{{ section.settings.meta_left }}</span>
+            </a>
+          {% else %}
+            <span class="cth-meta-text">{{ section.settings.meta_left }}</span>
+          {% endif %}
+        {% endif %}
+      </div>
+
+      <div class="cth-bottom-col cth-bottom-col--center">
+        {% if section.settings.meta_center != blank %}
+          {% if section.settings.meta_center_url != blank %}
+            <a href="{{ section.settings.meta_center_url }}" class="cth-meta-link">
+              <span>{{ section.settings.meta_center }}</span>
+            </a>
+          {% else %}
+            <span class="cth-meta-text cth-meta-text--center">{{ section.settings.meta_center }}</span>
+          {% endif %}
+        {% endif %}
+      </div>
+
+      <div class="cth-bottom-col cth-bottom-col--right">
+        {% if section.settings.meta_right != blank %}
+          {% if section.settings.meta_right_url != blank %}
+            <a href="{{ section.settings.meta_right_url }}" class="cth-meta-link">
+              <span>{{ section.settings.meta_right }}</span>
+            </a>
+          {% else %}
+            <span class="cth-meta-text">{{ section.settings.meta_right }}</span>
+          {% endif %}
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  {% comment %} Hidden Trail Data Pool {% endcomment %}
+  <div class="cth-trail-pool" style="display:none;" aria-hidden="true">
+    {% if section.blocks.size > 0 %}
+      {% for block in section.blocks %}
+        {% assign has_custom_image = false %}
+        {% if block.settings.image != blank %}
+          {% assign has_custom_image = true %}
+        {% endif %}
+        <div
+          class="cth-trail-source"
+          data-index="{{ forloop.index0 }}"
+          data-block-id="{{ block.id }}"
+          {% if has_custom_image %}
+            data-src="{{ block.settings.image | image_url: width: 900 }}"
+          {% else %}
+            data-src=""
+            data-placeholder="{{ forloop.index0 | modulo: 5 }}"
+          {% endif %}
+          data-alt="{{ block.settings.alt_text | default: 'Showcase Image' | escape }}"
+          {{ block.shopify_attributes }}
+        ></div>
+      {% endfor %}
+    {% else %}
+      {% for i in (0..4) %}
+        <div
+          class="cth-trail-source"
+          data-index="{{ i }}"
+          data-src=""
+          data-placeholder="{{ i }}"
+          data-alt="Showcase Image"
+        ></div>
+      {% endfor %}
+    {% endif %}
+  </div>
+
+  {% comment %} Interactive Floating Trail Stage {% endcomment %}
+  <div class="cth-trail-stage" aria-hidden="true"></div>
+</section>
+
+{% schema %}
+{
+  "name": "ASI - Cursor Trail #1",
+  "tag": "section",
+  "class": "section-cursor-trail-hero",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Headline Content"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow Tagline"
+    },
+    {
+      "type": "text",
+      "id": "title_line_1",
+      "label": "Headline Line 1",
+      "default": "WE CREATE"
+    },
+    {
+      "type": "text",
+      "id": "title_line_2",
+      "label": "Headline Line 2",
+      "default": "THE HYPE"
+    },
+    {
+      "type": "range",
+      "id": "title_size_desktop",
+      "min": 8,
+      "max": 20,
+      "step": 1,
+      "unit": "vw",
+      "label": "Headline Size (Desktop)",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "title_size_mobile",
+      "min": 10,
+      "max": 25,
+      "step": 1,
+      "unit": "vw",
+      "label": "Headline Size (Mobile)",
+      "default": 16
+    },
+    {
+      "type": "select",
+      "id": "text_alignment",
+      "label": "Text Alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "header",
+      "content": "Bottom Meta Details"
+    },
+    {
+      "type": "text",
+      "id": "meta_left",
+      "label": "Left Meta Info",
+      "default": "Based in New York"
+    },
+    {
+      "type": "url",
+      "id": "meta_left_url",
+      "label": "Left Meta Link"
+    },
+    {
+      "type": "text",
+      "id": "meta_center",
+      "label": "Center Meta Info",
+      "default": "A boutique marketing + creative agency"
+    },
+    {
+      "type": "url",
+      "id": "meta_center_url",
+      "label": "Center Meta Link"
+    },
+    {
+      "type": "text",
+      "id": "meta_right",
+      "label": "Right Meta Info",
+      "default": "Established 2013"
+    },
+    {
+      "type": "url",
+      "id": "meta_right_url",
+      "label": "Right Meta Link"
+    },
+    {
+      "type": "header",
+      "content": "Section Colors"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#FF5513"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Headline Text Color",
+      "default": "#121213"
+    },
+    {
+      "type": "color",
+      "id": "sub_text_color",
+      "label": "Meta Text Color",
+      "default": "#121213"
+    },
+    {
+      "type": "header",
+      "content": "Cursor Trail Settings"
+    },
+    {
+      "type": "range",
+      "id": "card_width",
+      "min": 140,
+      "max": 350,
+      "step": 10,
+      "unit": "px",
+      "label": "Card Width (Desktop)",
+      "default": 210
+    },
+    {
+      "type": "range",
+      "id": "card_width_mobile",
+      "min": 90,
+      "max": 200,
+      "step": 5,
+      "unit": "px",
+      "label": "Card Width (Mobile)",
+      "default": 135
+    },
+    {
+      "type": "select",
+      "id": "card_ratio",
+      "label": "Card Aspect Ratio",
+      "options": [
+        {
+          "value": "landscape",
+          "label": "Landscape (3:2)"
+        },
+        {
+          "value": "square",
+          "label": "Square (1:1)"
+        },
+        {
+          "value": "portrait",
+          "label": "Portrait (3:4)"
+        }
+      ],
+      "default": "landscape"
+    },
+    {
+      "type": "range",
+      "id": "card_radius",
+      "min": 0,
+      "max": 24,
+      "step": 2,
+      "unit": "px",
+      "label": "Card Corner Radius",
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "trail_distance",
+      "min": 60,
+      "max": 180,
+      "step": 5,
+      "unit": "px",
+      "label": "Distance Between Trail Cards",
+      "default": 110
+    },
+    {
+      "type": "range",
+      "id": "trail_duration",
+      "min": 350,
+      "max": 1500,
+      "step": 50,
+      "unit": "ms",
+      "label": "Card Visible Duration",
+      "default": 600
+    },
+    {
+      "type": "range",
+      "id": "max_trail_cards",
+      "min": 2,
+      "max": 8,
+      "step": 1,
+      "label": "Max Simultaneous Cards",
+      "default": 5
+    },
+    {
+      "type": "range",
+      "id": "rotation_range",
+      "min": 0,
+      "max": 45,
+      "step": 1,
+      "unit": "deg",
+      "label": "Tilt Angle Variation",
+      "default": 10
+    },
+    {
+      "type": "header",
+      "content": "Layout & Spacing"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Enable Full Width",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "min_height",
+      "min": 50,
+      "max": 100,
+      "step": 5,
+      "unit": "vh",
+      "label": "Minimum Section Height",
+      "default": 100
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Top Spacing",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom Spacing",
+      "default": 0
+    }
+  ],
+  "blocks": [
+    {
+      "type": "trail_image",
+      "name": "Trail Card",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Showcase Image",
+          "info": "1000 x 1000px (1:1) recommended"
+        },
+        {
+          "type": "text",
+          "id": "alt_text",
+          "label": "Image Alt Text",
+          "default": "Creative portfolio showcase"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "ASI - Cursor Trail #1",
+      "settings": {
+        "eyebrow": "",
+        "title_line_1": "WE CREATE",
+        "title_line_2": "THE HYPE",
+        "title_size_desktop": 14,
+        "title_size_mobile": 16,
+        "text_alignment": "center",
+        "meta_left": "Based in New York",
+        "meta_center": "A boutique marketing + creative agency",
+        "meta_right": "Established 2013",
+        "bg_color": "#FF5513",
+        "text_color": "#121213",
+        "sub_text_color": "#121213",
+        "card_width": 210,
+        "card_width_mobile": 135,
+        "card_ratio": "landscape",
+        "card_radius": 10,
+        "trail_distance": 110,
+        "trail_duration": 600,
+        "max_trail_cards": 5,
+        "rotation_range": 10,
+        "full_width": true,
+        "min_height": 100,
+        "padding_top": 0,
+        "padding_bottom": 0
+      },
+      "blocks": [
+        {
+          "type": "trail_image",
+          "settings": {
+            "alt_text": "Editorial Campaign"
+          }
+        },
+        {
+          "type": "trail_image",
+          "settings": {
+            "alt_text": "Modern Lookbook"
+          }
+        },
+        {
+          "type": "trail_image",
+          "settings": {
+            "alt_text": "Creative Visuals"
+          }
+        },
+        {
+          "type": "trail_image",
+          "settings": {
+            "alt_text": "Agency Showcase"
+          }
+        },
+        {
+          "type": "trail_image",
+          "settings": {
+            "alt_text": "Digital Art Direction"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

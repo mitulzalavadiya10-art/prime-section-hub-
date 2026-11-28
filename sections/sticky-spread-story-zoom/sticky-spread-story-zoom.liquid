@@ -1,0 +1,386 @@
+{%- comment -%} Section: ASI - Zoom Story #1 | ID: sticky-spread-story-zoom {%- endcomment -%}
+{%- comment -%}
+  ----------------------------------------------------------------------------
+  Prime Section Hub - Sticky Spread Zoom Story
+  Scroll-driven horizontal card spread with hero zoom & editorial story reveal.
+  Pure Pixel-Precision Architecture — Zero vw/vh in Layout Elements
+  ----------------------------------------------------------------------------
+{%- endcomment -%}
+
+{%- assign raw_track = section.settings.track_height | default: 300 -%}
+{%- if raw_track <= 600 -%}
+  {%- assign track_val = raw_track | append: 'vh' -%}
+{%- else -%}
+  {%- assign track_val = raw_track | append: 'px' -%}
+{%- endif -%}
+
+{%- style -%}
+  #ssz-{{ section.id }} {
+    --ssz-track-height: {{ track_val }};
+    --ssz-bg: {{ section.settings.bg_color | default: '#ffffff' }};
+    --ssz-card-radius: {{ section.settings.card_radius | default: 28 }}px;
+    --ssz-overlay-color: {{ section.settings.overlay_color | default: '#000000' }};
+    --ssz-overlay-opacity: {{ section.settings.overlay_opacity | default: 45 | divided_by: 100.0 }};
+    --ssz-heading-color: {{ section.settings.heading_color | default: '#ffffff' }};
+    --ssz-heading-size: {{ section.settings.heading_font_size | default: 32 }}px;
+    --ssz-heading-max-width: {{ section.settings.heading_max_width | default: 800 }}px;
+    --ssz-btn-bg: {{ section.settings.btn_bg_color | default: '#ffffff' }};
+    --ssz-btn-text: {{ section.settings.btn_text_color | default: '#000000' }};
+    --ssz-btn-hover-bg: {{ section.settings.btn_hover_bg | default: '#f0f0f0' }};
+    --ssz-btn-hover-text: {{ section.settings.btn_hover_text | default: '#000000' }};
+    --ssz-btn-radius: {{ section.settings.btn_radius | default: 50 }}px;
+    --ssz-spread-multiplier: {{ section.settings.spread_multiplier | default: 100 | divided_by: 100.0 }};
+  }
+{%- endstyle -%}
+
+<section
+  id="ssz-{{ section.id }}"
+  class="ssz-section"
+  data-section-id="{{ section.id }}"
+  aria-label="{{ section.settings.heading | default: 'Brand Story' | escape }}"
+>
+  <div class="ssz-sticky-viewport">
+    <div class="ssz-scene">
+      
+      <!-- 5-Card Horizontal Spread Track -->
+      <div class="ssz-cards-track">
+        
+        <!-- Card 1: Far Left -->
+        <div class="ssz-card ssz-card--side ssz-card--left-2" aria-hidden="true">
+          <div class="ssz-card-inner">
+            {%- if section.settings.image_left_2 != blank -%}
+              <img
+                src="{{ section.settings.image_left_2 | image_url: width: 600 }}"
+                srcset="{{ section.settings.image_left_2 | image_url: width: 300 }} 300w, {{ section.settings.image_left_2 | image_url: width: 600 }} 600w"
+                sizes="(max-width: 768px) 44px, 150px"
+                alt="{{ section.settings.image_left_2.alt | default: 'Gallery image' | escape }}"
+                loading="lazy"
+                class="ssz-card-img"
+              >
+            {%- else -%}
+              {{ 'lifestyle-2' | placeholder_svg_tag: 'ssz-placeholder-svg' }}
+            {%- endif -%}
+          </div>
+        </div>
+
+        <!-- Card 2: Mid Left -->
+        <div class="ssz-card ssz-card--side ssz-card--left-1" aria-hidden="true">
+          <div class="ssz-card-inner">
+            {%- if section.settings.image_left_1 != blank -%}
+              <img
+                src="{{ section.settings.image_left_1 | image_url: width: 800 }}"
+                srcset="{{ section.settings.image_left_1 | image_url: width: 400 }} 400w, {{ section.settings.image_left_1 | image_url: width: 800 }} 800w"
+                sizes="(max-width: 768px) 72px, 220px"
+                alt="{{ section.settings.image_left_1.alt | default: 'Gallery image' | escape }}"
+                loading="lazy"
+                class="ssz-card-img"
+              >
+            {%- else -%}
+              {{ 'collection-1' | placeholder_svg_tag: 'ssz-placeholder-svg' }}
+            {%- endif -%}
+          </div>
+        </div>
+
+        <!-- Card 3: Center Hero (Zooms to Full Viewport) -->
+        <div class="ssz-card ssz-card--center">
+          <div class="ssz-card-inner">
+            {%- if section.settings.image_center != blank -%}
+              <picture class="ssz-picture">
+                {%- if section.settings.image_center_mobile != blank -%}
+                  <source
+                    media="(max-width: 768px)"
+                    srcset="{{ section.settings.image_center_mobile | image_url: width: 800 }} 800w, {{ section.settings.image_center_mobile | image_url: width: 1200 }} 1200w"
+                    sizes="(max-width: 768px) 800px, 2000px"
+                  >
+                {%- endif -%}
+                <img
+                  src="{{ section.settings.image_center | image_url: width: 2400 }}"
+                  srcset="{{ section.settings.image_center | image_url: width: 800 }} 800w, {{ section.settings.image_center | image_url: width: 1400 }} 1400w, {{ section.settings.image_center | image_url: width: 2400 }} 2400w"
+                  sizes="(max-width: 768px) 800px, 2000px"
+                  alt="{{ section.settings.image_center.alt | default: 'Hero story image' | escape }}"
+                  loading="lazy"
+                  class="ssz-card-img ssz-card-img--hero"
+                >
+              </picture>
+            {%- else -%}
+              {{ 'lifestyle-1' | placeholder_svg_tag: 'ssz-placeholder-svg ssz-placeholder-svg--hero' }}
+            {%- endif -%}
+          </div>
+        </div>
+
+        <!-- Card 4: Mid Right -->
+        <div class="ssz-card ssz-card--side ssz-card--right-1" aria-hidden="true">
+          <div class="ssz-card-inner">
+            {%- if section.settings.image_right_1 != blank -%}
+              <img
+                src="{{ section.settings.image_right_1 | image_url: width: 800 }}"
+                srcset="{{ section.settings.image_right_1 | image_url: width: 400 }} 400w, {{ section.settings.image_right_1 | image_url: width: 800 }} 800w"
+                sizes="(max-width: 768px) 72px, 220px"
+                alt="{{ section.settings.image_right_1.alt | default: 'Gallery image' | escape }}"
+                loading="lazy"
+                class="ssz-card-img"
+              >
+            {%- else -%}
+              {{ 'product-1' | placeholder_svg_tag: 'ssz-placeholder-svg' }}
+            {%- endif -%}
+          </div>
+        </div>
+
+        <!-- Card 5: Far Right -->
+        <div class="ssz-card ssz-card--side ssz-card--right-2" aria-hidden="true">
+          <div class="ssz-card-inner">
+            {%- if section.settings.image_right_2 != blank -%}
+              <img
+                src="{{ section.settings.image_right_2 | image_url: width: 600 }}"
+                srcset="{{ section.settings.image_right_2 | image_url: width: 300 }} 300w, {{ section.settings.image_right_2 | image_url: width: 600 }} 600w"
+                sizes="(max-width: 768px) 44px, 150px"
+                alt="{{ section.settings.image_right_2.alt | default: 'Gallery image' | escape }}"
+                loading="lazy"
+                class="ssz-card-img"
+              >
+            {%- else -%}
+              {{ 'lifestyle-2' | placeholder_svg_tag: 'ssz-placeholder-svg' }}
+            {%- endif -%}
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Independent Unscaled Story Overlay (Guarantees crisp typography without magnification) -->
+      <div class="ssz-story-overlay">
+        <!-- Dark Tint Backdrop -->
+        <div class="ssz-backdrop"></div>
+
+        <!-- Story Content: Headline & Button -->
+        <div class="ssz-story-content">
+          {%- if section.settings.heading != blank -%}
+            <h2 class="ssz-heading">{{ section.settings.heading }}</h2>
+          {%- endif -%}
+
+          {%- if section.settings.button_label != blank -%}
+            <a
+              href="{{ section.settings.button_link | default: '#' }}"
+              class="ssz-btn"
+              {% if section.settings.button_new_tab %}target="_blank" rel="noopener noreferrer"{% endif %}
+            >
+              <span>{{ section.settings.button_label }}</span>
+              {%- if section.settings.show_button_icon -%}
+                <svg class="ssz-btn-icon" viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true">
+                  <polygon points="6 3 20 12 6 21 6 3"></polygon>
+                </svg>
+              {%- endif -%}
+            </a>
+          {%- endif -%}
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "ASI - Zoom Story #1",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Center Hero Card (Zoom & Reveal)"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_center",
+      "label": "Center Hero Image",
+      "info": "1920 x 1080px (16:9) recommended"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_center_mobile",
+      "label": "Center Hero Mobile Image (Optional)",
+      "info": "800 x 1200px (2:3) recommended"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Story Heading Text",
+      "default": "WE STARTED WITH A SIMPLE IDEA: GREAT COFFEE SHOULDN'T BE COMPLICATED. WE BRING TOGETHER FRESH BEANS AND THOUGHTFUL EQUIPMENT TO MAKE BETTER COFFEE EASIER, SO YOU CAN SPEND MORE TIME ENJOYING IT."
+    },
+    {
+      "type": "range",
+      "id": "heading_font_size",
+      "min": 18,
+      "max": 50,
+      "step": 2,
+      "unit": "px",
+      "default": 32,
+      "label": "Heading Font Size (Desktop)"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Text Color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "range",
+      "id": "heading_max_width",
+      "min": 450,
+      "max": 1000,
+      "step": 25,
+      "unit": "px",
+      "default": 800,
+      "label": "Heading Max Width"
+    },
+    {
+      "type": "color",
+      "id": "overlay_color",
+      "label": "Dark Overlay Color",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "min": 0,
+      "max": 90,
+      "step": 5,
+      "unit": "%",
+      "default": 45,
+      "label": "Dark Overlay Opacity"
+    },
+    {
+      "type": "header",
+      "content": "Call-To-Action Button"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button Label",
+      "default": "About Us"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_button_icon",
+      "label": "Show Arrow Icon",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "button_new_tab",
+      "label": "Open In New Tab",
+      "default": false
+    },
+    {
+      "type": "color",
+      "id": "btn_bg_color",
+      "label": "Button Background Color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "btn_text_color",
+      "label": "Button Text Color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "btn_hover_bg",
+      "label": "Button Hover Background",
+      "default": "#F0F0F0"
+    },
+    {
+      "type": "color",
+      "id": "btn_hover_text",
+      "label": "Button Hover Text Color",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "btn_radius",
+      "min": 0,
+      "max": 50,
+      "step": 2,
+      "unit": "px",
+      "default": 50,
+      "label": "Button Corner Radius"
+    },
+    {
+      "type": "header",
+      "content": "Surrounding Side Images"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_left_1",
+      "label": "Left Card 1 (Mid Left)",
+      "info": "800 x 1200px (2:3) recommended"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_left_2",
+      "label": "Left Card 2 (Far Left)",
+      "info": "800 x 1200px (2:3) recommended"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_right_1",
+      "label": "Right Card 1 (Mid Right)",
+      "info": "800 x 1200px (2:3) recommended"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_right_2",
+      "label": "Right Card 2 (Far Right)",
+      "info": "800 x 1200px (2:3) recommended"
+    },
+    {
+      "type": "header",
+      "content": "Scroll & Layout Settings"
+    },
+    {
+      "type": "range",
+      "id": "track_height",
+      "min": 200,
+      "max": 500,
+      "step": 25,
+      "unit": "vh",
+      "default": 300,
+      "label": "Scroll Animation Duration"
+    },
+    {
+      "type": "range",
+      "id": "card_radius",
+      "min": 8,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "default": 28,
+      "label": "Card Corner Radius"
+    },
+    {
+      "type": "range",
+      "id": "spread_multiplier",
+      "min": 50,
+      "max": 180,
+      "step": 10,
+      "unit": "%",
+      "default": 100,
+      "label": "Side Cards Spread Distance"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Section Background Color",
+      "default": "#FFFFFF"
+    }
+  ],
+  "presets": [
+    {
+      "name": "ASI - Zoom Story #1",
+      "category": "Image with text"
+    }
+  ]
+}
+{% endschema %}

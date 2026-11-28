@@ -1,0 +1,1765 @@
+{
+  "nav": {
+    "explore": "Secties verkennen",
+    "homepage_templates": "Homepage-sjablonen",
+    "ai_studio": "AI-studio",
+    "grow": "Groei & Beloningen",
+    "instagram": "Instagram-rollenfeed",
+    "help": "Help & Opgeslagen secties",
+    "admin": "Beheerderspaneel"
+  },
+  "common": {
+    "loading": "Laden...",
+    "save": "Opslaan",
+    "cancel": "Annuleren",
+    "search": "Secties zoeken...",
+    "filter": "Filteren",
+    "all": "Alle",
+    "installed": "Geïnstalleerd",
+    "not_installed": "Niet geïnstalleerd",
+    "install": "Sectie installeren",
+    "installing": "Installeren...",
+    "installed_badge": "Geïnstalleerd in thema",
+    "preview": "Live demo",
+    "view_details": "Details bekijken",
+    "free": "Gratis",
+    "premium": "Premie",
+    "pro": "Pro",
+    "unlimited": "Onbeperkt",
+    "upgrade": "Pakket upgraden",
+    "language": "Taal",
+    "select_language": "Taal selecteren",
+    "close": "Sluiten",
+    "back": "Terug",
+    "success": "Succes",
+    "error": "Fout",
+    "copy": "Kopiëren",
+    "view": "Bekijken",
+    "uninstall": "Deïnstalleren",
+    "delete": "Verwijderen",
+    "try_again": "Probeer het opnieuw.",
+    "skip": "Overslaan"
+  },
+  "errors": {
+    "title": "Er is iets misgegaan",
+    "message": "Er is een onverwachte fout opgetreden. We werken aan een oplossing.",
+    "dev_server_title": "Verbinding met ontwikkelserver verbroken",
+    "dev_server_message": "De lokale tunnel is opnieuw opgestart of gestopt.",
+    "offline_title": "Verbinding onderbroken",
+    "offline_message": "Uw internetverbinding lijkt te zijn weggevallen. Controleer uw netwerk.",
+    "retry": "Opnieuw proberen",
+    "check_connection": "Verbinding controleren",
+    "something_went_wrong": "Er is iets misgegaan. Probeer het opnieuw.",
+    "page_not_found_title": "Pagina niet gevonden",
+    "page_not_found_message": "We konden de pagina die u zocht niet vinden.",
+    "unexpected_reload": "Er is een onverwachte fout opgetreden. Probeer de pagina opnieuw te laden."
+  },
+  "toasts": {
+    "asset_submitted": "Aanvraag voor aangepaste afbeeldingen succesvol ingediend!",
+    "section_unlocked": "Sectie ontgrendeld! U kunt deze nu toevoegen aan uw thema.",
+    "plan_downgraded": "Pakket gedowngraded naar Gratis.",
+    "plan_activated": "Pro-pakket geactiveerd! Alle premium-secties ontgrendeld.",
+    "sub_declined": "Abonnement geweigerd.",
+    "payment_declined": "Betaling geweigerd.",
+    "fetching_reels": "Instagram Reels ophalen...",
+    "enter_valid_username": "Voer een geldige Instagram-gebruikersnaam in.",
+    "enter_step1_first": "Voer eerst uw gebruikersnaam in bij Stap 1.",
+    "paste_valid_reel": "Plak een geldige Instagram Reel-URL.",
+    "adding_reel": "Reel toevoegen aan uw bibliotheek...",
+    "screenshot_uploaded": "Schermafbeelding succesvol geüpload!",
+    "ref_image_uploaded": "Referentie-afbeelding succesvol geüpload!",
+    "upload_failed": "Uploaden mislukt: {{error}}",
+    "upload_error": "Uploadfout: {{message}}",
+    "request_submitted": "Aanvraag succesvol ingediend!",
+    "sample_prompt_loaded": "Voorbeeld-prompt geladen!",
+    "copied_recommendation": "Aanbeveling gecopieerd naar Section Builder!",
+    "code_copied": "Code gecopieerd!",
+    "account_saved": "Account opgeslagen! Verbonden als @{{username}}.",
+    "sync_reels_limited": "{{count}} Reels geïmporteerd van @{{username}}.",
+    "sync_reels_success": "{{count}} Reels geïmporteerd van @{{username}}.",
+    "reel_added": "Reel toegevoegd aan uw bibliotheek!",
+    "reel_deleted": "Reel verwijderd.",
+    "all_reels_cleared": "Alle Reels gewist.",
+    "section_added_editor_ext": "toegevoegd! Thema-editor openen...",
+    "section_added_editor": "toegevoegd! Thema-editor openen...",
+    "section_removed": "Sectie verwijderd.",
+    "saved_for_later": "Opgeslagen voor later!",
+    "removed_from_saved": "Verwijderd uit opgeslagen."
+  },
+  "dashboard": {
+    "welcome": "Welkom bij Prime Section Hub",
+    "subtitle": "Bouw Shopify-winkels met een hoge conversie via inheemse Liquid-secties zonder vertraging en AI Studio-tools.",
+    "banner_title": "Nieuw: Botanical Routine Showcase, Beauty Essentials Accordeon, Shoppable Lookbook Hotspots & Luxe Categorie Raster",
+    "banner_desc": "We hebben zojuist 4 gloednieuwe premium secties uitgebracht met live demovideo's en instelbare opties.",
+    "banner_btn": "Nieuwe secties verkennen →",
+    "setup_guide": "Instelgids",
+    "setup_guide_sub": "Aan de slag met Prime Section Hub.",
+    "completed_count": "{{completed}} / {{total}} voltooid",
+    "menu_video_tutorials": "Videohulp & Handleidingen",
+    "menu_help_docs": "Help & Documentatie",
+    "menu_dismiss_guide": "Instelgids verbergen",
+    "step_add_title": "Voeg uw eerste sectie toe",
+    "step_add_desc": "Blader door onze bibliotheek van {{count}}+ premium Liquid-secties en voeg ze met 1 klik toe aan uw actieve thema.",
+    "step_add_action": "Secties verkennen",
+    "step_customize_title": "Pas uw eerste sectie aan",
+    "step_customize_desc": "Ga naar de thema-editor en voeg de nieuwe sectie toe aan elke gewenste pagina. Pas lettertypen, kleuren en lay-outs aan.",
+    "step_customize_action": "Thema-editor openen",
+    "step_ai_title": "Maak inhoud met AI Studio",
+    "step_ai_desc": "Gebruik AI Studio om pakkende kopteksten, sectieteksten en promotieteksten voor uw winkel te genereren.",
+    "step_ai_action": "AI Studio openen",
+    "step_grow_title": "Ontgrendel Groei & Beloningen",
+    "step_grow_desc": "Ontdek hulpmiddelen voor winkelgroei, conversieboosters en verdien beloningen.",
+    "step_grow_action": "Groei & Beloningen bekijken",
+    "step_templates_title": "Homepage-sjablonen verkennen",
+    "step_templates_desc": "Blader door complete, vooraf ontworpen homepage-lay-outs die zijn ontworpen voor maximale conversie.",
+    "step_templates_action": "Sjablonen verkennen",
+    "metrics_installed": "Geïnstalleerd",
+    "view_all": "Alles bekijken →",
+    "metrics_total_sections": "Totaal aantal secties",
+    "explore_library": "Bibliotheek verkennen →",
+    "metrics_templates": "Homepage-sjablonen",
+    "explore_templates": "Sjablonen verkennen →",
+    "quick_video_guides": "Snelle videohandleidingen",
+    "view_all_tutorials": "Alle videohandleidingen bekijken →",
+    "video1_overlay": "Hoe secties toevoegen?",
+    "video1_title": "Onze complete sectiecollectie",
+    "video2_overlay": "AI-blok instellen",
+    "video2_title": "AI-gestuurde koopbox",
+    "video3_overlay": "Winkelmand-lade instellen",
+    "video3_title": "AI-gestuurde winkelmand-lade",
+    "try_it": "Proberen",
+    "support_title": "Hulp nodig? Wij staan voor u klaar!",
+    "direct_support_badge": "Directe Ondersteuning",
+    "support_sub": "Heeft u een aangepaste Liquid-sectie nodig, een probleem gevonden of feedback? Neem rechtstreeks contact op met ons team.",
+    "request_section_title": "Aangepaste sectie aanvragen",
+    "request_section_desc": "Heeft u een unieke Liquid-sectie nodig voor uw merk? Laat het ons weten!",
+    "submit_request": "Aanvraag indienen →",
+    "report_bug_title": "Probleem / Fout melden",
+    "report_bug_desc": "Heeft u een fout of weergaveprobleem gevonden? We lossen het direct op.",
+    "report_bug_btn": "Fout melden →",
+    "contact_founder_title": "Contact opnemen met de oprichter & support",
+    "contact_founder_desc": "Vragen over thema-instellingen, maatwerk CSS of uw pakket? Stuur ons direct een bericht.",
+    "send_message_btn": "Bericht sturen →",
+    "help_docs_title": "Help & Documentatie",
+    "help_docs_desc": "Bekijk stap-voor-stap gidsen, veelgestelde vragen, video's en documentatie.",
+    "view_docs_btn": "Documentatie bekijken →",
+    "explore_library_card": "Bibliotheek verkennen",
+    "explore_library_desc": "Blader door {{count}}+ premium Liquid-secties voor uw winkel.",
+    "explore_library_btn": "Bibliotheek verkennen",
+    "templates_card": "Homepage-sjablonen",
+    "templates_card_desc": "{{count}} complete vooraf gebouwde winkelsjablonen.",
+    "view_templates_btn": "Sjablonen bekijken",
+    "ai_studio_card": "AI-studio",
+    "ai_studio_card_desc": "Genereer productteksten, koppen, FAQ's en kleurenpaletten met AI.",
+    "open_ai_studio_btn": "AI Studio openen",
+    "grow_card": "Groei & Beloningen",
+    "grow_card_desc": "Ontgrendel winkelgroeiboosters, beloningen en conversietools.",
+    "view_growth_tools_btn": "Groeitools bekijken",
+    "footer_version": "Prime Section Hub v1.0.0",
+    "footer_library": "Sectiebibliotheek",
+    "footer_templates": "Homepage-sjablonen",
+    "footer_help": "Helpcentrum",
+    "footer_videos": "Videohandleidingen",
+    "footer_contact": "Contact opnemen met support",
+    "modal_custom_section": "Ontwikkeling van aangepaste sectie aanvragen",
+    "modal_report_bug": "Probleem of sectiefout melden",
+    "modal_contact_founder": "Contact opnemen met oprichter & supportteam",
+    "modal_msg_received_title": "Bericht ontvangen!",
+    "modal_msg_received_desc": "Bedankt! Ons team zal uw aanvraag beoordelen en reageren op uw winkel-e-mailadres ({{shop}}).",
+    "modal_custom_sub": "Beschrijf het sectie-ontwerp, de lay-out of de functies die u nodig heeft.",
+    "modal_bug_sub": "Beschrijf de fout of het probleem dat u bent tegengekomen.",
+    "modal_contact_sub": "Heeft u vragen over de installatie, aangepaste CSS of uw abonnement?",
+    "modal_label_msg": "Uw bericht / Details",
+    "modal_ph_custom": "bijv. Ik heb een interactieve hotspot-sectie nodig met video-achtergrond...",
+    "modal_ph_bug": "bijv. De uitlijning van de Botanical Routine-sectie klopt niet op mobiel...",
+    "modal_ph_contact": "Beschrijf uw vraag of vereiste...",
+    "modal_support_email": "Support-e-mailadres:",
+    "modal_lead_email": "Hoofdontwikkelaar-e-mailadres:",
+    "modal_send_btn": "Aanvraag verzenden",
+    "modal_watch_yt": "Bekijken op YouTube",
+    "checklist_title": "Winkelinstellings-checklist",
+    "checklist_desc": "Volg deze eenvoudige stappen om uw secties aan te passen.",
+    "explore_catalog": "Sectiebibliotheek doorzoeken",
+    "view_templates": "Homepage-sjablonen verkennen",
+    "ai_tools": "Teksten genereren met AI Studio",
+    "stats_installed": "Geïnstalleerde secties",
+    "stats_templates": "Beschikbare sjablonen",
+    "stats_total": "Totale sectiebibliotheek"
+  },
+  "sections": {
+    "title": "Sectiebibliotheek",
+    "subtitle": "Blader door inheemse Liquid-secties met een hoge conversie die uw winkel niet vertragen.",
+    "search_placeholder": "100+ secties verkennen",
+    "search_input_placeholder": "100+ secties verkennen",
+    "all_categories": "Alle categorieën",
+    "installed_tab": "Geïnstalleerde secties",
+    "no_sections_found": "Geen secties gevonden voor uw zoekopdracht.",
+    "clear_search": "Zoekopdracht wisen",
+    "install_to_theme": "Toevoegen aan thema",
+    "preview_section": "Sectie bekijken",
+    "custom_css": "Aangepaste CSS",
+    "copy_liquid": "Liquid-code kopiëren",
+    "installed_success_title": "Sectie succesvol toegevoegd aan uw winkel!",
+    "installed_success_desc": "U kunt deze nu aanpassen in de Shopify Thema-editor.",
+    "details_heading": "Bijzonderheden:",
+    "one_time_charge": "Eenmalige betaling",
+    "free_section": "Gratis sectie",
+    "saved": "Opgeslagen",
+    "save_for_later": "Opslaan voor later",
+    "opening_editor": "Editor openen...",
+    "open_in_theme_editor": "↗ Openen in thema-editor",
+    "purchase_and_add": "Nu kopen & toevoegen",
+    "adding_to_theme": "Toevoegen aan thema...",
+    "add_to_theme": "Sectie toevoegen aan thema",
+    "trust_payment": "Veilige betaling via Shopify",
+    "trust_fees": "Geen terugkerende kosten",
+    "trust_lifetime": "Levenslange toegang & gratis updates",
+    "trust_works": "Werkt met elk Shopify-thema",
+    "video_walkthrough": "Videodemonstratie",
+    "customizer_controls": "Themacustomizer-besturing",
+    "customizer_sub": "Dynamische instellingen beschikbaar in de Shopify Thema-editor:",
+    "filter_all": "Alle",
+    "filter_installed": "Geïnstalleerd",
+    "filter_saved": "Opgeslagen",
+    "no_sections_sub": "Probeer uw filters of zoekterm aan te passen",
+    "reset_filters": "Filters herstellen",
+    "request_card_title": "Een sectie op maat aanvragen",
+    "request_card_desc": "Heeft u een specifiek sjabloon nodig? Laat het ons weten en we bouwen het gratis!",
+    "request_card_btn": "Idee voorstellen 💡",
+    "request_assets_title": "Aangepaste afbeeldingen aanvragen",
+    "request_assets_desc": "Heeft u aangepaste banners of gestylede productfoto's nodig? Beschrijf uw wensen!",
+    "request_assets_btn": "Visuele elementen aanvragen 🖼️",
+    "overview_title": "Overzicht & Beschrijving",
+    "placement_title": "Plaatsing & Integratie",
+    "placement_extension_desc": "Integreert naadloos in de Thema-editor onder 'Sectie toevoegen -> Apps -> {{name}}'.",
+    "placement_native_desc": "Integreert rechtstreeks als een inheemse Liquid-sectie onder 'Sectie toevoegen -> {{name}}'.",
+    "capabilities_title": "Belangrijkste functies",
+    "styling_title": "Stijlopties",
+    "styling_desc": "Pas typografie, tekstkleuren, achtergrondkleuren en afstanden aan.",
+    "responsiveness_title": "Mobiele optimalisatie",
+    "responsiveness_desc": "100% responsief ontwerp voor mobiel, tablet en desktop.",
+    "sort_default": "Sortering: Standaard",
+    "sort_name_asc": "Naam A → Z",
+    "sort_name_desc": "Naam Z → A",
+    "free_badge": "Alle secties momenteel gratis",
+    "inspired_by": "Geïnspireerd door:",
+    "made_by": "Gemaakt door:",
+    "opening": "Openen...",
+    "preview_n": "Voorbeeld {{n}}",
+    "live_preview_editor": "Live voorbeeld in Thema-editor",
+    "mobile_layout": "Indeling mobiele winkelpui",
+    "in_development": "In ontwikkeling",
+    "installed_badge": "Geïnstalleerd",
+    "purchased_badge": "Gekocht",
+    "quick_mobile_preview": "Snel mobiel voorbeeld",
+    "quick_preview": "Snel voorbeeld",
+    "remove_saved": "Verwijderen uit opgeslagen",
+    "uninstall_title": "Verwijder",
+    "one_time_purchase": "Eenmalige aankoop",
+    "redirecting_checkout": "Omleiden naar afrekenen...",
+    "buy_section": "Koopsectie (${{price}} Eenmalig)",
+    "secure_checkout": "Veilig afrekenen via Shopify Facturering",
+    "downgrade_title": "Downgraden naar een gratis abonnement?",
+    "keep_pro": "Behoud Pro",
+    "pro_tier_active": "PRO-niveau Actief",
+    "subscription_success": "Abonnement succesvol!",
+    "installing": "Installeren...",
+    "dont_close": "Sluit deze pagina alstublieft niet",
+    "request_modal_title": "Vraag een aangepaste sectie aan",
+    "asset_modal_title": "Aangepaste afbeeldingen/middelen aanvragen",
+    "remove_saved_title": "Verwijderen uit opgeslagen",
+    "close_modal": "Modaal sluiten",
+    "clear_search_title": "Zoekopdracht wissen"
+  },
+  "templates": {
+    "modals": {
+      "video_walkthrough_title": "Sjabloonvideo-uitleg",
+      "uninstalled_title": "Sjabloon verwijderd",
+      "auto_injected_title": "Sjabloonsuite geïnjecteerd!",
+      "request_title_label": "Aangepaste sjabloonsuite aanvragen",
+      "request_desc_placeholder": "Beschrijf de niche of esthetiek die u nodig heeft...",
+      "upgrade_to_growth": "Upgrade naar groeiplan om alle sjablonen te ontgrendelen",
+      "uninstall_confirm": "Weet u zeker dat u deze sjabloonsuite wilt verwijderen?"
+    },
+    "title": "1-klik startpaginasjablonen",
+    "subtitle": "Vooraf gebouwde, hoog-converterende homepage-sjabloonstapels ontworpen voor specifieke industrieën.",
+    "import_template": "Sjabloonstapel importeren",
+    "preview_template": "Voorbeeld van lay-out",
+    "all_niches": "Alle industrieën",
+    "sections_count": "secties in deze stapel",
+    "hero_badge": "MAAK UW WINKEL IN MINUTEN VOLTOOID",
+    "categories": "Categorieën",
+    "all_templates": "Alle sjablonen",
+    "soon": "Binnenkort",
+    "all_homepage_templates": "Alle startpaginasjablonen",
+    "niche_templates": "{{name}} Sjablonen",
+    "all_desc": "Blader en installeer complete 1-klik-startpaginasjabloonstapels in elke winkelniche.",
+    "niche_desc": "Selecteer hieronder een sjabloonstijl. Beweeg over het sjabloonvoorbeeld om automatisch door de volledige pagina-indeling te scrollen.",
+    "hover_hint": "Beweeg de muisaanwijzer naar Volledig voorbeeld ↓",
+    "growth_required": "Groeiplan vereist voor deze premium sjabloonvariant.",
+    "waiting": "Wachten",
+    "included_sections_count": "INBEGREPEN SECTIES ({{count}})",
+    "installed_badge": "GEÏNSTALLEERD"
+  },
+  "instagram": {
+    "tutorial": {
+      "title": "Handleiding voor het instellen van Instagram-feeds",
+      "subtitle": "Verbind uw Instagram-account en laat livebeelden rechtstreeks in uw winkel zien.",
+      "step1": "Account verbinden",
+      "step2": "Selecteer Rollen",
+      "step3": "Sectie insluiten"
+    },
+    "stats": {
+      "total_reels": "Totaal opgehaalde rollen",
+      "on_storefront": "Actieve Storefront-feed",
+      "views_count": "Totaal aantal weergaven"
+    },
+    "placeholder": {
+      "username": "@uwmerk",
+      "hashtag": "#jouwhashtag"
+    },
+    "title": "Instagram-rollenfeed",
+    "subtitle": "Toon winkelbare Instagram-beelden, video's en UGC-feeds in uw winkel om de verkoop te stimuleren.",
+    "connect_handle": "Verbind Instagram-handvat",
+    "sync_reels": "Synchroniseer de nieuwste rollen",
+    "add_to_theme": "Voeg rollenfeed toe aan thema",
+    "stat_account": "Rekening",
+    "not_connected": "Niet verbonden",
+    "connected": "Verbonden",
+    "stat_total_reels": "Totaal aantal rollen",
+    "imported": "Geïmporteerd",
+    "stat_on_storefront": "Op winkelpui",
+    "live_ready": "Live-klaar",
+    "stat_theme_block": "Themablok",
+    "not_added": "Niet toegevoegd",
+    "published": "Gepubliceerd",
+    "connect_desc": "Voer uw openbare Instagram-gebruikersnaam of profiel-URL in en klik vervolgens op Opslaan."
+  },
+  "chatbot": {
+    "title": "AI Winkelassistent",
+    "placeholder": "Stel een vraag over secties, conversie of ontwerp...",
+    "suggestion_1": "Welke sectie verhoogt de conversie het beste?",
+    "suggestion_2": "Hoe voeg ik secties toe aan mijn thema?",
+    "suggestion_3": "Kan ik kleuren aanpassen zonder te coderen?",
+    "teaser_1": "Vraag mij over secties, prijzen of lay-outs! 💡",
+    "teaser_2": "Installeer premium carrousels in uw thema! 🚀",
+    "teaser_3": "Stel puntenmultipliers en verwijzingen in! ✨",
+    "welcome_msg": "Welkom bij Prime Section Hub! Ik ben uw ontwerp- en conversie-assistent. Stel gerust uw vragen!",
+    "teaser_tooltip": "Hallo! Hoe kunnen we u helpen?",
+    "feedback_positive": "Bedankt voor uw feedback!",
+    "feedback_negative": "Genoteerd. We verbinden u door met de hulpmiddelen.",
+    "pricing_title": "Premium Secties (Eenmalig)",
+    "starter_plan": "Starter (Merk)",
+    "starter_desc": "Voettekstmerkteken verwijderen",
+    "reels_title": "Winkelbare Reels",
+    "shape_title": "Winkelen op Vorm",
+    "ig_feed_title": "Instagram-feed",
+    "arch_slider_title": "Boog-carrousel",
+    "one_time": "Eenmalige aankoop",
+    "view_pricing_btn": "Secties & Prijzen bekijken",
+    "install_guide_title": "Visuele gids: Instelling",
+    "install_step1_title": "Sectie installeren",
+    "install_step1_desc": "Klik op 'Installeren' in de sectiebibliotheek.",
+    "install_step2_title": "App Embed inschakelen",
+    "install_step2_desc": "Schakel App Embed in via de Thema-editor.",
+    "install_step3_title": "Aanpassen",
+    "install_step3_desc": "Voeg 'Prime Section Hub - Layout' toe en pas stijlen aan.",
+    "go_to_explore": "Ga naar sectiebibliotheek",
+    "how_else_help": "Hoe kan ik u nog meer helpen? Kies een optie hieronder:",
+    "explore_sections": "Secties verkennen",
+    "explore_sections_desc": "Prime Section Hub voegt premium Shopify-secties rechtstreeks toe aan uw thema.",
+    "main_capabilities": "Belangrijkste functies:",
+    "cap_1": "Boog- en cirkelsliders",
+    "cap_2": "Rasterbanners & beoordelingen",
+    "cap_3": "Volledig aanpasbare HTML- / Liquid-blokken",
+    "what_more": "Waar wilt u meer over weten?",
+    "grow_rewards": "Groei & Beloningen",
+    "grow_rewards_desc": "Stimuleer herhaalaankopen en verwijzingen met een puntenbeloningsprogramma.",
+    "features_label": "Functies:",
+    "feat_1": "Beloningspunten voor accountcreatie, aankopen en reviews",
+    "feat_2": "Klantverwijzingslinks",
+    "feat_3": "VIP-niveaus & aanpasbare beloningswidget",
+    "pricing_billing_title": "Prijzen & Facturering",
+    "pricing_free_desc": "We bieden veel 100% gratis secties aan.",
+    "pricing_paid_desc": "Premium-secties zijn beschikbaar als eenmalige aankoop vanaf slechts $1. Geen maandelijkse abonnementskosten — u betaalt slechts eenmaal voor wat u gebruikt.",
+    "troubleshoot_title": "Probleemoplossing & Helpcentrum",
+    "troubleshoot_desc": "De meeste weergaveproblemen worden opgelost door te controleren of de Shopify App Embed is ingeschakeld.",
+    "troubleshoot_sub": "Wilt u contact met ons opnemen of videotutorials bekijken, bezoek dan de sectie 'Hulp & Bronnen'.",
+    "chip_sections": "Secties & Installatie",
+    "chip_grow": "Groei & Beloningen",
+    "chip_pricing": "Prijzen & Facturering",
+    "chip_support": "Hulp & Ondersteuning",
+    "chip_real_person": "Spreken met een medewerker",
+    "chip_how_install": "Hoe installeer ik secties?",
+    "chip_slow_speed": "Wordt mijn winkel hier trager van?",
+    "chip_back_menu": "Terug naar menu",
+    "chip_setup_loyalty": "Hoe stel ik de beloningswidget in?",
+    "thinking": "Denkt na...",
+    "online": "ONLINE",
+    "tab_home": "Home overzicht",
+    "tab_assistant": "AI-assistent",
+    "home_hero_title": "Winkelconversies maximaliseren",
+    "home_hero_desc": "Verhoog de gemiddelde bestelwaarde (AOV) met aanpasbare secties, kortingsbundels en loyaliteitsprogramma's.",
+    "home_modules_title": "App-modules & Instellingen",
+    "home_help_title": "Helpcentrum",
+    "home_pricing_link": "Bekijk premium prijzen & secties",
+    "home_guides_link": "Installatie- & probleemoplossingsgidsen",
+    "talk_real_person": "Spreken met een medewerker",
+    "chat_live_sub": "Chat live met ons ondersteuningsteam",
+    "app_name": "Prime Section Hub",
+    "disable_sounds": "Geluiden uitschakelen",
+    "enable_sounds": "Geluiden inschakelen",
+    "helpful": "Handig",
+    "not_helpful": "Niet nuttig",
+    "suggested_questions": "Voorgestelde vragen"
+  },
+  "billing": {
+    "title": "Pakketten & Prijzen",
+    "subtitle": "Kies het beste pakket voor uw winkel. Verhoog uw conversies met onbeperkte installaties.",
+    "current_plan": "Huidige Pakket",
+    "active": "Actief",
+    "upgrade": "Nu upgraden",
+    "downgrade": "Downgraden",
+    "monthly": "Maandelijkse facturering",
+    "annual": "Jaarlijkse facturering (Bespaar 20%)",
+    "features": "Pakketfuncties",
+    "free_desc": "Perfect om te beginnen met basis-secties.",
+    "pro_desc": "Beste keus voor groeiende winkels die conversies willen verhogen.",
+    "unlimited_desc": "Voor gevestigde merken die onbeperkte toegang & prioriteitssupport nodig hebben.",
+    "contact_support": "Een aangepast zakelijk pakket nodig? Neem contact op met support.",
+    "plan_free": "Vrij",
+    "plan_starter": "Voorgerecht",
+    "plan_growth": "Groei",
+    "plan_all_access": "Alle toegang",
+    "plan_free_desc": "Essentiële secties om aan de slag te gaan",
+    "plan_starter_desc": "Verwijder voettekstbranding en ontgrendel basisfuncties",
+    "plan_growth_desc": "Geavanceerde animaties, reels-feeds en maandelijkse claims",
+    "plan_all_access_desc": "Alle premiumsecties, aangepaste verzoeken en toegewijde ondersteuning",
+    "cancel_plan_question": "Je abonnement opzeggen?",
+    "switch_plan_question": "Overstappen naar {{plan}}?",
+    "downgrade_warning": "Alle premiumsecties worden uit uw Thema-editor verwijderd. U kunt op elk moment opnieuw upgraden.",
+    "go_back": "Ga terug",
+    "processing": "Verwerken...",
+    "confirm": "Bevestig",
+    "confirm_plan_change": "Planwijziging bevestigen",
+    "always_free": "Altijd gratis",
+    "per_month": "${{prijs}}/maand",
+    "most_popular": "Meest populair",
+    "required_for_section": "Vereist voor sectie",
+    "whats_included": "Wat is inbegrepen",
+    "cancel_plan": "Abonnement opzeggen",
+    "upgrade_to": "Upgrade naar {{plan}}",
+    "switch_to": "Schakel over naar {{plan}}",
+    "footer_note": "Alle abonnementen worden maandelijks gefactureerd · Op elk moment opzegbaar · Werkt met elk Shopify 2.0-thema",
+    "back_to_dashboard": "Terug naar Dashboard",
+    "your_plan": "Jouw abonnement:",
+    "per_month_short": "${{price}}/maand · Annuleer op elk gewenst moment",
+    "sections_unlocked_title": "Secties ontgrendeld met uw plan",
+    "sections_unlocked_sub": "Klik om alle ontgrendelde secties te bekijken",
+    "upgrade_unlock_desc": "Je ontgrendelt nieuwe secties onmiddellijk nadat je bent overgestapt op {{plan}} (${{price}}/maand).",
+    "downgrade_remove_desc": "Als u overschakelt naar {{plan}} wordt de toegang tot secties op een hoger niveau verwijderd.",
+    "plan_updated_toast": "Plan bijgewerkt naar {{plan}}! Secties gesynchroniseerd.",
+    "no_matching_faq": "Geen overeenkomende vragen gevonden.",
+    "unlocks": {
+      "free": [
+        "Loved By Customers",
+        "Trust Badges Bar",
+        "FAQ Accordion",
+        "Hero Split Banner",
+        "Newsletter Signup",
+        "Works with any Shopify 2.0 theme"
+      ],
+      "starter": [
+        "Remove footer branding badge",
+        "Everything in Free",
+        "Priority support"
+      ],
+      "growth": [
+        "Everything in Starter",
+        "Collection Arch Slider",
+        "Instagram Reels Feed",
+        "Advanced animations",
+        "Early access to new sections"
+      ],
+      "all_access": [
+        "Everything in Growth",
+        "All current & future sections",
+        "Custom section requests",
+        "Dedicated support"
+      ]
+    },
+    "premium_unlocks": [
+      "Collection Arch Slider",
+      "Instagram Reels Feed",
+      "All current & future sections"
+    ]
+  },
+  "help": {
+    "title": "Helpcentrum & Opgeslagen Secties",
+    "subtitle": "Krijg hulp, bekijk videohandleidingen of beheer uw opgeslagen secties.",
+    "faq_title": "Veelgestelde Vragen (FAQ)",
+    "saved_sections": "Mijn Opgeslagen Secties",
+    "live_chat": "Live Ondersteuningschat",
+    "contact_us": "Contact opnemen met het supportteam",
+    "no_saved_sections": "Nog geen opgeslagen secties",
+    "search_questions": "Zoekvragen",
+    "search_placeholder": "Zoek vragen of trefwoorden...",
+    "location_modal_title": "Sectielocatie en installatiepad",
+    "explore_catalog": "Ontdek sectiecatalogus",
+    "faq_cat_all": "Alle vragen",
+    "faq_cat_getting_started": "Aan de slag",
+    "faq_cat_sections": "Secties en maatwerk",
+    "faq_cat_templates": "Homepagina-sjablonen",
+    "faq_cat_ai_studio": "AI-studio",
+    "faq_cat_instagram": "Instagram-rollen",
+    "faq_cat_performance": "Snelheid en prestaties",
+    "faq_cat_saved": "Opgeslagen secties",
+    "faq_cat_billing": "Facturering en abonnementen",
+    "faq_items": [
+      {
+        "cat": "getting-started",
+        "q": "Wat is Prime Section Hub?",
+        "a": "Prime Section Hub is een complete Shopify-app die uw winkel toegang geeft tot meer dan 80 hoog-converterende premium Liquid-themasecties, vooraf gebouwde startpaginasjablonen, een AI Studio-inhoudsgenerator en Instagram Reels-feeds - allemaal rechtstreeks aanpasbaar in uw Shopify Theme Editor zonder code te schrijven."
+      },
+      {
+        "cat": "getting-started",
+        "q": "Hoe installeer ik een sectie over mijn actieve Shopify-thema?",
+        "a": "Navigeer naar 'Secties verkennen' in de zijbalk van de app, blader of zoek naar een sectie die u leuk vindt en klik op 'Toevoegen aan thema'. Het sectie Liquid-bestand wordt automatisch in uw actieve gepubliceerde thema geïnjecteerd. Klik op 'Thema-aanpasser openen' om het op een willekeurige pagina te plaatsen."
+      },
+      {
+        "cat": "getting-started",
+        "q": "Welke Shopify-thema's worden ondersteund?",
+        "a": "Prime Section Hub ondersteunt 100% van de Shopify Online Store 2.0-thema's, waaronder Dawn, Sense, Craft, Refresh, Horizon, Spotlight, Impulse, Prestige, Focal, Motion en alle aangepaste thema's met ondersteuning voor app-blokken."
+      },
+      {
+        "cat": "getting-started",
+        "q": "Heb ik codeerkennis of hulp van ontwikkelaars nodig?",
+        "a": "Helemaal niet! Elke sectie is volledig configureerbaar via Shopify's eigen thema-editor met slepen en neerzetten. U kunt kleuren, typografie, afbeeldingen, tekst, lay-outafstand en knoppen aanpassen met live visuele preview."
+      },
+      {
+        "cat": "getting-started",
+        "q": "Waar vind ik geïnstalleerde secties in de Shopify Thema-editor?",
+        "a": "Klik in de linkerzijbalk van de Thema-editor op 'Sectie toevoegen' op een willekeurige pagina en zoek vervolgens onder de 'Apps' of hoofdsectielijst naar de geïnstalleerde sectienaam (bijvoorbeeld 'Luxury Editorial Hero', 'Shoppable Instagram Reels')."
+      },
+      {
+        "cat": "sections",
+        "q": "Hoeveel themasecties zijn er beschikbaar in de catalogus?",
+        "a": "We bieden meer dan 80 samengestelde, hoogconverterende Liquid-secties in meer dan 15 categorieën, waaronder Hero Banners, Product Showcases, Trust Badges, Testimonial Sliders, Countdown Timers, Marquee Tickers, Lookbooks, Footers en Announcement Bars."
+      },
+      {
+        "cat": "sections",
+        "q": "Kan ik de kleuren en lettertypen van secties aanpassen aan het merk van mijn winkel?",
+        "a": "Ja! Elke afzonderlijke sectie bevat native Shopify-editorbedieningen voor achtergrondkleuren, tekstkleuren, knopstijlen, opvulling, lettergroottes, beeldverhoudingen en mobiel reactievermogen."
+      },
+      {
+        "cat": "sections",
+        "q": "Kan ik dezelfde sectie meerdere keren op verschillende pagina's gebruiken?",
+        "a": "Absoluut. Zodra een sectie aan uw thema is toegevoegd, kunt u deze invoegen in productpagina's, collectiepagina's, landingspagina's of blogposts met voor elke instantie verschillende inhoud en instellingen."
+      },
+      {
+        "cat": "sections",
+        "q": "Wat gebeurt er als ik het actieve thema van mijn winkel verander?",
+        "a": "Als je een nieuw Shopify-thema publiceert, ga dan gewoon terug naar Prime Section Hub -> Geïnstalleerde secties of Ontdek secties en klik opnieuw op 'Toevoegen aan thema' om je opgeslagen en geïnstalleerde secties gratis in je nieuwe thema te injecteren."
+      },
+      {
+        "cat": "templates",
+        "q": "Wat zijn startpaginasjablonen?",
+        "a": "Startpaginasjablonen zijn volledige, professioneel ontworpen startpagina-indelingen voor winkels, gemaakt voor specifieke sectoren (sieraden, mode, schoonheid, technologie, luxe, ambachtelijk). Ze combineren meerdere complementaire secties om een ​​compleet conversie-klaar startpagina-ontwerp te creëren."
+      },
+      {
+        "cat": "templates",
+        "q": "Hoe importeer ik een volledige startpaginasjabloon?",
+        "a": "Navigeer naar 'Homepage Templates' in de zijbalk, selecteer de gewenste lay-out, klik op 'Sjabloon importeren' en kies welke secties u rechtstreeks naar uw actieve thema wilt publiceren."
+      },
+      {
+        "cat": "ai-studio",
+        "q": "Hoe werkt AI Studio?",
+        "a": "AI Studio maakt gebruik van ingebouwde AI-modellen om hoogconverterende promotiekoppen, sectiekopieën, opsommingstekens voor productvoordelen, call-to-action-knoppen en marketingaankondigingen te genereren die specifiek zijn afgestemd op uw productniche en doelgroep."
+      },
+      {
+        "cat": "ai-studio",
+        "q": "Kan ik rechtstreeks inhoud voor specifieke secties genereren?",
+        "a": "Ja. Typ in AI Studio uw productnaam, doelsfeer en het gewenste sectietype (bijvoorbeeld 'Hero Banner-kop voor organische huidverzorging'), en AI Studio zal onmiddellijk kopieerbare tekst uitvoeren die is opgemaakt voor uw secties."
+      },
+      {
+        "cat": "instagram",
+        "q": "Hoe werkt de Instagram Reels Feed-functie?",
+        "a": "Met de Instagram Reels Feed-functie kunt u boeiende verticale videobeelden, zwevende mini-reel-widgets en winkelbare videocarrousels rechtstreeks op uw winkelpagina's weergeven, waardoor de betrokkenheid van kopers en de tijd op de site worden vergroot."
+      },
+      {
+        "cat": "instagram",
+        "q": "Zijn Instagram Reels mobiel geoptimaliseerd?",
+        "a": "Ja! Alle videofeeds en haspelwidgets zijn voorzien van aanraakvriendelijke veegbewegingen, schakelaars voor het dempen/opheffen van dempen, uitbreiding op volledig scherm en producttag-overlays die speciaal zijn ontworpen voor mobiele shoppers."
+      },
+      {
+        "cat": "performance",
+        "q": "Zullen geïnstalleerde secties de laadtijd van mijn winkel vertragen?",
+        "a": "Nee. Alle secties zijn geschreven in pure, ultra-schone native Liquid, HTML en standaard CSS zonder zware JavaScript-frameworks van derden of externe trackingscripts, waardoor uw Shopify Lighthouse-snelheidsscore van 90+ behouden blijft."
+      },
+      {
+        "cat": "performance",
+        "q": "Laat Prime Section Hub overgebleven code achter als ik een sectie verwijder?",
+        "a": "Nee. Je kunt elke sectie op elk gewenst moment verwijderen uit 'Geïnstalleerde secties' of je Shopify Thema-editor, die het sectiebestand netjes uit je thema verwijdert zonder zwevende code achter te laten."
+      },
+      {
+        "cat": "saved",
+        "q": "Hoe maak ik een bladwijzer voor een sectie om deze later te installeren?",
+        "a": "Op een sectiekaart in Secties verkennen of Help en opgeslagen secties klikt u op het hartpictogram (♥) om er een bladwijzer van te maken. De secties waarvan u een bladwijzer heeft gemaakt, verschijnen onmiddellijk op het tabblad 'Opgeslagen secties', zodat u ze op elk gewenst moment snel kunt openen."
+      },
+      {
+        "cat": "billing",
+        "q": "Is er een gratis abonnement beschikbaar?",
+        "a": "Ja! Prime Section Hub bevat een royale selectie van 100% gratis secties die u voor altijd op uw actieve thema kunt installeren en gebruiken zonder creditcardgegevens in te voeren."
+      },
+      {
+        "cat": "billing",
+        "q": "Hoe werken Pro-abonnementen en eenmalige ontgrendeling?",
+        "a": "Alle facturering wordt veilig en transparant afgehandeld via de officiële Billing API van Shopify. Eenmalige sectie-ontgrendelingen of maandelijkse Pro-abonnementen worden automatisch in rekening gebracht op uw Shopify-factuur."
+      }
+    ],
+    "tab_saved": "Opgeslagen secties ({{count}})",
+    "tab_faq": "Hulp en veelgestelde vragen",
+    "tab_privacy": "Privacybeleid",
+    "tab_terms": "Servicevoorwaarden",
+    "explore_catalog_btn": "Catalogus verkennen",
+    "bookmarked": "Bladwijzer gemaakt ({{count}})",
+    "all_available": "Alles beschikbaar ({{count}})",
+    "empty_saved_action": "Ontdek sectiecatalogus",
+    "empty_saved_desc": "Maak een bladwijzer van elke sectie uit de Explore Sections-catalogus, zodat u deze later eenvoudig kunt openen en installeren.",
+    "location_go_templates": "Ga naar Startpaginasjablonen →",
+    "location_go_sections": "Ga naar Secties verkennen →",
+    "location_label": "Locatie:",
+    "free_badge": "GRATIS",
+    "pro_badge": "PRO",
+    "privacy_sections": [
+      {
+        "num": "1",
+        "title": "Informatie die we verzamelen",
+        "content": [
+          "Shopify-winkelgegevens: uw myshopify.com-domein, winkelnaam, e-mailadres van de eigenaar en actieve themadetails.",
+          "App-activiteit en sectiegegevens: ID's van geïnstalleerde secties, secties met bladwijzers/opgeslagen secties en geïmporteerde startpaginasjablonen.",
+          "AI Studio-invoer: producttrefwoorden, namen en tekstprompts ingediend in AI Studio (staatloos verwerkt om kopie te genereren).",
+          "Facturerings- en abonnementsgegevens: abonnementsniveau (gratis of pro) en aankoopstatus via de officiële facturerings-API van Shopify."
+        ]
+      },
+      {
+        "num": "2",
+        "title": "Hoe wij uw gegevens gebruiken",
+        "content": [
+          "Om Liquid-themasecties rechtstreeks in uw actieve Shopify-themabestanden te injecteren, installeren en bijwerken via Shopify Admin API's.",
+          "Om uw bibliotheek met bladwijzers/opgeslagen secties en aangepaste configuratie-instellingen voor themawijzigingen te behouden.",
+          "Om AI-promotiekoppen, productvoordelen en marketingteksten binnen AI Studio te genereren.",
+          "Om uw abonnementsfuncties (gratis versus pro) te beheren en vragen over klantenondersteuning te verwerken."
+        ]
+      },
+      {
+        "num": "3",
+        "title": "Gegevensopslag en -beveiliging",
+        "content": "Alle gegevens die worden overgedragen tussen Shopify, uw webbrowser en Prime Section Hub-servers worden gecodeerd met behulp van industriestandaard SSL/TLS-protocollen. We slaan alleen de minimaal noodzakelijke verkopersgegevens op in beveiligde PostgreSQL-databases en verkopen, verhuren of verhandelen NOOIT persoonlijke gegevens van verkopers of klanten aan derden."
+      },
+      {
+        "num": "4",
+        "title": "AVG, CCPA en gegevensrechten van verkopers",
+        "content": [
+          "Recht op toegang: Verkopers kunnen een volledige kopie aanvragen van alle winkelgegevens die zijn opgeslagen door Prime Section Hub.",
+          "Recht op verwijdering (recht om vergeten te worden): Verkopers kunnen verzoeken om volledige verwijdering van winkelgegevens wanneer de app wordt verwijderd.",
+          "Automatisch opschonen: bij het verwijderen van de app worden in de cache opgeslagen winkelrecords en sectielogboeken automatisch gewist volgens de Shopify App Store-normen voor het bewaren van gegevens."
+        ]
+      },
+      {
+        "num": "5",
+        "title": "Contact- en privacyondersteuning",
+        "content": "Als u vragen heeft over dit privacybeleid of een verzoek om gegevensprivacy wilt indienen, neem dan contact op met ons ondersteuningsteam via mitulzalavadiya10@gmail.com."
+      }
+    ],
+    "terms_sections": [
+      {
+        "num": "1",
+        "title": "Overeenkomst en aanvaarding van de voorwaarden",
+        "content": "Door Prime Section Hub vanuit de Shopify App Store of in uw Shopify-beheerder te installeren of te gebruiken, gaat u ermee akkoord gebonden te zijn aan deze Servicevoorwaarden. Als u niet akkoord gaat met deze voorwaarden, verwijder dan onmiddellijk de app."
+      },
+      {
+        "num": "2",
+        "title": "Servicebeschrijving en licentieverlening",
+        "content": [
+          "Prime Section Hub verleent u een niet-exclusieve, niet-overdraagbare, herroepbare licentie voor toegang tot, downloaden en installeren van onze Liquid-themasecties, startpaginasjablonen en AI-tools in de specifieke Shopify-winkel waar de app is geïnstalleerd.",
+          "Gratis secties zijn kosteloos beschikbaar voor alle geïnstalleerde winkels.",
+          "Pro-secties, sjablonen en premium AI-functies worden ontgrendeld via maandelijkse Pro-abonnementen of eenmalige sectieaankopen."
+        ]
+      },
+      {
+        "num": "3",
+        "title": "Intellectuele eigendom en codelicentie",
+        "content": [
+          "Alle Liquid-code, CSS, JS-scripts, ontwerpsystemen, middelen en sjablonen geleverd door Prime Section Hub blijven het exclusieve intellectuele eigendom van Mitul Zalavadiya (Prime Section Hub).",
+          "Toegestaan ​​gebruik: Het is u toegestaan ​​om sectiekleuren, lettertypen, tekst, afbeeldingen en instellingen aan te passen voor de commerciële activiteiten van uw winkel.",
+          "Verboden gebruik: U mag de Prime Section Hub Liquid-sectiecode, sjablonen of activa NIET doorverkopen, herdistribueren, in sublicentie geven, delen of publiceren aan derden, bureaus of andere Shopify-winkels."
+        ]
+      },
+      {
+        "num": "4",
+        "title": "Shopify Facturering en kosten",
+        "content": [
+          "Alle financiële transacties, abonnementen en eenmalige sectieontgrendelingen worden veilig en transparant gefactureerd via de officiële Billing API van Shopify.",
+          "De kosten verschijnen direct op uw normale maandelijkse Shopify-factuur."
+        ]
+      },
+      {
+        "num": "5",
+        "title": "Compatibiliteit van winkelprestaties en thema's",
+        "content": "Onze secties zijn gebouwd en getest om te voldoen aan de Shopify Online Store 2.0-normen en hoge Lighthouse-prestatiescores te behouden. Verkopers zijn er verantwoordelijk voor dat app-scripts van derden op hun thema niet conflicteren met de thema-indelingen."
+      },
+      {
+        "num": "6",
+        "title": "Verwijdering en annulering",
+        "content": "U kunt uw abonnement op elk gewenst moment opzeggen en stoppen met het gebruik van de app door Prime Section Hub te verwijderen via uw Shopify Admin -> Apps-menu. De terugkerende facturering stopt onmiddellijk na het verwijderen."
+      }
+    ]
+  },
+  "grow": {
+    "roadmap": {
+      "vote_success": "Stem succesvol geregistreerd!",
+      "vote_error": "Kan de stem niet registreren. Probeer het opnieuw.",
+      "upvoted": "Gestemd",
+      "upvote": "Stem omhoog",
+      "suggest_title": "Stel een nieuwe sectie of functie voor",
+      "suggest_title_placeholder": "bijvoorbeeld Dynamic Countdown Timer Hero",
+      "suggest_desc_placeholder": "Beschrijf hoe deze sectie zou moeten werken...",
+      "submit_suggestion": "Suggestie indienen"
+    },
+    "request": {
+      "title_placeholder": "Aangepaste sectietitel",
+      "desc_placeholder": "Leg uw ontwerpvereisten uit...",
+      "submit_success": "Aangepast verzoek ingediend! Ons ontwerpteam zal het beoordelen."
+    },
+    "showcase": {
+      "store_url": "Storefront-URL (bijvoorbeeld store.com)",
+      "submit_success": "Winkel ingediend voor showcase in de spotlight!"
+    },
+    "agency": {
+      "brand_placeholder": "Merknaam",
+      "budget_options": "Selecteer Maandelijks budgetbereik"
+    },
+    "title": "Groeien en belonen",
+    "subtitle": "Ontgrendel beloningen, verwijs andere verkopers door en ontdek groeistrategieën voor uw winkel.",
+    "referral_program": "Verwijzingsprogramma",
+    "earn_rewards": "Verdien gratis credits",
+    "tab_free": "Maandelijkse beloning",
+    "tab_speed": "Snelheidsoptimalisatie",
+    "tab_roadmap": "Stemmen en routekaart",
+    "tab_audit": "AI-paginarecensent",
+    "tab_request": "Aangepast verzoek",
+    "tab_agency": "Shopify-winkel bouwen",
+    "why_speed_title": "Waarom winkelsnelheid belangrijk is",
+    "faster_loading_title": "Sneller laden van pagina's",
+    "faster_loading_desc": "Reduceert de initiële laadtijd van ~3,8s naar ~1,4s door afbeeldingen te laden terwijl klanten scrollen.",
+    "higher_conversions_title": "Hogere conversies",
+    "higher_conversions_desc": "Elke verbetering van de laadsnelheid van één seconde verhoogt de conversiepercentages bij het afrekenen met maximaal 7%.",
+    "better_seo_title": "Betere Google-SEO",
+    "better_seo_desc": "Google gebruikt Core Web Vitals (LCP, CLS, FCP) als een belangrijke rankingfactor voor mobiel zoeken.",
+    "lower_bounce_title": "Lager bouncepercentage",
+    "lower_bounce_desc": "53% van de mobiele bezoekers verlaat sites die langer dan 3 seconden nodig hebben om te openen.",
+    "how_works_title": "Hoe het werkt (achter de schermen)",
+    "step1_title": "Stap 1: Themascan",
+    "step1_name": "Scant thema-items",
+    "step1_desc": "Identificeert niet-geoptimaliseerde afbeeldingen, zware video's en blokken voor het laden van lettertypen in uw thema.",
+    "step2_title": "Stap 2: Lui laden",
+    "step2_name": "Past native Lazy-Loading toe",
+    "step2_desc": "Afbeeldingen onder de vouw worden alleen geladen als de klant naar beneden scrollt, waardoor bandbreedte wordt bespaard.",
+    "step3_title": "Stap 3: Lettertype en CDN verbinden",
+    "step3_name": "Maakt vooraf verbinding met Shopify CDN",
+    "step3_desc": "Brengt vroege DNS-preconnect-links en regels voor het wisselen van lettertypen tot stand.",
+    "step4_title": "Stap 4: Niet-breekbaar",
+    "step4_name": "100% veilig en omkeerbaar",
+    "step4_desc": "Injecteert een enkel fragment dat op elk moment volledig kan worden verwijderd met 1 klik.",
+    "test_verify_title": "Hoe u uw snelheidsscore kunt testen en verifiëren",
+    "test_step1": "Klik op Snelheidsbooster activeren in Prime Section Hub.",
+    "test_step2": "Open Google PageSpeed ​​Insights.",
+    "test_step3": "Voer uw winkeldomein in en vergelijk uw prestatiescores voor mobiel en desktop.",
+    "faqs_title": "Veelgestelde vragen",
+    "faq1_q": "Zal dit mijn winkelontwerp breken?",
+    "faq1_a": "Nee. Het maakt gebruik van browser-native API's en IntersectionObserver zonder sectiestijlen te wijzigen.",
+    "faq2_q": "Kan ik het op elk gewenst moment ongedaan maken of verwijderen?",
+    "faq2_a": "Ja! Klik op elk gewenst moment op 'Themacode terugzetten' om uw oorspronkelijke themacode te herstellen.",
+    "close_details": "Details sluiten",
+    "speed_title": "Winkelsnelheid en activaoptimalisatie",
+    "status_active": "ACTIEF & VERSNELD",
+    "status_available": "OPTIMALISATIE BESCHIKBAAR",
+    "speed_desc": "Verhoog de laadsnelheid van de pagina's van uw Shopify-winkel met maximaal 60%. Prime Section Hub optimaliseert automatisch off-screen themaafbeeldingen, weblettertypen en CDN-verbindingen zonder het ontwerp van uw winkel te verbreken.",
+    "activate_btn": "Activeer Snelheidsbooster",
+    "activating_btn": "Optimalisatie activeren...",
+    "revert_btn": "Themacode terugzetten",
+    "reverting_btn": "Code terugzetten...",
+    "details_btn": "Hoe het werkt en details",
+    "speed_score_label": "/ 100 Snelheidsscore",
+    "peak_perf": "Piekprestaties",
+    "need_work": "Activa hebben werk nodig",
+    "checklist_title": "Geautomatiseerde optimalisatiechecklist",
+    "checklist_guide_link": "Bekijk de volledige functiegids en veelgestelde vragen",
+    "image_lazy_title": "Afbeelding en media Lazy-Loading",
+    "image_lazy_desc": "Dwingt de native kenmerken load=\"lazy\" en decoding=\"async\" af op thema-afbeeldingen buiten het scherm.",
+    "font_swap_title": "Lettertypeweergave wisselen (CLS-eliminatie)",
+    "font_swap_desc": "Past lettertypeweergave toe: schakel over naar aangepaste weblettertypen om lay-outverschuiving (CLS) en blanco weergave te voorkomen.",
+    "cdn_connect_title": "Shopify CDN-voorverbinding",
+    "cdn_connect_desc": "Brengt vroege DNS-preconnect-links tot stand met cdn.shopify.com om het downloaden van assets te versnellen.",
+    "script_defer_title": "Uitstel van uitvoering van script",
+    "script_defer_desc": "Stelt niet-kritieke analysescripts van derden uit totdat de initiële DOM-weergave is voltooid.",
+    "preview_template_btn": "Voorbeeld & sjabloon installeren"
+  },
+  "ai_studio": {
+    "guide": {
+      "title": "AI Studio-functiegids",
+      "subtitle": "Leer hoe u hoog-converterende teksten, banners en kleurenschema's voor uw winkel kunt genereren.",
+      "close": "Gids sluiten",
+      "try_feature": "Functie nu uitproberen",
+      "inject_confirm_title": "AI-inhoud injecteren om",
+      "inject_confirm_desc": "op te slaan Weet u zeker dat u deze gegenereerde inhoud in uw actieve thema wilt injecteren?",
+      "injecting": "Inhoud in thema injecteren..."
+    },
+    "title": "AI Sectie Studio",
+    "subtitle": "Genereer aangepaste Liquid-secties en inhoudsvariaties die zijn afgestemd op uw merk met behulp van AI.",
+    "prompt_placeholder": "Beschrijf de sectie die u wilt bouwen...",
+    "generate": "Sectie genereren met AI",
+    "brand_scanner_title": "AI-merkscanner",
+    "brand_scanner_desc": "Scan uw actieve winkelconfiguratie om uw niche te detecteren en ontwerpaanbevelingen te genereren.",
+    "section_builder_title": "AI-sectiebouwer",
+    "section_builder_desc": "Beschrijf elke aangepaste sectie-indeling en genereer Liquid-code op maat van uw thema.",
+    "how_to_use": "Sectiebouwer gebruiken",
+    "guide_step1_prefix": "Voer een duidelijk opmaakverzoek in het veld",
+    "guide_step1_bold": "in beschrijvingsvak",
+    "guide_step1_suffix": "onderstaand.",
+    "guide_step2": "Kies een stijlvoorkeur (Minimaal, Vet, Luxe, Redactioneel).",
+    "guide_step3_prefix": "Klik op",
+    "guide_step3_suffix": "Wanneer u klaar bent, inspecteert u de codemodal of klikt u op Injecteren.",
+    "describe_label": "Beschrijf uw sectie",
+    "try_example": "Probeer een voorbeeld",
+    "textarea_placeholder": "bijv. Een lichte heldenbanner met een opvallende kop, subtekst en twee CTA-knoppen.",
+    "style_pref": "Stijlvoorkeur",
+    "style_minimal": "Minimaal",
+    "style_bold": "Gedurfd en levendig",
+    "style_luxury": "Luxe",
+    "style_editorial": "Redactie",
+    "generating_section": "Sectie genereren...",
+    "generate_liquid_btn": "Vloeistofsectie genereren",
+    "section_generated": "Sectie gegenereerd",
+    "inspect_code": "Inspecteercode",
+    "inject_theme": "Invoegen in thema",
+    "your_generated_sections": "Uw gegenereerde secties",
+    "manage_custom_sections_desc": "Beheer alle aangepaste, door AI gegenereerde secties. Installeer/verwijder ze om hun zichtbaarheid in uw Thema-aanpasser te bepalen, of verwijder ze permanent.",
+    "no_generated_sections": "Nog geen gegenereerde secties. Gebruik het beschrijvingsvak hierboven om er een te bouwen!",
+    "confirm_delete": "Weet u zeker dat u \"{{name}}\" definitief wilt verwijderen?",
+    "brand_scanner_how_to": "Hoe AI-merkscanner te gebruiken",
+    "brand_scanner_step1_prefix": "Klik op",
+    "brand_scanner_step1_bold": "Scan mijn merk",
+    "brand_scanner_step1_suffix": "knop hieronder.",
+    "brand_scanner_step2": "De scanner ondervraagt ​​automatisch de activavariabelen van uw actieve Shopify-themabestand.",
+    "brand_scanner_step3": "Bekijk uw kleuren, typografische variabelen, samenvatting van de winkelstijl en op maat gemaakte kopieertips.",
+    "theme_colors_title": "Themakleuren",
+    "theme_colors_desc": "Leest automatisch uw actieve themaconfiguratie",
+    "product_analysis_title": "Productanalyse",
+    "product_analysis_desc": "Analyseert uw top 3 producten en niche",
+    "css_vars_title": "CSS-variabelen",
+    "css_vars_desc": "Genereert overeenkomende kleurtokens voor secties",
+    "scanning_store": "Uw winkel scannen...",
+    "scan_brand_btn": "Scan mijn merk",
+    "brand_analysis_complete": "Merkanalyse voltooid",
+    "tone_of_voice": "Toon van stem",
+    "recommended_sections_title": "Aanbevolen aangepaste secties (klik om te genereren!)",
+    "build_btn": "Bouw",
+    "copywriting_tips_title": "Tips voor AI-copywriting",
+    "recommender_title": "AI Store-sectieaanbeveler",
+    "recommender_desc": "Scant uw winkelcatalogus en klantenstroom om secties met een hoge conversie aan te bevelen om vervolgens toe te voegen.",
+    "scanning_store_context": "Winkelcontext en analyse scannen...",
+    "scan_recommend_btn": "Secties scannen en aanbevelen",
+    "recommendations_report": "Aanbevelingenrapport AI-sectie",
+    "store_category": "Winkelcategorie",
+    "biggest_gap": "Grootste conversiekloof",
+    "recommended_custom_sections": "Aanbevolen aangepaste secties",
+    "priority": "Prioriteit",
+    "expected_impact": "Verwachte impact",
+    "color_palette_title": "AI-kleurenpaletgenerator",
+    "color_palette_desc": "Genereer op merk afgestemde kleurenschema's voor uw Shopify-thema.",
+    "brand_niche_label": "Merkniche en sfeer",
+    "niche_placeholder": "bijv. Milieuvriendelijke biologische huidverzorging, minimale donkere luxe streetwear",
+    "generating_palettes": "Kleurenpaletten genereren...",
+    "generate_palettes_btn": "Kleurenpaletten genereren",
+    "copy_ai_title": "AI Marketing-kopiegenerator",
+    "copy_ai_desc": "Genereer koppen, subkoppen, CTA's en advertentieteksten die zijn afgestemd op uw producten.",
+    "product_brand_label": "Product-/merkfocus",
+    "copy_focus_placeholder": "bijv. Ergonomisch sta-bureau - gezonder werken met elektrische hoogteverstelling",
+    "copy_type_label": "Kopieertype",
+    "copy_type_hero": "Heldkop en subtekst",
+    "copy_type_cta": "Call-to-actions (CTA's) met hoge conversies",
+    "copy_type_value": "Waardepropositie Opsommingstekens",
+    "copy_type_ad": "Tekstkopie van sociale media-advertenties (FB/IG/TikTok)",
+    "generating_copy": "Copywriting-varianten schrijven…",
+    "generate_copy_btn": "Marketingtekst schrijven",
+    "faq_generator_title": "AI FAQ-generator",
+    "faq_generator_desc": "Genereer gestructureerde veelgestelde vragen, afhandeling van bezwaren en verzendbeleid om het vertrouwen te vergroten.",
+    "faq_product_label": "Productnaam/categorie",
+    "faq_product_placeholder": "bijv. Draadloze hoofdtelefoon met ruisonderdrukking",
+    "faq_target_label": "Richt zich op de zorgen van klanten",
+    "faq_concerns_placeholder": "bijv. Levensduur van de batterij, garantie, retourbeleid, compatibiliteit",
+    "generating_faqs": "Veelgestelde vragen en bezwaren genereren...",
+    "generate_faqs_btn": "Genereer veelgestelde vragen over de winkel",
+    "injected_sections_title": "Geïnjecteerde AI-secties",
+    "injected_sections_desc": "Beheer alle aangepaste Liquid-secties gemaakt door AI Studio.",
+    "sections_list_title": "Actieve AI-secties in thema",
+    "no_injected_sections": "Er zijn nog geen aangepaste AI-secties gegenereerd. Gebruik Vision AI of Section Builder om er een te maken.",
+    "meta_tags_title": "AI SEO- en metatagsgenerator",
+    "meta_tags_desc": "Genereer paginatitels en metabeschrijvingen die geschikt zijn voor rankings voor een hoge zichtbaarheid in Google Zoeken.",
+    "page_type_label": "Paginatype",
+    "page_type_homepage": "Startpagina",
+    "page_type_product": "Productpagina",
+    "page_type_collection": "Verzamelpagina",
+    "page_type_blog": "Blogbericht",
+    "keywords_label": "Doelzoekwoorden (door komma's gescheiden)",
+    "keywords_placeholder": "bijv. biologische koffiebonen, vers gebrande koffie, espressomelange",
+    "generating_meta": "SEO-tags genereren…",
+    "generate_meta_btn": "Genereer SEO- en metatags",
+    "product_desc_title": "AI Productbeschrijving Schrijver",
+    "product_desc_subtitle": "Genereer hoog-converterende, SEO-geoptimaliseerde productbeschrijvingen die zijn afgestemd op uw catalogus.",
+    "how_to_use_btn": "Hoe te gebruiken",
+    "select_store_product": "Selecteer Winkelproduct",
+    "click_card_choose": "Klik hieronder op een productkaart om deze te selecteren.",
+    "no_products_found_title": "Geen producten gevonden in winkelcatalogus",
+    "no_products_desc_warning": "Zorg ervoor dat producten actief zijn in uw Shopify-beheerder.",
+    "all_products": "Alle producten",
+    "top_selling": "Best verkopende catalogusartikelen",
+    "no_matching_products": "Geen overeenkomende producten gevonden.",
+    "brand_personality_label": "Merkpersoonlijkheid / belangrijkste kenmerken",
+    "brand_personality_placeholder": "bijv. Milieuvriendelijk biologisch katoen, ademend, voorgekrompen pasvorm, levenslange garantie",
+    "writing_catalog_desc": "Catalogusbeschrijvingen schrijven...",
+    "write_product_desc_btn": "Schrijf productbeschrijving",
+    "optimized_descriptions": "Geoptimaliseerde productbeschrijvingen",
+    "short_pitch_label": "Korte toonhoogte (boven de vouw)",
+    "long_desc_label": "Volledige beschrijving en voordelen",
+    "push_notif": {
+      "title": "AI-pushmelding kopiëren",
+      "desc": "Schrijf mobiele push-copywriting. Houdt zich aan strikte hardwarebeperkingen (titel maximaal 35 tekens, body maximaal 75 tekens).",
+      "campaign_type_label": "Campagnetype",
+      "opt_abandoned_cart": "Herstel van verlaten winkelwagen",
+      "opt_flash_sale": "Tijdelijke Flash-uitverkoop",
+      "opt_new_arrival": "Nieuwe productrelease",
+      "opt_back_in_stock": "Melding weer op voorraad",
+      "opt_win_back": "Inactieve shopper opnieuw inschakelen",
+      "opt_loyalty_reward": "Loyaliteitsbeloningkorting",
+      "discount_label": "Aanbieding korting / code (optioneel)",
+      "discount_placeholder": "bijv. 20% KORTING of GRATIS VERZENDING",
+      "product_name_label": "Focusproductnaam",
+      "try_example": "Probeer voorbeeld",
+      "product_name_placeholder": "bijv. Leren laarzen",
+      "tone_label": "Kopieertoon",
+      "tone_urgent": "dringend",
+      "tone_friendly": "vriendelijk",
+      "tone_exclusive": "exclusief",
+      "tone_curious": "nieuwsgierig",
+      "compiling": "Meldingsmodellen samenstellen…",
+      "submit_btn": "Pushmeldingen schrijven",
+      "results_title": "Mobiele voorbeelden",
+      "store_app": "WINKEL-APP",
+      "now": "nu",
+      "title_limit": "Titel: {{count}}/35",
+      "body_limit": "Lichaam: {{count}}/75",
+      "tone_angle": "{{tone}} Hoek",
+      "copy_notification": "Kopieer melding",
+      "why_label": "Waarom:",
+      "recommended_schedule": "Aanbevolen schema:",
+      "toast_example_loaded": "Voorbeeldinstellingen voor pushmeldingen geladen!",
+      "toast_copied": "Gekopieerd naar klembord!"
+    },
+    "store_audit": {
+      "title": "AI Store-audit (CRO)",
+      "desc": "Voer een volledige conversie-optimalisatie-audit uit. Evalueer gebruikerservaring, inkomstensystemen, kleuren en lay-outs.",
+      "crawling": "Pagina's en middelen crawlen...",
+      "submit_btn": "Voer de volledige CRO-audit van de winkel uit",
+      "browse_catalog": "Of blader door de conversiesectiecatalogus ↗",
+      "score_label": "SCORE",
+      "grade_label": "Cijfer: {{cijfer}}",
+      "potential_identified": "Potentieel geïdentificeerd",
+      "category_ratings_title": "Auditcategoriebeoordelingen",
+      "issues_label": "Problemen:",
+      "wins_label": "Wint:",
+      "critical_items_title": "Kritieke actie-items (gerangschikt op PIE-score)",
+      "category_item_label": "Categorie:",
+      "impact_label": "{{impact}} Impact",
+      "effort_label": "{{inspanning}} Inspanning",
+      "quick_wins_title": "Quick Wins (onmiddellijk implementeren)"
+    },
+    "vision": {
+      "title": "Vision AI — Screenshot van sectie",
+      "desc": "Upload een screenshot van elke webpagina-indeling en AI zal deze omzetten in een Shopify Liquid-sectie.",
+      "guide_title": "Vision-AI gebruiken",
+      "step1": "Klik op het uploadvak om een ​​screenshot (PNG/JPG) van het gewenste ontwerp te uploaden.",
+      "step2": "Klik op Converteren naar vloeibare sectie. Gemini Vision AI zal de structurele lay-outs analyseren.",
+      "step3": "Wacht tot de code is gegenereerd, kopieer de uitvoer of klik op Injecteren om direct te importeren.",
+      "change_image": "Klik om de afbeelding te wijzigen",
+      "upload_text": "Klik om schermafbeelding te uploaden",
+      "upload_sub": "PNG, JPG tot 5 MB",
+      "instructions_label": "Aanvullende instructies/stijldetails (optioneel)",
+      "try_example": "⚡ Probeer een voorbeeld",
+      "instructions_placeholder": "bijv. Maak het donker, gebruik primaire kleuren, voeg een hover-overgangseffect toe, enz.",
+      "analyzing": "Beeld analyseren...",
+      "submit_btn": "Converteren naar vloeibare sectie",
+      "results_title": "Lay-out geconverteerd",
+      "inspect_code": "Inspecteercode",
+      "copy_code": "Kopieer",
+      "inject_btn": "Invoegen in thema",
+      "generated_sections_title": "Uw gegenereerde secties ({{count}})",
+      "generated_sections_desc": "Beheer alle aangepaste, door AI gegenereerde secties. Installeer/verwijder ze om hun zichtbaarheid in uw Thema-aanpasser te bepalen, of verwijder ze permanent.",
+      "empty_sections": "Nog geen gegenereerde secties. Upload hierboven een screenshot om te converteren!",
+      "installed": "Geïnstalleerd",
+      "not_installed": "Niet geïnstalleerd",
+      "file_label": "Bestand:",
+      "view": "Bekijk",
+      "uninstall": "Verwijder",
+      "install": "Installeer",
+      "delete": "Verwijder",
+      "delete_confirm": "Weet u zeker dat u \"{{name}}\" definitief wilt verwijderen?",
+      "toast_example_loaded": "⚡ Voorbeeld Vision-details geladen!",
+      "toast_copied": "Code gekopieerd!"
+    },
+    "coming_soon": "Deze functie komt binnenkort!",
+    "code_instructions": "Hier is uw volledig aangepaste Shopify-sectiecode. U kunt de code kopiëren om deze handmatig aan te passen, of deze rechtstreeks in uw actieve themabestanden injecteren.",
+    "cta_button_text_label": "CTA-knoptekst:",
+    "css_custom_props": "💻 Aangepaste CSS-eigenschappen",
+    "toast_error": "Er is iets misgegaan",
+    "toast_brand_complete": "Merkanalyse voltooid!",
+    "toast_section_generated": "Sectie gegenereerd!",
+    "toast_copy_ready": "Kopiëren klaar!",
+    "toast_copy_deleted": "Kopie verwijderd!",
+    "toast_section_injected": "Sectie geïnjecteerd in uw thema!",
+    "toast_section_deleted": "Sectie definitief verwijderd!",
+    "toast_install_updated": "Sectie-installatiestatus bijgewerkt!",
+    "toast_recommendations": "Aanbevelingenscan voltooid!",
+    "toast_palette": "Kleurenpalet gegenereerd!",
+    "toast_faqs": "Veelgestelde vragen zijn succesvol gegenereerd!",
+    "toast_product_desc": "Productbeschrijvingen voltooid!",
+    "toast_meta": "Metatags geschreven!",
+    "toast_audit": "Winkelaudit voltooid!",
+    "toast_push": "Pushmeldingen gegenereerd!",
+    "toast_enter_description": "Voer een beschrijving in",
+    "toast_upload_image": "Upload eerst een afbeelding",
+    "toast_describe_product": "Beschrijf uw winkel/product",
+    "toast_no_code": "Geen code om",
+    "toast_code_copied": "te injecteren Code gekopieerd naar klembord!",
+    "generate_ai": "Genereer AI",
+    "clear_prompt": "Vraag wissen",
+    "inspect_modal_title": "Inspecteer de gegenereerde vloeistofsectie",
+    "injecting": "Injecteren...",
+    "overwrite_update": "Overschrijven en bijwerken",
+    "inject_section": "Injecteersectie",
+    "inject_warning": "Hierdoor wordt de gegenereerde Liquid-sectie rechtstreeks in uw actieve thema geïnjecteerd. Bestaande secties met dezelfde bestandsnaam worden overschreven."
+  },
+  "installed_page": {
+    "title": "Geïnstalleerde secties",
+    "subtitle": "{{count}} sectie actief in uw winkel",
+    "empty_heading": "Nog geen secties geïnstalleerd",
+    "empty_desc": "Blader door onze sectiebibliotheek en voeg met één klik secties toe aan uw thema.",
+    "browse_btn": "Secties bekijken",
+    "col_section": "Sectie",
+    "col_category": "Categorie",
+    "col_installed": "Geïnstalleerd",
+    "col_actions": "Acties",
+    "remove": "Verwijderen",
+    "resource_singular": "sectie",
+    "resource_plural": "secties"
+  },
+  "categories": {
+    "hero": "Hero-banners",
+    "slider": "Sliders & Carrousels",
+    "gallery": "Galerij & Lookbook",
+    "features": "Functie-highlights",
+    "trust": "Vertrouwens- & Betaalbadges",
+    "reels": "Shoppabale Reels",
+    "testimonials": "Getuigenissen & Beoordelingen",
+    "countdown": "Aftellen & Urgentie",
+    "newsletter": "Nieuwsbrief & Aanmelding"
+  },
+  "conversion_blocks": {
+    "wizard": {
+      "select_theme": "Selecteer Doelthema",
+      "search_placeholder": "Zoek producten in de winkel...",
+      "customize_title": "Pas blokontwerp en branding aan",
+      "loading_step1": "Themastructuur scannen...",
+      "loading_step2": "Liquide code genereren...",
+      "loading_step3": "Stijlfiches injecteren...",
+      "loading_step4": "Aanpassingsinstellingen voltooien...",
+      "loading_step5": "Sectie naar thema implementeren...",
+      "success_title": "AI-conversieblok geïnjecteerd!",
+      "success_desc": "Uw blok is gemaakt en geïnjecteerd in uw doelthema.",
+      "style_modern": "Modern schoon",
+      "style_bold": "Vet hoog contrast",
+      "style_luxury": "Luxe Serif",
+      "style_playful": "Speels Rond"
+    },
+    "title": "Conversieblokken",
+    "subtitle": "Voeg blokken met een hoge conversie toe aan uw productinformatiegebied.",
+    "section_store_plus": "Prime Section Hub Plus",
+    "tab_blocks": "Conversieblokken",
+    "tab_subscribe": "Abonneer",
+    "getting_started_title": "Aan de slag met productblokken",
+    "getting_started_desc": "Besteed één keer 10 minuten om uw conversiepercentage voor altijd te verhogen.",
+    "watch_guide": "Bekijk de installatiehandleiding",
+    "view_demo": "Bekijk demowinkel",
+    "included_sections": "INBEGREPEN SECTIES",
+    "upgrade_to_unlock": "Upgrade naar groei om te ontgrendelen",
+    "save": "Opslaan",
+    "discard": "Gooi",
+    "settings_saved": "weg Blokkeer instellingen succesvol opgeslagen in het actieve thema!",
+    "all_set_toast": "Helemaal klaar. '{{name}}' gebruikt nu je nieuwe blokken.",
+    "ai_setup_title": "AI-conversieblokken instellen",
+    "how_it_works": "Hoe het werkt",
+    "how_it_works_toast": "AI-installatie analyseert uw actieve Shopify-thema en configureert geoptimaliseerde kopieën.",
+    "ai_setup_sub": "Ontvang binnen 60 seconden een voor conversie geoptimaliseerde koopbox.",
+    "setup_with_ai": "Instellen met AI",
+    "feat_brand_title": "Past bij uw merk",
+    "feat_brand_desc": "Haalt uw producten, kleuren en stijl automatisch op",
+    "feat_works_title": "Gebaseerd op wat werkt",
+    "feat_works_desc": "Blokken bewezen in duizenden winkels",
+    "feat_control_title": "Niets gaat live zonder jou",
+    "feat_control_desc": "Bewerk alles voordat u",
+    "feat_style_title": "publiceert Kies jouw stijl",
+    "feat_style_desc": "Minimaal, vet of redactioneel: jouw keuze",
+    "available_blocks": "Beschikbare conversieblokken",
+    "subscribe_unlock": "Abonneer je om te ontgrendelen",
+    "active_plan_free": "Actief abonnement: gratis",
+    "upgrade_banner": "Upgrade om alle premium geanimeerde conversieblokken te ontgrendelen.",
+    "view_plans": "Bekijk abonnementen",
+    "loading_video": "Loom-videogids laden...",
+    "opening_demo": "Voorbeeld van demowinkel openen...",
+    "free_plan_label": "Vrij",
+    "growth_plan_label": "Groei"
+  },
+  "sections_catalog": {
+    "helix-showcase-carousel": {
+      "name": "ASI - Helix Showcase #1",
+      "description": "Interactieve showcasecarrousel geïnspireerd op het Helix Shopify-thema. Beschikt over schijven in de vorm van een omgevingsgradiënt, een neon-titelmarkeringsbalk, interactieve magnetische zwevende cursorpijlvolging en CTA-knoppen voor twee producten."
+    },
+    "helix-stacking-cards": {
+      "name": "ASI - Stacking Cards #1",
+      "description": "Ultra-premium plakkerige, overlappende functiekaartensectie geïnspireerd op het Helix Shopify-thema. Met 50/50 gesplitste lay-out, neonpil-insignes, golvende titelonderstreping en dynamische schuifdieptefysica."
+    },
+    "egoiste-3d-lookbook": {
+      "name": "ASI - Egoiste 3D #1",
+      "description": "Ultraluxe 3D verticale wielcarrouselsectie geïnspireerd op het Egoiste Shopify-thema. Beschikt over crossfades met full-bleed achtergrondafbeeldingen en interactieve 3D-cilinderkaartrotatie."
+    },
+    "egoiste-duo-floating-spotlight": {
+      "name": "ASI - goste Duo #1",
+      "description": "Ultraluxe 50/50 dual-split redactionele sectie geïnspireerd op het Égoïste Shopify-thema. Beschikt over vloeiende muisvolgcursorbeeldkaarten en uitgebreide typografische hover-interacties."
+    },
+    "whatsapp-chat-button": {
+      "name": "ASI - WhatsApp Chat #1",
+      "description": "Hoog-converterende zwevende WhatsApp-chatknop met interactieve pop-upkaart, avatar van de agent, online statusindicator, aanpasbaar welkomstbericht en directe chatlink."
+    },
+    "product-trust-payment-badges": {
+      "name": "ASI - Product Trust #1",
+      "description": "Ultrahelder thema-app-extensieblok en sectie voor Shopify-productpagina's, waardoor verkopers betalingsbadges overal binnen de productinformatiegegevens kunnen slepen."
+    },
+    "shoppable-video-reels-feed": {
+      "name": "ASI - Shop Reel #1",
+      "description": "Ultraluxe, winkelbare videorollen in Instagram-stijl, waarbij de muis over kaarten beweegt en HTML5-video wordt afgespeeld met geluidsbediening en zwevende glazen productkaarten."
+    },
+    "sticky-duo-hero-product-grid": {
+      "name": "ASI - Sticky Layered #1",
+      "description": "Hoogwaardig redactioneel gedeelte met een plakkerige dubbellaagse beeldcollage aan de linkerkant (basisafbeelding + zwevende overlay-afbeelding) met aan de rechterkant een 2-koloms scrollend raster van 6 producten met badges, prijzen en Toevoegen aan winkelwagen."
+    },
+    "shoppable-lookbook-hotspots": {
+      "name": "ASI - Shop Lookbook #1",
+      "description": "Een ultraluxueuze redactionele lookbook-banner over de volledige breedte met een redactionele overlay-kopie in combinatie met interactieve pulserende hotspot-pins die zwevende winkelbare productkaart-popovers openen."
+    },
+    "beauty-essentials-accordion": {
+      "name": "ASI - Accord FAQ #1",
+      "description": "Een ultraluxe redactionele sectie in 50/50 bento-stijl met links liggende mediaspot met modale afspeelknop, gecombineerd met rechts een interactieve uitvouwbare accordeonlijst en zwevende portretkaarten."
+    },
+    "botanical-routine-showcase": {
+      "name": "ASI - Routine Grid #1",
+      "description": "Een ultraluxueuze, uit 3 kolommen bestaande, gesplitste routine-showcasesectie met links redactionele tekst en een CTA-knop voor een donkere pil, een afgeronde heldenafbeelding in het midden met vloeiende cross-fade-fysica op de tabbladen en een aangepast botanisch embleem aan de rechterkant met een interactieve lijst met functies."
+    },
+    "luxury-vertical-title-category-grid": {
+      "name": "ASI - Luxury Catego #1",
+      "description": "Een ultra-luxueus categorie-showcasegedeelte met grote portretkaarten met 90° gedraaide verticale serif-titels, pil-CTA-knoppen linksonder, vloeiende beeldzoomfysica en responsieve mobiele swipe-carrousel-/rastermodi."
+    },
+    "spa-beauty-service-showcase": {
+      "name": "ASI - Spa Beauty #1",
+      "description": "Een ultraluxueuze Showcase-sectie voor Spa & Beauty Service met een asymmetrische gebogen mozaïeklay-out met drie afbeeldingen, een in het midden draaiende ronde botanische badge, een 2x2-raster met vinkjes en een dubbele CTA-actiebalk."
+    },
+    "luxury-expandable-banner-grid": {
+      "name": "ASI - Expand Banner #1",
+      "description": "Een interactief uitbreidbaar accordeonheld-showcasegedeelte waarin het zweven of klikken op een kaart deze soepel uitbreidt tot een uitgelichte brede banner terwijl andere worden samengevouwen."
+    },
+    "arch-category-hover-showcase": {
+      "name": "ASI - Arch Category #1",
+      "description": "Een ultra-luxueus categorie-showcasegedeelte met een dynamisch boogportretframe met interactieve hover-beeld-cross-fading, mini-miniatuurvoorbeeldpillen en pijlindicatoren."
+    },
+    "luxury-deals-countdown": {
+      "name": "ASI - Luxury Deals #1",
+      "description": "Een ultraluxueus geanimeerd promotiegedeelte met twee lagen, live countdown-timerkaarten, een drijvende productfles, een borstelschaduw en een cirkelvormige stempelbadge."
+    },
+    "editorial-beauty-trio": {
+      "name": "ASI - Editori Beauty #1",
+      "description": "Een ultra-luxe verhaal- en video-showcasegedeelte met 3 kolommen, een interactieve roterende tekstafspeelbadge, spotlight op de heldenmedia en een merkverhaalkaart."
+    },
+    "nature-care-about-us": {
+      "name": "ASI - Nature Care #1",
+      "description": "Een ultraluxe, milieuvriendelijke huidverzorgingsverhaalsectie met een raster van 2x2 pictogrammen, een pil-CTA-knop en een dubbellaags boogportretframe."
+    },
+    "luxury-mosaic-categories": {
+      "name": "ASI - Glow Care #1",
+      "description": "Een asymmetrisch vitrinerooster met 3 kolommen in de luxecategorie, met zwevende witte pillenbalken en roestrode producttelling-badges."
+    },
+    "curated-category-mosaic": {
+      "name": "ASI - Curated Catego #1",
+      "description": "Een ultraluxueus mozaïekraster met 3 kolommen en zwevende witte pillenknoppen aan de onderkant (nieuw binnen, bestsellers, zomercollectie, accessoires) met zweefhoogte."
+    },
+    "product-video-showcase": {
+      "name": "ASI - Video Showcase #1",
+      "description": "Ultra-responsieve verticale videobeelden, ontworpen voor productpagina's onder de knoppen 'Toevoegen aan winkelwagen', met mobiel scrollen en modale videospeler."
+    },
+    "editorial-craft-spotlight": {
+      "name": "ASI - Editori Craft #1",
+      "description": "Een ultraluxe, asymmetrisch gesplitste heldensectie met redactionele serif-weergavetypografie, een zwevende roterende ronde tekstbadge en een zwevende CTA-knop rechtsonder."
+    },
+    "editorial-review-card-showcase": {
+      "name": "ASI - Review Cards #1",
+      "description": "Een ultraluxe schuifregelaar met gesplitste klantengetuigenissen in 2 kolommen met zwevende productkaarten met snelle toevoeging, sterbeoordelingen, schreefcitaten, avatars van auteurs en puntpaginering."
+    },
+    "editorial-enduring-value-grid": {
+      "name": "ASI - Editori Value #1",
+      "description": "Een ultraluxe rastersectie met 3 kolommen voor het merkverhaal met verticale indexnummers van 90 graden, portretafbeeldingen, schreeftitels en hoofdtekst."
+    },
+    "editorial-latest-stories-grid": {
+      "name": "ASI - Editori Latest #1",
+      "description": "Een ultraluxueus blogdagboekraster met 4 kolommen met verticale datumstempels van 90 graden, artikeltitels, categorietags, auteursmeta en links met pijltjes naar beneden."
+    },
+    "luxury-feelings-editorial-footer": {
+      "name": "ASI - Modern Footer #1",
+      "description": "Een ultraluxe redactionele voettekst met enorme merktypografie (FEELINGS), rechtermediaportret, navigatie met 5 kolommen, sociale pictogrammen, aanmelding voor de nieuwsbrief en betalingsbadges."
+    },
+    "editorial-category-hover-showcase": {
+      "name": "ASI - Category Hover #1",
+      "description": "Een ultraluxueuze redactionele inline categorielijst met dynamische tekstverduistering bij hover en vloeiende zwevende beelden in het midden onthullen micro-interacties."
+    },
+    "luxury-omniva-mega-header": {
+      "name": "ASI - Omniva Mega #1",
+      "description": "Een luxe header van wereldklasse met links uitgelijnde navigatie met megamenu's over de volledige breedte (categoriekolommen + promotiekaarten / productkaarten met stalen), gecentreerd merklogo, actiepictogrammen aan de rechterkant met badgetellers en mobiele lade."
+    },
+    "luxury-prestige-announcement-bar": {
+      "name": "ASI - Top Bar #1",
+      "description": "Een roterende aankondigingsticker voor meerdere berichten met vloeiende dia-overgangen, koppelingen naar hulpprogramma's, highlight-badges, valutakiezer en sluitknop voor sluiten."
+    },
+    "luxury-omniva-footer": {
+      "name": "ASI - Omniva Footer #1",
+      "description": "Een premium voettekst met meerdere kolommen met merk- en contactgegevens, dynamische navigatiemenu's, nieuwsbriefbox, taal-/valutakiezers en betalingspictogrammen."
+    },
+    "luxury-trust-features-bar": {
+      "name": "ASI - Trust Features #1",
+      "description": "Een elegante 4-koloms luxe trustbadge en waardepropositiebalk met aangepaste pictogram-/afbeeldingsuploads, cursieve schreefkoppen en subtekstbeschrijvingen."
+    },
+    "luxury-editorial-blog-slider": {
+      "name": "ASI - Editorial Blog #1",
+      "description": "Een luxe redactioneel tijdschrift en blogshowcase met 3 kolommen, met auteursmeta, artikeluittreksel en pagineringsopties."
+    },
+    "luxury-split-testimonial-cards": {
+      "name": "ASI - Split Quote #1",
+      "description": "Een redactioneel klantrecensiegedeelte met kaarten met gesplitste afbeeldingen en offertes, sterbeoordelingen, geverifieerde kopersbadges en tags voor gekochte artikelen."
+    },
+    "luxury-nouk-header": {
+      "name": "ASI - Luxury Mega #1",
+      "description": "Een uniforme luxe header met drie niveaus, met aankondigingsbalk bovenaan, merklogo en hulpprogramma's, en rijke interactieve megamenu's met live thema-aanpassers."
+    },
+    "luxury-editorial-footer": {
+      "name": "ASI - Classic Footer #1",
+      "description": "Een luxe merkvoettekst met 5 kolommen, twee linkernavigatiemenu's, een centraal logo en abonnementsblok voor de nieuwsbrief, twee rechternavigatiemenu's, betalingspictogrammen en een zwevende terug-naar-boven-knop."
+    },
+    "minimal-trust-features": {
+      "name": "ASI - Trust Features #2",
+      "description": "Een strakke 3-koloms minimale luxe vertrouwens- en functiesbalk met uploads van afbeeldingen van verkopers, ingebouwde vectorpictogrammen en kaartachtergrondstijl."
+    },
+    "editorial-news-grid": {
+      "name": "ASI - Editorial News #1",
+      "description": "Een luxe redactioneel nieuws- en blograster met 3 kolommen, passend bij de tijdschriftsecties van hoogwaardige sieradenmerken."
+    },
+    "trending-jewellery-hero": {
+      "name": "ASI - Jewel Hero #1",
+      "description": "Een luxe redactioneel bannergedeelte over de volledige breedte van rand tot rand, waarbij links uitgelijnde typografie wordt gecombineerd met lifestylefotografie met hoge resolutie."
+    },
+    "editorial-split-banner": {
+      "name": "ASI - Split Banner #1",
+      "description": "Een luxe gesplitste bannersectie met 2 kolommen waarin gecentreerde redactionele tekstinhoud wordt gecombineerd met studioproductfotografie."
+    },
+    "tiered-gift-promo-banner": {
+      "name": "ASI - Gift Promo #1",
+      "description": "Een luxe promotionele aankondigingsbanner met zwevende cadeauafbeeldingen, opvallende aanbiedingen en drempels met meerdere niveaus."
+    },
+    "shop-stud-showcase": {
+      "name": "ASI - Shop Stud #1",
+      "description": "Een schoon productraster voor minimale luxe sieraden met aangepaste uploads van verkopersafbeeldingen, secundaire hover-afbeeldingswissel, aangepaste badges en directe productlinks."
+    },
+    "scrolling-text-marquee": {
+      "name": "ASI - Text Marquee #1",
+      "description": "Een doorlopende aankondigings- en tickerbalk met oneindige lus met aangepaste tekstitems, scheidingspictogrammen, vloeiende hover-effecten en volledige ontwerpbediening."
+    },
+    "editorial-minimal-hero": {
+      "name": "ASI - Minimal Hero #1",
+      "description": "Een luxe panoramische heldenbanner met aanpasbare positionering van de inhoud (boven/midden/onder, links/midden/rechts), optionele zwevende accentbeelden en vloeiende gespreide entree-animaties."
+    },
+    "editorial-newsletter": {
+      "name": "ASI - Email Signup #1",
+      "description": "Een filmische luxe full-bleed nieuwsbriefbanner op de achtergrond met schreeftypografie, gecentreerde onderstreping van e-mailinvoer en abonneerknop."
+    },
+    "brand-story-grid": {
+      "name": "ASI - Brand Story #1",
+      "description": "Een luxe redactioneel en ambachtelijk verhaalraster met 4 kolommen, vloeiende hover-zoom, schreeftitels en mobiel swipen."
+    },
+    "interactive-story-tabs": {
+      "name": "ASI - Story Tabs #1",
+      "description": "Een luxe 50/50 sectie met twee kolommen met dynamisch schakelen tussen tabbladen, vloeiende cross-fade lifestyle-achtergrondupdates en interactieve rijen met productminiaturen."
+    },
+    "editorial-press-quotes": {
+      "name": "ASI - Press Quote #1",
+      "description": "Een luxe redactionele perscitaat en getuigeniscarrousel met publicatielogo's, schreefcitaten en minimale paginering met pijl en punt."
+    },
+    "quiet-craft-editorial-split": {
+      "name": "ASI - Quiet Craft #1",
+      "description": "Een luxe 50/50 redactionele lay-out met twee kolommen, full-bleed lifestyle-afbeelding en warm crèmekleurig canvas."
+    },
+    "timeless-collections-grid": {
+      "name": "ASI - Collect Grid #1",
+      "description": "Een luxe verzamelingsraster met 5 kolommen met zachte crèmekleurige vierkante kaarten, hoverzoom-animatie, serif-typografie en productaantallen."
+    },
+    "editorial-lookbook-slider": {
+      "name": "ASI - Look Slider #1",
+      "description": "Een doorlopende redactionele schuifregelaar van rand tot rand met cirkelnavigatiepijlen, hoge staande productkaarten en een onderschriftbalk met prijzen."
+    },
+    "stretch-event-countdown": {
+      "name": "ASI - Stretch Event #1",
+      "description": "Een gedeelte met een gesplitste lay-out met een verticaal scrollend selectiekader en een dynamische afteltimer."
+    },
+    "stiletto-chic-hero": {
+      "name": "ASI - Chic Hero #1",
+      "description": "Een premium chique heldenbanner met tekst rechtsboven en een zwevende, winkelbare widget linksonder. Perfect voor het presenteren van een uitgelicht product."
+    },
+    "photo-review-carousel": {
+      "name": "ASI - Photo Review #1",
+      "description": "Premium afbeelding-achtergrond getuigeniscarrousel. Het bureaublad toont 3 kaarten met de middelste kaart omhoog; mobiel toont 1 kaart met vloeiende veegbewegingen en stippen. Inclusief sterbeoordelingen, reviewerinformatie, geverifieerde badge, pijlen vorige/volgende en scroll-in-animaties."
+    },
+    "animated-countdown-timer": {
+      "name": "ASI - Timer Bar #1",
+      "description": "Premium flip-card countdown-timer met brandurgentie-effecten. Perfect voor flash-verkopen, productlanceringen en tijdelijke aanbiedingen. Volledig aanpasbaar vanuit de Thema-editor."
+    },
+    "premium-split-testimonials": {
+      "name": "ASI - Split Review #1",
+      "description": "Toon getuigenissen van klanten met een uitgelichte afbeelding en recensieblokken. Ideaal om vertrouwen op te bouwen."
+    },
+    "hover-image-showcase": {
+      "name": "ASI - Hover Image #1",
+      "description": "Een interactief redactioneel lookbook met door de hover geactiveerde afbeeldingen van collecties, vloeiende achtergrondkleurovergangen en gerichte tekstlinks."
+    },
+    "staggered-reviews": {
+      "name": "ASI - Masonry Review #1",
+      "description": "Een elegante, gespreide beoordelingsschuifregelaar met afwisselend tekstkaarten en op afbeeldingen gebaseerde kaarten, native scroll-snapping en navigatieknoppen voor ronde kopteksten."
+    },
+    "luxury-story-parallax": {
+      "name": "ASI - Luxury Story #1",
+      "description": "Een elegante, hoogwaardige verhaallay-out met dubbele overlappende afbeeldingen met aan scrollen gekoppelde parallax-shift-animaties, gestileerde serif-typografie met onderstreepte accenten, aanpasbare puntitems en vloeiende laadstatussen."
+    },
+    "shop-by-shape": {
+      "name": "ASI - Shimmer Edge #1",
+      "description": "Doorlopende selectiekaderschuifregelaar over de volledige breedte met glinsterende zweefeffecten. Perfect voor shop-per-vorm, collecties of merklogo's."
+    },
+    "shop-by-category": {
+      "name": "ASI - Shop By #1",
+      "description": "Een eersteklas categorierasterweergave met 1 grote lay-outkaart en 6 aanpasbare categorie-items, met ondersteuning voor bureaubladindelingen links/rechts, hoverzoom-animaties en aangepaste mobiele weergavemodi."
+    },
+    "promo-split-banner": {
+      "name": "ASI - Promo Split #1",
+      "description": "Een premium gesplitste bannerlay-out met twee naast elkaar geplaatste promotiekaarten op de desktop, die kan worden omgezet in een native scroll-snapping swipe-banner op mobiel. Zeer aanpasbare uitlijningen, dekking van de overlay, hoogten en focuspunten."
+    },
+    "dynamic-hero-slider": {
+      "name": "ASI - Hero Slider #3",
+      "description": "Een elegante, hoogwaardige, volledig aanpasbare banner voor diavoorstellingen met interactieve diablokken, bedieningselementen voor de dekking van de overlay, uitlijning van de inhoud op 9 punten en bedieningselementen voor automatisch afspelen."
+    },
+    "collections-showcase": {
+      "name": "ASI - Collect Grid #2",
+      "description": "Schone beeldrasterverzamelingsschuifregelaar met links uitgelijnde koptekst, ondertiteling en vloeiende pijlnavigatie. Toon maximaal 8 collecties met afbeelding, titel en beschrijving. 6 per rij op desktop, 2 op mobiel."
+    },
+    "trend-report-slider": {
+      "name": "ASI - Trend Report #1",
+      "description": "Hoogwaardige rasterschuifregelaar in redactionele stijl voor trends of uitgelichte lookbooks. Geeft 3 kolommen weer op desktop en 1 kolom scroll-module op mobiel, met aangepaste tekstoverlay en CTA-knoppen."
+    },
+    "sticky-collection-slider": {
+      "name": "ASI - Sticky Slider #1",
+      "description": "Premium split-screen lay-out met een vastgezette afbeelding aan de linkerkant en een glijdend horizontaal verzamelraster aan de rechterkant."
+    },
+    "collection-arch-slider": {
+      "name": "ASI - Collect Arch #1",
+      "description": "Elegante hoverboog-collectieschuifregelaar met vloeiende animaties. Kaarten veranderen in boogvormen als je erover beweegt, met overlay-tekst en CTA-knoppen."
+    },
+    "fully-customizable-reels-section": {
+      "name": "ASI - Custom Reel #1",
+      "description": "Volledig aanpasbare verticale videobeelden en ronde verhaalbadges, met interactieve winkelbare productpop-ups en automatische schuifnavigatie."
+    },
+    "shoppable-reels": {
+      "name": "ASI - Story Reel #1",
+      "description": "Laat verticale videobeelden zien met winkelbare productlinks. Gebruikers kunnen video's uploaden en producten linken."
+    },
+    "floating-mini-reel": {
+      "name": "ASI - Float Reel #1",
+      "description": "Zwevende mini verticale videowidget die in de onderste hoek van de viewport rust. Als u op de widget klikt, wordt een interactieve pop-up met winkelbare producten uitgevouwen."
+    },
+    "loved-by-customers": {
+      "name": "ASI - Star Rating #1",
+      "description": "Toon getuigenissen van klanten met een uitgelichte afbeelding en recensieblokken. Ideaal om vertrouwen op te bouwen."
+    },
+    "before-after-slider": {
+      "name": "ASI - Before After #1",
+      "description": "Premium interactieve vergelijkingsschuifregelaar die 4 aanpasbare vertrouwensfuncties flankeert, ondersteunende cirkel, afgeronde rechthoek en verticale boogvormen."
+    },
+    "logo-marquee-ticker": {
+      "name": "ASI - Logo Marquee #1",
+      "description": "Ultra-premium oneindig scrollend selectiekader voor merklogo's of vertrouwenstekst. Beschikt over continue lus- of schuif-met-pauze-modi, instelbare afstand, richting, zweefpauze, grijswaardenovergangen en volledig responsieve ondersteuning."
+    },
+    "jewelry-reveal-text": {
+      "name": "ASI - Premium Text #1",
+      "description": "Ultra-premium typografische tekst onthult die woord voor woord animeert terwijl u naar beneden scrolt. Volledig op maat gemaakt met Cormorant Garamond-serif-lettertypen, pictogrammen en CTA."
+    },
+    "custom-about-excellence": {
+      "name": "ASI - About Excell #1",
+      "description": "Elegante, gecentreerde beschrijvingsbanner met een overlay-pictogram bovenaan, een typografische kop en een geanimeerde achtergrondstraal."
+    },
+    "custom-elephant-newsletter": {
+      "name": "ASI - Brand Signup #1",
+      "description": "Elegante nieuwsbriefsectie met decoraties van olifantenillustraties, aanpasbare boven- en onderrandpatronen, aangepaste kleuren en dynamische invoervelden. (Om deze sectie te gebruiken, moet u demo-achtige afbeeldingen hebben voor randen en dergelijke, en als u die heeft, kunt u ze binnen 2-3 seconden toevoegen.)"
+    },
+    "custom-features-bar": {
+      "name": "ASI - Luxury Icons #1",
+      "description": "Volledig dynamische functiebalk waar u aangepaste logo's/pictogrammen kunt uploaden, dynamische titels kunt schrijven, aangepaste vectorknoppen kunt configureren en elegante scheidingstekens kunt weergeven. Inclusief automatisch mobiel scrollen."
+    },
+    "discover-shapes-slider": {
+      "name": "ASI - Discove Shapes #1",
+      "description": "Een elegante horizontale carrousel in het midden om producten, categorieën of vormen te presenteren. De actieve middelste dia wordt vergroot en gemarkeerd, terwijl de titel en beschrijving hieronder vloeiend vervagen om bij elkaar te passen. Volledig versleepbaar, veegbaar en toetsenbordtoegankelijk. Maximaal 10 dia's, allemaal volledig aanpasbaar vanuit de Thema-editor."
+    },
+    "bulletproof-footer": {
+      "name": "ASI - Split Footer #1",
+      "description": "Een luxe voettekstgedeelte op gesplitst scherm met een missieverklaring, navigatiemenu's met tabbladen, ronde video-/logo-animatie, aanmeldingsformulier voor de nieuwsbrief, betalingspictogrammen en mobiele accordeons."
+    },
+    "grown-brilliance-footer": {
+      "name": "ASI - Mega Footer #1",
+      "description": "Een luxe terracotta voettekstgedeelte geïnspireerd op Grown Brilliance. Beschikt over een watermerk met een merkmonogram, een inschrijfbalk voor de gastenlijst voor de nieuwsbrief, een navigatiemenu met 5 kolommen, mobiele accordeons, links naar sociale pictogrammen en aanpasbare kleuren."
+    },
+    "build-your-ring-banner": {
+      "name": "ASI - Build Your #1",
+      "description": "Interactieve premium ringbouwerlay-out met zwevende diamantanimaties, aanpasbare tekstblokken en een volledig responsief ontwerp dat past bij Keyzar."
+    },
+    "theory-hero-banner": {
+      "name": "ASI - Triple Hero #1",
+      "description": "Een moderne, responsieve heldenbanner over de volledige breedte met overlappende tekst en dubbele transparante CTA-knoppen naast elkaar."
+    },
+    "alo-split-promo": {
+      "name": "ASI - Alo Split #1",
+      "description": "Een premium promotiegedeelte met twee kolommen en overlappende tekstvakken met een uitgesneden effect, geïnspireerd op Alo Yoga."
+    },
+    "purevea-glass-split": {
+      "name": "ASI - Purevea Glass #1",
+      "description": "Een premium gesplitst promotiegedeelte met afgeronde afbeeldingen en een prachtige tekstoverlay van matglas, geïnspireerd op Purevea."
+    },
+    "stiletto-dynamic-hero": {
+      "name": "ASI - Dynamic Hero #1",
+      "description": "Een dynamische heldensectie op volledig scherm met ondersteuning voor zowel video- als afbeeldingsachtergronden, met een slanke, zwevende productwidget-schuifregelaar. Geïnspireerd door Stiletto."
+    },
+    "editorial-image-ticker": {
+      "name": "ASI - Editori Image #1",
+      "description": "Een ultra-chique mode-ticker met herhalende redactionele tekst afgewisseld met stijlvolle afbeeldingsminiaturen."
+    },
+    "maison-editorial-mosaic": {
+      "name": "ASI - Maison Editor #1",
+      "description": "Een luxe showcase voor de redactionele categorie met een prominente linkerheldbanner en gestapelde secundaire collectiekaarten met koptypografie en aangepaste pictogrammen."
+    },
+    "release-tabbed-collection-slider": {
+      "name": "ASI - Tabbed Slider #1",
+      "description": "Een interactieve carrousel met meerdere collecties, geïnspireerd op het Release-thema. Beschikt over naadloos schakelen tussen collectietabbladen, productbadges en soepel horizontaal scrollen."
+    },
+    "scroll-before-after-transform": {
+      "name": "ASI - Before After #2",
+      "description": "Een luxe scrollgestuurde verticale sectie voor/na onthulling met vastgezette paginascroll, geanimeerd knipmasker, zwevende productkaart en redactionele watermerktypografie."
+    },
+    "diff-shape-bubbles-slider": {
+      "name": "ASI - DIFF Shape #1",
+      "description": "Een iconische op DIFF Eyewear geïnspireerde categorie-bubbelschuifregelaar met cirkelvormige beeldbellen met dubbele ringen, vloeiende beeldwisseling (van modelfoto naar productfoto) en aanraakpijlen."
+    },
+    "fj-split-duo-banner": {
+      "name": "ASI - Fernando Jorge #1",
+      "description": "Een ultraluxe 50/50 dual-split showcase geïnspireerd door Fernando Jorge, waarbij redactionele lifestyleportretten worden gecombineerd met detailfoto's van macro-sieraden."
+    },
+    "buccellati-category-carousel": {
+      "name": "ASI - Luxury Slider #1",
+      "description": "Een iconische, door Buccellati geïnspireerde 3D-categorieschuifregelaar met centrale blik, met prominente gecentreerde actieve categoriefocus, zijwaartse kijkkaarten en pagineringspunten."
+    },
+    "debeers-collections-grid": {
+      "name": "ASI - Jewel Grid #1",
+      "description": "Een ultraluxe collectieshowcase met 3 kolommen, geïnspireerd door De Beers, met ondersteuning voor afbeeldingen met hoge resolutie, automatisch afgespeelde HTML5 MP4-video's, elegante serif-typografie en hoverzoom-effecten."
+    },
+    "celebshine-about-iconic": {
+      "name": "ASI - Iconic Story #1",
+      "description": "Een ultraluxe redactionele verhaalsectie met een geanimeerde titel op de typemachine, een badge met zwevend cursief accent ('Over ons'), een 360 graden continu roterende stempelbadge en rijen met belangrijke hoogtepunten."
+    },
+    "botanical-brand-showcase": {
+      "name": "ASI - Brand Showcase #1",
+      "description": "Een ultraluxe gecentreerde logo- en afbeeldingshowstrip met achtergrondopties over de volledige breedte, botanische typografie en responsieve automatische centrering."
+    },
+    "inline-image-text": {
+      "name": "ASI - Inline Image #1",
+      "description": "Premium geanimeerd gedeelte met pilvormige inline afbeeldingen ingebed in typografische tekstregels - perfect voor beauty-, lifestyle- en redactionele merken."
+    },
+    "sticky-scroll-images": {
+      "name": "ASI - Sticky Scroll #2",
+      "description": "Vastgezette redactionele heldensectie op volledig scherm met een gescrollde sequentiële stream met dubbele afbeeldingen, geïnspireerd op het Wonder-thema."
+    },
+    "minimal-product-grid": {
+      "name": "ASI - Minimal Grid #1",
+      "description": "Een ultraschoon 4x2 luxe productraster met soepele secundaire afbeeldingswissel bij het aanwijzen van de muis, een knop voor het snel toevoegen van een winkelwagentje in de hoek en aanpasbare collectie- of handmatige productkaarten."
+    },
+    "brand-mission-statement": {
+      "name": "ASI - Brand Goal #1",
+      "description": "Een elegante minimale redactionele banner met wenkbrauw, heldere illustratie van het embleem van de sieradenring (met tijdelijke aanduiding voor Shopify) en een missieverklaring met ondersteuning voor uitlijning naar links, midden of rechts."
+    },
+    "fj-trending-spotlight": {
+      "name": "ASI - Curated Trendi #1",
+      "description": "Een ultra-luxe redactionele productshowcase waarin studio-sieradenfoto's worden gecombineerd met lifestyle-foto's op het lichaam in een strak spotlightraster met 2 kolommen en crossfade met hover-afbeeldingen."
+    },
+    "sticky-story-showcase": {
+      "name": "ASI - Sticky Story #1",
+      "description": "Een luxe vastgezette redactionele storytelling-sectie met doorlopende gescrollde beeldcrossfades en verticale tekstovergangen op een organisch donkerzijden podium."
+    },
+    "interactive-lookbook-hotspots": {
+      "name": "ASI - Shop The #1",
+      "description": "Een interactief redactioneel lookbook dat pulserende sieraden-/mode-hotspotpins verbindt met een responsieve productkaartschuifregelaar met vloeiende dia-animaties."
+    },
+    "luxury-countdown-hero": {
+      "name": "ASI - Luxury Countd #1",
+      "description": "Een heldenbanner over de volledige breedte met een geanimeerde afteltimer. Beschikt over een achtergrondafbeelding met overlay, wenkbrauwtekst, vetgedrukte kop, beschrijving, CTA-knop en vloeiende opschuifbare cijferanimatie voor dagen, uren, minuten en seconden."
+    },
+    "artisan-craft-story-banner": {
+      "name": "ASI - Artisan Story #1",
+      "description": "Een aangepaste Artisan Craft Story Banner-sectie voor uw winkel."
+    },
+    "editorial-magazine-grid": {
+      "name": "ASI - Magazine Grid #1",
+      "description": "Een aangepaste Editorial Magazine Grid-sectie voor uw winkel."
+    },
+    "luxury-animated-announcement-bar": {
+      "name": "ASI - Top Marquee #1",
+      "description": "Een luxe geanimeerde aankondigingsbalk met vloeiend selectiekader, diacarrousel, live afteltimer en couponkopie met 1 klik."
+    },
+    "luxury-avatar-quote-slider": {
+      "name": "ASI - Avatar Quote #1",
+      "description": "Een aangepaste luxe Avatar Quote Slider-sectie voor uw winkel."
+    },
+    "luxury-instagram-gallery": {
+      "name": "ASI - Insta Feed #1",
+      "description": "Een aangepaste luxe Instagram-galerijsectie voor uw winkel."
+    },
+    "prestige-luxury-footer": {
+      "name": "ASI - Luxury Footer #1",
+      "description": "Een aangepaste Prestige Luxury Footer-sectie voor uw winkel."
+    },
+    "luxury-dynamic-header": {
+      "name": "ASI - Luxury Dynamic #1",
+      "description": "Een ultraluxe dynamische sticky header met naadloze overgangen van transparant naar effen, schuifmenu met meerdere niveaus, live zoekoverlay en valutawisselaar."
+    },
+    "scrolling-announcement-bar": {
+      "name": "ASI - Scroll Bar #1",
+      "description": "Een aangepaste scrollende aankondigingsbalk voor uw winkel."
+    },
+    "luxury-stroke-marquee": {
+      "name": "ASI - Stroke Marquee #1",
+      "description": "Een redactionele, oneindig scrollende tekstticker met Instrument Serif-typografie met afwisselend massief goud en omlijnde lijnstijlen."
+    },
+    "luxury-tabbed-product-showcase": {
+      "name": "ASI - Top Selling #1",
+      "description": "Een luxe productshowcase met collectietabbladen, spotlight-promotiekaart, soepele secundaire afbeelding die u vanaf links kunt inschuiven en direct toevoegen aan winkelwagen."
+    },
+    "luxury-mix-match-bundle": {
+      "name": "ASI - Mix Match #1",
+      "description": "Een interactieve mix-en-match shop-the-look-bundelsectie met een model-lookbook met genummerde hotspot-pinnen, een lijst met verbonden producten, vervolgkeuzelijsten met varianten en 'Alles toevoegen aan winkelwagen' met 1 klik."
+    },
+    "explore-icons-product-grid": {
+      "name": "ASI - Explore Icons #1",
+      "description": "Een aangepaste Explore Icons Product Grid-sectie voor uw winkel."
+    },
+    "luxury-editorial-product-spotlight": {
+      "name": "ASI - Luxury Product #1",
+      "description": "Een aangepaste spotlight-sectie voor luxe redactionele producten voor uw winkel."
+    },
+    "interactive-scratch-modal-popup": {
+      "name": "ASI - Scratch Card #1",
+      "description": "Een aangepaste interactieve Scratch Modal Pop-up-sectie voor uw winkel."
+    },
+    "instagram-connect-mosaic": {
+      "name": "ASI - Instagr Mosaic #1",
+      "description": "Een prachtig Instagram-raster met 5 kolommen, hoge en vierkante afbeeldingstegels, koptekst en knop Volg ons."
+    },
+    "expandable-marquee-hero-banner": {
+      "name": "ASI - Video Marquee #1",
+      "description": "Een aangepaste uitbreidbare Marquee Hero Banner-sectie voor uw winkel."
+    },
+    "luxury-bento-hotspot-lookbook": {
+      "name": "ASI - Bento Hotspot #1",
+      "description": "Een aangepaste luxe Bento Hotspot Lookbook-sectie voor uw winkel."
+    },
+    "luxury-curved-arc-scroll-carousel": {
+      "name": "ASI - Curved Scroll #1",
+      "description": "Een op maat gemaakte luxe gebogen boogrolcarrouselsectie voor uw winkel."
+    },
+    "luxury-expandable-activity-grid": {
+      "name": "ASI - Activity Grid #1",
+      "description": "Een aangepaste luxe uitbreidbare activiteitenrastersectie voor uw winkel."
+    },
+    "luxury-numbered-faq-accordion": {
+      "name": "ASI - Numbered FAQ #1",
+      "description": "Een op maat gemaakte luxe genummerde faq-accordeonsectie voor uw winkel."
+    },
+    "luxury-split-countdown-banner": {
+      "name": "ASI - Luxury Split #1",
+      "description": "Een aangepaste luxe split countdown-bannersectie voor uw winkel."
+    },
+    "shop-by-concern-tabs": {
+      "name": "ASI - Shop By #2",
+      "description": "Een aangepaste Shop By Concern-tabbladen voor uw winkel."
+    },
+    "stacked-deck-testimonial-slider": {
+      "name": "ASI - Stacked Review #1",
+      "description": "Een aangepaste Stacked Deck Testimonial Slider-sectie voor uw winkel."
+    },
+    "floating-sticky-animated-header": {
+      "name": "ASI - Floatin Sticky #1",
+      "description": "Een luxe header met een zwevende ronde pillencontainer die tijdens het scrollen soepel verandert in een kleverige header over de volledige breedte."
+    },
+    "luxury-hero-slider": {
+      "name": "ASI - Hero Slider #2",
+      "description": "An ultra-luxurious hero slideshow featuring creative 3D transitions, dual split columns, dynamic animated progress counter, and video controls."
+    },
+    "sticky-scroll-lookbook": {
+      "name": "ASI - Sticky Scroll #1",
+      "description": "A luxury editorial full-screen sticky lookbook featuring stacking cards, left dynamic index counter, and floating right interactive thumbnail dock."
+    },
+    "rotating-dial-hero": {
+      "name": "ASI - Rotating Dial #1",
+      "description": "A luxury editorial hero featuring an interactive continuously revolving radial treatment dial with glassmorphic cards and central arched hub."
+    },
+    "bouncing-image-hero": {
+      "name": "ASI - Bouncing Cards #1",
+      "description": "An interactive editorial hero where mouse movement drops floating image cards that drop with gravity and bounce with dynamic physics."
+    },
+    "cursor-trail-hero": {
+      "name": "ASI - Cursor Trail #1",
+      "description": "A high-impact editorial agency hero featuring massive fluid typography, three-column meta details, and a dynamic mouse cursor trail of floating showcase cards."
+    },
+    "telescope-brand-zoom": {
+      "name": "ASI - Telesco Brand #1",
+      "description": "A luxury editorial 3D telescopic zoom showcase featuring split brand titles, an expanding central hero card, and floating moodboard collage cards with depth perspective."
+    },
+    "editorial-story-stepper": {
+      "name": "ASI - Story Stepper #1",
+      "description": "A luxury editorial scroll-driven section featuring an expanding centered media card, progressive horizontal slide wipes, active step captions, and diamond bullet navigation."
+    },
+    "modern-brand-footer": {
+      "name": "ASI - Brand Footer #1",
+      "description": "Universal dark-theme storefront footer with newsletter banner, multi-column link navigation, Instagram photo grid, social pills, and payment badges."
+    },
+    "sticky-collection-reveal": {
+      "name": "ASI - Sticky Grid #1",
+      "description": "Staggered sticky scroll collection reveal showcase that animates room and category cards into position as users scroll."
+    },
+    "sticky-review-grid": {
+      "name": "ASI - Sticky Review #1",
+      "description": "Sticky central section heading surrounded by staggered scrolling customer review cards with author quotes and tagged product chips."
+    },
+    "stacked-card-deck": {
+      "name": "ASI - Stacked Card #1",
+      "description": "Interactive vertical card deck with smooth scroll stacking physics, floating decorative stickers, and customizable call-to-action buttons."
+    },
+    "product-comparison-table": {
+      "name": "ASI - Compare Table #1",
+      "description": "Side-by-side product comparison table matrix with feature checkmarks, column highlight options, and conclusion summary blocks."
+    },
+    "duo-media-product-spotlight": {
+      "name": "ASI - Duo Media #1",
+      "description": "A luxury 3-column product spotlight featuring dual media cards for image or video display alongside interactive product controls, swatches, and stock urgency."
+    }
+  },
+  "app": {
+    "loading": "Prime Section Hub laden...",
+    "logo_alt": "Prime Section Hub Logo",
+    "service_error_title": "Fout bij toepassingsservice",
+    "service_error_message": "Er is een tijdelijke servicefout opgetreden tijdens het verbinden met de app. Laad de pagina opnieuw of neem contact op met de ondersteuning als het probleem zich blijft voordoen.",
+    "growth_quote_1": "Secties met een hoog conversiepercentage kunnen de winkelconversies met wel 34% verhogen!",
+    "growth_quote_2": "Native Liquid-themasecties worden geladen met een impact van 0 ms op de winkelsnelheid.",
+    "growth_quote_3": "Het toevoegen van klantrecensies en sociaal bewijs verhoogt de koopintentie met 40%.",
+    "growth_quote_4": "Meer dan 1.200 Shopify-handelaars bouwen hun winkels met Prime Section Hub.",
+    "growth_quote_5": "Tip: Combineer countdown-timers met flashdeals voor maximale urgentie!",
+    "growth_quote_6": "Pro-tip: Test verschillende CTA-knopkleuren voor hogere klikfrequenties."
+  },
+  "templates_catalog": {
+    "categories": {
+      "jewelry": {
+        "name": "Sieraden en accessoires",
+        "description": "Luxe, op schreef gerichte lay-outs ontworpen voor sieraden, horloges en erfgoedcollecties met een hoge AOV."
+      },
+      "clothing": {
+        "name": "Kleding en mode",
+        "description": "Homepagina's met hoge conversies, speciaal afgestemd op kleding-, lederwaren- en modelabels."
+      },
+      "skincare": {
+        "name": "Huidverzorging en schoonheid",
+        "description": "Strakke, organische lay-outs waarin de productvoordelen, ingrediënten en recensies worden benadrukt."
+      },
+      "home-decor": {
+        "name": "Huis & Levensstijl",
+        "description": "Warme, redactionele lookbook-indelingen voor meubels, verlichting en interieurdecoratie."
+      },
+      "luxury": {
+        "name": "Luxe en redactioneel",
+        "description": "Ultra-minimalistische, hoogwaardige redactionele ontwerpen voor luxe boetiekmerken."
+      }
+    },
+    "variants": {
+      "jewelry-template-vogue": {
+        "name": "Redactionele Vogue-vlaggenschipsuite",
+        "description": "Een ultraluxe redactionele homepagesuite met 9 secties, met een dynamische heldenschuifregelaar, productraster, redactionele spotlight, categorie-hover-showcase, ambachtelijke spotlight, recensiekaart-showcase, blijvend waarderaster, nieuwste verhalen en redactionele voettekst over gevoelens, klaar in 1 klik.",
+        "badge": "Gratis",
+        "ribbonBadge": "NIEUW",
+        "headerFooterNotice": "Dynamische held + 7 functiesecties + voettekst voor gevoelens inbegrepen"
+      },
+      "jewelry-template-omniva": {
+        "name": "Omniva Luxe Vlaggenschipsuite",
+        "description": "Een elite luxe startpaginasuite met 14 secties, met een Prestige-aankondigingsbalk, Omniva Mega Header met vervolgkeuzelijsten over de volledige breedte, Promo Split Banner, Curated Category Mozaïek, Best verkopende showcase, Mix & Match Lookbook en Omniva Luxury Footer, klaar in 1 klik.",
+        "badge": "Gratis",
+        "ribbonBadge": "NIEUW",
+        "headerFooterNotice": "Aankondigingsbalk + Megakoptekst + Megamenu + Voettekst inbegrepen"
+      },
+      "jewelry-template-2": {
+        "name": "Maison Klassiek Minimaal",
+        "description": "Een overzichtelijke lookbookstapel van luxe sieraden en accessoires met 10 secties, met interactief aftellen, hotspots en schuifregelaar voor klantbeoordelingen.",
+        "badge": "Gratis",
+        "ribbonBadge": "POPULAIR",
+        "headerFooterNotice": "Aankondigingsbalk + koptekst + voettekst inbegrepen"
+      },
+      "jewelry-template-1": {
+        "name": "NOUK Haute Joaillerie-suite",
+        "description": "Een ultra-luxe, 15-delige, hoog-converterende sieraden- en redactionele homepagestapel met een dynamisch megamenu, een interactieve slider met glanzende randen en showcases van studioproducten die met één klik klaar zijn.",
+        "badge": "Gratis",
+        "ribbonBadge": "NIEUW",
+        "headerFooterNotice": "Aankondigingsbalk + koptekst + megamenu + voettekst inbegrepen"
+      },
+      "clothing-template-1": {
+        "name": "Atelier Rustig Ambacht",
+        "description": "Een ultraluxe, redactionele kleding- en leerbewerkingsstartpagina met 8 samengestelde secties die met één klik klaar zijn.",
+        "badge": "Gratis",
+        "ribbonBadge": "NIEUW",
+        "headerFooterNotice": "Geen koptekst en geen voettekst inbegrepen (themaveilige stapel)"
+      }
+    }
+  }
+}

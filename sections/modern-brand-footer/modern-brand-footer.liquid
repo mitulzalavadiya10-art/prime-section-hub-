@@ -1,0 +1,708 @@
+{%- comment -%} Section: ASI - Brand Footer #1 | ID: modern-brand-footer {%- endcomment -%}
+{% comment %}
+  Modern Brand Footer Section
+  Created for Shopify Theme Storefronts
+  Universal, high-converting footer section with newsletter subscription, multi-column navigation, Instagram media showcase, social links, legal compliance, and payment icons.
+{% endcomment %}
+
+<footer
+  id="mbf-section-{{ section.id }}"
+  class="mbf-section mbf-section-{{ section.id }}"
+  data-section-id="{{ section.id }}"
+  style="
+    --mbf-bg-color: {{ section.settings.bg_color | default: '#050505' }};
+    --mbf-text-color: {{ section.settings.text_color | default: '#ffffff' }};
+    --mbf-subtext-color: {{ section.settings.subtext_color | default: '#94a3b8' }};
+    --mbf-pt: {{ section.settings.padding_top | default: 80 }}px;
+    --mbf-pb: {{ section.settings.padding_bottom | default: 50 }}px;
+  "
+>
+  <div class="mbf-container">
+    
+    {%- if section.settings.show_newsletter -%}
+      <!-- TOP: Newsletter Banner -->
+      <div class="mbf-newsletter-wrapper">
+        <div class="mbf-newsletter-content">
+          {%- if section.settings.newsletter_heading != blank -%}
+            <h2 class="mbf-newsletter-heading">{{ section.settings.newsletter_heading | newline_to_br }}</h2>
+          {%- endif -%}
+        </div>
+
+        <div class="mbf-newsletter-form-wrapper">
+          {% form 'contact', class: 'mbf-form' %}
+            {%- if form.posted_successfully? -%}
+              <div class="mbf-form-success">
+                <svg class="mbf-success-icon" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                <span>Thank you for subscribing!</span>
+              </div>
+            {%- else -%}
+              <input type="hidden" name="contact[tags]" value="newsletter">
+              <input
+                type="email"
+                name="contact[email]"
+                class="mbf-input"
+                value="{{ form.email }}"
+                placeholder="{{ section.settings.newsletter_placeholder | default: 'Enter your email' }}"
+                aria-label="Email Address"
+                autocorrect="off"
+                autocapitalize="off"
+                required
+              >
+              <button type="submit" class="mbf-submit-btn" aria-label="Subscribe">
+                <svg class="mbf-submit-svg" viewBox="0 0 24 24">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </button>
+            {%- endif -%}
+            {%- if form.errors -%}
+              <div class="mbf-form-error">
+                {{ form.errors.translated_fields['email'] | capitalize }} {{ form.errors.messages['email'] }}
+              </div>
+            {%- endif -%}
+          {% endform %}
+
+          {%- if section.settings.disclaimer_text != blank -%}
+            <p class="mbf-disclaimer">{{ section.settings.disclaimer_text }}</p>
+          {%- endif -%}
+        </div>
+      </div>
+    {%- endif -%}
+
+    <!-- MIDDLE: Navigation Columns & Instagram Showcase -->
+    <div class="mbf-middle-wrapper">
+      
+      <!-- Link Columns Group -->
+      <div class="mbf-columns-group">
+        {%- assign column_count = 0 -%}
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'link_column' -%}
+            {%- assign column_count = column_count | plus: 1 -%}
+            <div class="mbf-column mbf-accordion-item" {{ block.shopify_attributes }}>
+              {%- if block.settings.heading != blank -%}
+                <button type="button" class="mbf-column-title mbf-accordion-header" aria-expanded="false">
+                  <span>{{ block.settings.heading }}</span>
+                  <svg class="mbf-accordion-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </button>
+              {%- endif -%}
+
+              <div class="mbf-accordion-body">
+                {%- if block.settings.menu != blank -%}
+                  <ul class="mbf-link-list">
+                    {%- for link in block.settings.menu.links -%}
+                      <li>
+                        <a href="{{ link.url }}" class="mbf-link">{{ link.title }}</a>
+                      </li>
+                    {%- endfor -%}
+                  </ul>
+                {%- else -%}
+                  <ul class="mbf-link-list">
+                    {%- if block.settings.link_1_text != blank -%}
+                      <li><a href="{{ block.settings.link_1_url | default: '#' }}" class="mbf-link">{{ block.settings.link_1_text }}</a></li>
+                    {%- endif -%}
+                    {%- if block.settings.link_2_text != blank -%}
+                      <li><a href="{{ block.settings.link_2_url | default: '#' }}" class="mbf-link">{{ block.settings.link_2_text }}</a></li>
+                    {%- endif -%}
+                    {%- if block.settings.link_3_text != blank -%}
+                      <li><a href="{{ block.settings.link_3_url | default: '#' }}" class="mbf-link">{{ block.settings.link_3_text }}</a></li>
+                    {%- endif -%}
+                    {%- if block.settings.link_4_text != blank -%}
+                      <li><a href="{{ block.settings.link_4_url | default: '#' }}" class="mbf-link">{{ block.settings.link_4_text }}</a></li>
+                    {%- endif -%}
+                    {%- if block.settings.link_5_text != blank -%}
+                      <li><a href="{{ block.settings.link_5_url | default: '#' }}" class="mbf-link">{{ block.settings.link_5_text }}</a></li>
+                    {%- endif -%}
+                  </ul>
+                {%- endif -%}
+              </div>
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+
+        {%- if column_count == 0 -%}
+          <!-- Default Demo Columns -->
+          <div class="mbf-column mbf-accordion-item">
+            <button type="button" class="mbf-column-title mbf-accordion-header" aria-expanded="false">
+              <span>Company</span>
+              <svg class="mbf-accordion-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="mbf-accordion-body">
+              <ul class="mbf-link-list">
+                <li><a href="#" class="mbf-link">Our Story</a></li>
+                <li><a href="#" class="mbf-link">Contact</a></li>
+                <li><a href="#" class="mbf-link">FAQs</a></li>
+                <li><a href="#" class="mbf-link">Blog</a></li>
+                <li><a href="#" class="mbf-link">Find a Store</a></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="mbf-column mbf-accordion-item">
+            <button type="button" class="mbf-column-title mbf-accordion-header" aria-expanded="false">
+              <span>Collection</span>
+              <svg class="mbf-accordion-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="mbf-accordion-body">
+              <ul class="mbf-link-list">
+                <li><a href="#" class="mbf-link">Just Dropped</a></li>
+                <li><a href="#" class="mbf-link">Best Sellers</a></li>
+                <li><a href="#" class="mbf-link">Clothing</a></li>
+                <li><a href="#" class="mbf-link">Pants</a></li>
+                <li><a href="#" class="mbf-link">Shirts</a></li>
+                <li><a href="#" class="mbf-link">Jeans</a></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="mbf-column mbf-accordion-item">
+            <button type="button" class="mbf-column-title mbf-accordion-header" aria-expanded="false">
+              <span>Get Help</span>
+              <svg class="mbf-accordion-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="mbf-accordion-body">
+              <ul class="mbf-link-list">
+                <li><a href="#" class="mbf-link">Help Center</a></li>
+                <li><a href="#" class="mbf-link">Live Chat</a></li>
+                <li><a href="#" class="mbf-link">Return Policy</a></li>
+                <li><a href="#" class="mbf-link">Shipping Info</a></li>
+                <li><a href="#" class="mbf-link">Bulk Orders</a></li>
+              </ul>
+            </div>
+          </div>
+        {%- endif -%}
+      </div>
+
+      {%- if section.settings.show_instagram -%}
+        <!-- Instagram Showcase -->
+        <div class="mbf-insta-block">
+          {%- if section.settings.instagram_title != blank -%}
+            <h3 class="mbf-insta-title">{{ section.settings.instagram_title }}</h3>
+          {%- endif -%}
+
+          <div class="mbf-insta-grid">
+            <!-- Card 1 -->
+            <{% if section.settings.image_1_link != blank %}a href="{{ section.settings.image_1_link }}"{% else %}div{% endif %} class="mbf-insta-card">
+              {%- if section.settings.image_1 != blank -%}
+                <img src="{{ section.settings.image_1 | image_url: width: 400 }}" alt="Instagram photo 1" loading="lazy" width="140" height="150" class="mbf-insta-img" />
+              {%- else -%}
+                <div class="mbf-insta-placeholder">
+                  {{ 'lifestyle-1' | placeholder_svg_tag: 'mbf-placeholder-svg' }}
+                </div>
+              {%- endif -%}
+            </{% if section.settings.image_1_link != blank %}a{% else %}div{% endif %}>
+
+            <!-- Card 2 -->
+            <{% if section.settings.image_2_link != blank %}a href="{{ section.settings.image_2_link }}"{% else %}div{% endif %} class="mbf-insta-card">
+              {%- if section.settings.image_2 != blank -%}
+                <img src="{{ section.settings.image_2 | image_url: width: 400 }}" alt="Instagram photo 2" loading="lazy" width="140" height="150" class="mbf-insta-img" />
+              {%- else -%}
+                <div class="mbf-insta-placeholder">
+                  {{ 'lifestyle-2' | placeholder_svg_tag: 'mbf-placeholder-svg' }}
+                </div>
+              {%- endif -%}
+            </{% if section.settings.image_2_link != blank %}a{% else %}div{% endif %}>
+
+            <!-- Card 3 -->
+            <{% if section.settings.image_3_link != blank %}a href="{{ section.settings.image_3_link }}"{% else %}div{% endif %} class="mbf-insta-card">
+              {%- if section.settings.image_3 != blank -%}
+                <img src="{{ section.settings.image_3 | image_url: width: 400 }}" alt="Instagram photo 3" loading="lazy" width="140" height="150" class="mbf-insta-img" />
+              {%- else -%}
+                <div class="mbf-insta-placeholder">
+                  {{ 'lifestyle-1' | placeholder_svg_tag: 'mbf-placeholder-svg' }}
+                </div>
+              {%- endif -%}
+            </{% if section.settings.image_3_link != blank %}a{% else %}div{% endif %}>
+          </div>
+
+          {%- if section.settings.instagram_handle != blank -%}
+            <a href="{{ section.settings.instagram_link | default: 'https://instagram.com' }}" target="_blank" rel="noopener" class="mbf-insta-handle">
+              {{ section.settings.instagram_handle }}
+            </a>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+
+    </div>
+
+    <!-- BOTTOM ROW 1: Social Buttons & Legal Links -->
+    <div class="mbf-bottom-row-1">
+      
+      <!-- Social Buttons -->
+      <div class="mbf-social-list">
+        {%- if section.settings.twitter_url != blank -%}
+          <a href="{{ section.settings.twitter_url }}" target="_blank" rel="noopener" class="mbf-social-btn" aria-label="X / Twitter">
+            <svg class="mbf-social-svg" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+        {%- else -%}
+          <a href="#" class="mbf-social-btn" aria-label="X / Twitter">
+            <svg class="mbf-social-svg" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+        {%- endif -%}
+
+        {%- if section.settings.instagram_url != blank -%}
+          <a href="{{ section.settings.instagram_url }}" target="_blank" rel="noopener" class="mbf-social-btn" aria-label="Instagram">
+            <svg class="mbf-social-svg" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          </a>
+        {%- endif -%}
+
+        {%- if section.settings.tiktok_url != blank -%}
+          <a href="{{ section.settings.tiktok_url }}" target="_blank" rel="noopener" class="mbf-social-btn" aria-label="TikTok">
+            <svg class="mbf-social-svg" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64c.29 0 .56.04.82.12V9.4a6.27 6.27 0 00-1-.08A6.33 6.33 0 003 15.65a6.33 6.33 0 0010.8 4.47v-7a8.16 8.16 0 004.8 1.54V11.2a4.85 4.85 0 01-3.01-1.19z"/></svg>
+          </a>
+        {%- else -%}
+          <a href="#" class="mbf-social-btn" aria-label="TikTok">
+            <svg class="mbf-social-svg" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64c.29 0 .56.04.82.12V9.4a6.27 6.27 0 00-1-.08A6.33 6.33 0 003 15.65a6.33 6.33 0 0010.8 4.47v-7a8.16 8.16 0 004.8 1.54V11.2a4.85 4.85 0 01-3.01-1.19z"/></svg>
+          </a>
+        {%- endif -%}
+
+        {%- if section.settings.pinterest_url != blank -%}
+          <a href="{{ section.settings.pinterest_url }}" target="_blank" rel="noopener" class="mbf-social-btn" aria-label="Pinterest">
+            <svg class="mbf-social-svg" viewBox="0 0 24 24"><path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.354-.629-2.758-1.379l-.749 2.848c-.269 1.045-1.004 2.352-1.498 3.146 1.123.345 2.306.535 3.55.535 6.607 0 11.985-5.365 11.985-11.987C23.97 5.367 18.62 0 12.017 0z"/></svg>
+          </a>
+        {%- else -%}
+          <a href="#" class="mbf-social-btn" aria-label="Pinterest">
+            <svg class="mbf-social-svg" viewBox="0 0 24 24"><path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.354-.629-2.758-1.379l-.749 2.848c-.269 1.045-1.004 2.352-1.498 3.146 1.123.345 2.306.535 3.55.535 6.607 0 11.985-5.365 11.985-11.987C23.97 5.367 18.62 0 12.017 0z"/></svg>
+          </a>
+        {%- endif -%}
+      </div>
+
+      <!-- Legal Links -->
+      {%- if section.settings.show_legal_links -%}
+        <div class="mbf-legal-list">
+          <a href="{{ section.settings.accessibility_link | default: '#' }}" class="mbf-legal-link">Accessibility</a>
+          <a href="{{ section.settings.terms_link | default: '#' }}" class="mbf-legal-link">Terms of Service</a>
+          <a href="{{ section.settings.privacy_link | default: '#' }}" class="mbf-legal-link">Privacy Policy</a>
+        </div>
+      {%- endif -%}
+
+    </div>
+
+    <div class="mbf-divider"></div>
+
+    <!-- BOTTOM ROW 2: Copyright, Country Selector & Payment Badges -->
+    <div class="mbf-bottom-row-2">
+      <p class="mbf-copyright">
+        {%- if section.settings.copyright_text != blank -%}
+          {{ section.settings.copyright_text }}
+        {%- else -%}
+          &copy; {{ 'now' | date: '%Y' }} {{ shop.name }}, Powered by Shopify
+        {%- endif -%}
+      </p>
+
+      <div class="mbf-payment-wrapper">
+        {%- if section.settings.show_trust_badges -%}
+          <div class="mbf-trust-badges">
+            {%- if section.settings.trust_badge_1_text != blank -%}
+              <span class="mbf-trust-badge">
+                <svg class="mbf-trust-icon" viewBox="0 0 24 24"><path d="M20 8h-3V4H3c-1.1 0-2 .9-2 2v11h2c0 1.66 1.34 3 3 3s3-1.34 3-3h6c0 1.66 1.34 3 3 3s3-1.34 3-3h2v-5l-3-4zM6 18.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm13.5-3.5H18v-4h2.5l1.92 2.56L19.5 15zM18 18.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
+                {{ section.settings.trust_badge_1_text }}
+              </span>
+            {%- endif -%}
+            {%- if section.settings.trust_badge_2_text != blank -%}
+              <span class="mbf-trust-badge">
+                <svg class="mbf-trust-icon" viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
+                {{ section.settings.trust_badge_2_text }}
+              </span>
+            {%- endif -%}
+            {%- if section.settings.trust_badge_3_text != blank -%}
+              <span class="mbf-trust-badge">
+                <svg class="mbf-trust-icon" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                {{ section.settings.trust_badge_3_text }}
+              </span>
+            {%- endif -%}
+            {%- if section.settings.trust_badge_4_text != blank -%}
+              <span class="mbf-trust-badge">
+                <svg class="mbf-trust-icon" viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 9h12v2H6V9zm8 5H6v-2h8v2zm4-6H6V6h12v2z"/></svg>
+                {{ section.settings.trust_badge_4_text }}
+              </span>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+
+        {%- if section.settings.show_payment_icons -%}
+          <div class="mbf-payment-icons">
+            {%- if section.settings.use_shop_payment_types and shop.enabled_payment_types.size > 0 -%}
+              {%- for type in shop.enabled_payment_types -%}
+                {{ type | payment_type_svg_tag: class: 'mbf-payment-svg-icon' }}
+              {%- endfor -%}
+            {%- else -%}
+              <span class="mbf-payment-badge">VISA</span>
+              <span class="mbf-payment-badge">MC</span>
+              <span class="mbf-payment-badge">AMEX</span>
+              <span class="mbf-payment-badge">PPAL</span>
+              <span class="mbf-payment-badge">DISC</span>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "ASI - Brand Footer #1",
+  "tag": "footer",
+  "class": "section-modern-brand-footer",
+  "enabled_on": {
+    "templates": [
+      "*"
+    ],
+    "groups": [
+      "footer"
+    ]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "Newsletter Banner"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_newsletter",
+      "label": "Show Newsletter Banner",
+      "default": true
+    },
+    {
+      "type": "textarea",
+      "id": "newsletter_heading",
+      "label": "Newsletter Heading",
+      "default": "Subscribe for updates, tips & exclusive offers"
+    },
+    {
+      "type": "text",
+      "id": "newsletter_placeholder",
+      "label": "Input Placeholder Text",
+      "default": "Enter your email"
+    },
+    {
+      "type": "text",
+      "id": "disclaimer_text",
+      "label": "Disclaimer / Policy Text",
+      "default": "By subscribing you agree to the Terms of Use & Privacy Policy."
+    },
+    {
+      "type": "text",
+      "id": "custom_form_action",
+      "label": "Custom Recipient Endpoint / Form Action URL (Optional)",
+      "info": "Enter your custom Mailchimp, Klaviyo, Formspree, or webhook URL to send emails directly to your custom inbox. Leave blank to receive email notifications at your Shopify Store Owner Email."
+    },
+    {
+      "type": "header",
+      "content": "Instagram Showcase"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_instagram",
+      "label": "Show Instagram Section",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "instagram_title",
+      "label": "Instagram Title",
+      "default": "Follow Us on Instagram"
+    },
+    {
+      "type": "text",
+      "id": "instagram_handle",
+      "label": "Instagram Handle Label",
+      "default": "@yourbrand"
+    },
+    {
+      "type": "url",
+      "id": "instagram_link",
+      "label": "Instagram Profile Link"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_1",
+      "label": "Instagram Photo 1",
+      "info": "1000 x 1000px (1:1) recommended"
+    },
+    {
+      "type": "url",
+      "id": "image_1_link",
+      "label": "Photo 1 Link"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_2",
+      "label": "Instagram Photo 2",
+      "info": "1000 x 1000px (1:1) recommended"
+    },
+    {
+      "type": "url",
+      "id": "image_2_link",
+      "label": "Photo 2 Link"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_3",
+      "label": "Instagram Photo 3",
+      "info": "1000 x 1000px (1:1) recommended"
+    },
+    {
+      "type": "url",
+      "id": "image_3_link",
+      "label": "Photo 3 Link"
+    },
+    {
+      "type": "header",
+      "content": "Social & Legal Links"
+    },
+    {
+      "type": "url",
+      "id": "twitter_url",
+      "label": "X / Twitter Link"
+    },
+    {
+      "type": "url",
+      "id": "instagram_url",
+      "label": "Instagram Link"
+    },
+    {
+      "type": "url",
+      "id": "tiktok_url",
+      "label": "TikTok Link"
+    },
+    {
+      "type": "url",
+      "id": "pinterest_url",
+      "label": "Pinterest Link"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_legal_links",
+      "label": "Show Legal Links",
+      "default": true
+    },
+    {
+      "type": "url",
+      "id": "accessibility_link",
+      "label": "Accessibility Page Link"
+    },
+    {
+      "type": "url",
+      "id": "terms_link",
+      "label": "Terms of Service Link"
+    },
+    {
+      "type": "url",
+      "id": "privacy_link",
+      "label": "Privacy Policy Link"
+    },
+    {
+      "type": "header",
+      "content": "Copyright, Payment & Trust Badges"
+    },
+    {
+      "type": "text",
+      "id": "copyright_text",
+      "label": "Copyright Text",
+      "default": "© 2026 Store Name, Powered by Shopify"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_payment_icons",
+      "label": "Show Payment Badges",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "use_shop_payment_types",
+      "label": "Auto-detect Store Payment Types",
+      "default": true,
+      "info": "Automatically displays active payment methods from your Shopify Admin"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_trust_badges",
+      "label": "Show Product Trust Badges",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "trust_badge_1_text",
+      "label": "Trust Badge 1 Text",
+      "default": "Free Shipping"
+    },
+    {
+      "type": "text",
+      "id": "trust_badge_2_text",
+      "label": "Trust Badge 2 Text",
+      "default": "100% Secure Checkout"
+    },
+    {
+      "type": "text",
+      "id": "trust_badge_3_text",
+      "label": "Trust Badge 3 Text",
+      "default": "30-Day Money Back"
+    },
+    {
+      "type": "text",
+      "id": "trust_badge_4_text",
+      "label": "Trust Badge 4 Text",
+      "default": "24/7 Support"
+    },
+    {
+      "type": "header",
+      "content": "Section Styling"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#050505"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Heading Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "subtext_color",
+      "label": "Subtext / Muted Link Color",
+      "default": "#94a3b8"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 40,
+      "max": 160,
+      "step": 5,
+      "unit": "px",
+      "label": "Top Padding",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 30,
+      "max": 120,
+      "step": 5,
+      "unit": "px",
+      "label": "Bottom Padding",
+      "default": 50
+    }
+  ],
+  "blocks": [
+    {
+      "type": "link_column",
+      "name": "Navigation Link Column",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Column Heading",
+          "default": "Company"
+        },
+        {
+          "type": "link_list",
+          "id": "menu",
+          "label": "Shopify Navigation Menu (Optional)"
+        },
+        {
+          "type": "text",
+          "id": "link_1_text",
+          "label": "Link 1 Text",
+          "default": "Our Story"
+        },
+        {
+          "type": "url",
+          "id": "link_1_url",
+          "label": "Link 1 URL"
+        },
+        {
+          "type": "text",
+          "id": "link_2_text",
+          "label": "Link 2 Text",
+          "default": "Contact"
+        },
+        {
+          "type": "url",
+          "id": "link_2_url",
+          "label": "Link 2 URL"
+        },
+        {
+          "type": "text",
+          "id": "link_3_text",
+          "label": "Link 3 Text",
+          "default": "FAQs"
+        },
+        {
+          "type": "url",
+          "id": "link_3_url",
+          "label": "Link 3 URL"
+        },
+        {
+          "type": "text",
+          "id": "link_4_text",
+          "label": "Link 4 Text",
+          "default": "Blog"
+        },
+        {
+          "type": "url",
+          "id": "link_4_url",
+          "label": "Link 4 URL"
+        },
+        {
+          "type": "text",
+          "id": "link_5_text",
+          "label": "Link 5 Text",
+          "default": "Find a Store"
+        },
+        {
+          "type": "url",
+          "id": "link_5_url",
+          "label": "Link 5 URL"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "ASI - Brand Footer #1",
+      "category": "Footers",
+      "blocks": [
+        {
+          "type": "link_column",
+          "settings": {
+            "heading": "Company",
+            "link_1_text": "Our Story",
+            "link_2_text": "Contact",
+            "link_3_text": "FAQs",
+            "link_4_text": "Blog",
+            "link_5_text": "Find a Store"
+          }
+        },
+        {
+          "type": "link_column",
+          "settings": {
+            "heading": "Collection",
+            "link_1_text": "Just Dropped",
+            "link_2_text": "Best Sellers",
+            "link_3_text": "Clothing",
+            "link_4_text": "Pants",
+            "link_5_text": "Shirts"
+          }
+        },
+        {
+          "type": "link_column",
+          "settings": {
+            "heading": "Get Help",
+            "link_1_text": "Help Center",
+            "link_2_text": "Live Chat",
+            "link_3_text": "Return Policy",
+            "link_4_text": "Shipping Info",
+            "link_5_text": "Bulk Orders"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

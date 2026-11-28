@@ -1,0 +1,352 @@
+{%- comment -%} Section: ASI - goste Duo #1 | ID: egoiste-duo-floating-spotlight {%- endcomment -%}
+<div class="edfs-section" id="edfs-{{ section.id }}" style="--edfs-bg: {{ section.settings.bg_color | default: '#000000' }}; --edfs-text: {{ section.settings.text_color | default: '#ffffff' }}; --edfs-pt: {{ section.settings.padding_top | default: 0 }}px; --edfs-pb: {{ section.settings.padding_bottom | default: 0 }}px; --edfs-float-w: {{ section.settings.hover_card_width | default: 160 }}px; --edfs-float-r: {{ section.settings.hover_card_radius | default: 8 }}px; --edfs-overlay-op: {{ section.settings.overlay_opacity | default: 75 | divided_by: 100.0 }}; --edfs-title-sz: {{ section.settings.title_size | default: 18 }}px; --edfs-desc-sz: {{ section.settings.desc_size | default: 12 }}px;">
+  <div class="edfs-container">
+    <div class="edfs-grid">
+      <!-- Left Card (Card 1) -->
+      <div class="edfs-card" data-edfs-card>
+        <a href="{{ section.settings.card_1_link | default: '#' }}" class="edfs-card-link">
+          <div class="edfs-img-wrapper" style="{% if section.settings.aspect_ratio == '100vh' %}height: 100vh; max-height: 100vh;{% else %}aspect-ratio: {{ section.settings.aspect_ratio | default: '4/5' }}; max-height: calc(100vh - {{ section.settings.padding_top | default: 0 }}px - {{ section.settings.padding_bottom | default: 0 }}px);{% endif %}">
+            {% if section.settings.card_1_image != blank %}
+              <img src="{{ section.settings.card_1_image | image_url: width: 1400 }}" alt="{{ section.settings.card_1_title | default: 'New Collection' | escape }}" class="edfs-main-img" loading="lazy" width="700" height="900" />
+            {% else %}
+              <div class="edfs-placeholder-wrapper">
+                {{ 'lifestyle-1' | placeholder_svg_tag: 'edfs-placeholder-svg' }}
+              </div>
+            {% endif %}
+
+            <div class="edfs-gradient-overlay"></div>
+
+            <!-- Floating Mouse-Follower Card -->
+            <div class="edfs-floating-card" data-edfs-float>
+              <div class="edfs-floating-inner" style="aspect-ratio: {{ section.settings.hover_card_aspect | default: '3/4' }};">
+                {% if section.settings.card_1_hover_image != blank %}
+                  <img src="{{ section.settings.card_1_hover_image | image_url: width: 600 }}" alt="{{ section.settings.card_1_title | default: 'Look detail' | escape }}" class="edfs-float-img" loading="lazy" width="180" height="240" />
+                {% else %}
+                  <div class="edfs-placeholder-wrapper edfs-float-placeholder">
+                    {{ 'product-1' | placeholder_svg_tag: 'edfs-placeholder-svg' }}
+                  </div>
+                {% endif %}
+                {% if section.settings.card_1_title != blank %}
+                  <div class="edfs-float-caption">
+                    <span class="edfs-float-bullet">·</span>
+                    <span class="edfs-float-title">{{ section.settings.card_1_title }}</span>
+                  </div>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Left Editorial Text -->
+          <div class="edfs-card-content">
+            <div class="edfs-content-default">
+              <span class="edfs-tag-bullet">·</span>
+              <span class="edfs-tag-text">{{ section.settings.card_1_tag | default: 'New In' }}</span>
+            </div>
+            <div class="edfs-content-expanded">
+              <div class="edfs-expanded-title">
+                <span class="edfs-arrow">→</span>
+                <span class="edfs-title-text">{{ section.settings.card_1_title | default: 'New In' }}</span>
+              </div>
+              {% if section.settings.card_1_description != blank %}
+                <p class="edfs-description">{{ section.settings.card_1_description }}</p>
+              {% endif %}
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <!-- Right Card (Card 2) -->
+      <div class="edfs-card" data-edfs-card>
+        <a href="{{ section.settings.card_2_link | default: '#' }}" class="edfs-card-link">
+          <div class="edfs-img-wrapper" style="{% if section.settings.aspect_ratio == '100vh' %}height: 100vh; max-height: 100vh;{% else %}aspect-ratio: {{ section.settings.aspect_ratio | default: '4/5' }}; max-height: calc(100vh - {{ section.settings.padding_top | default: 0 }}px - {{ section.settings.padding_bottom | default: 0 }}px);{% endif %}">
+            {% if section.settings.card_2_image != blank %}
+              <img src="{{ section.settings.card_2_image | image_url: width: 1400 }}" alt="{{ section.settings.card_2_title | default: 'Editorial Spotlight' | escape }}" class="edfs-main-img" loading="lazy" width="700" height="900" />
+            {% else %}
+              <div class="edfs-placeholder-wrapper">
+                {{ 'product-2' | placeholder_svg_tag: 'edfs-placeholder-svg' }}
+              </div>
+            {% endif %}
+
+            <div class="edfs-gradient-overlay"></div>
+
+            <!-- Floating Mouse-Follower Card -->
+            <div class="edfs-floating-card" data-edfs-float>
+              <div class="edfs-floating-inner" style="aspect-ratio: {{ section.settings.hover_card_aspect | default: '3/4' }};">
+                {% if section.settings.card_2_hover_image != blank %}
+                  <img src="{{ section.settings.card_2_hover_image | image_url: width: 600 }}" alt="{{ section.settings.card_2_title | default: 'Look detail' | escape }}" class="edfs-float-img" loading="lazy" width="180" height="240" />
+                {% else %}
+                  <div class="edfs-placeholder-wrapper edfs-float-placeholder">
+                    {{ 'lifestyle-2' | placeholder_svg_tag: 'edfs-placeholder-svg' }}
+                  </div>
+                {% endif %}
+                {% if section.settings.card_2_title != blank %}
+                  <div class="edfs-float-caption">
+                    <span class="edfs-float-bullet">·</span>
+                    <span class="edfs-float-title">{{ section.settings.card_2_title }}</span>
+                  </div>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Left Editorial Text -->
+          <div class="edfs-card-content">
+            <div class="edfs-content-default">
+              <span class="edfs-tag-bullet">·</span>
+              <span class="edfs-tag-text">{{ section.settings.card_2_tag | default: 'Sale' }}</span>
+            </div>
+            <div class="edfs-content-expanded">
+              <div class="edfs-expanded-title">
+                <span class="edfs-arrow">→</span>
+                <span class="edfs-title-text">{{ section.settings.card_2_title | default: 'Sale' }}</span>
+              </div>
+              {% if section.settings.card_2_description != blank %}
+                <p class="edfs-description">{{ section.settings.card_2_description }}</p>
+              {% endif %}
+            </div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "ASI - goste Duo #1",
+  "tag": "section",
+  "class": "section-egoiste-duo-floating",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Layout & Styling"
+    },
+    {
+      "type": "select",
+      "id": "aspect_ratio",
+      "label": "Card Aspect Ratio",
+      "options": [
+        {
+          "value": "100vh",
+          "label": "Full Screen (100vh)"
+        },
+        {
+          "value": "4/5",
+          "label": "Portrait (4:5)"
+        },
+        {
+          "value": "3/4",
+          "label": "Tall (3:4)"
+        },
+        {
+          "value": "1/1",
+          "label": "Square (1:1)"
+        },
+        {
+          "value": "16/9",
+          "label": "Landscape (16:9)"
+        }
+      ],
+      "default": "4/5"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#0e0f12"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "label": "Overlay Opacity",
+      "default": 75
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Hover Floating Card Controls"
+    },
+    {
+      "type": "range",
+      "id": "hover_card_width",
+      "min": 100,
+      "max": 300,
+      "step": 10,
+      "unit": "px",
+      "label": "Hover Card Width",
+      "default": 160
+    },
+    {
+      "type": "range",
+      "id": "hover_card_radius",
+      "min": 0,
+      "max": 30,
+      "step": 2,
+      "unit": "px",
+      "label": "Hover Card Roundness",
+      "default": 8
+    },
+    {
+      "type": "select",
+      "id": "hover_card_aspect",
+      "label": "Hover Card Aspect Ratio",
+      "options": [
+        {
+          "value": "3/4",
+          "label": "Tall (3:4)"
+        },
+        {
+          "value": "4/5",
+          "label": "Portrait (4:5)"
+        },
+        {
+          "value": "1/1",
+          "label": "Square (1:1)"
+        },
+        {
+          "value": "9/16",
+          "label": "Vertical (9:16)"
+        }
+      ],
+      "default": "3/4"
+    },
+    {
+      "type": "header",
+      "content": "Typography Settings"
+    },
+    {
+      "type": "range",
+      "id": "title_size",
+      "min": 14,
+      "max": 36,
+      "step": 2,
+      "unit": "px",
+      "label": "Title Font Size",
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "desc_size",
+      "min": 10,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "label": "Description Font Size",
+      "default": 12
+    },
+    {
+      "type": "header",
+      "content": "Left Card (Card 1)"
+    },
+    {
+      "type": "image_picker",
+      "id": "card_1_image",
+      "label": "Main Image",
+      "info": "800 x 1000px (4:5) recommended"
+    },
+    {
+      "type": "image_picker",
+      "id": "card_1_hover_image",
+      "label": "Floating Hover Image",
+      "info": "800 x 1000px (4:5) recommended"
+    },
+    {
+      "type": "text",
+      "id": "card_1_tag",
+      "label": "Default Tag",
+      "default": "New In"
+    },
+    {
+      "type": "text",
+      "id": "card_1_title",
+      "label": "Title",
+      "default": "New In"
+    },
+    {
+      "type": "textarea",
+      "id": "card_1_description",
+      "label": "Hover Description",
+      "default": "The pieces a wardrobe returns to. Focused on simplicity and precision, this collection highlights foundational pieces shaped by minimal design, balanced proportions, and quiet, modern refinement."
+    },
+    {
+      "type": "url",
+      "id": "card_1_link",
+      "label": "Link URL"
+    },
+    {
+      "type": "header",
+      "content": "Right Card (Card 2)"
+    },
+    {
+      "type": "image_picker",
+      "id": "card_2_image",
+      "label": "Main Image",
+      "info": "800 x 1000px (4:5) recommended"
+    },
+    {
+      "type": "image_picker",
+      "id": "card_2_hover_image",
+      "label": "Floating Hover Image",
+      "info": "800 x 1000px (4:5) recommended"
+    },
+    {
+      "type": "text",
+      "id": "card_2_tag",
+      "label": "Default Tag",
+      "default": "Sale"
+    },
+    {
+      "type": "text",
+      "id": "card_2_title",
+      "label": "Title",
+      "default": "Sale"
+    },
+    {
+      "type": "textarea",
+      "id": "card_2_description",
+      "label": "Hover Description",
+      "default": "Designed with ease in mind, this collection embraces softer structure, fluid movement and carefully considered muted tones, creating a calm and composed approach to everyday dressing."
+    },
+    {
+      "type": "url",
+      "id": "card_2_link",
+      "label": "Link URL"
+    }
+  ],
+  "presets": [
+    {
+      "name": "ASI - goste Duo #1",
+      "category": "Hero"
+    }
+  ]
+}
+{% endschema %}

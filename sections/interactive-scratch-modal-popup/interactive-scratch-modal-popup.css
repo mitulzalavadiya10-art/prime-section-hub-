@@ -1,0 +1,471 @@
+/* Interactive Scratch Card Modal Popup - Production CSS */
+
+.ism-popup-root {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  box-sizing: border-box;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+.ism-popup-root.ism-active {
+  display: flex !important;
+}
+
+/* Device hiding high-specificity overrides */
+@media (max-width: 768px) {
+  div.ism-popup-root.ism-hide-mobile,
+  .ism-popup-root.ism-hide-mobile {
+    display: none !important;
+  }
+}
+
+@media (min-width: 769px) {
+  div.ism-popup-root.ism-hide-desktop,
+  .ism-popup-root.ism-hide-desktop {
+    display: none !important;
+  }
+}
+
+.ism-overlay {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  transition: opacity 0.35s ease;
+  cursor: pointer;
+}
+
+.ism-container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 960px;
+  background-color: #ffffff;
+  border-radius: 0px;
+  overflow: hidden;
+  box-shadow: 0 30px 70px -15px rgba(0, 0, 0, 0.35);
+  display: flex;
+  flex-direction: row;
+  min-height: 520px;
+  animation: ismPopIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.ism-popup-root.ism-closing .ism-container {
+  animation: ismPopOut 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards !important;
+}
+
+.ism-popup-root.ism-closing .ism-overlay {
+  opacity: 0;
+}
+
+@keyframes ismPopIn {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes ismPopOut {
+  from {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.9) translateY(20px);
+  }
+}
+
+/* Preset Design 4: Reversed Layout */
+.ism-container.ism-preset-design-4 {
+  flex-direction: row-reverse;
+}
+
+/* Close Button Position */
+.ism-close-btn {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  z-index: 20;
+  background: none;
+  border: none;
+  color: #111827;
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 6px;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.ism-close-btn.ism-close-right {
+  left: auto;
+  right: 20px;
+}
+
+.ism-close-btn:hover {
+  transform: scale(1.2);
+  color: #000000;
+}
+
+/* Content Column */
+.ism-content-col {
+  flex: 1;
+  padding: 48px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  box-sizing: border-box;
+  position: relative;
+  background-color: #ffffff;
+}
+
+.ism-container.ism-preset-design-4 .ism-content-col {
+  background-color: #fde8ef;
+}
+
+/* Brand Logo */
+.ism-logo-wrap {
+  margin-bottom: 20px;
+  max-width: 140px;
+}
+
+.ism-logo-img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+.ism-logo-text {
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: -0.5px;
+  color: #b91c1c;
+  margin: 0 0 16px 0;
+  text-transform: lowercase;
+}
+
+.ism-container.ism-preset-design-2 .ism-logo-text,
+.ism-container.ism-preset-design-3 .ism-logo-text {
+  color: #111827;
+  font-family: 'Georgia', serif;
+  font-style: italic;
+  text-transform: none;
+  font-size: 26px;
+}
+
+/* Headings */
+.ism-title {
+  font-size: 34px;
+  font-weight: 800;
+  color: #111827;
+  margin: 0 0 10px 0;
+  line-height: 1.15;
+  letter-spacing: -0.5px;
+}
+
+.ism-subtitle {
+  font-size: 14px;
+  color: #374151;
+  margin: 0 0 24px 0;
+  line-height: 1.45;
+  font-weight: 500;
+}
+
+/* Scratch Box Area */
+.ism-scratch-box {
+  position: relative;
+  width: 100%;
+  max-width: 300px;
+  height: 170px;
+  margin: 0 auto 16px;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Revealed Reward Underlay (Cloud Badge) */
+.ism-reward-underlay {
+  position: absolute;
+  inset: 0;
+  background: #fdfbf7;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  text-align: center;
+  box-sizing: border-box;
+  border-radius: 20px;
+}
+
+.ism-reward-cloud-badge {
+  background: #991b1b;
+  color: #ffffff;
+  padding: 16px 20px;
+  border-radius: 36px;
+  width: 90%;
+  box-shadow: 0 6px 16px rgba(153, 27, 27, 0.3);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.ism-reward-headline {
+  font-size: 18px;
+  font-weight: 900;
+  margin: 0 0 2px 0;
+  line-height: 1.25;
+  color: #ffffff;
+}
+
+.ism-reward-sub {
+  font-size: 12px;
+  opacity: 0.95;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.ism-scratch-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  touch-action: none;
+}
+
+/* Media Column & Multi-Image Cross-Fade */
+.ism-media-col {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  background-color: #f3f4f6;
+  min-height: 320px;
+}
+
+.ism-media-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+.ism-media-img.ism-media-hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(1.04);
+}
+
+.ism-media-img.ism-media-active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.ism-media-placeholder {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #e5e7eb 0%, #d1d5db 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #9ca3af;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* State Views */
+.ism-state-scratch {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.ism-state-form,
+.ism-state-success {
+  display: none;
+  width: 100%;
+  max-width: 320px;
+  margin: 0 auto;
+}
+
+.ism-state-form.ism-active-state,
+.ism-state-success.ism-active-state {
+  display: block;
+  animation: ismFadeUp 0.35s ease;
+}
+
+.ism-state-scratch.ism-hidden-state {
+  display: none !important;
+}
+
+@keyframes ismFadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Form Controls */
+.ism-input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  margin-bottom: 12px;
+}
+
+.ism-input {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 4px;
+  border: 1px solid #d1d5db;
+  background: #fafafa;
+  color: #111827;
+  font-size: 14px;
+  outline: none;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.ism-btn {
+  width: 100%;
+  padding: 14px 20px;
+  border-radius: 4px;
+  border: none;
+  background-color: #262626;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+.ism-btn:hover {
+  background-color: #000000;
+  transform: translateY(-1px);
+}
+
+.ism-disclaimer {
+  font-size: 10.5px;
+  color: #6b7280;
+  line-height: 1.4;
+  margin-top: 12px;
+}
+
+/* Coupon Code Box */
+.ism-coupon-box {
+  border: 1.5px dashed #db2777;
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 16px 0 6px;
+  gap: 10px;
+}
+
+.ism-coupon-code {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: #db2777;
+}
+
+.ism-copy-icon-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #db2777;
+  display: flex;
+  align-items: center;
+  padding: 6px;
+  border-radius: 6px;
+  transition: background 0.2s ease;
+}
+
+.ism-copy-icon-btn:hover {
+  background: rgba(219, 39, 119, 0.1);
+}
+
+.ism-copy-subtext {
+  font-size: 11px;
+  color: #6b7280;
+  margin-bottom: 16px;
+}
+
+.ism-continue-btn {
+  border: 1.5px solid #db2777;
+  background: transparent;
+  color: #db2777;
+  border-radius: 20px;
+  padding: 10px 24px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-block;
+}
+
+.ism-continue-btn:hover {
+  background: #db2777;
+  color: #ffffff;
+}
+
+.ism-skip-btn {
+  background: none;
+  border: none;
+  color: #6b7280;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 8px;
+  text-decoration: underline;
+}
+
+.ism-skip-btn:hover {
+  color: #111827;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .ism-container {
+    flex-direction: column !important;
+    max-width: 420px;
+    min-height: auto;
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+  .ism-media-col {
+    height: 180px;
+    min-height: 180px;
+    flex: none;
+  }
+  .ism-content-col {
+    padding: 32px 24px;
+  }
+  .ism-title {
+    font-size: 26px;
+  }
+}

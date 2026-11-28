@@ -1,0 +1,313 @@
+/* ─── Luxury Editorial Blog Slider Stylesheet ─────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+.lebs-section {
+  width: 100%;
+  background-color: var(--lebs-bg, #ffffff);
+  padding-top: var(--lebs-pad-top, 50px);
+  padding-bottom: var(--lebs-pad-bottom, 60px);
+  box-sizing: border-box;
+  overflow: hidden;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.lebs-container {
+  max-width: var(--lebs-max-w, 1400px);
+  margin: 0 auto;
+  padding: 0 24px;
+  box-sizing: border-box;
+}
+
+/* ── Header ── */
+.lebs-header {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 40px auto;
+}
+
+.lebs-subheading {
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: #71717a;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.lebs-heading {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 38px;
+  color: var(--lebs-title-color, #98651e);
+  margin: 0 0 12px 0;
+  line-height: 1.2;
+}
+
+.lebs-description {
+  font-size: 14px;
+  color: #71717a;
+  line-height: 1.55;
+  margin: 0;
+}
+
+/* ── Blog Articles Track ── */
+.lebs-track-wrap {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.lebs-track {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* ── Article Card ── */
+.lebs-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.lebs-card-media-link {
+  display: block;
+  width: 100%;
+  text-decoration: none;
+  margin-bottom: 16px;
+  border-radius: var(--lebs-card-radius, 4px);
+  overflow: hidden;
+}
+
+.lebs-card-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background-color: #f4f4f5;
+}
+
+.lebs-media-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.lebs-card-media-link:hover .lebs-media-img {
+  transform: scale(1.05);
+}
+
+.lebs-placeholder-svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background-color: #f4f4f5;
+  fill: #71717a;
+  stroke: #71717a;
+}
+
+/* ── Card Content ── */
+.lebs-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lebs-card-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #a1a1aa;
+  flex-wrap: wrap;
+}
+
+.lebs-meta-author {
+  color: #71717a;
+}
+
+.lebs-author-name {
+  color: var(--lebs-accent-color, #98651e);
+  font-weight: 600;
+}
+
+.lebs-meta-sep {
+  color: #d4d4d8;
+}
+
+.lebs-meta-date {
+  color: #71717a;
+  letter-spacing: 0.02em;
+}
+
+.lebs-meta-comments {
+  color: #71717a;
+}
+
+.lebs-card-title {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.35;
+  margin: 0;
+}
+
+.lebs-card-title a {
+  color: #18181b;
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.lebs-card-title a:hover {
+  color: var(--lebs-accent-color, #98651e);
+}
+
+.lebs-card-excerpt {
+  font-size: 13px;
+  line-height: 1.55;
+  color: #71717a;
+  margin: 0;
+}
+
+/* ── Pagination Dots ── */
+.lebs-dots-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 36px;
+}
+
+.lebs-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1px solid #71717a;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.2s ease;
+}
+
+.lebs-dot--active {
+  border-color: #18181b;
+}
+
+.lebs-dot--active::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #18181b;
+}
+
+/* ── Tablet Breakpoint (1024px) ── */
+@media screen and (max-width: 1024px) {
+  .lebs-track {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+}
+
+/* ── Mobile Breakpoint (768px & below) — Exactly 1 Full Blog Card per Screen ── */
+@media screen and (max-width: 768px) {
+  .lebs-section {
+    padding-top: max(24px, calc(var(--lebs-pad-top, 50px) * 0.65));
+    padding-bottom: max(32px, calc(var(--lebs-pad-bottom, 60px) * 0.65));
+  }
+
+  .lebs-container {
+    padding: 0 16px;
+  }
+
+  .lebs-header {
+    margin-bottom: 24px;
+    padding: 0 8px;
+  }
+
+  .lebs-heading {
+    font-size: 26px;
+    line-height: 1.25;
+  }
+
+  .lebs-description {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  /* 100% Full-Width 1 Card Per Screen Carousel */
+  .lebs-track--scroll {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 16px;
+    margin: 0;
+    padding: 0 0 12px 0;
+    width: 100%;
+    box-sizing: border-box;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .lebs-track--scroll::-webkit-scrollbar {
+    display: none;
+  }
+
+  .lebs-track--scroll .lebs-card {
+    flex: 0 0 100%;
+    width: 100%;
+    max-width: 100%;
+    min-width: 100%;
+    scroll-snap-align: center;
+    box-sizing: border-box;
+  }
+
+  .lebs-card-media {
+    aspect-ratio: 16 / 10;
+    border-radius: var(--lebs-card-radius, 6px);
+  }
+
+  .lebs-card-body {
+    padding: 12px 4px 0 4px;
+  }
+
+  .lebs-card-title {
+    font-size: 16px;
+    line-height: 1.35;
+    margin-top: 2px;
+  }
+
+  .lebs-card-excerpt {
+    font-size: 13px;
+    line-height: 1.55;
+    color: #71717a;
+  }
+
+  /* 1 Full Card Stacked List Option */
+  .lebs-track--grid {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .lebs-track--grid .lebs-card {
+    width: 100%;
+  }
+
+  .lebs-dots-nav {
+    margin-top: 24px;
+  }
+}

@@ -1,0 +1,422 @@
+{%- comment -%} Section: ASI - Sticky Scroll #2 | ID: sticky-scroll-images {%- endcomment -%}
+{% comment %}
+  Sticky Scroll Images — Pinned Fullscreen Hero with Scroll-Scrubbed Sequential Media Stream (Image + Video Blocks)
+  Features dynamic scroll pacing (Slow/Cinematic, Normal, Fast) and auto-scaling duration per block.
+{% endcomment %}
+
+{% assign blocks_count = section.blocks.size %}
+{% if blocks_count == 0 %}{% assign blocks_count = 2 %}{% endif %}
+
+{% if section.settings.scroll_duration_mode == 'auto' %}
+  {% case section.settings.scroll_pacing %}
+    {% when 'slow' %}
+      {% assign per_block_height = 220 %}
+    {% when 'normal' %}
+      {% assign per_block_height = 160 %}
+    {% when 'fast' %}
+      {% assign per_block_height = 110 %}
+  {% endcase %}
+  {% assign computed_track_height = blocks_count | times: per_block_height | plus: 130 %}
+  {% if computed_track_height < 380 %}{% assign computed_track_height = 380 %}{% endif %}
+{% else %}
+  {% assign computed_track_height = section.settings.scroll_duration %}
+{% endif %}
+
+<section
+  id="ssi-section-{{ section.id }}"
+  class="ssi-track ssi-track-{{ section.id }}"
+  data-section-id="{{ section.id }}"
+  data-blocks-count="{{ section.blocks.size }}"
+  data-pacing="{{ section.settings.scroll_pacing }}"
+  style="
+    --ssi-track-height: {{ computed_track_height }}vh;
+    --ssi-bg-color: {{ section.settings.background_color }};
+    --ssi-text-color: {{ section.settings.text_color }};
+    --ssi-desc-color: {{ section.settings.description_color }};
+    --ssi-heading-size-d: {{ section.settings.heading_size_desktop }}px;
+    --ssi-heading-size-m: {{ section.settings.heading_size_mobile }}px;
+    --ssi-desc-size: {{ section.settings.description_size }}px;
+    --ssi-btn-bg: {{ section.settings.button_bg }};
+    --ssi-btn-color: {{ section.settings.button_color }};
+    --ssi-btn-hover-bg: {{ section.settings.button_hover_bg }};
+    --ssi-img-w-d: {{ section.settings.image_width_desktop }}px;
+    --ssi-img-w-m: {{ section.settings.image_width_mobile }}px;
+    --ssi-img-radius: {{ section.settings.image_border_radius }}px;
+    --ssi-aspect: {{ section.settings.media_aspect_ratio }};
+  "
+>
+  <div class="ssi-sticky-screen ssi-screen-{{ section.id }}">
+    
+    <!-- Central Pinned Content (Stays 100% Dead-Centered & Fixed) -->
+    <div class="ssi-content">
+      {% if section.settings.heading != blank %}
+        <h2 class="ssi-heading {% if section.settings.heading_uppercase %}ssi-heading--uppercase{% endif %}">
+          {{ section.settings.heading | escape }}
+        </h2>
+      {% endif %}
+
+      {% if section.settings.description != blank %}
+        <div class="ssi-description">{{ section.settings.description | escape }}</div>
+      {% endif %}
+
+      {% if section.settings.button_text != blank %}
+        <div class="ssi-btn-wrap">
+          <a href="{{ section.settings.button_url | default: '#' }}" class="ssi-btn">
+            {{ section.settings.button_text | escape }}
+          </a>
+        </div>
+      {% endif %}
+    </div>
+
+    <!-- Dynamic Sequential Media Blocks (Image or Video) -->
+    <div class="ssi-media-layers">
+      {% for block in section.blocks %}
+        {% assign placeholder_idx = forloop.index0 | modulo: 6 | plus: 1 %}
+        {% assign placeholder_tag = 'lifestyle-' | append: placeholder_idx %}
+
+        <div
+          class="ssi-image-container ssi-pos--{{ block.settings.position }}"
+          data-media-index="{{ forloop.index0 }}"
+          data-tilt="{{ block.settings.tilt_rotation }}"
+          {{ block.shopify_attributes }}
+          style="
+            --ssi-block-rot: {{ block.settings.tilt_rotation }}deg;
+          "
+        >
+          <div class="ssi-image-card">
+            {% if block.settings.video != blank %}
+              {{ block.settings.video | video_tag: autoplay: true, loop: true, muted: true, controls: false, playsinline: true, class: 'ssi-video' }}
+            {% elsif block.settings.image != blank %}
+              <img
+                src="{{ block.settings.image | image_url: width: 1200 }}"
+                alt="{{ block.settings.image.alt | default: 'Media showcase item' | escape }}"
+                loading="lazy"
+                decoding="async"
+                class="ssi-img"
+              >
+            {% else %}
+              <div class="ssi-placeholder-card">
+                {{ placeholder_tag | placeholder_svg_tag: 'placeholder-svg' }}
+              </div>
+            {% endif %}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+
+    <!-- Bottom Scroll Down Indicator -->
+    {% if section.settings.show_scroll_indicator %}
+      <div class="ssi-scroll-indicator" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+      </div>
+    {% endif %}
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "ASI - Sticky Scroll #2",
+  "tag": "section",
+  "class": "section-sticky-scroll-images",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Where Every Skincare Moment Counts."
+    },
+    {
+      "type": "checkbox",
+      "id": "heading_uppercase",
+      "label": "Uppercase Heading",
+      "default": false
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description / Paragraph",
+      "default": "At Beauty, we believe that skincare isn't just a routine; it's a journey of self-care and self-discovery. Our curated selection of premium skincare products is designed to elevate your beauty regimen, offering you a sanctuary of indulgence and transformation."
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "TAKE A QUIZ"
+    },
+    {
+      "type": "url",
+      "id": "button_url",
+      "label": "Button Link"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_scroll_indicator",
+      "label": "Show Bottom Scroll Chevron",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Scroll Speed & Duration"
+    },
+    {
+      "type": "select",
+      "id": "scroll_pacing",
+      "label": "Scroll Animation Speed",
+      "options": [
+        {
+          "value": "slow",
+          "label": "Slow & Cinematic (Recommended)"
+        },
+        {
+          "value": "normal",
+          "label": "Medium / Balanced Speed"
+        },
+        {
+          "value": "fast",
+          "label": "Fast / Snappy Speed"
+        }
+      ],
+      "default": "slow"
+    },
+    {
+      "type": "select",
+      "id": "scroll_duration_mode",
+      "label": "Scroll Duration Mode",
+      "options": [
+        {
+          "value": "auto",
+          "label": "Auto (Optimal speed based on block count)"
+        },
+        {
+          "value": "custom",
+          "label": "Custom (Manual height slider below)"
+        }
+      ],
+      "default": "auto"
+    },
+    {
+      "type": "range",
+      "id": "scroll_duration",
+      "min": 250,
+      "max": 800,
+      "step": 25,
+      "unit": "vh",
+      "label": "Custom Scroll Track Height",
+      "default": 450
+    },
+    {
+      "type": "header",
+      "content": "Media Dimensions & Aspect Ratio"
+    },
+    {
+      "type": "select",
+      "id": "media_aspect_ratio",
+      "label": "Media Aspect Ratio",
+      "options": [
+        {
+          "value": "3 / 4",
+          "label": "3:4 Editorial Portrait"
+        },
+        {
+          "value": "2 / 3",
+          "label": "2:3 Tall Portrait"
+        },
+        {
+          "value": "4 / 5",
+          "label": "4:5 Classic Portrait"
+        },
+        {
+          "value": "1 / 1",
+          "label": "1:1 Square"
+        }
+      ],
+      "default": "3 / 4"
+    },
+    {
+      "type": "range",
+      "id": "image_width_desktop",
+      "min": 280,
+      "max": 700,
+      "step": 10,
+      "unit": "px",
+      "label": "Media Width (Desktop)",
+      "default": 480
+    },
+    {
+      "type": "range",
+      "id": "image_width_mobile",
+      "min": 180,
+      "max": 400,
+      "step": 10,
+      "unit": "px",
+      "label": "Media Width (Mobile)",
+      "default": 280
+    },
+    {
+      "type": "range",
+      "id": "image_border_radius",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "label": "Media Border Radius",
+      "default": 20
+    },
+    {
+      "type": "header",
+      "content": "Typography Sizes"
+    },
+    {
+      "type": "range",
+      "id": "heading_size_desktop",
+      "min": 32,
+      "max": 96,
+      "step": 2,
+      "unit": "px",
+      "label": "Heading Font Size (Desktop)",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "heading_size_mobile",
+      "min": 24,
+      "max": 56,
+      "step": 2,
+      "unit": "px",
+      "label": "Heading Font Size (Mobile)",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "description_size",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Description Font Size",
+      "default": 15
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Section Background",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Heading Color",
+      "default": "#121212"
+    },
+    {
+      "type": "color",
+      "id": "description_color",
+      "label": "Description Color",
+      "default": "#4A4A4A"
+    },
+    {
+      "type": "color",
+      "id": "button_bg",
+      "label": "Button Background",
+      "default": "#1A1A1A"
+    },
+    {
+      "type": "color",
+      "id": "button_color",
+      "label": "Button Text Color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "button_hover_bg",
+      "label": "Button Hover Background",
+      "default": "#333333"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "media_item",
+      "name": "Media Item (Image/Video)",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image",
+          "info": "900 x 1200px (3:4) recommended"
+        },
+        {
+          "type": "video",
+          "id": "video",
+          "label": "Video (Optional - overrides image)"
+        },
+        {
+          "type": "select",
+          "id": "position",
+          "label": "Screen Track Position",
+          "options": [
+            {
+              "value": "left",
+              "label": "Left Track"
+            },
+            {
+              "value": "right",
+              "label": "Right Track"
+            },
+            {
+              "value": "center-left",
+              "label": "Center-Left Track"
+            },
+            {
+              "value": "center-right",
+              "label": "Center-Right Track"
+            }
+          ],
+          "default": "left"
+        },
+        {
+          "type": "range",
+          "id": "tilt_rotation",
+          "min": -20,
+          "max": 20,
+          "step": 1,
+          "unit": "deg",
+          "label": "Tilt Rotation",
+          "default": -6
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "ASI - Sticky Scroll #2",
+      "blocks": [
+        {
+          "type": "media_item",
+          "settings": {
+            "position": "left",
+            "tilt_rotation": -6
+          }
+        },
+        {
+          "type": "media_item",
+          "settings": {
+            "position": "right",
+            "tilt_rotation": 5
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

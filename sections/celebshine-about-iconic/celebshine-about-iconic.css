@@ -1,0 +1,294 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Great+Vibes&family=Inter:wght@400;500;600;700&display=swap');
+
+.celebshine-about-section {
+  width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.celebshine-about-container {
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 3vw;
+  box-sizing: border-box;
+}
+
+/* 100% FLUID RESPONSIVE CSS GRID (Adapts to all Desktop & Mobile screens) */
+.celebshine-about-grid {
+  display: grid;
+  grid-template-columns: minmax(300px, 42%) 1fr;
+  gap: 5vw;
+  align-items: center;
+  position: relative;
+}
+
+/* LEFT COMPOUND: Main Photo + Accent Card + Subtitle + Badge */
+.celebshine-about-left {
+  position: relative;
+  width: 100%;
+}
+
+.celebshine-img-compound {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto 30px 2vw;
+}
+
+/* Accent Card (Beige Box) */
+.celebshine-bg-accent {
+  position: absolute;
+  left: -8%;
+  bottom: -8%;
+  width: 80%;
+  height: 65%;
+  z-index: 1;
+  border-radius: 4px;
+  display: flex;
+  align-items: flex-end;
+  padding: 1.5rem 1.8rem;
+  box-sizing: border-box;
+}
+
+/* Cursive Subtitle "About us" - 100% Visible, Attached to Accent Card */
+.celebshine-subtitle {
+  position: relative;
+  z-index: 5;
+  font-family: 'Great Vibes', 'Sacramento', cursive;
+  font-size: clamp(32px, 3.8vw, 56px);
+  line-height: 1;
+  font-weight: 400;
+  margin: 0;
+  display: block;
+  user-select: none;
+  white-space: nowrap;
+}
+
+/* Main Photo Container */
+.celebshine-main-img-box {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  aspect-ratio: 555 / 780;
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.07);
+  background: #e5e7eb;
+}
+
+.celebshine-main-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Native Shopify Placeholder SVG */
+.celebshine-placeholder-wrapper {
+  width: 100%;
+  height: 100%;
+  background: #e5e7eb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.celebshine-placeholder-svg {
+  width: 100%;
+  height: 100%;
+  fill: #9ca3af;
+  object-fit: cover;
+}
+
+/* Rotating Stamp Badge */
+.celebshine-stamp-badge {
+  position: absolute;
+  right: -8%;
+  bottom: -8%;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.celebshine-spin-anim {
+  animation: celebshineSpin 22s linear infinite;
+  transform-origin: center center;
+}
+
+.celebshine-stamp-custom-img {
+  object-fit: contain;
+  display: block;
+}
+
+.celebshine-stamp-svg-wrapper {
+  position: relative;
+}
+
+.celebshine-stamp-svg {
+  display: block;
+}
+
+.celebshine-stamp-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 38%;
+  height: 38%;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(4px);
+}
+
+.celebshine-stamp-logo {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(16px, 2vw, 24px);
+  font-weight: 600;
+  line-height: 1;
+  font-style: italic;
+}
+
+@keyframes celebshineSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* RIGHT CONTENT: Overlapping Title + Paragraph + Highlights List */
+.celebshine-about-right {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+}
+
+/* Main Overlapping Title - Smooth Fluid Overlap Over Top-Right of Image */
+.celebshine-about-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(32px, 4.2vw, 64px);
+  line-height: 1.12;
+  font-weight: 400;
+  margin-bottom: 24px;
+  letter-spacing: -0.02em;
+  text-transform: none;
+  position: relative;
+  z-index: 8;
+}
+
+.celebshine-title-static {
+  display: inline-block;
+  font-weight: 400;
+}
+
+.celebshine-typewriter-target {
+  display: inline-block;
+  font-weight: 400;
+  min-height: 1.15em;
+  position: relative;
+  text-decoration: none;
+}
+
+.celebshine-typewriter-target .wrap {
+  border-right: 2px solid currentColor;
+  padding-right: 4px;
+  animation: celebshineBlink 0.8s step-end infinite;
+}
+
+@keyframes celebshineBlink {
+  0%, 100% { border-color: transparent; }
+  50% { border-color: currentColor; }
+}
+
+/* Description Text */
+.celebshine-about-desc {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(13px, 1.1vw, 15px);
+  line-height: 1.75;
+  font-weight: 400;
+  margin-bottom: 32px;
+  opacity: 0.9;
+  max-width: 560px;
+}
+
+/* Highlight Rows List */
+.celebshine-about-details {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid rgba(0, 0, 0, 0.12);
+  max-width: 560px;
+}
+
+.celebshine-detail-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(12px, 1vw, 13.5px);
+  gap: 16px;
+}
+
+.celebshine-detail-heading {
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  flex: 0 0 auto;
+}
+
+.celebshine-detail-content {
+  font-weight: 400;
+  text-align: right;
+  flex: 1 1 auto;
+}
+
+/* RESPONSIVE MEDIA QUERIES FOR TABLET & MOBILE */
+@media (max-width: 900px) {
+  .celebshine-about-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .celebshine-img-compound {
+    margin: 0 auto;
+    max-width: 90%;
+  }
+
+  .celebshine-bg-accent {
+    left: -4%;
+    bottom: -5%;
+    width: 90%;
+  }
+
+  .celebshine-about-title {
+    margin-left: 0 !important;
+    text-align: center;
+    font-size: clamp(26px, 6vw, 38px);
+  }
+
+  .celebshine-about-desc {
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .celebshine-about-details {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .celebshine-detail-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .celebshine-detail-content {
+    text-align: left;
+  }
+}

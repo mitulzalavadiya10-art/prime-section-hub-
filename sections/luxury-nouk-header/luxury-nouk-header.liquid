@@ -1,0 +1,3614 @@
+{%- comment -%} Section: ASI - Luxury Mega #1 | ID: luxury-nouk-header {%- endcomment -%}
+{%- comment -%}
+  Prime Section Hub — Luxury Mega Menu Header Suite (100% Dynamic Theme Customizer & Blocks)
+  Unified 3-Tier Enterprise Luxury Header:
+  1. Announcement Bar
+  2. Brand Logo & Utility Bar (Social Links + Logo + Wishlist/Account/Cart)
+  3. Navigation & Category Bar ("Shop By Category" drawer + Dual Navigation Engine: Direct Blocks or Shopify Linklist + Search)
+{%- endcomment -%}
+
+{%- style -%}
+.lnh-section-{{ section.id }} {
+  --lnh-bg: {{ section.settings.header_bg_color | default: '#ffffff' }};
+  --lnh-text: {{ section.settings.text_color | default: '#111111' }};
+  --lnh-border: {{ section.settings.border_color | default: '#f0f0f0' }};
+  --lnh-accent: {{ section.settings.accent_color | default: '#b38b59' }};
+  --lnh-ann-bg: {{ section.settings.announcement_bg | default: '#ffffff' }};
+  --lnh-ann-text: {{ section.settings.announcement_text_color | default: '#222222' }};
+  --lnh-container-max-width: {{ section.settings.container_max_width | default: 1400 }}px;
+  --lnh-logo-width: {{ section.settings.logo_width | default: 140 }}px;
+  --lnh-logo-font-size: {{ section.settings.logo_font_size | default: 32 }}px;
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+  z-index: 999;
+}
+
+.lnh-section-{{ section.id }} .lnh-header-wrapper {
+  position: relative;
+  width: 100%;
+  background-color: var(--lnh-bg);
+  box-sizing: border-box;
+}
+
+.lnh-section-{{ section.id }} .lnh-header-wrapper.lnh-sticky {
+  position: sticky;
+  top: 0;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* 1. Top Announcement Bar */
+.lnh-section-{{ section.id }} .lnh-announcement {
+  width: 100%;
+  background-color: var(--lnh-ann-bg);
+  color: var(--lnh-ann-text);
+  padding: 8px 20px;
+  font-size: {{ section.settings.announcement_font_size | default: 11 }}px;
+  letter-spacing: {{ section.settings.announcement_letter_spacing | default: 1.5 }}px;
+  text-transform: uppercase;
+  text-align: center;
+  border-bottom: 1px solid var(--lnh-border);
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lnh-section-{{ section.id }} .lnh-announcement-link {
+  color: inherit;
+  text-decoration: none;
+  font-weight: 500;
+  transition: opacity 0.2s ease;
+}
+
+.lnh-section-{{ section.id }} .lnh-announcement-link:hover {
+  opacity: 0.75;
+  text-decoration: underline;
+}
+
+/* 2. Main Brand & Utility Bar */
+.lnh-section-{{ section.id }} .lnh-main-bar {
+  width: 100%;
+  max-width: var(--lnh-container-max-width);
+  margin: 0 auto;
+  padding: {{ section.settings.header_padding_top | default: 16 }}px 24px {{ section.settings.header_padding_bottom | default: 16 }}px 24px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  box-sizing: border-box;
+  border-bottom: 1px solid var(--lnh-border);
+}
+
+.lnh-section-{{ section.id }} .lnh-social-icons {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.lnh-section-{{ section.id }} .lnh-social-link {
+  color: var(--lnh-text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+  text-decoration: none;
+}
+
+.lnh-section-{{ section.id }} .lnh-social-link:hover {
+  opacity: 0.65;
+  transform: translateY(-1px);
+}
+
+.lnh-section-{{ section.id }} .lnh-social-link svg {
+  width: 15px;
+  height: 15px;
+  fill: currentColor;
+}
+
+.lnh-section-{{ section.id }} .lnh-brand-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  text-align: center;
+}
+
+.lnh-section-{{ section.id }} .lnh-logo-text {
+  font-family: var(--font-heading-family, var(--heading-font-family, serif));
+  font-size: var(--lnh-logo-font-size);
+  font-weight: 400;
+  letter-spacing: {{ section.settings.logo_letter_spacing | default: 6 }}px;
+  text-transform: uppercase;
+  color: var(--lnh-text);
+  margin: 0;
+  line-height: 1;
+}
+
+.lnh-section-{{ section.id }} .lnh-logo-img {
+  max-width: var(--lnh-logo-width);
+  height: auto;
+  display: block;
+}
+
+.lnh-section-{{ section.id }} .lnh-utilities {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 20px;
+}
+
+.lnh-section-{{ section.id }} .lnh-util-btn {
+  position: relative;
+  color: var(--lnh-text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  background: transparent;
+  border: none;
+  padding: 4px;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.lnh-section-{{ section.id }} .lnh-util-btn:hover {
+  opacity: 0.7;
+}
+
+.lnh-section-{{ section.id }} .lnh-util-btn svg {
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.5;
+}
+
+.lnh-section-{{ section.id }} .lnh-badge-count {
+  position: absolute;
+  top: -4px;
+  right: -8px;
+  background-color: var(--lnh-text);
+  color: #fff;
+  font-size: 9px;
+  font-weight: 600;
+  min-width: 16px;
+  height: 16px;
+  line-height: 16px;
+  border-radius: 50%;
+  text-align: center;
+  padding: 0 2px;
+}
+
+/* 3. Navigation & Category Bar */
+.lnh-section-{{ section.id }} .lnh-nav-bar {
+  width: 100%;
+  max-width: var(--lnh-container-max-width);
+  margin: 0 auto;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  box-sizing: border-box;
+  position: relative;
+  min-height: 48px;
+}
+
+.lnh-section-{{ section.id }} .lnh-category-trigger {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #f7f7f7;
+  border: none;
+  padding: 12px 20px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--lnh-text);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  user-select: none;
+}
+
+.lnh-section-{{ section.id }} .lnh-category-trigger:hover {
+  background-color: #efefef;
+}
+
+.lnh-section-{{ section.id }} .lnh-category-trigger svg.lnh-hamburger-icon {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+.lnh-section-{{ section.id }} .lnh-category-trigger svg.lnh-chevron-icon {
+  width: 10px;
+  height: 10px;
+  transition: transform 0.25s ease;
+}
+
+.lnh-section-{{ section.id }} .lnh-category-trigger.active svg.lnh-chevron-icon {
+  transform: rotate(180deg);
+}
+
+.lnh-section-{{ section.id }} .lnh-category-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 24px;
+  width: 280px;
+  background-color: #ffffff;
+  border: 1px solid var(--lnh-border);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
+  z-index: 100;
+  padding: 12px 0;
+}
+
+.lnh-section-{{ section.id }} .lnh-category-dropdown.open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.lnh-section-{{ section.id }} .lnh-category-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 20px;
+  color: var(--lnh-text);
+  text-decoration: none;
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-weight: 500;
+  transition: background-color 0.2s ease, padding-left 0.2s ease;
+}
+
+.lnh-section-{{ section.id }} .lnh-category-item:hover {
+  background-color: #fcf9f6;
+  padding-left: 24px;
+  color: var(--lnh-accent);
+}
+
+.lnh-section-{{ section.id }} .lnh-nav-menu {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.lnh-section-{{ section.id }} .lnh-nav-item {
+  position: static;
+  display: flex;
+  align-items: center;
+  height: 48px;
+}
+
+.lnh-section-{{ section.id }} .lnh-nav-item:not(.has-mega) {
+  position: relative;
+}
+
+.lnh-section-{{ section.id }} .lnh-nav-link {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--lnh-text);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 4px;
+  position: relative;
+  transition: color 0.2s ease;
+}
+
+.lnh-section-{{ section.id }} .lnh-nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 1.5px;
+  background-color: var(--lnh-text);
+  transition: width 0.25s ease;
+}
+
+.lnh-section-{{ section.id }} .lnh-nav-item:hover .lnh-nav-link,
+.lnh-section-{{ section.id }} .lnh-nav-item.active .lnh-nav-link {
+  color: #000;
+}
+
+.lnh-section-{{ section.id }} .lnh-nav-item:hover .lnh-nav-link::after {
+  width: 100%;
+}
+
+.lnh-section-{{ section.id }} .lnh-nav-link svg {
+  width: 9px;
+  height: 9px;
+  transition: transform 0.25s ease;
+}
+
+.lnh-section-{{ section.id }} .lnh-nav-item:hover .lnh-nav-link svg {
+  transform: rotate(180deg);
+}
+
+.lnh-section-{{ section.id }} .lnh-nav-badge {
+  position: absolute;
+  top: -6px;
+  right: -8px;
+  background-color: var(--lnh-badge-bg, #b38b59);
+  color: var(--lnh-badge-color, #ffffff);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 1px 5px;
+  border-radius: 10px;
+  line-height: 1.2;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* Standard Dropdown */
+.lnh-section-{{ section.id }} .lnh-standard-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 200px;
+  background-color: #ffffff;
+  border: 1px solid var(--lnh-border);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
+  z-index: 90;
+  padding: 10px 0;
+  list-style: none;
+  margin: 0;
+}
+
+.lnh-section-{{ section.id }} .lnh-nav-item:hover .lnh-standard-dropdown,
+.lnh-section-{{ section.id }} .lnh-standard-dropdown.lnh-editor-open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.lnh-section-{{ section.id }} .lnh-standard-dropdown li a {
+  display: block;
+  padding: 8px 18px;
+  color: var(--lnh-text);
+  text-decoration: none;
+  font-size: 12px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  letter-spacing: 0.5px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.lnh-section-{{ section.id }} .lnh-standard-dropdown li a:hover {
+  background-color: #f8f8f8;
+  color: var(--lnh-accent);
+}
+
+/* Direct Search Box */
+.lnh-section-{{ section.id }} .lnh-search-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.lnh-section-{{ section.id }} .lnh-search-form {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.lnh-section-{{ section.id }} .lnh-search-input {
+  width: 180px;
+  border: none;
+  border-bottom: 1px solid var(--lnh-border);
+  background: transparent;
+  padding: 6px 24px 6px 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 12px;
+  color: var(--lnh-text);
+  outline: none;
+  transition: width 0.3s ease, border-color 0.2s ease;
+}
+
+.lnh-section-{{ section.id }} .lnh-search-input:focus {
+  width: 220px;
+  border-bottom-color: #111;
+}
+
+.lnh-section-{{ section.id }} .lnh-search-btn {
+  position: absolute;
+  right: 0;
+  background: transparent;
+  border: none;
+  color: var(--lnh-text);
+  opacity: 0.6;
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lnh-section-{{ section.id }} .lnh-search-btn svg {
+  width: 15px;
+  height: 15px;
+  stroke: currentColor;
+  fill: none;
+}
+
+/* 4. Smart Mega Menus */
+.lnh-section-{{ section.id }} .lnh-mega-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  background-color: #ffffff;
+  border-top: 1px solid var(--lnh-border);
+  border-bottom: 1px solid var(--lnh-border);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.08);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition: opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1), transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.28s;
+  z-index: 90;
+  box-sizing: border-box;
+}
+
+.lnh-section-{{ section.id }} .lnh-nav-item:hover .lnh-mega-menu,
+.lnh-section-{{ section.id }} .lnh-mega-menu.lnh-editor-open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.lnh-section-{{ section.id }} .lnh-mega-inner {
+  max-width: var(--lnh-container-max-width);
+  margin: 0 auto;
+  padding: 40px 32px 36px 32px;
+  box-sizing: border-box;
+}
+
+/* Placeholder SVGs */
+.lnh-section-{{ section.id }} .lnh-placeholder-wrap {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  background-color: #f4f4f4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+
+.lnh-section-{{ section.id }} .lnh-placeholder-wrap--square {
+  aspect-ratio: 1 / 1;
+}
+
+.lnh-section-{{ section.id }} .lnh-placeholder-svg {
+  width: 55%;
+  height: 55%;
+  max-width: 90px;
+  max-height: 90px;
+  fill: #b5b5b5;
+  opacity: 0.75;
+}
+
+/* Block Type 1: Visual Cards */
+.lnh-section-{{ section.id }} .lnh-mega-type-cards {
+  display: grid;
+  grid-template-columns: 3.2fr 2fr 1.6fr;
+  gap: 36px;
+  align-items: start;
+}
+
+.lnh-section-{{ section.id }} .lnh-visual-cards-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.lnh-section-{{ section.id }} .lnh-visual-card {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+}
+
+.lnh-section-{{ section.id }} .lnh-card-img-wrap {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background-color: #f4f4f4;
+  margin-bottom: 14px;
+  position: relative;
+}
+
+.lnh-section-{{ section.id }} .lnh-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  display: block;
+}
+
+.lnh-section-{{ section.id }} .lnh-visual-card:hover .lnh-card-img {
+  transform: scale(1.06);
+}
+
+.lnh-section-{{ section.id }} .lnh-card-title {
+  font-family: var(--font-heading-family, var(--heading-font-family, serif));
+  font-size: 14px;
+  font-weight: 500;
+  margin: 0 0 6px 0;
+  line-height: 1.3;
+  color: var(--lnh-text);
+}
+
+.lnh-section-{{ section.id }} .lnh-card-desc {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 11px;
+  color: #777;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.lnh-section-{{ section.id }} .lnh-link-cols-wrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+}
+
+.lnh-section-{{ section.id }} .lnh-col-title {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--lnh-text);
+  margin: 0 0 16px 0;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.lnh-section-{{ section.id }} .lnh-col-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.lnh-section-{{ section.id }} .lnh-col-link-item a {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 12px;
+  color: #555;
+  text-decoration: none;
+  transition: color 0.2s ease, padding-left 0.2s ease;
+  display: inline-block;
+}
+
+.lnh-section-{{ section.id }} .lnh-col-link-item a:hover {
+  color: #000;
+  padding-left: 4px;
+}
+
+.lnh-section-{{ section.id }} .lnh-featured-prod-card {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+  background-color: #fafaf9;
+  padding: 16px;
+  border: 1px solid #eee;
+  box-sizing: border-box;
+}
+
+.lnh-section-{{ section.id }} .lnh-featured-prod-img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  background-color: #fff;
+  margin-bottom: 14px;
+  transition: transform 0.4s ease;
+}
+
+.lnh-section-{{ section.id }} .lnh-featured-prod-card:hover .lnh-featured-prod-img {
+  transform: scale(1.04);
+}
+
+.lnh-section-{{ section.id }} .lnh-prod-title {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--lnh-text);
+  margin: 0 0 6px 0;
+}
+
+.lnh-section-{{ section.id }} .lnh-prod-price {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: #333;
+  margin: 0;
+}
+
+/* Block Type 2: Swatches & Icons */
+.lnh-section-{{ section.id }} .lnh-mega-type-swatches {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 40px;
+  align-items: start;
+}
+
+.lnh-section-{{ section.id }} .lnh-swatch-col {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.lnh-section-{{ section.id }} .lnh-swatch-heading {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--lnh-text);
+  margin: 0 0 14px 0;
+}
+
+.lnh-section-{{ section.id }} .lnh-icon-list,
+.lnh-section-{{ section.id }} .lnh-metal-swatch-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.lnh-section-{{ section.id }} .lnh-icon-item a,
+.lnh-section-{{ section.id }} .lnh-metal-item a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 12px;
+  color: #444;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.lnh-section-{{ section.id }} .lnh-icon-item a:hover,
+.lnh-section-{{ section.id }} .lnh-metal-item a:hover {
+  color: #000;
+}
+
+.lnh-section-{{ section.id }} .lnh-icon-svg {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.5;
+  flex-shrink: 0;
+}
+
+.lnh-section-{{ section.id }} .lnh-metal-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  box-shadow: inset 0 0 3px rgba(0,0,0,0.1);
+  flex-shrink: 0;
+}
+
+/* Block Type 3: Diamond Shapes */
+.lnh-section-{{ section.id }} .lnh-mega-type-shapes {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.lnh-section-{{ section.id }} .lnh-shapes-grid-layout {
+  display: grid;
+  grid-template-columns: 2fr 1.2fr 1.2fr 1.4fr;
+  gap: 40px;
+  align-items: start;
+}
+
+.lnh-section-{{ section.id }} .lnh-shapes-2col-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 24px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.lnh-section-{{ section.id }} .lnh-shape-item a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 12px;
+  color: #444;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.lnh-section-{{ section.id }} .lnh-shape-item a:hover {
+  color: #000;
+}
+
+.lnh-section-{{ section.id }} .lnh-shape-icon {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.3;
+  flex-shrink: 0;
+}
+
+.lnh-section-{{ section.id }} .lnh-mega-bottom-bar {
+  width: 100%;
+  padding-top: 20px;
+  border-top: 1px solid var(--lnh-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.lnh-section-{{ section.id }} .lnh-bottom-badge {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #888;
+}
+
+.lnh-section-{{ section.id }} .lnh-bottom-quiz-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  color: var(--lnh-text);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.lnh-section-{{ section.id }} .lnh-bottom-quiz-link:hover {
+  color: var(--lnh-accent);
+  text-decoration: underline;
+}
+
+.lnh-section-{{ section.id }} .lnh-bottom-quiz-link svg {
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+}
+
+/* Block Type 4: Columns + Promo Banner */
+.lnh-section-{{ section.id }} .lnh-mega-type-columns {
+  display: grid;
+  grid-template-columns: 3fr 1.2fr;
+  gap: 40px;
+  align-items: start;
+}
+
+.lnh-section-{{ section.id }} .lnh-cols-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 28px;
+}
+
+.lnh-section-{{ section.id }} .lnh-promo-banner-card {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  text-decoration: none;
+  color: #fff;
+  border-radius: 4px;
+}
+
+.lnh-section-{{ section.id }} .lnh-promo-banner-img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  display: block;
+}
+
+.lnh-section-{{ section.id }} .lnh-promo-banner-content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 20px;
+  background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+  box-sizing: border-box;
+}
+
+.lnh-section-{{ section.id }} .lnh-promo-banner-title {
+  font-family: var(--font-heading-family, var(--heading-font-family, serif));
+  font-size: 15px;
+  font-weight: 500;
+  margin: 0 0 6px 0;
+  color: #fff;
+}
+
+.lnh-section-{{ section.id }} .lnh-promo-banner-btn {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  font-weight: 600;
+  text-decoration: underline;
+  color: #fff;
+}
+
+/* 5. Mobile Drawer */
+.lnh-section-{{ section.id }} .lnh-mobile-trigger {
+  display: none;
+  background: transparent;
+  border: none;
+  padding: 8px;
+  cursor: pointer;
+  color: var(--lnh-text);
+}
+
+.lnh-section-{{ section.id }} .lnh-mobile-trigger svg {
+  width: 22px;
+  height: 22px;
+}
+
+.lnh-section-{{ section.id }} .lnh-drawer-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s;
+  z-index: 10000;
+}
+
+.lnh-section-{{ section.id }} .lnh-drawer-backdrop.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.lnh-section-{{ section.id }} .lnh-mobile-drawer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 320px;
+  max-width: 85vw;
+  height: 100%;
+  background-color: #ffffff;
+  box-shadow: 4px 0 24px rgba(0,0,0,0.15);
+  transform: translateX(-100%);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 10001;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+.lnh-section-{{ section.id }} .lnh-mobile-drawer.open {
+  transform: translateX(0);
+}
+
+.lnh-section-{{ section.id }} .lnh-drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid #eee;
+}
+
+.lnh-section-{{ section.id }} .lnh-drawer-close {
+  background: transparent;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  padding: 4px;
+  line-height: 1;
+}
+
+.lnh-section-{{ section.id }} .lnh-drawer-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+}
+
+.lnh-section-{{ section.id }} .lnh-mobile-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.lnh-section-{{ section.id }} .lnh-mobile-link-item a {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #111;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 0;
+}
+
+@media (max-width: 1024px) {
+  .lnh-section-{{ section.id }} .lnh-main-bar {
+    grid-template-columns: 1fr auto 1fr;
+    padding: 12px 16px;
+  }
+  .lnh-section-{{ section.id }} .lnh-nav-bar {
+    display: none;
+  }
+  .lnh-section-{{ section.id }} .lnh-mobile-trigger {
+    display: flex;
+  }
+  .lnh-section-{{ section.id }} .lnh-social-icons {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .lnh-section-{{ section.id }} .lnh-announcement {
+    font-size: 10px;
+    letter-spacing: 1px;
+    padding: 6px 12px;
+  }
+  .lnh-section-{{ section.id }} .lnh-logo-text {
+    font-size: 22px !important;
+    letter-spacing: 3px !important;
+  }
+  .lnh-section-{{ section.id }} .lnh-utilities {
+    gap: 12px;
+  }
+}
+{%- endstyle -%}
+
+<div class="lnh-section-{{ section.id }} lnh-section" id="lnh-section-{{ section.id }}">
+  <div class="lnh-header-wrapper {% if section.settings.enable_sticky %}lnh-sticky{% endif %}">
+    
+    <!-- ── 1. ANNOUNCEMENT BAR ── -->
+    {% if section.settings.show_announcement and section.settings.announcement_text != blank %}
+      <div class="lnh-announcement">
+        {% if section.settings.announcement_link != blank %}
+          <a href="{{ section.settings.announcement_link }}" class="lnh-announcement-link">
+            {{ section.settings.announcement_text }}
+          </a>
+        {% else %}
+          <span>{{ section.settings.announcement_text }}</span>
+        {% endif %}
+      </div>
+    {% endif %}
+
+    <!-- ── 2. MAIN BRAND & UTILITY BAR ── -->
+    <div class="lnh-main-bar">
+      
+      <!-- Left: Mobile Menu Trigger / Social Icons -->
+      <div class="lnh-bar-left">
+        <button type="button" class="lnh-mobile-trigger" aria-label="Open Mobile Menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+
+        {% if section.settings.show_social_icons %}
+          <div class="lnh-social-icons">
+            {% if section.settings.facebook_url != blank %}
+              <a href="{{ section.settings.facebook_url }}" class="lnh-social-link" aria-label="Facebook" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+              </a>
+            {% endif %}
+            {% if section.settings.instagram_url != blank %}
+              <a href="{{ section.settings.instagram_url }}" class="lnh-social-link" aria-label="Instagram" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+              </a>
+            {% endif %}
+            {% if section.settings.twitter_url != blank %}
+              <a href="{{ section.settings.twitter_url }}" class="lnh-social-link" aria-label="X Twitter" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+              </a>
+            {% endif %}
+            {% if section.settings.pinterest_url != blank %}
+              <a href="{{ section.settings.pinterest_url }}" class="lnh-social-link" aria-label="Pinterest" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.66 19.31c-.05-.82-.09-2.08.02-2.98l1.37-5.83s-.35-.7-.35-1.74c0-1.63.95-2.85 2.13-2.85 1 0 1.49.75 1.49 1.66 0 1.01-.64 2.52-.98 3.92-.28 1.18.59 2.14 1.76 2.14 2.11 0 3.73-2.23 3.73-5.44 0-2.85-2.05-4.84-4.97-4.84-3.39 0-5.38 2.54-5.38 5.16 0 1.02.39 2.12.89 2.71a.36.36 0 0 1 .08.35c-.1.39-.31 1.25-.35 1.42-.06.24-.2.29-.46.18-1.72-.8-2.8-3.31-2.8-5.33 0-4.34 3.16-8.33 9.1-8.33 4.78 0 8.5 3.41 8.5 7.96 0 4.75-2.99 8.58-7.14 8.58-1.4 0-2.71-.73-3.16-1.58l-.86 3.29c-.31 1.2-1.15 2.7-1.72 3.62A10 10 0 1 0 12 2z"/></svg>
+              </a>
+            {% endif %}
+          </div>
+        {% endif %}
+      </div>
+
+      <!-- Center: Luxury Logo -->
+      <div class="lnh-bar-center">
+        <a href="{{ routes.root_url | default: '/' }}" class="lnh-brand-logo">
+          {% if section.settings.logo != blank %}
+            <img 
+              src="{{ section.settings.logo | image_url: width: 400 }}" 
+              alt="{{ section.settings.brand_name | default: shop.name | escape }}" 
+              class="lnh-logo-img" 
+              loading="eager"
+            />
+          {% else %}
+            <h1 class="lnh-logo-text">{{ section.settings.brand_name | default: 'NOUK' }}</h1>
+          {% endif %}
+        </a>
+      </div>
+
+      <!-- Right: Wishlist, Account, Cart -->
+      <div class="lnh-bar-right">
+        <div class="lnh-utilities">
+          
+          {% if section.settings.show_wishlist %}
+            <a href="{{ section.settings.wishlist_url | default: '#wishlist' }}" class="lnh-util-btn lnh-wishlist-btn" aria-label="Wishlist">
+              <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+              <span class="lnh-badge-count">0</span>
+            </a>
+          {% endif %}
+
+          {% if section.settings.show_account %}
+            <a href="{{ routes.account_url | default: '/account' }}" class="lnh-util-btn lnh-account-btn" aria-label="Account">
+              <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            </a>
+          {% endif %}
+
+          {% if section.settings.show_cart %}
+            <a href="{{ routes.cart_url | default: '/cart' }}" class="lnh-util-btn lnh-cart-btn" aria-label="Cart">
+              <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+              <span class="lnh-badge-count">{{ cart.item_count | default: 0 }}</span>
+            </a>
+          {% endif %}
+
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ── 3. NAVIGATION & CATEGORY BAR ── -->
+    <div class="lnh-nav-bar">
+      
+      <!-- Left: Shop By Category Dropdown -->
+      {% if section.settings.show_category_button %}
+        <div class="lnh-category-wrap">
+          <button type="button" class="lnh-category-trigger">
+            <svg class="lnh-hamburger-icon" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+            <span>{{ section.settings.category_button_label | default: 'SHOP BY CATEGORY' }}</span>
+            <svg class="lnh-chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+
+          <div class="lnh-category-dropdown">
+            {%- assign category_blocks = section.blocks | where: "type", "category_item" -%}
+            {%- if category_blocks.size > 0 -%}
+              {%- for block in category_blocks -%}
+                <a href="{{ block.settings.url | default: '#' }}" class="lnh-category-item" {{ block.shopify_attributes }}>
+                  <span>{{ block.settings.title }}</span>
+                  <span>{{ block.settings.badge | default: '→' }}</span>
+                </a>
+              {%- endfor -%}
+            {%- elsif section.settings.category_menu != blank and linklists[section.settings.category_menu].links.size > 0 -%}
+              {%- for link in linklists[section.settings.category_menu].links -%}
+                <a href="{{ link.url }}" class="lnh-category-item">
+                  <span>{{ link.title }}</span>
+                  <span>→</span>
+                </a>
+              {%- endfor -%}
+            {%- else -%}
+              <!-- Default Fallback Category Items -->
+              <a href="/collections/all" class="lnh-category-item"><span>All Collections</span><span>→</span></a>
+              <a href="/collections/rings" class="lnh-category-item"><span>Diamond Rings</span><span>→</span></a>
+              <a href="/collections/necklaces" class="lnh-category-item"><span>Necklaces & Pendants</span><span>→</span></a>
+              <a href="/collections/earrings" class="lnh-category-item"><span>Earrings</span><span>→</span></a>
+              <a href="/collections/bracelets" class="lnh-category-item"><span>Bracelets & Bangles</span><span>→</span></a>
+              <a href="/collections/wedding" class="lnh-category-item"><span>Wedding & Engagement</span><span>→</span></a>
+              <a href="/collections/new-arrivals" class="lnh-category-item"><span>New Arrivals</span><span>→</span></a>
+            {%- endif -%}
+          </div>
+        </div>
+      {% endif %}
+
+      <!-- Center: Main Dynamic Navigation & Mega Menus -->
+      <nav class="lnh-nav-container">
+        <ul class="lnh-nav-menu">
+          
+          {%- if section.settings.nav_source == 'menu' and section.settings.menu != blank and linklists[section.settings.menu].links.size > 0 -%}
+            
+            <!-- ════ MODE A: SHOPIFY NAVIGATION LINKLIST ════ -->
+            {%- assign main_links = linklists[section.settings.menu].links -%}
+            {%- for link in main_links -%}
+              {%- assign link_handle = link.title | handleize -%}
+              {%- assign link_pos = forloop.index | append: '' -%}
+              {%- assign matched_block = nil -%}
+              
+              {%- for block in section.blocks -%}
+                {%- if block.type != 'category_item' -%}
+                  {%- assign trigger_handle = block.settings.trigger_title | handleize -%}
+                  {%- if block.settings.trigger_position == link_pos or trigger_handle == link_handle -%}
+                    {%- assign matched_block = block -%}
+                    {%- break -%}
+                  {%- endif -%}
+                {%- endif -%}
+              {%- endfor -%}
+
+              {%- assign is_mega = false -%}
+              {%- if matched_block != nil and matched_block.type != 'nav_link' -%}
+                {%- assign is_mega = true -%}
+              {%- endif -%}
+
+              <li class="lnh-nav-item {% if is_mega %}has-mega{% elsif link.links.size > 0 or matched_block.type == 'nav_dropdown' %}has-dropdown{% endif %}" data-block-id="{{ matched_block.id }}">
+                <a href="{{ link.url }}" class="lnh-nav-link">
+                  <span>{{ link.title | upcase }}</span>
+                  {%- if matched_block.settings.badge_text != blank -%}
+                    <span class="lnh-nav-badge" style="--lnh-badge-bg: {{ matched_block.settings.badge_bg | default: '#b38b59' }}; --lnh-badge-color: {{ matched_block.settings.badge_color | default: '#ffffff' }};">{{ matched_block.settings.badge_text }}</span>
+                  {%- endif -%}
+                  {%- if is_mega or link.links.size > 0 or matched_block.type == 'nav_dropdown' -%}
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                  {%- endif -%}
+                </a>
+
+                <!-- MEGA MENU CONTENT -->
+                {%- if is_mega -%}
+                  <div class="lnh-mega-menu" {{ matched_block.shopify_attributes }}>
+                    <div class="lnh-mega-inner">
+                      {%- case matched_block.type -%}
+                        {%- when 'mega_menu_cards' -%}
+                          <div class="lnh-mega-type-cards">
+                            <div class="lnh-visual-cards-row">
+                              <a href="{{ matched_block.settings.card1_link | default: '#' }}" class="lnh-visual-card">
+                                {% if matched_block.settings.card1_image != blank %}
+                                  <div class="lnh-card-img-wrap">
+                                    <img src="{{ matched_block.settings.card1_image | image_url: width: 600 }}" alt="{{ matched_block.settings.card1_title | escape }}" class="lnh-card-img" loading="lazy" />
+                                  </div>
+                                {% else %}
+                                  <div class="lnh-placeholder-wrap">
+                                    {{ 'collection-1' | placeholder_svg_tag: 'lnh-placeholder-svg' }}
+                                  </div>
+                                {% endif %}
+                                <h4 class="lnh-card-title">{{ matched_block.settings.card1_title | default: "Women's Necklace Collection" }}</h4>
+                                <p class="lnh-card-desc">{{ matched_block.settings.card1_desc | default: "Necklaces have many meanings, including love, faith, and protection." }}</p>
+                              </a>
+
+                              <a href="{{ matched_block.settings.card2_link | default: '#' }}" class="lnh-visual-card">
+                                {% if matched_block.settings.card2_image != blank %}
+                                  <div class="lnh-card-img-wrap">
+                                    <img src="{{ matched_block.settings.card2_image | image_url: width: 600 }}" alt="{{ matched_block.settings.card2_title | escape }}" class="lnh-card-img" loading="lazy" />
+                                  </div>
+                                {% else %}
+                                  <div class="lnh-placeholder-wrap">
+                                    {{ 'collection-2' | placeholder_svg_tag: 'lnh-placeholder-svg' }}
+                                  </div>
+                                {% endif %}
+                                <h4 class="lnh-card-title">{{ matched_block.settings.card2_title | default: "Diamond Rings Collection" }}</h4>
+                                <p class="lnh-card-desc">{{ matched_block.settings.card2_desc | default: "Diamond rings are a symbol of marriage and eternal love." }}</p>
+                              </a>
+
+                              <a href="{{ matched_block.settings.card3_link | default: '#' }}" class="lnh-visual-card">
+                                {% if matched_block.settings.card3_image != blank %}
+                                  <div class="lnh-card-img-wrap">
+                                    <img src="{{ matched_block.settings.card3_image | image_url: width: 600 }}" alt="{{ matched_block.settings.card3_title | escape }}" class="lnh-card-img" loading="lazy" />
+                                  </div>
+                                {% else %}
+                                  <div class="lnh-placeholder-wrap">
+                                    {{ 'collection-3' | placeholder_svg_tag: 'lnh-placeholder-svg' }}
+                                  </div>
+                                {% endif %}
+                                <h4 class="lnh-card-title">{{ matched_block.settings.card3_title | default: "Earrings Collection" }}</h4>
+                                <p class="lnh-card-desc">{{ matched_block.settings.card3_desc | default: "Earrings can complement your outfit and personal style." }}</p>
+                              </a>
+                            </div>
+
+                            <div class="lnh-link-cols-wrap">
+                              <div>
+                                <h4 class="lnh-col-title">{{ matched_block.settings.col1_title | default: 'Featured Collections' }}</h4>
+                                <ul class="lnh-col-links">
+                                  {% if matched_block.settings.col1_linklist != blank and linklists[matched_block.settings.col1_linklist].links.size > 0 %}
+                                    {% for sublink in linklists[matched_block.settings.col1_linklist].links %}
+                                      <li class="lnh-col-link-item"><a href="{{ sublink.url }}">{{ sublink.title }}</a></li>
+                                    {% endfor %}
+                                  {% else %}
+                                    <li class="lnh-col-link-item"><a href="/collections/rings">Engagement Rings</a></li>
+                                    <li class="lnh-col-link-item"><a href="/collections/wedding">Wedding Bands</a></li>
+                                    <li class="lnh-col-link-item"><a href="/collections/necklaces">Diamond Pendants</a></li>
+                                    <li class="lnh-col-link-item"><a href="/collections/earrings">Stud Earrings</a></li>
+                                    <li class="lnh-col-link-item"><a href="/collections/bracelets">Tennis Bracelets</a></li>
+                                    <li class="lnh-col-link-item"><a href="/collections/new-arrivals">New Arrivals</a></li>
+                                  {% endif %}
+                                </ul>
+                              </div>
+
+                              <div>
+                                <h4 class="lnh-col-title">{{ matched_block.settings.col2_title | default: 'Special Services' }}</h4>
+                                <ul class="lnh-col-links">
+                                  {% if matched_block.settings.col2_linklist != blank and linklists[matched_block.settings.col2_linklist].links.size > 0 %}
+                                    {% for sublink in linklists[matched_block.settings.col2_linklist].links %}
+                                      <li class="lnh-col-link-item"><a href="{{ sublink.url }}">{{ sublink.title }}</a></li>
+                                    {% endfor %}
+                                  {% else %}
+                                    <li class="lnh-col-link-item"><a href="#">Custom Jewelry Design</a></li>
+                                    <li class="lnh-col-link-item"><a href="#">Complimentary Engraving</a></li>
+                                    <li class="lnh-col-link-item"><a href="#">Free Insured Shipping</a></li>
+                                    <li class="lnh-col-link-item"><a href="#">Lifetime Warranty</a></li>
+                                    <li class="lnh-col-link-item"><a href="#">Book a Consultation</a></li>
+                                    <li class="lnh-col-link-item"><a href="#">Diamond Care Guide</a></li>
+                                  {% endif %}
+                                </ul>
+                              </div>
+                            </div>
+
+                            {%- assign feat_prod = matched_block.settings.featured_product -%}
+                            {%- if feat_prod != blank -%}
+                              <a href="{{ feat_prod.url }}" class="lnh-featured-prod-card">
+                                {% if feat_prod.featured_image != blank %}
+                                  <img src="{{ feat_prod.featured_image | image_url: width: 500 }}" alt="{{ feat_prod.title | escape }}" class="lnh-featured-prod-img" loading="lazy" />
+                                {% else %}
+                                  <div class="lnh-placeholder-wrap lnh-placeholder-wrap--square">
+                                    {{ 'product-1' | placeholder_svg_tag: 'lnh-placeholder-svg' }}
+                                  </div>
+                                {% endif %}
+                                <h5 class="lnh-prod-title">{{ feat_prod.title }}</h5>
+                                <span class="lnh-prod-price">{{ feat_prod.price | money }}</span>
+                              </a>
+                            {%- else -%}
+                              <a href="{{ matched_block.settings.product_link_fallback | default: '#' }}" class="lnh-featured-prod-card">
+                                <div class="lnh-placeholder-wrap lnh-placeholder-wrap--square">
+                                  {{ 'product-1' | placeholder_svg_tag: 'lnh-placeholder-svg' }}
+                                </div>
+                                <h5 class="lnh-prod-title">{{ matched_block.settings.product_title_fallback | default: 'SILVER PLATED CRYSTAL STUDDED RING' }}</h5>
+                                <span class="lnh-prod-price">{{ matched_block.settings.product_price_fallback | default: '$85.00' }}</span>
+                              </a>
+                            {%- endif -%}
+                          </div>
+
+                        {%- when 'mega_menu_swatches' -%}
+                          <div class="lnh-mega-type-swatches">
+                            <div class="lnh-swatch-col">
+                              <div class="lnh-swatch-group">
+                                <h4 class="lnh-swatch-heading">{{ matched_block.settings.col1_heading_1 | default: 'CREATE YOUR OWN DIAMOND RING' }}</h4>
+                                <ul class="lnh-icon-list">
+                                  {% if matched_block.settings.col1_linklist_1 != blank and linklists[matched_block.settings.col1_linklist_1].links.size > 0 %}
+                                    {% for sublink in linklists[matched_block.settings.col1_linklist_1].links %}
+                                      <li class="lnh-icon-item"><a href="{{ sublink.url }}"><svg class="lnh-icon-svg" viewBox="0 0 24 24"><polygon points="6 2 18 2 22 8 12 22 2 8 6 2"></polygon></svg><span>{{ sublink.title }}</span></a></li>
+                                    {% endfor %}
+                                  {% else %}
+                                    <li class="lnh-icon-item"><a href="#"><svg class="lnh-icon-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 3v18"></path></svg><span>Start with a Ring</span></a></li>
+                                    <li class="lnh-icon-item"><a href="#"><svg class="lnh-icon-svg" viewBox="0 0 24 24"><polygon points="6 2 18 2 22 8 12 22 2 8 6 2"></polygon></svg><span>Start with a Diamond</span></a></li>
+                                    <li class="lnh-icon-item"><a href="#"><svg class="lnh-icon-svg" viewBox="0 0 24 24"><polygon points="12 2 19 8.5 12 15 5 8.5 12 2"></polygon></svg><span>Start with a Lab Diamond</span></a></li>
+                                  {% endif %}
+                                </ul>
+                              </div>
+
+                              <div class="lnh-swatch-group">
+                                <h4 class="lnh-swatch-heading">{{ matched_block.settings.col1_heading_2 | default: 'WEDDING' }}</h4>
+                                <ul class="lnh-icon-list">
+                                  {% if matched_block.settings.col1_linklist_2 != blank and linklists[matched_block.settings.col1_linklist_2].links.size > 0 %}
+                                    {% for sublink in linklists[matched_block.settings.col1_linklist_2].links %}
+                                      <li class="lnh-icon-item"><a href="{{ sublink.url }}"><svg class="lnh-icon-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"></circle></svg><span>{{ sublink.title }}</span></a></li>
+                                    {% endfor %}
+                                  {% else %}
+                                    <li class="lnh-icon-item"><a href="#"><svg class="lnh-icon-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"></circle></svg><span>Women's Wedding Rings</span></a></li>
+                                    <li class="lnh-icon-item"><a href="#"><svg class="lnh-icon-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"></circle></svg><span>Men's Wedding Bands</span></a></li>
+                                    <li class="lnh-icon-item"><a href="#"><svg class="lnh-icon-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"></circle></svg><span>Eternity Rings</span></a></li>
+                                  {% endif %}
+                                </ul>
+                              </div>
+                            </div>
+
+                            <div class="lnh-swatch-col">
+                              <div class="lnh-swatch-group">
+                                <h4 class="lnh-swatch-heading">{{ matched_block.settings.col2_heading | default: 'SHOP BY STYLE' }}</h4>
+                                <ul class="lnh-icon-list">
+                                  {% if matched_block.settings.col2_linklist != blank and linklists[matched_block.settings.col2_linklist].links.size > 0 %}
+                                    {% for sublink in linklists[matched_block.settings.col2_linklist].links %}
+                                      <li class="lnh-icon-item"><a href="{{ sublink.url }}"><span>{{ sublink.title }}</span></a></li>
+                                    {% endfor %}
+                                  {% else %}
+                                    <li class="lnh-icon-item"><a href="#"><span>Solitaire</span></a></li>
+                                    <li class="lnh-icon-item"><a href="#"><span>Halo</span></a></li>
+                                    <li class="lnh-icon-item"><a href="#"><span>Pavé and Side-Stone</span></a></li>
+                                    <li class="lnh-icon-item"><a href="#"><span>Three Stone</span></a></li>
+                                    <li class="lnh-icon-item"><a href="#"><span>Hidden Halo</span></a></li>
+                                    <li class="lnh-icon-item"><a href="#" style="font-weight:600;"><span>Shop all styles →</span></a></li>
+                                  {% endif %}
+                                </ul>
+                              </div>
+                            </div>
+
+                            <div class="lnh-swatch-col">
+                              <div class="lnh-swatch-group">
+                                <h4 class="lnh-swatch-heading">{{ matched_block.settings.col3_heading_1 | default: 'SHOP BY METAL' }}</h4>
+                                <ul class="lnh-metal-swatch-list">
+                                  {% if matched_block.settings.swatch1_label != blank %}
+                                    <li class="lnh-metal-item"><a href="{{ matched_block.settings.swatch1_link | default: '#' }}"><span class="lnh-metal-dot" style="background: {{ matched_block.settings.swatch1_color | default: '#eaaba0' }};"></span><span>{{ matched_block.settings.swatch1_label }}</span></a></li>
+                                  {% endif %}
+                                  {% if matched_block.settings.swatch2_label != blank %}
+                                    <li class="lnh-metal-item"><a href="{{ matched_block.settings.swatch2_link | default: '#' }}"><span class="lnh-metal-dot" style="background: {{ matched_block.settings.swatch2_color | default: '#e5b842' }};"></span><span>{{ matched_block.settings.swatch2_label }}</span></a></li>
+                                  {% endif %}
+                                  {% if matched_block.settings.swatch3_label != blank %}
+                                    <li class="lnh-metal-item"><a href="{{ matched_block.settings.swatch3_link | default: '#' }}"><span class="lnh-metal-dot" style="background: {{ matched_block.settings.swatch3_color | default: '#d6d6d6' }};"></span><span>{{ matched_block.settings.swatch3_label }}</span></a></li>
+                                  {% endif %}
+                                  {% if matched_block.settings.swatch4_label != blank %}
+                                    <li class="lnh-metal-item"><a href="{{ matched_block.settings.swatch4_link | default: '#' }}"><span class="lnh-metal-dot" style="background: {{ matched_block.settings.swatch4_color | default: '#b8c0c4' }};"></span><span>{{ matched_block.settings.swatch4_label }}</span></a></li>
+                                  {% endif %}
+                                </ul>
+                              </div>
+
+                              <div class="lnh-swatch-group">
+                                <h4 class="lnh-swatch-heading">{{ matched_block.settings.col3_heading_2 | default: 'GEMSTONE RINGS' }}</h4>
+                                <ul class="lnh-icon-list">
+                                  {% if matched_block.settings.col3_linklist_2 != blank and linklists[matched_block.settings.col3_linklist_2].links.size > 0 %}
+                                    {% for sublink in linklists[matched_block.settings.col3_linklist_2].links %}
+                                      <li class="lnh-icon-item"><a href="{{ sublink.url }}"><svg class="lnh-icon-svg" viewBox="0 0 24 24"><polygon points="6 2 18 2 22 8 12 22 2 8 6 2"></polygon></svg><span>{{ sublink.title }}</span></a></li>
+                                    {% endfor %}
+                                  {% else %}
+                                    <li class="lnh-icon-item"><a href="#"><svg class="lnh-icon-svg" viewBox="0 0 24 24"><polygon points="6 2 18 2 22 8 12 22 2 8 6 2"></polygon></svg><span>Moissanite Rings</span></a></li>
+                                  {% endif %}
+                                </ul>
+                              </div>
+                            </div>
+
+                            <div class="lnh-swatch-col">
+                              <div class="lnh-swatch-group">
+                                <h4 class="lnh-swatch-heading">{{ matched_block.settings.col4_heading_1 | default: 'CUSTOM RING DESIGN' }}</h4>
+                                <ul class="lnh-icon-list">
+                                  {% if matched_block.settings.col4_linklist_1 != blank and linklists[matched_block.settings.col4_linklist_1].links.size > 0 %}
+                                    {% for sublink in linklists[matched_block.settings.col4_linklist_1].links %}
+                                      <li class="lnh-icon-item"><a href="{{ sublink.url }}"><svg class="lnh-icon-svg" viewBox="0 0 24 24"><polygon points="6 2 18 2 22 8 12 22 2 8 6 2"></polygon></svg><span>{{ sublink.title }}</span></a></li>
+                                    {% endfor %}
+                                  {% else %}
+                                    <li class="lnh-icon-item"><a href="#"><svg class="lnh-icon-svg" viewBox="0 0 24 24"><polygon points="6 2 18 2 22 8 12 22 2 8 6 2"></polygon></svg><span>Bespoke Design Service</span></a></li>
+                                  {% endif %}
+                                </ul>
+                              </div>
+
+                              <div class="lnh-swatch-group">
+                                <h4 class="lnh-swatch-heading">{{ matched_block.settings.col4_heading_2 | default: 'EDUCATION' }}</h4>
+                                <ul class="lnh-icon-list">
+                                  {% if matched_block.settings.col4_linklist_2 != blank and linklists[matched_block.settings.col4_linklist_2].links.size > 0 %}
+                                    {% for sublink in linklists[matched_block.settings.col4_linklist_2].links %}
+                                      <li class="lnh-icon-item"><a href="{{ sublink.url }}"><span>{{ sublink.title }}</span></a></li>
+                                    {% endfor %}
+                                  {% else %}
+                                    <li class="lnh-icon-item"><a href="#"><span>Lab grown vs Natural Diamond</span></a></li>
+                                    <li class="lnh-icon-item"><a href="#"><span>Rings 101 Guide</span></a></li>
+                                    <li class="lnh-icon-item"><a href="#"><span>Most Popular Engagement Rings</span></a></li>
+                                    <li class="lnh-icon-item"><a href="#"><span>Use our 8-Step Guide</span></a></li>
+                                  {% endif %}
+                                </ul>
+                              </div>
+                            </div>
+                          </div>
+
+                        {%- when 'mega_menu_shapes' -%}
+                          <div class="lnh-mega-type-shapes">
+                            <div class="lnh-shapes-grid-layout">
+                              <div>
+                                <h4 class="lnh-swatch-heading">{{ matched_block.settings.shapes_heading | default: 'SHOP BY SHAPE' }}</h4>
+                                <ul class="lnh-shapes-2col-list">
+                                  {% if matched_block.settings.shape1_name != blank %}
+                                    <li class="lnh-shape-item"><a href="{{ matched_block.settings.shape1_url | default: '#' }}"><svg class="lnh-shape-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle></svg><span>{{ matched_block.settings.shape1_name }}</span></a></li>
+                                  {% endif %}
+                                  {% if matched_block.settings.shape2_name != blank %}
+                                    <li class="lnh-shape-item"><a href="{{ matched_block.settings.shape2_url | default: '#' }}"><svg class="lnh-shape-icon" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10"></ellipse></svg><span>{{ matched_block.settings.shape2_name }}</span></a></li>
+                                  {% endif %}
+                                  {% if matched_block.settings.shape3_name != blank %}
+                                    <li class="lnh-shape-item"><a href="{{ matched_block.settings.shape3_url | default: '#' }}"><svg class="lnh-shape-icon" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"></rect></svg><span>{{ matched_block.settings.shape3_name }}</span></a></li>
+                                  {% endif %}
+                                  {% if matched_block.settings.shape4_name != blank %}
+                                    <li class="lnh-shape-item"><a href="{{ matched_block.settings.shape4_url | default: '#' }}"><svg class="lnh-shape-icon" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="1"></rect></svg><span>{{ matched_block.settings.shape4_name }}</span></a></li>
+                                  {% endif %}
+                                  {% if matched_block.settings.shape5_name != blank %}
+                                    <li class="lnh-shape-item"><a href="{{ matched_block.settings.shape5_url | default: '#' }}"><svg class="lnh-shape-icon" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16"></rect></svg><span>{{ matched_block.settings.shape5_name }}</span></a></li>
+                                  {% endif %}
+                                  {% if matched_block.settings.shape6_name != blank %}
+                                    <li class="lnh-shape-item"><a href="{{ matched_block.settings.shape6_url | default: '#' }}"><svg class="lnh-shape-icon" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"></rect></svg><span>{{ matched_block.settings.shape6_name }}</span></a></li>
+                                  {% endif %}
+                                  {% if matched_block.settings.shape7_name != blank %}
+                                    <li class="lnh-shape-item"><a href="{{ matched_block.settings.shape7_url | default: '#' }}"><svg class="lnh-shape-icon" viewBox="0 0 24 24"><path d="M12 3 C12 3, 5 12, 5 16 A7 7 0 0 0 19 16 C19 12, 12 3, 12 3 Z"></path></svg><span>{{ matched_block.settings.shape7_name }}</span></a></li>
+                                  {% endif %}
+                                  {% if matched_block.settings.shape8_name != blank %}
+                                    <li class="lnh-shape-item"><a href="{{ matched_block.settings.shape8_url | default: '#' }}"><svg class="lnh-shape-icon" viewBox="0 0 24 24"><path d="M12 2 C18 7, 18 17, 12 22 C6 17, 6 7, 12 2 Z"></path></svg><span>{{ matched_block.settings.shape8_name }}</span></a></li>
+                                  {% endif %}
+                                  {% if matched_block.settings.shape9_name != blank %}
+                                    <li class="lnh-shape-item"><a href="{{ matched_block.settings.shape9_url | default: '#' }}"><svg class="lnh-shape-icon" viewBox="0 0 24 24"><polygon points="7 3 17 3 21 7 21 17 17 21 7 21 3 17 3 7 7 3"></polygon></svg><span>{{ matched_block.settings.shape9_name }}</span></a></li>
+                                  {% endif %}
+                                  {% if matched_block.settings.shape10_name != blank %}
+                                    <li class="lnh-shape-item"><a href="{{ matched_block.settings.shape10_url | default: '#' }}"><svg class="lnh-shape-icon" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg><span>{{ matched_block.settings.shape10_name }}</span></a></li>
+                                  {% endif %}
+                                </ul>
+                              </div>
+
+                              <div>
+                                <h4 class="lnh-swatch-heading">{{ matched_block.settings.col2_heading | default: 'CREATE YOUR OWN' }}</h4>
+                                <ul class="lnh-icon-list">
+                                  {% if matched_block.settings.col2_linklist != blank and linklists[matched_block.settings.col2_linklist].links.size > 0 %}
+                                    {% for sublink in linklists[matched_block.settings.col2_linklist].links %}
+                                      <li class="lnh-icon-item"><a href="{{ sublink.url }}"><svg class="lnh-icon-svg" viewBox="0 0 24 24"><polygon points="6 2 18 2 22 8 12 22 2 8 6 2"></polygon></svg><span>{{ sublink.title }}</span></a></li>
+                                    {% endfor %}
+                                  {% else %}
+                                    <li class="lnh-icon-item"><a href="#"><svg class="lnh-icon-svg" viewBox="0 0 24 24"><polygon points="6 2 18 2 22 8 12 22 2 8 6 2"></polygon></svg><span>Diamond Earrings</span></a></li>
+                                    <li class="lnh-icon-item"><a href="#"><svg class="lnh-icon-svg" viewBox="0 0 24 24"><polygon points="6 2 18 2 22 8 12 22 2 8 6 2"></polygon></svg><span>Diamond Pendant</span></a></li>
+                                    <li class="lnh-icon-item"><a href="#"><svg class="lnh-icon-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"></circle></svg><span>Diamond Ring</span></a></li>
+                                  {% endif %}
+                                </ul>
+                              </div>
+
+                              <div>
+                                <h4 class="lnh-swatch-heading">{{ matched_block.settings.col3_heading | default: 'LOOSE DIAMONDS' }}</h4>
+                                <ul class="lnh-icon-list">
+                                  {% if matched_block.settings.col3_linklist != blank and linklists[matched_block.settings.col3_linklist].links.size > 0 %}
+                                    {% for sublink in linklists[matched_block.settings.col3_linklist].links %}
+                                      <li class="lnh-icon-item"><a href="{{ sublink.url }}"><svg class="lnh-icon-svg" viewBox="0 0 24 24"><polygon points="6 2 18 2 22 8 12 22 2 8 6 2"></polygon></svg><span>{{ sublink.title }}</span></a></li>
+                                    {% endfor %}
+                                  {% else %}
+                                    <li class="lnh-icon-item"><a href="#"><svg class="lnh-icon-svg" viewBox="0 0 24 24"><polygon points="6 2 18 2 22 8 12 22 2 8 6 2"></polygon></svg><span>Natural Diamonds</span></a></li>
+                                    <li class="lnh-icon-item"><a href="#"><svg class="lnh-icon-svg" viewBox="0 0 24 24"><polygon points="12 2 19 8.5 12 15 5 8.5 12 2"></polygon></svg><span>Lab Diamonds</span></a></li>
+                                  {% endif %}
+                                </ul>
+                              </div>
+
+                              <div>
+                                <h4 class="lnh-swatch-heading">{{ matched_block.settings.col4_heading | default: 'EDUCATION' }}</h4>
+                                <ul class="lnh-icon-list">
+                                  {% if matched_block.settings.col4_linklist != blank and linklists[matched_block.settings.col4_linklist].links.size > 0 %}
+                                    {% for sublink in linklists[matched_block.settings.col4_linklist].links %}
+                                      <li class="lnh-icon-item"><a href="{{ sublink.url }}"><span>{{ sublink.title }}</span></a></li>
+                                    {% endfor %}
+                                  {% else %}
+                                    <li class="lnh-icon-item"><a href="#"><span>Lab Created Diamonds</span></a></li>
+                                    <li class="lnh-icon-item"><a href="#"><span>Diamond 101</span></a></li>
+                                    <li class="lnh-icon-item"><a href="#"><span>Diamond Trends</span></a></li>
+                                    <li class="lnh-icon-item"><a href="#"><span>Use our 8-Step Guide</span></a></li>
+                                  {% endif %}
+                                </ul>
+                              </div>
+                            </div>
+
+                            {% if matched_block.settings.show_quiz_bar %}
+                              <div class="lnh-mega-bottom-bar">
+                                <span class="lnh-bottom-badge">{{ matched_block.settings.quiz_badge | default: 'EXPLORE' }}</span>
+                                <a href="{{ matched_block.settings.quiz_url | default: '#' }}" class="lnh-bottom-quiz-link">
+                                  <svg viewBox="0 0 24 24"><polygon points="6 2 18 2 22 8 12 22 2 8 6 2"></polygon></svg>
+                                  <span>{{ matched_block.settings.quiz_text | default: 'Start with Our Diamond Quiz' }}</span>
+                                </a>
+                              </div>
+                            {% endif %}
+                          </div>
+
+                        {%- when 'mega_menu_columns' -%}
+                          <div class="lnh-mega-type-columns">
+                            <div class="lnh-cols-grid">
+                              <div>
+                                <h4 class="lnh-col-title">{{ matched_block.settings.col1_title | default: 'Column 1' }}</h4>
+                                <ul class="lnh-col-links">
+                                  {% if matched_block.settings.col1_linklist != blank and linklists[matched_block.settings.col1_linklist].links.size > 0 %}
+                                    {% for sublink in linklists[matched_block.settings.col1_linklist].links %}
+                                      <li class="lnh-col-link-item"><a href="{{ sublink.url }}">{{ sublink.title }}</a></li>
+                                    {% endfor %}
+                                  {% else %}
+                                    <li class="lnh-col-link-item"><a href="#">Fine Rings</a></li>
+                                    <li class="lnh-col-link-item"><a href="#">Eternity Bands</a></li>
+                                    <li class="lnh-col-link-item"><a href="#">Diamond Necklaces</a></li>
+                                  {% endif %}
+                                </ul>
+                              </div>
+
+                              <div>
+                                <h4 class="lnh-col-title">{{ matched_block.settings.col2_title | default: 'Column 2' }}</h4>
+                                <ul class="lnh-col-links">
+                                  {% if matched_block.settings.col2_linklist != blank and linklists[matched_block.settings.col2_linklist].links.size > 0 %}
+                                    {% for sublink in linklists[matched_block.settings.col2_linklist].links %}
+                                      <li class="lnh-col-link-item"><a href="{{ sublink.url }}">{{ sublink.title }}</a></li>
+                                    {% endfor %}
+                                  {% else %}
+                                    <li class="lnh-col-link-item"><a href="#">Gold Bangles</a></li>
+                                    <li class="lnh-col-link-item"><a href="#">Tennis Bracelets</a></li>
+                                    <li class="lnh-col-link-item"><a href="#">Earring Charms</a></li>
+                                  {% endif %}
+                                </ul>
+                              </div>
+
+                              <div>
+                                <h4 class="lnh-col-title">{{ matched_block.settings.col3_title | default: 'Column 3' }}</h4>
+                                <ul class="lnh-col-links">
+                                  {% if matched_block.settings.col3_linklist != blank and linklists[matched_block.settings.col3_linklist].links.size > 0 %}
+                                    {% for sublink in linklists[matched_block.settings.col3_linklist].links %}
+                                      <li class="lnh-col-link-item"><a href="{{ sublink.url }}">{{ sublink.title }}</a></li>
+                                    {% endfor %}
+                                  {% else %}
+                                    <li class="lnh-col-link-item"><a href="#">Bridal Sets</a></li>
+                                    <li class="lnh-col-link-item"><a href="#">Custom Design</a></li>
+                                    <li class="lnh-col-link-item"><a href="#">Gifts for Her</a></li>
+                                  {% endif %}
+                                </ul>
+                              </div>
+
+                              <div>
+                                <h4 class="lnh-col-title">{{ matched_block.settings.col4_title | default: 'Column 4' }}</h4>
+                                <ul class="lnh-col-links">
+                                  {% if matched_block.settings.col4_linklist != blank and linklists[matched_block.settings.col4_linklist].links.size > 0 %}
+                                    {% for sublink in linklists[matched_block.settings.col4_linklist].links %}
+                                      <li class="lnh-col-link-item"><a href="{{ sublink.url }}">{{ sublink.title }}</a></li>
+                                    {% endfor %}
+                                  {% else %}
+                                    <li class="lnh-col-link-item"><a href="#">Gift Cards</a></li>
+                                    <li class="lnh-col-link-item"><a href="#">Jewelry Care</a></li>
+                                    <li class="lnh-col-link-item"><a href="#">Store Locator</a></li>
+                                  {% endif %}
+                                </ul>
+                              </div>
+                            </div>
+
+                            <a href="{{ matched_block.settings.banner_link | default: '#' }}" class="lnh-promo-banner-card">
+                              {% if matched_block.settings.banner_image != blank %}
+                                <img src="{{ matched_block.settings.banner_image | image_url: width: 600 }}" alt="{{ matched_block.settings.banner_title | escape }}" class="lnh-promo-banner-img" loading="lazy" />
+                              {% else %}
+                                <div class="lnh-placeholder-wrap">
+                                  {{ 'lifestyle-1' | placeholder_svg_tag: 'lnh-placeholder-svg' }}
+                                </div>
+                              {% endif %}
+                              <div class="lnh-promo-banner-content">
+                                <h4 class="lnh-promo-banner-title">{{ matched_block.settings.banner_title | default: 'Exclusive Bridal Season' }}</h4>
+                                <span class="lnh-promo-banner-btn">{{ matched_block.settings.banner_btn | default: 'Explore Now →' }}</span>
+                              </div>
+                            </a>
+                          </div>
+
+                      {%- endcase -%}
+                    </div>
+                  </div>
+                {%- elsif matched_block.type == 'nav_dropdown' and matched_block.settings.menu != blank -%}
+                  <ul class="lnh-standard-dropdown" {{ matched_block.shopify_attributes }}>
+                    {%- for sublink in linklists[matched_block.settings.menu].links -%}
+                      <li><a href="{{ sublink.url }}">{{ sublink.title }}</a></li>
+                    {%- endfor -%}
+                  </ul>
+                {%- elsif link.links.size > 0 -%}
+                  <ul class="lnh-standard-dropdown">
+                    {%- for sublink in link.links -%}
+                      <li><a href="{{ sublink.url }}">{{ sublink.title }}</a></li>
+                    {%- endfor -%}
+                  </ul>
+                {%- endif -%}
+              </li>
+            {%- endfor -%}
+
+          {%- else -%}
+            
+            <!-- ════ MODE B: DIRECT SECTION BLOCKS NAVIGATION (RECOMMENDED) ════ -->
+            {%- if section.blocks.size > 0 -%}
+              {%- for block in section.blocks -%}
+                {%- if block.type == 'category_item' -%}{%- continue -%}{%- endif -%}
+                
+                {%- assign is_mega = false -%}
+                {%- if block.type contains 'mega_menu_' -%}
+                  {%- assign is_mega = true -%}
+                {%- endif -%}
+
+                <li class="lnh-nav-item {% if is_mega %}has-mega{% elsif block.type == 'nav_dropdown' %}has-dropdown{% endif %}" data-block-id="{{ block.id }}" {{ block.shopify_attributes }}>
+                  <a href="{{ block.settings.nav_url | default: '#' }}" class="lnh-nav-link">
+                    <span>{{ block.settings.nav_title | default: 'MENU ITEM' | upcase }}</span>
+                    {%- if block.settings.badge_text != blank -%}
+                      <span class="lnh-nav-badge" style="--lnh-badge-bg: {{ block.settings.badge_bg | default: '#b38b59' }}; --lnh-badge-color: {{ block.settings.badge_color | default: '#ffffff' }};">{{ block.settings.badge_text }}</span>
+                    {%- endif -%}
+                    {%- if is_mega or block.type == 'nav_dropdown' -%}
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    {%- endif -%}
+                  </a>
+
+                  {%- if is_mega -%}
+                    <div class="lnh-mega-menu">
+                      <div class="lnh-mega-inner">
+                        
+                        {%- case block.type -%}
+                          {%- when 'mega_menu_cards' -%}
+                            <div class="lnh-mega-type-cards">
+                              <!-- 3 Visual Promo Cards -->
+                              <div class="lnh-visual-cards-row">
+                                <!-- Card 1 -->
+                                <a href="{{ block.settings.card1_link | default: '#' }}" class="lnh-visual-card">
+                                  {% if block.settings.card1_image != blank %}
+                                    <div class="lnh-card-img-wrap">
+                                      <img src="{{ block.settings.card1_image | image_url: width: 600 }}" alt="{{ block.settings.card1_title | escape }}" class="lnh-card-img" loading="lazy" />
+                                    </div>
+                                  {% else %}
+                                    <div class="lnh-placeholder-wrap">
+                                      {{ 'collection-1' | placeholder_svg_tag: 'lnh-placeholder-svg' }}
+                                    </div>
+                                  {% endif %}
+                                  <h4 class="lnh-card-title">{{ block.settings.card1_title | default: "Women's Necklace Collection" }}</h4>
+                                  <p class="lnh-card-desc">{{ block.settings.card1_desc | default: "Necklaces have many meanings, including love, faith, and protection." }}</p>
+                                </a>
+
+                                <!-- Card 2 -->
+                                <a href="{{ block.settings.card2_link | default: '#' }}" class="lnh-visual-card">
+                                  {% if block.settings.card2_image != blank %}
+                                    <div class="lnh-card-img-wrap">
+                                      <img src="{{ block.settings.card2_image | image_url: width: 600 }}" alt="{{ block.settings.card2_title | escape }}" class="lnh-card-img" loading="lazy" />
+                                    </div>
+                                  {% else %}
+                                    <div class="lnh-placeholder-wrap">
+                                      {{ 'collection-2' | placeholder_svg_tag: 'lnh-placeholder-svg' }}
+                                    </div>
+                                  {% endif %}
+                                  <h4 class="lnh-card-title">{{ block.settings.card2_title | default: "Diamond Rings Collection" }}</h4>
+                                  <p class="lnh-card-desc">{{ block.settings.card2_desc | default: "Diamond rings are a symbol of marriage and eternal love." }}</p>
+                                </a>
+
+                                <!-- Card 3 -->
+                                <a href="{{ block.settings.card3_link | default: '#' }}" class="lnh-visual-card">
+                                  {% if block.settings.card3_image != blank %}
+                                    <div class="lnh-card-img-wrap">
+                                      <img src="{{ block.settings.card3_image | image_url: width: 600 }}" alt="{{ block.settings.card3_title | escape }}" class="lnh-card-img" loading="lazy" />
+                                    </div>
+                                  {% else %}
+                                    <div class="lnh-placeholder-wrap">
+                                      {{ 'collection-3' | placeholder_svg_tag: 'lnh-placeholder-svg' }}
+                                    </div>
+                                  {% endif %}
+                                  <h4 class="lnh-card-title">{{ block.settings.card3_title | default: "Earrings Collection" }}</h4>
+                                  <p class="lnh-card-desc">{{ block.settings.card3_desc | default: "Earrings can complement your outfit and personal style." }}</p>
+                                </a>
+                              </div>
+
+                              <!-- 2 Link Columns -->
+                              <div class="lnh-link-cols-wrap">
+                                <div>
+                                  <h4 class="lnh-col-title">{{ block.settings.col1_title | default: 'Featured Collections' }}</h4>
+                                  <ul class="lnh-col-links">
+                                    {% if block.settings.col1_linklist != blank and linklists[block.settings.col1_linklist].links.size > 0 %}
+                                      {% for sublink in linklists[block.settings.col1_linklist].links %}
+                                        <li class="lnh-col-link-item"><a href="{{ sublink.url }}">{{ sublink.title }}</a></li>
+                                      {% endfor %}
+                                    {% else %}
+                                      <li class="lnh-col-link-item"><a href="/collections/rings">Engagement Rings</a></li>
+                                      <li class="lnh-col-link-item"><a href="/collections/wedding">Wedding Bands</a></li>
+                                      <li class="lnh-col-link-item"><a href="/collections/necklaces">Diamond Pendants</a></li>
+                                      <li class="lnh-col-link-item"><a href="/collections/earrings">Stud Earrings</a></li>
+                                      <li class="lnh-col-link-item"><a href="/collections/bracelets">Tennis Bracelets</a></li>
+                                      <li class="lnh-col-link-item"><a href="/collections/new-arrivals">New Arrivals</a></li>
+                                    {% endif %}
+                                  </ul>
+                                </div>
+
+                                <div>
+                                  <h4 class="lnh-col-title">{{ block.settings.col2_title | default: 'Special Services' }}</h4>
+                                  <ul class="lnh-col-links">
+                                    {% if block.settings.col2_linklist != blank and linklists[block.settings.col2_linklist].links.size > 0 %}
+                                      {% for sublink in linklists[block.settings.col2_linklist].links %}
+                                        <li class="lnh-col-link-item"><a href="{{ sublink.url }}">{{ sublink.title }}</a></li>
+                                      {% endfor %}
+                                    {% else %}
+                                      <li class="lnh-col-link-item"><a href="#">Custom Jewelry Design</a></li>
+                                      <li class="lnh-col-link-item"><a href="#">Complimentary Engraving</a></li>
+                                      <li class="lnh-col-link-item"><a href="#">Free Insured Shipping</a></li>
+                                      <li class="lnh-col-link-item"><a href="#">Lifetime Warranty</a></li>
+                                      <li class="lnh-col-link-item"><a href="#">Book a Consultation</a></li>
+                                      <li class="lnh-col-link-item"><a href="#">Diamond Care Guide</a></li>
+                                    {% endif %}
+                                  </ul>
+                                </div>
+                              </div>
+
+                              <!-- Featured Product Picker -->
+                              {%- assign feat_prod = block.settings.featured_product -%}
+                              {%- if feat_prod != blank -%}
+                                <a href="{{ feat_prod.url }}" class="lnh-featured-prod-card">
+                                  {% if feat_prod.featured_image != blank %}
+                                    <img src="{{ feat_prod.featured_image | image_url: width: 500 }}" alt="{{ feat_prod.title | escape }}" class="lnh-featured-prod-img" loading="lazy" />
+                                  {% else %}
+                                    <div class="lnh-placeholder-wrap lnh-placeholder-wrap--square">
+                                      {{ 'product-1' | placeholder_svg_tag: 'lnh-placeholder-svg' }}
+                                    </div>
+                                  {% endif %}
+                                  <h5 class="lnh-prod-title">{{ feat_prod.title }}</h5>
+                                  <span class="lnh-prod-price">{{ feat_prod.price | money }}</span>
+                                </a>
+                              {%- else -%}
+                                <a href="{{ block.settings.product_link_fallback | default: '#' }}" class="lnh-featured-prod-card">
+                                  <div class="lnh-placeholder-wrap lnh-placeholder-wrap--square">
+                                    {{ 'product-1' | placeholder_svg_tag: 'lnh-placeholder-svg' }}
+                                  </div>
+                                  <h5 class="lnh-prod-title">{{ block.settings.product_title_fallback | default: 'SILVER PLATED CRYSTAL STUDDED RING' }}</h5>
+                                  <span class="lnh-prod-price">{{ block.settings.product_price_fallback | default: '$85.00' }}</span>
+                                </a>
+                              {%- endif -%}
+                            </div>
+
+                          {%- when 'mega_menu_swatches' -%}
+                            <div class="lnh-mega-type-swatches">
+                              <!-- Col 1 -->
+                              <div class="lnh-swatch-col">
+                                <div class="lnh-swatch-group">
+                                  <h4 class="lnh-swatch-heading">{{ block.settings.col1_heading_1 | default: 'CREATE YOUR OWN DIAMOND RING' }}</h4>
+                                  <ul class="lnh-icon-list">
+                                    {% if block.settings.col1_linklist_1 != blank and linklists[block.settings.col1_linklist_1].links.size > 0 %}
+                                      {% for sublink in linklists[block.settings.col1_linklist_1].links %}
+                                        <li class="lnh-icon-item"><a href="{{ sublink.url }}"><svg class="lnh-icon-svg" viewBox="0 0 24 24"><polygon points="6 2 18 2 22 8 12 22 2 8 6 2"></polygon></svg><span>{{ sublink.title }}</span></a></li>
+                                      {% endfor %}
+                                    {% else %}
+                                      <li class="lnh-icon-item"><a href="#"><svg class="lnh-icon-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 3v18"></path></svg><span>Start with a Ring</span></a></li>
+                                      <li class="lnh-icon-item"><a href="#"><svg class="lnh-icon-svg" viewBox="0 0 24 24"><polygon points="6 2 18 2 22 8 12 22 2 8 6 2"></polygon></svg><span>Start with a Diamond</span></a></li>
+                                      <li class="lnh-icon-item"><a href="#"><svg class="lnh-icon-svg" viewBox="0 0 24 24"><polygon points="12 2 19 8.5 12 15 5 8.5 12 2"></polygon></svg><span>Start with a Lab Diamond</span></a></li>
+                                    {% endif %}
+                                  </ul>
+                                </div>
+
+                                <div class="lnh-swatch-group">
+                                  <h4 class="lnh-swatch-heading">{{ block.settings.col1_heading_2 | default: 'WEDDING' }}</h4>
+                                  <ul class="lnh-icon-list">
+                                    {% if block.settings.col1_linklist_2 != blank and linklists[block.settings.col1_linklist_2].links.size > 0 %}
+                                      {% for sublink in linklists[block.settings.col1_linklist_2].links %}
+                                        <li class="lnh-icon-item"><a href="{{ sublink.url }}"><svg class="lnh-icon-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"></circle></svg><span>{{ sublink.title }}</span></a></li>
+                                      {% endfor %}
+                                    {% else %}
+                                      <li class="lnh-icon-item"><a href="#"><svg class="lnh-icon-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"></circle></svg><span>Women's Wedding Rings</span></a></li>
+                                      <li class="lnh-icon-item"><a href="#"><svg class="lnh-icon-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"></circle></svg><span>Men's Wedding Bands</span></a></li>
+                                      <li class="lnh-icon-item"><a href="#"><svg class="lnh-icon-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"></circle></svg><span>Eternity Rings</span></a></li>
+                                    {% endif %}
+                                  </ul>
+                                </div>
+                              </div>
+
+                              <!-- Col 2 -->
+                              <div class="lnh-swatch-col">
+                                <div class="lnh-swatch-group">
+                                  <h4 class="lnh-swatch-heading">{{ block.settings.col2_heading | default: 'SHOP BY STYLE' }}</h4>
+                                  <ul class="lnh-icon-list">
+                                    {% if block.settings.col2_linklist != blank and linklists[block.settings.col2_linklist].links.size > 0 %}
+                                      {% for sublink in linklists[block.settings.col2_linklist].links %}
+                                        <li class="lnh-icon-item"><a href="{{ sublink.url }}"><span>{{ sublink.title }}</span></a></li>
+                                      {% endfor %}
+                                    {% else %}
+                                      <li class="lnh-icon-item"><a href="#"><span>Solitaire</span></a></li>
+                                      <li class="lnh-icon-item"><a href="#"><span>Halo</span></a></li>
+                                      <li class="lnh-icon-item"><a href="#"><span>Pavé and Side-Stone</span></a></li>
+                                      <li class="lnh-icon-item"><a href="#"><span>Three Stone</span></a></li>
+                                      <li class="lnh-icon-item"><a href="#"><span>Hidden Halo</span></a></li>
+                                      <li class="lnh-icon-item"><a href="#" style="font-weight:600;"><span>Shop all styles →</span></a></li>
+                                    {% endif %}
+                                  </ul>
+                                </div>
+                              </div>
+
+                              <!-- Col 3: Metal Swatches -->
+                              <div class="lnh-swatch-col">
+                                <div class="lnh-swatch-group">
+                                  <h4 class="lnh-swatch-heading">{{ block.settings.col3_heading_1 | default: 'SHOP BY METAL' }}</h4>
+                                  <ul class="lnh-metal-swatch-list">
+                                    {% if block.settings.swatch1_label != blank %}
+                                      <li class="lnh-metal-item"><a href="{{ block.settings.swatch1_link | default: '#' }}"><span class="lnh-metal-dot" style="background: {{ block.settings.swatch1_color | default: '#eaaba0' }};"></span><span>{{ block.settings.swatch1_label }}</span></a></li>
+                                    {% endif %}
+                                    {% if block.settings.swatch2_label != blank %}
+                                      <li class="lnh-metal-item"><a href="{{ block.settings.swatch2_link | default: '#' }}"><span class="lnh-metal-dot" style="background: {{ block.settings.swatch2_color | default: '#e5b842' }};"></span><span>{{ block.settings.swatch2_label }}</span></a></li>
+                                    {% endif %}
+                                    {% if block.settings.swatch3_label != blank %}
+                                      <li class="lnh-metal-item"><a href="{{ block.settings.swatch3_link | default: '#' }}"><span class="lnh-metal-dot" style="background: {{ block.settings.swatch3_color | default: '#d6d6d6' }};"></span><span>{{ block.settings.swatch3_label }}</span></a></li>
+                                    {% endif %}
+                                    {% if block.settings.swatch4_label != blank %}
+                                      <li class="lnh-metal-item"><a href="{{ block.settings.swatch4_link | default: '#' }}"><span class="lnh-metal-dot" style="background: {{ block.settings.swatch4_color | default: '#b8c0c4' }};"></span><span>{{ block.settings.swatch4_label }}</span></a></li>
+                                    {% endif %}
+                                  </ul>
+                                </div>
+
+                                <div class="lnh-swatch-group">
+                                  <h4 class="lnh-swatch-heading">{{ block.settings.col3_heading_2 | default: 'GEMSTONE RINGS' }}</h4>
+                                  <ul class="lnh-icon-list">
+                                    {% if block.settings.col3_linklist_2 != blank and linklists[block.settings.col3_linklist_2].links.size > 0 %}
+                                      {% for sublink in linklists[block.settings.col3_linklist_2].links %}
+                                        <li class="lnh-icon-item"><a href="{{ sublink.url }}"><svg class="lnh-icon-svg" viewBox="0 0 24 24"><polygon points="6 2 18 2 22 8 12 22 2 8 6 2"></polygon></svg><span>{{ sublink.title }}</span></a></li>
+                                      {% endfor %}
+                                    {% else %}
+                                      <li class="lnh-icon-item"><a href="#"><svg class="lnh-icon-svg" viewBox="0 0 24 24"><polygon points="6 2 18 2 22 8 12 22 2 8 6 2"></polygon></svg><span>Moissanite Rings</span></a></li>
+                                    {% endif %}
+                                  </ul>
+                                </div>
+                              </div>
+
+                              <!-- Col 4 -->
+                              <div class="lnh-swatch-col">
+                                <div class="lnh-swatch-group">
+                                  <h4 class="lnh-swatch-heading">{{ block.settings.col4_heading_1 | default: 'CUSTOM RING DESIGN' }}</h4>
+                                  <ul class="lnh-icon-list">
+                                    {% if block.settings.col4_linklist_1 != blank and linklists[block.settings.col4_linklist_1].links.size > 0 %}
+                                      {% for sublink in linklists[block.settings.col4_linklist_1].links %}
+                                        <li class="lnh-icon-item"><a href="{{ sublink.url }}"><svg class="lnh-icon-svg" viewBox="0 0 24 24"><polygon points="6 2 18 2 22 8 12 22 2 8 6 2"></polygon></svg><span>{{ sublink.title }}</span></a></li>
+                                      {% endfor %}
+                                    {% else %}
+                                      <li class="lnh-icon-item"><a href="#"><svg class="lnh-icon-svg" viewBox="0 0 24 24"><polygon points="6 2 18 2 22 8 12 22 2 8 6 2"></polygon></svg><span>Bespoke Design Service</span></a></li>
+                                    {% endif %}
+                                  </ul>
+                                </div>
+
+                                <div class="lnh-swatch-group">
+                                  <h4 class="lnh-swatch-heading">{{ block.settings.col4_heading_2 | default: 'EDUCATION' }}</h4>
+                                  <ul class="lnh-icon-list">
+                                    {% if block.settings.col4_linklist_2 != blank and linklists[block.settings.col4_linklist_2].links.size > 0 %}
+                                      {% for sublink in linklists[block.settings.col4_linklist_2].links %}
+                                        <li class="lnh-icon-item"><a href="{{ sublink.url }}"><span>{{ sublink.title }}</span></a></li>
+                                      {% endfor %}
+                                    {% else %}
+                                      <li class="lnh-icon-item"><a href="#"><span>Lab grown vs Natural Diamond</span></a></li>
+                                      <li class="lnh-icon-item"><a href="#"><span>Rings 101 Guide</span></a></li>
+                                      <li class="lnh-icon-item"><a href="#"><span>Most Popular Engagement Rings</span></a></li>
+                                      <li class="lnh-icon-item"><a href="#"><span>Use our 8-Step Guide</span></a></li>
+                                    {% endif %}
+                                  </ul>
+                                </div>
+                              </div>
+
+                            </div>
+
+                          {%- when 'mega_menu_shapes' -%}
+                            <div class="lnh-mega-type-shapes">
+                              <div class="lnh-shapes-grid-layout">
+                                <!-- Column 1: Dynamic Shapes Grid -->
+                                <div>
+                                  <h4 class="lnh-swatch-heading">{{ block.settings.shapes_heading | default: 'SHOP BY SHAPE' }}</h4>
+                                  <ul class="lnh-shapes-2col-list">
+                                    {% if block.settings.shape1_name != blank %}
+                                      <li class="lnh-shape-item"><a href="{{ block.settings.shape1_url | default: '#' }}"><svg class="lnh-shape-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle></svg><span>{{ block.settings.shape1_name }}</span></a></li>
+                                    {% endif %}
+                                    {% if block.settings.shape2_name != blank %}
+                                      <li class="lnh-shape-item"><a href="{{ block.settings.shape2_url | default: '#' }}"><svg class="lnh-shape-icon" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10"></ellipse></svg><span>{{ block.settings.shape2_name }}</span></a></li>
+                                    {% endif %}
+                                    {% if block.settings.shape3_name != blank %}
+                                      <li class="lnh-shape-item"><a href="{{ block.settings.shape3_url | default: '#' }}"><svg class="lnh-shape-icon" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"></rect></svg><span>{{ block.settings.shape3_name }}</span></a></li>
+                                    {% endif %}
+                                    {% if block.settings.shape4_name != blank %}
+                                      <li class="lnh-shape-item"><a href="{{ block.settings.shape4_url | default: '#' }}"><svg class="lnh-shape-icon" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="1"></rect></svg><span>{{ block.settings.shape4_name }}</span></a></li>
+                                    {% endif %}
+                                    {% if block.settings.shape5_name != blank %}
+                                      <li class="lnh-shape-item"><a href="{{ block.settings.shape5_url | default: '#' }}"><svg class="lnh-shape-icon" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16"></rect></svg><span>{{ block.settings.shape5_name }}</span></a></li>
+                                    {% endif %}
+                                    {% if block.settings.shape6_name != blank %}
+                                      <li class="lnh-shape-item"><a href="{{ block.settings.shape6_url | default: '#' }}"><svg class="lnh-shape-icon" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"></rect></svg><span>{{ block.settings.shape6_name }}</span></a></li>
+                                    {% endif %}
+                                    {% if block.settings.shape7_name != blank %}
+                                      <li class="lnh-shape-item"><a href="{{ block.settings.shape7_url | default: '#' }}"><svg class="lnh-shape-icon" viewBox="0 0 24 24"><path d="M12 3 C12 3, 5 12, 5 16 A7 7 0 0 0 19 16 C19 12, 12 3, 12 3 Z"></path></svg><span>{{ block.settings.shape7_name }}</span></a></li>
+                                    {% endif %}
+                                    {% if block.settings.shape8_name != blank %}
+                                      <li class="lnh-shape-item"><a href="{{ block.settings.shape8_url | default: '#' }}"><svg class="lnh-shape-icon" viewBox="0 0 24 24"><path d="M12 2 C18 7, 18 17, 12 22 C6 17, 6 7, 12 2 Z"></path></svg><span>{{ block.settings.shape8_name }}</span></a></li>
+                                    {% endif %}
+                                    {% if block.settings.shape9_name != blank %}
+                                      <li class="lnh-shape-item"><a href="{{ block.settings.shape9_url | default: '#' }}"><svg class="lnh-shape-icon" viewBox="0 0 24 24"><polygon points="7 3 17 3 21 7 21 17 17 21 7 21 3 17 3 7 7 3"></polygon></svg><span>{{ block.settings.shape9_name }}</span></a></li>
+                                    {% endif %}
+                                    {% if block.settings.shape10_name != blank %}
+                                      <li class="lnh-shape-item"><a href="{{ block.settings.shape10_url | default: '#' }}"><svg class="lnh-shape-icon" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg><span>{{ block.settings.shape10_name }}</span></a></li>
+                                    {% endif %}
+                                  </ul>
+                                </div>
+
+                                <!-- Column 2 -->
+                                <div>
+                                  <h4 class="lnh-swatch-heading">{{ block.settings.col2_heading | default: 'CREATE YOUR OWN' }}</h4>
+                                  <ul class="lnh-icon-list">
+                                    {% if block.settings.col2_linklist != blank and linklists[block.settings.col2_linklist].links.size > 0 %}
+                                      {% for sublink in linklists[block.settings.col2_linklist].links %}
+                                        <li class="lnh-icon-item"><a href="{{ sublink.url }}"><svg class="lnh-icon-svg" viewBox="0 0 24 24"><polygon points="6 2 18 2 22 8 12 22 2 8 6 2"></polygon></svg><span>{{ sublink.title }}</span></a></li>
+                                      {% endfor %}
+                                    {% else %}
+                                      <li class="lnh-icon-item"><a href="#"><svg class="lnh-icon-svg" viewBox="0 0 24 24"><polygon points="6 2 18 2 22 8 12 22 2 8 6 2"></polygon></svg><span>Diamond Earrings</span></a></li>
+                                      <li class="lnh-icon-item"><a href="#"><svg class="lnh-icon-svg" viewBox="0 0 24 24"><polygon points="6 2 18 2 22 8 12 22 2 8 6 2"></polygon></svg><span>Diamond Pendant</span></a></li>
+                                      <li class="lnh-icon-item"><a href="#"><svg class="lnh-icon-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"></circle></svg><span>Diamond Ring</span></a></li>
+                                    {% endif %}
+                                  </ul>
+                                </div>
+
+                                <!-- Column 3 -->
+                                <div>
+                                  <h4 class="lnh-swatch-heading">{{ block.settings.col3_heading | default: 'LOOSE DIAMONDS' }}</h4>
+                                  <ul class="lnh-icon-list">
+                                    {% if block.settings.col3_linklist != blank and linklists[block.settings.col3_linklist].links.size > 0 %}
+                                      {% for sublink in linklists[block.settings.col3_linklist].links %}
+                                        <li class="lnh-icon-item"><a href="{{ sublink.url }}"><svg class="lnh-icon-svg" viewBox="0 0 24 24"><polygon points="6 2 18 2 22 8 12 22 2 8 6 2"></polygon></svg><span>{{ sublink.title }}</span></a></li>
+                                      {% endfor %}
+                                    {% else %}
+                                      <li class="lnh-icon-item"><a href="#"><svg class="lnh-icon-svg" viewBox="0 0 24 24"><polygon points="6 2 18 2 22 8 12 22 2 8 6 2"></polygon></svg><span>Natural Diamonds</span></a></li>
+                                      <li class="lnh-icon-item"><a href="#"><svg class="lnh-icon-svg" viewBox="0 0 24 24"><polygon points="12 2 19 8.5 12 15 5 8.5 12 2"></polygon></svg><span>Lab Diamonds</span></a></li>
+                                    {% endif %}
+                                  </ul>
+                                </div>
+
+                                <!-- Column 4 -->
+                                <div>
+                                  <h4 class="lnh-swatch-heading">{{ block.settings.col4_heading | default: 'EDUCATION' }}</h4>
+                                  <ul class="lnh-icon-list">
+                                    {% if block.settings.col4_linklist != blank and linklists[block.settings.col4_linklist].links.size > 0 %}
+                                      {% for sublink in linklists[block.settings.col4_linklist].links %}
+                                        <li class="lnh-icon-item"><a href="{{ sublink.url }}"><span>{{ sublink.title }}</span></a></li>
+                                      {% endfor %}
+                                    {% else %}
+                                      <li class="lnh-icon-item"><a href="#"><span>Lab Created Diamonds</span></a></li>
+                                      <li class="lnh-icon-item"><a href="#"><span>Diamond 101</span></a></li>
+                                      <li class="lnh-icon-item"><a href="#"><span>Diamond Trends</span></a></li>
+                                      <li class="lnh-icon-item"><a href="#"><span>Use our 8-Step Guide</span></a></li>
+                                    {% endif %}
+                                  </ul>
+                                </div>
+                              </div>
+
+                              {% if block.settings.show_quiz_bar %}
+                                <div class="lnh-mega-bottom-bar">
+                                  <span class="lnh-bottom-badge">{{ block.settings.quiz_badge | default: 'EXPLORE' }}</span>
+                                  <a href="{{ block.settings.quiz_url | default: '#' }}" class="lnh-bottom-quiz-link">
+                                    <svg viewBox="0 0 24 24"><polygon points="6 2 18 2 22 8 12 22 2 8 6 2"></polygon></svg>
+                                    <span>{{ block.settings.quiz_text | default: 'Start with Our Diamond Quiz' }}</span>
+                                  </a>
+                                </div>
+                              {% endif %}
+                            </div>
+
+                          {%- when 'mega_menu_columns' -%}
+                            <div class="lnh-mega-type-columns">
+                              <div class="lnh-cols-grid">
+                                <div>
+                                  <h4 class="lnh-col-title">{{ block.settings.col1_title | default: 'Column 1' }}</h4>
+                                  <ul class="lnh-col-links">
+                                    {% if block.settings.col1_linklist != blank and linklists[block.settings.col1_linklist].links.size > 0 %}
+                                      {% for sublink in linklists[block.settings.col1_linklist].links %}
+                                        <li class="lnh-col-link-item"><a href="{{ sublink.url }}">{{ sublink.title }}</a></li>
+                                      {% endfor %}
+                                    {% else %}
+                                      <li class="lnh-col-link-item"><a href="#">Fine Rings</a></li>
+                                      <li class="lnh-col-link-item"><a href="#">Eternity Bands</a></li>
+                                      <li class="lnh-col-link-item"><a href="#">Diamond Necklaces</a></li>
+                                    {% endif %}
+                                  </ul>
+                                </div>
+
+                                <div>
+                                  <h4 class="lnh-col-title">{{ block.settings.col2_title | default: 'Column 2' }}</h4>
+                                  <ul class="lnh-col-links">
+                                    {% if block.settings.col2_linklist != blank and linklists[block.settings.col2_linklist].links.size > 0 %}
+                                      {% for sublink in linklists[block.settings.col2_linklist].links %}
+                                        <li class="lnh-col-link-item"><a href="{{ sublink.url }}">{{ sublink.title }}</a></li>
+                                      {% endfor %}
+                                    {% else %}
+                                      <li class="lnh-col-link-item"><a href="#">Gold Bangles</a></li>
+                                      <li class="lnh-col-link-item"><a href="#">Tennis Bracelets</a></li>
+                                      <li class="lnh-col-link-item"><a href="#">Earring Charms</a></li>
+                                    {% endif %}
+                                  </ul>
+                                </div>
+
+                                <div>
+                                  <h4 class="lnh-col-title">{{ block.settings.col3_title | default: 'Column 3' }}</h4>
+                                  <ul class="lnh-col-links">
+                                    {% if block.settings.col3_linklist != blank and linklists[block.settings.col3_linklist].links.size > 0 %}
+                                      {% for sublink in linklists[block.settings.col3_linklist].links %}
+                                        <li class="lnh-col-link-item"><a href="{{ sublink.url }}">{{ sublink.title }}</a></li>
+                                      {% endfor %}
+                                    {% else %}
+                                      <li class="lnh-col-link-item"><a href="#">Bridal Sets</a></li>
+                                      <li class="lnh-col-link-item"><a href="#">Custom Design</a></li>
+                                      <li class="lnh-col-link-item"><a href="#">Gifts for Her</a></li>
+                                    {% endif %}
+                                  </ul>
+                                </div>
+
+                                <div>
+                                  <h4 class="lnh-col-title">{{ block.settings.col4_title | default: 'Column 4' }}</h4>
+                                  <ul class="lnh-col-links">
+                                    {% if block.settings.col4_linklist != blank and linklists[block.settings.col4_linklist].links.size > 0 %}
+                                      {% for sublink in linklists[block.settings.col4_linklist].links %}
+                                        <li class="lnh-col-link-item"><a href="{{ sublink.url }}">{{ sublink.title }}</a></li>
+                                      {% endfor %}
+                                    {% else %}
+                                      <li class="lnh-col-link-item"><a href="#">Gift Cards</a></li>
+                                      <li class="lnh-col-link-item"><a href="#">Jewelry Care</a></li>
+                                      <li class="lnh-col-link-item"><a href="#">Store Locator</a></li>
+                                    {% endif %}
+                                  </ul>
+                                </div>
+                              </div>
+
+                              <!-- Side Promo Banner -->
+                              <a href="{{ block.settings.banner_link | default: '#' }}" class="lnh-promo-banner-card">
+                                {% if block.settings.banner_image != blank %}
+                                  <img src="{{ block.settings.banner_image | image_url: width: 600 }}" alt="{{ block.settings.banner_title | escape }}" class="lnh-promo-banner-img" loading="lazy" />
+                                {% else %}
+                                  <div class="lnh-placeholder-wrap">
+                                    {{ 'lifestyle-1' | placeholder_svg_tag: 'lnh-placeholder-svg' }}
+                                  </div>
+                                {% endif %}
+                                <div class="lnh-promo-banner-content">
+                                  <h4 class="lnh-promo-banner-title">{{ block.settings.banner_title | default: 'Exclusive Bridal Season' }}</h4>
+                                  <span class="lnh-promo-banner-btn">{{ block.settings.banner_btn | default: 'Explore Now →' }}</span>
+                                </div>
+                              </a>
+                            </div>
+
+                        {%- endcase -%}
+
+                      </div>
+                    </div>
+                  {%- elsif block.type == 'nav_dropdown' -%}
+                    <ul class="lnh-standard-dropdown">
+                      {% if block.settings.menu != blank and linklists[block.settings.menu].links.size > 0 %}
+                        {% for sublink in linklists[block.settings.menu].links %}
+                          <li><a href="{{ sublink.url }}">{{ sublink.title }}</a></li>
+                        {% endfor %}
+                      {% else %}
+                        <li><a href="/collections/all">All Collections</a></li>
+                        <li><a href="/collections/rings">Rings</a></li>
+                        <li><a href="/collections/necklaces">Necklaces</a></li>
+                        <li><a href="/collections/earrings">Earrings</a></li>
+                      {% endif %}
+                    </ul>
+                  {%- endif -%}
+                </li>
+              {%- endfor -%}
+
+            {%- else -%}
+              <!-- FALLBACK HARDCODED PRESET TABS IF SECTION HAS 0 BLOCKS -->
+              <li class="lnh-nav-item"><a href="/" class="lnh-nav-link">HOME</a></li>
+              <li class="lnh-nav-item"><a href="/collections/all" class="lnh-nav-link">SHOP</a></li>
+              <li class="lnh-nav-item"><a href="/collections/rings" class="lnh-nav-link">RINGS</a></li>
+              <li class="lnh-nav-item"><a href="/collections/diamonds" class="lnh-nav-link">DIAMONDS</a></li>
+              <li class="lnh-nav-item"><a href="/pages/about" class="lnh-nav-link">ABOUT US</a></li>
+              <li class="lnh-nav-item"><a href="/pages/contact" class="lnh-nav-link">CONTACT US</a></li>
+            {%- endif -%}
+
+          {%- endif -%}
+
+        </ul>
+      </nav>
+
+      <!-- Right: Direct Search Input -->
+      {% if section.settings.show_search_bar %}
+        <div class="lnh-search-box">
+          <form action="{{ routes.search_url | default: '/search' }}" method="get" role="search" class="lnh-search-form">
+            <input 
+              type="search" 
+              name="q" 
+              class="lnh-search-input" 
+              placeholder="{{ section.settings.search_placeholder | default: 'Search jewelry...' }}" 
+              aria-label="Search store"
+            />
+            <button type="submit" class="lnh-search-btn" aria-label="Search">
+              <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            </button>
+          </form>
+        </div>
+      {% endif %}
+
+    </div>
+
+  </div>
+
+  <!-- ── 5. MOBILE NAVIGATION DRAWER ── -->
+  <div class="lnh-drawer-backdrop"></div>
+  <div class="lnh-mobile-drawer">
+    <div class="lnh-drawer-header">
+      <h3 style="font-family: var(--font-heading-family, serif); margin: 0; font-size: 18px; letter-spacing: 2px;">{{ section.settings.brand_name | default: 'NOUK' }}</h3>
+      <button type="button" class="lnh-drawer-close" aria-label="Close menu">&times;</button>
+    </div>
+    <div class="lnh-drawer-content">
+      <ul class="lnh-mobile-links">
+        {%- if section.settings.nav_source == 'menu' and section.settings.menu != blank and linklists[section.settings.menu].links.size > 0 -%}
+          {%- for link in linklists[section.settings.menu].links -%}
+            <li class="lnh-mobile-link-item"><a href="{{ link.url }}"><span>{{ link.title }}</span>{% if link.links.size > 0 %}<span>+</span>{% endif %}</a></li>
+          {%- endfor -%}
+        {%- elsif section.blocks.size > 0 -%}
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'category_item' -%}{%- continue -%}{%- endif -%}
+            <li class="lnh-mobile-link-item"><a href="{{ block.settings.nav_url | default: '#' }}"><span>{{ block.settings.nav_title | default: 'Link' }}</span>{% if block.type contains 'mega_menu_' %}<span>+</span>{% endif %}</a></li>
+          {%- endfor -%}
+        {%- else -%}
+          <li class="lnh-mobile-link-item"><a href="{{ routes.root_url | default: '/' }}"><span>Home</span></a></li>
+          <li class="lnh-mobile-link-item"><a href="/collections/all"><span>Shop All</span><span>+</span></a></li>
+          <li class="lnh-mobile-link-item"><a href="/collections/rings"><span>Rings</span><span>+</span></a></li>
+          <li class="lnh-mobile-link-item"><a href="/collections/diamonds"><span>Diamonds</span><span>+</span></a></li>
+          <li class="lnh-mobile-link-item"><a href="/pages/about"><span>About Us</span></a></li>
+          <li class="lnh-mobile-link-item"><a href="/pages/contact"><span>Contact Us</span></a></li>
+        {%- endif -%}
+      </ul>
+    </div>
+  </div>
+
+</div>
+
+<script>
+/**
+ * Prime Section Hub — Luxury Mega Menu Header Suite Component
+ */
+(function() {
+  'use strict';
+
+  function initLuxuryHeader(section) {
+    if (!section) return;
+
+    var catTrigger = section.querySelector('.lnh-category-trigger');
+    var catDropdown = section.querySelector('.lnh-category-dropdown');
+
+    if (catTrigger && catDropdown) {
+      catTrigger.addEventListener('click', function(e) {
+        e.stopPropagation();
+        var isOpen = catDropdown.classList.contains('open');
+        if (isOpen) {
+          catDropdown.classList.remove('open');
+          catTrigger.classList.remove('active');
+        } else {
+          catDropdown.classList.add('open');
+          catTrigger.classList.add('active');
+        }
+      });
+
+      document.addEventListener('click', function(e) {
+        if (!catDropdown.contains(e.target) && !catTrigger.contains(e.target)) {
+          catDropdown.classList.remove('open');
+          catTrigger.classList.remove('active');
+        }
+      });
+    }
+
+    var mobileTrigger = section.querySelector('.lnh-mobile-trigger');
+    var drawer = section.querySelector('.lnh-mobile-drawer');
+    var backdrop = section.querySelector('.lnh-drawer-backdrop');
+    var closeBtn = section.querySelector('.lnh-drawer-close');
+
+    function openDrawer() {
+      if (drawer) drawer.classList.add('open');
+      if (backdrop) backdrop.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeDrawer() {
+      if (drawer) drawer.classList.remove('open');
+      if (backdrop) backdrop.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    if (mobileTrigger) mobileTrigger.addEventListener('click', openDrawer);
+    if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
+    if (backdrop) backdrop.addEventListener('click', closeDrawer);
+  }
+
+  function initAll() {
+    document.querySelectorAll('.lnh-section').forEach(initLuxuryHeader);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initAll);
+  } else {
+    initAll();
+  }
+
+  if (window.Shopify && window.Shopify.designMode) {
+    document.addEventListener('shopify:section:load', function(event) {
+      initLuxuryHeader(event.target.querySelector('.lnh-section'));
+    });
+
+    document.addEventListener('shopify:block:select', function(event) {
+      var blockId = event.detail.blockId;
+      var item = document.querySelector('[data-block-id="' + blockId + '"]');
+      if (item) {
+        var mega = item.querySelector('.lnh-mega-menu');
+        if (mega) {
+          document.querySelectorAll('.lnh-mega-menu.lnh-editor-open').forEach(function(el) { el.classList.remove('lnh-editor-open'); });
+          mega.classList.add('lnh-editor-open');
+        }
+      }
+    });
+
+    document.addEventListener('shopify:block:deselect', function(event) {
+      var blockId = event.detail.blockId;
+      var item = document.querySelector('[data-block-id="' + blockId + '"]');
+      if (item) {
+        var mega = item.querySelector('.lnh-mega-menu');
+        if (mega) mega.classList.remove('lnh-editor-open');
+      }
+    });
+
+    document.addEventListener('shopify:section:unload', function() {
+      document.body.style.overflow = '';
+    });
+  }
+})();
+</script>
+
+{% schema %}
+{
+  "name": "ASI - Luxury Mega #1",
+  "enabled_on": {
+    "templates": [
+      "*"
+    ],
+    "groups": [
+      "header"
+    ]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "Navigation Engine Mode"
+    },
+    {
+      "type": "select",
+      "id": "nav_source",
+      "label": "Navigation Menu Source",
+      "options": [
+        {
+          "value": "blocks",
+          "label": "Section Blocks (Recommended)"
+        },
+        {
+          "value": "menu",
+          "label": "Shopify Navigation Menu"
+        }
+      ],
+      "default": "blocks",
+      "info": "In 'Section Blocks' mode, every block added below automatically creates a top-level navigation tab."
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Select Navigation Menu",
+      "default": "main-menu"
+    },
+    {
+      "type": "header",
+      "content": "Top Announcement Bar"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_announcement",
+      "label": "Show Announcement Bar",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "announcement_text",
+      "label": "Announcement Text",
+      "default": "JOIN OUR EMAIL LIST AND RECEIVE 20% OFF YOUR FIRST ORDER."
+    },
+    {
+      "type": "url",
+      "id": "announcement_link",
+      "label": "Announcement Link"
+    },
+    {
+      "type": "color",
+      "id": "announcement_bg",
+      "label": "Announcement Background Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "announcement_text_color",
+      "label": "Announcement Text Color",
+      "default": "#111111"
+    },
+    {
+      "type": "range",
+      "id": "announcement_font_size",
+      "min": 9,
+      "max": 16,
+      "step": 1,
+      "unit": "px",
+      "default": 11,
+      "label": "Announcement Font Size"
+    },
+    {
+      "type": "range",
+      "id": "announcement_letter_spacing",
+      "min": 0,
+      "max": 5,
+      "step": 0.5,
+      "unit": "px",
+      "default": 1.5,
+      "label": "Announcement Letter Spacing"
+    },
+    {
+      "type": "header",
+      "content": "Brand Logo"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Brand Logo Image",
+      "info": "300 x 100px (PNG with transparent background) recommended"
+    },
+    {
+      "type": "text",
+      "id": "brand_name",
+      "label": "Brand Name (Text Fallback)",
+      "default": "NOUK"
+    },
+    {
+      "type": "range",
+      "id": "logo_width",
+      "min": 60,
+      "max": 280,
+      "step": 5,
+      "unit": "px",
+      "default": 140,
+      "label": "Logo Image Width"
+    },
+    {
+      "type": "range",
+      "id": "logo_font_size",
+      "min": 18,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "default": 32,
+      "label": "Logo Text Font Size"
+    },
+    {
+      "type": "range",
+      "id": "logo_letter_spacing",
+      "min": 1,
+      "max": 12,
+      "step": 1,
+      "unit": "px",
+      "default": 6,
+      "label": "Logo Text Letter Spacing"
+    },
+    {
+      "type": "header",
+      "content": "Social Media Links (Left Bar)"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_social_icons",
+      "label": "Show Social Media Icons",
+      "default": true
+    },
+    {
+      "type": "url",
+      "id": "facebook_url",
+      "label": "Facebook URL"
+    },
+    {
+      "type": "url",
+      "id": "instagram_url",
+      "label": "Instagram URL"
+    },
+    {
+      "type": "url",
+      "id": "twitter_url",
+      "label": "X / Twitter URL"
+    },
+    {
+      "type": "url",
+      "id": "pinterest_url",
+      "label": "Pinterest URL"
+    },
+    {
+      "type": "header",
+      "content": "Header Utilities (Right Bar)"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_wishlist",
+      "label": "Show Wishlist Icon",
+      "default": true
+    },
+    {
+      "type": "url",
+      "id": "wishlist_url",
+      "label": "Wishlist Page URL"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_account",
+      "label": "Show Account Icon",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_cart",
+      "label": "Show Cart Icon",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Category Drawer & Search Bar"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_category_button",
+      "label": "Show 'Shop By Category' Dropdown",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "category_button_label",
+      "label": "Category Button Label",
+      "default": "SHOP BY CATEGORY"
+    },
+    {
+      "type": "link_list",
+      "id": "category_menu",
+      "label": "Category Menu (Optional Fallback)"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_search_bar",
+      "label": "Show Direct Search Input",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "search_placeholder",
+      "label": "Search Placeholder Text",
+      "default": "Search..."
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_sticky",
+      "label": "Enable Sticky Header on Scroll",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Colors & Layout Spacing"
+    },
+    {
+      "type": "color",
+      "id": "header_bg_color",
+      "label": "Header Background Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Header Text / Icon Color",
+      "default": "#111111"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent / Highlight Color",
+      "default": "#b38b59"
+    },
+    {
+      "type": "color",
+      "id": "border_color",
+      "label": "Subtle Border Line Color",
+      "default": "#f0f0f0"
+    },
+    {
+      "type": "range",
+      "id": "container_max_width",
+      "min": 1000,
+      "max": 1800,
+      "step": 50,
+      "unit": "px",
+      "default": 1400,
+      "label": "Header Container Max Width"
+    },
+    {
+      "type": "range",
+      "id": "header_padding_top",
+      "min": 8,
+      "max": 36,
+      "step": 2,
+      "unit": "px",
+      "default": 16,
+      "label": "Main Bar Padding Top"
+    },
+    {
+      "type": "range",
+      "id": "header_padding_bottom",
+      "min": 8,
+      "max": 36,
+      "step": 2,
+      "unit": "px",
+      "default": 16,
+      "label": "Main Bar Padding Bottom"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "nav_link",
+      "name": "Nav Link (Simple)",
+      "settings": [
+        {
+          "type": "text",
+          "id": "nav_title",
+          "label": "Navigation Tab Label",
+          "default": "HOME"
+        },
+        {
+          "type": "url",
+          "id": "nav_url",
+          "label": "Link URL"
+        },
+        {
+          "type": "text",
+          "id": "badge_text",
+          "label": "Badge Text (e.g. HOT, NEW)"
+        },
+        {
+          "type": "color",
+          "id": "badge_bg",
+          "label": "Badge Background Color",
+          "default": "#b38b59"
+        },
+        {
+          "type": "color",
+          "id": "badge_color",
+          "label": "Badge Text Color",
+          "default": "#ffffff"
+        }
+      ]
+    },
+    {
+      "type": "nav_dropdown",
+      "name": "Nav Dropdown Menu",
+      "settings": [
+        {
+          "type": "text",
+          "id": "nav_title",
+          "label": "Navigation Tab Label",
+          "default": "COLLECTIONS"
+        },
+        {
+          "type": "url",
+          "id": "nav_url",
+          "label": "Link URL"
+        },
+        {
+          "type": "link_list",
+          "id": "menu",
+          "label": "Select Dropdown Linklist"
+        },
+        {
+          "type": "text",
+          "id": "badge_text",
+          "label": "Badge Text (e.g. NEW)"
+        },
+        {
+          "type": "color",
+          "id": "badge_bg",
+          "label": "Badge Background Color",
+          "default": "#b38b59"
+        },
+        {
+          "type": "color",
+          "id": "badge_color",
+          "label": "Badge Text Color",
+          "default": "#ffffff"
+        }
+      ]
+    },
+    {
+      "type": "mega_menu_cards",
+      "name": "Mega Menu: Visual Cards",
+      "settings": [
+        {
+          "type": "header",
+          "content": "Navigation Tab Settings"
+        },
+        {
+          "type": "text",
+          "id": "nav_title",
+          "label": "Navigation Tab Label (e.g. SHOP or CATALOG)",
+          "default": "SHOP"
+        },
+        {
+          "type": "url",
+          "id": "nav_url",
+          "label": "Tab Link URL"
+        },
+        {
+          "type": "text",
+          "id": "badge_text",
+          "label": "Badge Text (e.g. TRENDING)"
+        },
+        {
+          "type": "color",
+          "id": "badge_bg",
+          "label": "Badge Background Color",
+          "default": "#e53e3e"
+        },
+        {
+          "type": "color",
+          "id": "badge_color",
+          "label": "Badge Text Color",
+          "default": "#ffffff"
+        },
+        {
+          "type": "header",
+          "content": "Shopify Menu Link Matching"
+        },
+        {
+          "type": "text",
+          "id": "trigger_title",
+          "label": "Match by Menu Title (e.g. Catalog)",
+          "default": "Catalog"
+        },
+        {
+          "type": "select",
+          "id": "trigger_position",
+          "label": "Or Match by Link Position",
+          "options": [
+            {
+              "value": "auto",
+              "label": "Auto / Match by Title"
+            },
+            {
+              "value": "1",
+              "label": "1st Menu Link"
+            },
+            {
+              "value": "2",
+              "label": "2nd Menu Link"
+            },
+            {
+              "value": "3",
+              "label": "3rd Menu Link"
+            },
+            {
+              "value": "4",
+              "label": "4th Menu Link"
+            },
+            {
+              "value": "5",
+              "label": "5th Menu Link"
+            }
+          ],
+          "default": "auto"
+        },
+        {
+          "type": "header",
+          "content": "Promo Card 1"
+        },
+        {
+          "type": "image_picker",
+          "id": "card1_image",
+          "label": "Card 1 Image",
+          "info": "800 x 1000px (4:5) recommended"
+        },
+        {
+          "type": "text",
+          "id": "card1_title",
+          "label": "Card 1 Title",
+          "default": "Women's Necklace Collection"
+        },
+        {
+          "type": "text",
+          "id": "card1_desc",
+          "label": "Card 1 Description",
+          "default": "Necklaces have many meanings, including love, faith, and protection."
+        },
+        {
+          "type": "url",
+          "id": "card1_link",
+          "label": "Card 1 Link URL"
+        },
+        {
+          "type": "header",
+          "content": "Promo Card 2"
+        },
+        {
+          "type": "image_picker",
+          "id": "card2_image",
+          "label": "Card 2 Image",
+          "info": "800 x 1000px (4:5) recommended"
+        },
+        {
+          "type": "text",
+          "id": "card2_title",
+          "label": "Card 2 Title",
+          "default": "Diamond Rings Collection"
+        },
+        {
+          "type": "text",
+          "id": "card2_desc",
+          "label": "Card 2 Description",
+          "default": "Diamond rings are a symbol of marriage and eternal love."
+        },
+        {
+          "type": "url",
+          "id": "card2_link",
+          "label": "Card 2 Link URL"
+        },
+        {
+          "type": "header",
+          "content": "Promo Card 3"
+        },
+        {
+          "type": "image_picker",
+          "id": "card3_image",
+          "label": "Card 3 Image",
+          "info": "800 x 1000px (4:5) recommended"
+        },
+        {
+          "type": "text",
+          "id": "card3_title",
+          "label": "Card 3 Title",
+          "default": "Earrings Collection"
+        },
+        {
+          "type": "text",
+          "id": "card3_desc",
+          "label": "Card 3 Description",
+          "default": "Earrings can complement your outfit and personal style."
+        },
+        {
+          "type": "url",
+          "id": "card3_link",
+          "label": "Card 3 Link URL"
+        },
+        {
+          "type": "header",
+          "content": "Link Columns"
+        },
+        {
+          "type": "text",
+          "id": "col1_title",
+          "label": "Column 1 Title",
+          "default": "Featured Collections"
+        },
+        {
+          "type": "link_list",
+          "id": "col1_linklist",
+          "label": "Column 1 Links"
+        },
+        {
+          "type": "text",
+          "id": "col2_title",
+          "label": "Column 2 Title",
+          "default": "Special Services"
+        },
+        {
+          "type": "link_list",
+          "id": "col2_linklist",
+          "label": "Column 2 Links"
+        },
+        {
+          "type": "header",
+          "content": "Featured Product"
+        },
+        {
+          "type": "product",
+          "id": "featured_product",
+          "label": "Select Featured Product"
+        },
+        {
+          "type": "text",
+          "id": "product_title_fallback",
+          "label": "Product Title Fallback",
+          "default": "SILVER PLATED CRYSTAL STUDDED RING"
+        },
+        {
+          "type": "text",
+          "id": "product_price_fallback",
+          "label": "Product Price Fallback",
+          "default": "$85.00"
+        },
+        {
+          "type": "url",
+          "id": "product_link_fallback",
+          "label": "Product Link Fallback"
+        }
+      ]
+    },
+    {
+      "type": "mega_menu_swatches",
+      "name": "Mega Menu: Metal Swatches",
+      "settings": [
+        {
+          "type": "header",
+          "content": "Navigation Tab Settings"
+        },
+        {
+          "type": "text",
+          "id": "nav_title",
+          "label": "Navigation Tab Label (e.g. RINGS)",
+          "default": "RINGS"
+        },
+        {
+          "type": "url",
+          "id": "nav_url",
+          "label": "Tab Link URL"
+        },
+        {
+          "type": "text",
+          "id": "badge_text",
+          "label": "Badge Text (e.g. POPULAR)"
+        },
+        {
+          "type": "color",
+          "id": "badge_bg",
+          "label": "Badge Background Color",
+          "default": "#b38b59"
+        },
+        {
+          "type": "color",
+          "id": "badge_color",
+          "label": "Badge Text Color",
+          "default": "#ffffff"
+        },
+        {
+          "type": "header",
+          "content": "Shopify Menu Link Matching"
+        },
+        {
+          "type": "text",
+          "id": "trigger_title",
+          "label": "Match by Menu Title (e.g. Rings)",
+          "default": "Rings"
+        },
+        {
+          "type": "select",
+          "id": "trigger_position",
+          "label": "Or Match by Link Position",
+          "options": [
+            {
+              "value": "auto",
+              "label": "Auto / Match by Title"
+            },
+            {
+              "value": "1",
+              "label": "1st Menu Link"
+            },
+            {
+              "value": "2",
+              "label": "2nd Menu Link"
+            },
+            {
+              "value": "3",
+              "label": "3rd Menu Link"
+            },
+            {
+              "value": "4",
+              "label": "4th Menu Link"
+            },
+            {
+              "value": "5",
+              "label": "5th Menu Link"
+            }
+          ],
+          "default": "auto"
+        },
+        {
+          "type": "header",
+          "content": "Column 1"
+        },
+        {
+          "type": "text",
+          "id": "col1_heading_1",
+          "label": "Heading 1",
+          "default": "CREATE YOUR OWN DIAMOND RING"
+        },
+        {
+          "type": "link_list",
+          "id": "col1_linklist_1",
+          "label": "Links 1"
+        },
+        {
+          "type": "text",
+          "id": "col1_heading_2",
+          "label": "Heading 2",
+          "default": "WEDDING"
+        },
+        {
+          "type": "link_list",
+          "id": "col1_linklist_2",
+          "label": "Links 2"
+        },
+        {
+          "type": "header",
+          "content": "Column 2"
+        },
+        {
+          "type": "text",
+          "id": "col2_heading",
+          "label": "Heading",
+          "default": "SHOP BY STYLE"
+        },
+        {
+          "type": "link_list",
+          "id": "col2_linklist",
+          "label": "Links"
+        },
+        {
+          "type": "header",
+          "content": "Column 3: Metal Swatches"
+        },
+        {
+          "type": "text",
+          "id": "col3_heading_1",
+          "label": "Heading",
+          "default": "SHOP BY METAL"
+        },
+        {
+          "type": "text",
+          "id": "swatch1_label",
+          "label": "Swatch 1 Label",
+          "default": "Rose Gold"
+        },
+        {
+          "type": "color",
+          "id": "swatch1_color",
+          "label": "Swatch 1 Color Code",
+          "default": "#eaaba0"
+        },
+        {
+          "type": "url",
+          "id": "swatch1_link",
+          "label": "Swatch 1 URL"
+        },
+        {
+          "type": "text",
+          "id": "swatch2_label",
+          "label": "Swatch 2 Label",
+          "default": "Yellow Gold"
+        },
+        {
+          "type": "color",
+          "id": "swatch2_color",
+          "label": "Swatch 2 Color Code",
+          "default": "#e5b842"
+        },
+        {
+          "type": "url",
+          "id": "swatch2_link",
+          "label": "Swatch 2 URL"
+        },
+        {
+          "type": "text",
+          "id": "swatch3_label",
+          "label": "Swatch 3 Label",
+          "default": "White Gold"
+        },
+        {
+          "type": "color",
+          "id": "swatch3_color",
+          "label": "Swatch 3 Color Code",
+          "default": "#d6d6d6"
+        },
+        {
+          "type": "url",
+          "id": "swatch3_link",
+          "label": "Swatch 3 URL"
+        },
+        {
+          "type": "text",
+          "id": "swatch4_label",
+          "label": "Swatch 4 Label",
+          "default": "Platinum"
+        },
+        {
+          "type": "color",
+          "id": "swatch4_color",
+          "label": "Swatch 4 Color Code",
+          "default": "#b8c0c4"
+        },
+        {
+          "type": "url",
+          "id": "swatch4_link",
+          "label": "Swatch 4 URL"
+        },
+        {
+          "type": "text",
+          "id": "col3_heading_2",
+          "label": "Secondary Heading",
+          "default": "GEMSTONE RINGS"
+        },
+        {
+          "type": "link_list",
+          "id": "col3_linklist_2",
+          "label": "Secondary Links"
+        },
+        {
+          "type": "header",
+          "content": "Column 4"
+        },
+        {
+          "type": "text",
+          "id": "col4_heading_1",
+          "label": "Heading 1",
+          "default": "CUSTOM RING DESIGN"
+        },
+        {
+          "type": "link_list",
+          "id": "col4_linklist_1",
+          "label": "Links 1"
+        },
+        {
+          "type": "text",
+          "id": "col4_heading_2",
+          "label": "Heading 2",
+          "default": "EDUCATION"
+        },
+        {
+          "type": "link_list",
+          "id": "col4_linklist_2",
+          "label": "Links 2"
+        }
+      ]
+    },
+    {
+      "type": "mega_menu_shapes",
+      "name": "Mega Menu: Diamond Shapes",
+      "settings": [
+        {
+          "type": "header",
+          "content": "Navigation Tab Settings"
+        },
+        {
+          "type": "text",
+          "id": "nav_title",
+          "label": "Navigation Tab Label (e.g. DIAMONDS)",
+          "default": "DIAMONDS"
+        },
+        {
+          "type": "url",
+          "id": "nav_url",
+          "label": "Tab Link URL"
+        },
+        {
+          "type": "text",
+          "id": "badge_text",
+          "label": "Badge Text (e.g. NEW)"
+        },
+        {
+          "type": "color",
+          "id": "badge_bg",
+          "label": "Badge Background Color",
+          "default": "#b38b59"
+        },
+        {
+          "type": "color",
+          "id": "badge_color",
+          "label": "Badge Text Color",
+          "default": "#ffffff"
+        },
+        {
+          "type": "header",
+          "content": "Shopify Menu Link Matching"
+        },
+        {
+          "type": "text",
+          "id": "trigger_title",
+          "label": "Match by Menu Title (e.g. Diamonds)",
+          "default": "Diamonds"
+        },
+        {
+          "type": "select",
+          "id": "trigger_position",
+          "label": "Or Match by Link Position",
+          "options": [
+            {
+              "value": "auto",
+              "label": "Auto / Match by Title"
+            },
+            {
+              "value": "1",
+              "label": "1st Menu Link"
+            },
+            {
+              "value": "2",
+              "label": "2nd Menu Link"
+            },
+            {
+              "value": "3",
+              "label": "3rd Menu Link"
+            },
+            {
+              "value": "4",
+              "label": "4th Menu Link"
+            },
+            {
+              "value": "5",
+              "label": "5th Menu Link"
+            }
+          ],
+          "default": "auto"
+        },
+        {
+          "type": "header",
+          "content": "Diamond Shapes Grid (Column 1)"
+        },
+        {
+          "type": "text",
+          "id": "shapes_heading",
+          "label": "Shapes Grid Heading",
+          "default": "SHOP BY SHAPE"
+        },
+        {
+          "type": "text",
+          "id": "shape1_name",
+          "label": "Shape 1 Name",
+          "default": "Round"
+        },
+        {
+          "type": "url",
+          "id": "shape1_url",
+          "label": "Shape 1 URL"
+        },
+        {
+          "type": "text",
+          "id": "shape2_name",
+          "label": "Shape 2 Name",
+          "default": "Oval"
+        },
+        {
+          "type": "url",
+          "id": "shape2_url",
+          "label": "Shape 2 URL"
+        },
+        {
+          "type": "text",
+          "id": "shape3_name",
+          "label": "Shape 3 Name",
+          "default": "Cushion"
+        },
+        {
+          "type": "url",
+          "id": "shape3_url",
+          "label": "Shape 3 URL"
+        },
+        {
+          "type": "text",
+          "id": "shape4_name",
+          "label": "Shape 4 Name",
+          "default": "Emerald"
+        },
+        {
+          "type": "url",
+          "id": "shape4_url",
+          "label": "Shape 4 URL"
+        },
+        {
+          "type": "text",
+          "id": "shape5_name",
+          "label": "Shape 5 Name",
+          "default": "Princess"
+        },
+        {
+          "type": "url",
+          "id": "shape5_url",
+          "label": "Shape 5 URL"
+        },
+        {
+          "type": "text",
+          "id": "shape6_name",
+          "label": "Shape 6 Name",
+          "default": "Radiant"
+        },
+        {
+          "type": "url",
+          "id": "shape6_url",
+          "label": "Shape 6 URL"
+        },
+        {
+          "type": "text",
+          "id": "shape7_name",
+          "label": "Shape 7 Name",
+          "default": "Pear"
+        },
+        {
+          "type": "url",
+          "id": "shape7_url",
+          "label": "Shape 7 URL"
+        },
+        {
+          "type": "text",
+          "id": "shape8_name",
+          "label": "Shape 8 Name",
+          "default": "Marquise"
+        },
+        {
+          "type": "url",
+          "id": "shape8_url",
+          "label": "Shape 8 URL"
+        },
+        {
+          "type": "text",
+          "id": "shape9_name",
+          "label": "Shape 9 Name",
+          "default": "Asscher"
+        },
+        {
+          "type": "url",
+          "id": "shape9_url",
+          "label": "Shape 9 URL"
+        },
+        {
+          "type": "text",
+          "id": "shape10_name",
+          "label": "Shape 10 Name",
+          "default": "Heart"
+        },
+        {
+          "type": "url",
+          "id": "shape10_url",
+          "label": "Shape 10 URL"
+        },
+        {
+          "type": "header",
+          "content": "Column 2"
+        },
+        {
+          "type": "text",
+          "id": "col2_heading",
+          "label": "Heading",
+          "default": "CREATE YOUR OWN"
+        },
+        {
+          "type": "link_list",
+          "id": "col2_linklist",
+          "label": "Links"
+        },
+        {
+          "type": "header",
+          "content": "Column 3"
+        },
+        {
+          "type": "text",
+          "id": "col3_heading",
+          "label": "Heading",
+          "default": "LOOSE DIAMONDS"
+        },
+        {
+          "type": "link_list",
+          "id": "col3_linklist",
+          "label": "Links"
+        },
+        {
+          "type": "header",
+          "content": "Column 4"
+        },
+        {
+          "type": "text",
+          "id": "col4_heading",
+          "label": "Heading",
+          "default": "EDUCATION"
+        },
+        {
+          "type": "link_list",
+          "id": "col4_linklist",
+          "label": "Links"
+        },
+        {
+          "type": "header",
+          "content": "Bottom Explore / Quiz Bar"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_quiz_bar",
+          "label": "Show Bottom Quiz Bar",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "quiz_badge",
+          "label": "Badge Text",
+          "default": "EXPLORE"
+        },
+        {
+          "type": "text",
+          "id": "quiz_text",
+          "label": "Quiz Link Label",
+          "default": "Start with Our Diamond Quiz"
+        },
+        {
+          "type": "url",
+          "id": "quiz_url",
+          "label": "Quiz Link URL"
+        }
+      ]
+    },
+    {
+      "type": "mega_menu_columns",
+      "name": "Mega Menu: Columns",
+      "settings": [
+        {
+          "type": "header",
+          "content": "Navigation Tab Settings"
+        },
+        {
+          "type": "text",
+          "id": "nav_title",
+          "label": "Navigation Tab Label",
+          "default": "FEATURED"
+        },
+        {
+          "type": "url",
+          "id": "nav_url",
+          "label": "Tab Link URL"
+        },
+        {
+          "type": "text",
+          "id": "badge_text",
+          "label": "Badge Text"
+        },
+        {
+          "type": "color",
+          "id": "badge_bg",
+          "label": "Badge Background Color",
+          "default": "#b38b59"
+        },
+        {
+          "type": "color",
+          "id": "badge_color",
+          "label": "Badge Text Color",
+          "default": "#ffffff"
+        },
+        {
+          "type": "header",
+          "content": "Column 1"
+        },
+        {
+          "type": "text",
+          "id": "col1_title",
+          "label": "Column 1 Title",
+          "default": "Fine Jewelry"
+        },
+        {
+          "type": "link_list",
+          "id": "col1_linklist",
+          "label": "Column 1 Links"
+        },
+        {
+          "type": "header",
+          "content": "Column 2"
+        },
+        {
+          "type": "text",
+          "id": "col2_title",
+          "label": "Column 2 Title",
+          "default": "Gold & Silver"
+        },
+        {
+          "type": "link_list",
+          "id": "col2_linklist",
+          "label": "Column 2 Links"
+        },
+        {
+          "type": "header",
+          "content": "Column 3"
+        },
+        {
+          "type": "text",
+          "id": "col3_title",
+          "label": "Column 3 Title",
+          "default": "Bridal Series"
+        },
+        {
+          "type": "link_list",
+          "id": "col3_linklist",
+          "label": "Column 3 Links"
+        },
+        {
+          "type": "header",
+          "content": "Column 4"
+        },
+        {
+          "type": "text",
+          "id": "col4_title",
+          "label": "Column 4 Title",
+          "default": "Customer Care"
+        },
+        {
+          "type": "link_list",
+          "id": "col4_linklist",
+          "label": "Column 4 Links"
+        },
+        {
+          "type": "header",
+          "content": "Side Promo Banner"
+        },
+        {
+          "type": "image_picker",
+          "id": "banner_image",
+          "label": "Promo Banner Image",
+          "info": "800 x 1000px (4:5) recommended"
+        },
+        {
+          "type": "text",
+          "id": "banner_title",
+          "label": "Banner Heading",
+          "default": "Exclusive Bridal Season"
+        },
+        {
+          "type": "text",
+          "id": "banner_btn",
+          "label": "Button Label",
+          "default": "Explore Now →"
+        },
+        {
+          "type": "url",
+          "id": "banner_link",
+          "label": "Banner URL"
+        }
+      ]
+    },
+    {
+      "type": "category_item",
+      "name": "Category Drawer Item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Category Name",
+          "default": "Diamond Rings"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Category Link URL"
+        },
+        {
+          "type": "text",
+          "id": "badge",
+          "label": "Trailing Badge / Icon",
+          "default": "→"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "ASI - Luxury Mega #1",
+      "category": "Header",
+      "blocks": [
+        {
+          "type": "nav_link",
+          "settings": {
+            "nav_title": "HOME",
+            "nav_url": "/"
+          }
+        },
+        {
+          "type": "mega_menu_cards",
+          "settings": {
+            "nav_title": "SHOP",
+            "nav_url": "/collections/all",
+            "badge_text": "TRENDING",
+            "trigger_title": "Catalog",
+            "card1_title": "Women's Necklace Collection",
+            "card1_desc": "Necklaces have many meanings, including love, faith, and protection.",
+            "card2_title": "Diamond Rings Collection",
+            "card2_desc": "Diamond rings are a symbol of marriage and eternal love.",
+            "card3_title": "Earrings Collection",
+            "card3_desc": "Earrings can complement your outfit and personal style."
+          }
+        },
+        {
+          "type": "mega_menu_swatches",
+          "settings": {
+            "nav_title": "RINGS",
+            "nav_url": "/collections/rings",
+            "badge_text": "POPULAR",
+            "trigger_title": "Rings",
+            "swatch1_label": "Rose Gold",
+            "swatch1_color": "#eaaba0",
+            "swatch2_label": "Yellow Gold",
+            "swatch2_color": "#e5b842",
+            "swatch3_label": "White Gold",
+            "swatch3_color": "#d6d6d6",
+            "swatch4_label": "Platinum",
+            "swatch4_color": "#b8c0c4"
+          }
+        },
+        {
+          "type": "mega_menu_shapes",
+          "settings": {
+            "nav_title": "DIAMONDS",
+            "nav_url": "/collections/diamonds",
+            "badge_text": "NEW",
+            "trigger_title": "Diamonds",
+            "shapes_heading": "SHOP BY SHAPE",
+            "shape1_name": "Round",
+            "shape2_name": "Oval",
+            "shape3_name": "Cushion",
+            "shape4_name": "Emerald",
+            "shape5_name": "Princess",
+            "shape6_name": "Radiant",
+            "shape7_name": "Pear",
+            "shape8_name": "Marquise",
+            "shape9_name": "Asscher",
+            "shape10_name": "Heart",
+            "show_quiz_bar": true,
+            "quiz_badge": "EXPLORE",
+            "quiz_text": "Start with Our Diamond Quiz"
+          }
+        },
+        {
+          "type": "nav_link",
+          "settings": {
+            "nav_title": "ABOUT US",
+            "nav_url": "/pages/about"
+          }
+        },
+        {
+          "type": "nav_link",
+          "settings": {
+            "nav_title": "CONTACT US",
+            "nav_url": "/pages/contact"
+          }
+        },
+        {
+          "type": "category_item",
+          "settings": {
+            "title": "All Collections",
+            "badge": "→"
+          }
+        },
+        {
+          "type": "category_item",
+          "settings": {
+            "title": "Diamond Rings",
+            "badge": "→"
+          }
+        },
+        {
+          "type": "category_item",
+          "settings": {
+            "title": "Necklaces & Pendants",
+            "badge": "→"
+          }
+        },
+        {
+          "type": "category_item",
+          "settings": {
+            "title": "Earrings",
+            "badge": "→"
+          }
+        },
+        {
+          "type": "category_item",
+          "settings": {
+            "title": "Bracelets & Bangles",
+            "badge": "→"
+          }
+        },
+        {
+          "type": "category_item",
+          "settings": {
+            "title": "Wedding & Engagement",
+            "badge": "→"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

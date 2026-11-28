@@ -1,0 +1,293 @@
+/*
+  Prime Section Hub - Trend Report Slider Stylesheet
+  Premium overlay grid/slider with outline buttons, responsive columns, and scroll-snapping.
+*/
+
+.trs-wrapper {
+  background-color: var(--trs-bg, #ffffff);
+  padding-top: var(--trs-pt, 60px);
+  padding-bottom: var(--trs-pb, 60px);
+  box-sizing: border-box;
+  position: relative;
+  width: 100vw;
+  left: 50%;
+  transform: translateX(-50%);
+  display: block;
+}
+
+.trs-wrapper * {
+  box-sizing: border-box;
+}
+
+/* ── Inner Container ── */
+.trs-inner {
+  max-width: var(--trs-container, 1400px);
+  margin: 0 auto;
+  padding: 0 var(--trs-side-pad, 24px);
+}
+
+/* ── Header ── */
+.trs-header {
+  margin-bottom: 32px;
+}
+
+.trs-header--center { text-align: center; }
+.trs-header--center .trs-subtitle { margin-left: auto; margin-right: auto; }
+.trs-header--left { text-align: left; }
+.trs-header--right { text-align: right; }
+.trs-header--right .trs-subtitle { margin-left: auto; }
+
+.trs-heading {
+  font-size: var(--trs-heading-size-d, 36px);
+  color: var(--trs-heading-color, #111111);
+  font-weight: 500;
+  margin: 0 0 8px;
+  line-height: 1.25;
+  font-family: var(--font-heading-family, serif);
+  letter-spacing: -0.01em;
+}
+
+.trs-subtitle {
+  font-size: var(--trs-subtitle-size, 15px);
+  color: var(--trs-subtitle-color, #666666);
+  margin: 0;
+  line-height: 1.6;
+  font-family: var(--font-body-family, inherit);
+  max-width: 600px;
+}
+
+/* ── Slider Wrap ── */
+.trs-slider-wrap {
+  position: relative;
+}
+
+/* ── Track (Scrollable Row) ── */
+.trs-track {
+  display: flex;
+  gap: var(--trs-gap, 20px);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  scroll-behavior: smooth;
+  padding-bottom: 4px;
+}
+
+.trs-track::-webkit-scrollbar {
+  display: none;
+}
+
+/* ── Card ── */
+.trs-card {
+  flex: 0 0 calc((100% - (var(--trs-gap, 20px) * (var(--trs-cols-d, 3) - 1))) / var(--trs-cols-d, 3));
+  scroll-snap-align: start;
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--trs-img-radius, 0px);
+}
+
+/* ── Card Image Container ── */
+.trs-card-img-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: var(--trs-aspect-ratio, 3/4);
+  overflow: hidden;
+  background: #f4f3ef;
+}
+
+.trs-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.trs-card:hover .trs-card-img {
+  transform: scale(1.05);
+}
+
+.trs-card-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #efece6;
+}
+
+.trs-placeholder-svg {
+  width: 60%;
+  height: 60%;
+  fill: #8e8b82;
+  opacity: 0.65;
+}
+
+/* ── Content Overlay ── */
+.trs-card-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  text-align: center;
+  padding: 32px 24px;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.78) 0%,
+    rgba(0, 0, 0, 0.35) 45%,
+    rgba(0, 0, 0, 0) 85%
+  );
+  transition: opacity 0.35s ease;
+}
+
+.trs-card-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}
+
+.trs-card-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--trs-card-title-color, #ffffff);
+  margin-bottom: 8px;
+  opacity: 0.85;
+}
+
+.trs-card-title {
+  font-size: var(--trs-card-title-size, 24px);
+  color: var(--trs-card-title-color, #ffffff);
+  font-weight: 400;
+  margin: 0 0 10px;
+  line-height: 1.3;
+  font-family: var(--font-heading-family, serif);
+}
+
+.trs-card-desc {
+  font-size: var(--trs-card-desc-size, 14px);
+  color: var(--trs-card-desc-color, #f3f4f6);
+  margin: 0 0 20px;
+  line-height: 1.5;
+  font-family: var(--font-body-family, inherit);
+  font-weight: 300;
+  opacity: 0.9;
+  letter-spacing: 0.02em;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── Card Outline Button ── */
+.trs-card-btn {
+  display: inline-block;
+  padding: 10px 32px;
+  font-size: 13px;
+  font-weight: 500;
+  text-transform: capitalize;
+  letter-spacing: 0.05em;
+  text-decoration: none;
+  border: 1px solid var(--trs-btn-border-color, #ffffff);
+  color: var(--trs-btn-text-color, #ffffff);
+  background: transparent;
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  border-radius: 2px;
+}
+
+.trs-card-btn:hover {
+  background-color: var(--trs-btn-bg-hover, #ffffff);
+  color: var(--trs-btn-text-hover, #111111);
+  border-color: var(--trs-btn-bg-hover, #ffffff);
+}
+
+/* ── Navigation Arrows ── */
+.trs-arrow {
+  position: absolute;
+  top: calc(50% - 20px);
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--trs-arrow-bg, #ffffff);
+  color: var(--trs-arrow-icon, #111111);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 5;
+  transition: opacity 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+  opacity: 0;
+}
+
+.trs-arrow svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.trs-slider-wrap:hover .trs-arrow,
+.trs-arrow:focus-visible {
+  opacity: 1;
+}
+
+.trs-arrow:hover {
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+  transform: translateY(-50%) scale(1.06);
+}
+
+.trs-arrow.trs-hidden {
+  opacity: 0 !important;
+  pointer-events: none;
+}
+
+.trs-arrow-prev {
+  left: -22px;
+}
+
+.trs-arrow-next {
+  right: -22px;
+}
+
+/* ── Mobile Responsive ── */
+@media (max-width: 767px) {
+  .trs-wrapper {
+    left: 0;
+    transform: none;
+    width: 100%;
+  }
+
+  .trs-inner {
+    padding: 0 var(--trs-side-pad-m, 16px);
+  }
+
+  .trs-heading {
+    font-size: var(--trs-heading-size-m, 26px);
+  }
+
+  .trs-track {
+    scroll-snap-type: x mandatory;
+    gap: 14px;
+  }
+
+  .trs-card {
+    flex: 0 0 calc(84% - 10px);
+    scroll-snap-align: center;
+  }
+
+  .trs-card-overlay {
+    padding: 22px 16px;
+  }
+
+  .trs-arrow {
+    display: none;
+  }
+}

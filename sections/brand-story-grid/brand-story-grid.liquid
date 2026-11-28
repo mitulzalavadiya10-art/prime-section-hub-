@@ -1,0 +1,459 @@
+{%- comment -%} Section: ASI - Brand Story #1 | ID: brand-story-grid {%- endcomment -%}
+{%- comment -%}
+  Brand Story Grid Section
+  A luxury 4-column brand editorial & craft story grid:
+  - Header: Centered serif heading with italicized emphasis ("Discover the story behind our brand and craft.")
+  - 4 Story Cards: Aspect ratio frame with smooth hover zoom, serif titles, uppercase descriptions, and whole card clickable links.
+  - Mobile: Smooth horizontal swipe with snap alignment.
+{%- endcomment -%}
+
+{%- style -%}
+.bsg-section-{{ section.id }} {
+  position: relative;
+  width: 100%;
+  background-color: {{ section.settings.bg_color }};
+  padding-top: {{ section.settings.padding_top }}px;
+  padding-bottom: {{ section.settings.padding_bottom }}px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.bsg-container-{{ section.id }} {
+  width: 100%;
+  max-width: {{ section.settings.container_width }}px;
+  margin: 0 auto;
+  padding: 0 32px;
+  box-sizing: border-box;
+}
+
+/* Header */
+.bsg-header-{{ section.id }} {
+  text-align: center;
+  margin-bottom: 56px;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.bsg-heading-{{ section.id }} {
+  font-family: var(--font-heading-family, var(--heading-font-family, "Playfair Display", "Cormorant Garamond", Georgia, serif));
+  font-size: clamp(28px, 4vw, {{ section.settings.heading_font_size }}px);
+  font-weight: 400;
+  line-height: 1.25;
+  color: {{ section.settings.heading_color }};
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.bsg-heading-{{ section.id }} i,
+.bsg-heading-{{ section.id }} em {
+  font-style: italic;
+  font-family: inherit;
+}
+
+.bsg-subheading-{{ section.id }} {
+  font-size: 14px;
+  color: {{ section.settings.text_color }};
+  margin-top: 14px;
+  margin-bottom: 0;
+  line-height: 1.6;
+}
+
+/* Grid Layout */
+.bsg-grid-{{ section.id }} {
+  display: grid;
+  grid-template-columns: repeat({{ section.settings.columns_desktop }}, 1fr);
+  gap: {{ section.settings.grid_gap }}px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Story Card */
+.bsg-card-{{ section.id }} {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+  box-sizing: border-box;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.bsg-card-img-wrapper-{{ section.id }} {
+  width: 100%;
+  aspect-ratio: {{ section.settings.image_aspect_ratio }};
+  overflow: hidden;
+  position: relative;
+  background-color: #f4f4f4;
+  margin-bottom: 20px;
+}
+
+.bsg-card-img-{{ section.id }} {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.bsg-card-{{ section.id }}:hover .bsg-card-img-{{ section.id }} {
+  transform: scale(1.06);
+}
+
+.bsg-placeholder-svg-{{ section.id }} {
+  width: 100%;
+  height: 100%;
+  background-color: #f4f4f4;
+  fill: #808080;
+  display: block;
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.bsg-card-{{ section.id }}:hover .bsg-placeholder-svg-{{ section.id }} {
+  transform: scale(1.04);
+}
+
+.bsg-card-content-{{ section.id }} {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.bsg-card-title-{{ section.id }} {
+  font-family: var(--font-heading-family, var(--heading-font-family, "Playfair Display", "Cormorant Garamond", Georgia, serif));
+  font-size: {{ section.settings.card_title_size }}px;
+  font-weight: 400;
+  line-height: 1.3;
+  color: {{ section.settings.card_title_color }};
+  margin: 0 0 8px 0;
+  transition: opacity 0.25s ease;
+}
+
+.bsg-card-{{ section.id }}:hover .bsg-card-title-{{ section.id }} {
+  opacity: 0.75;
+}
+
+.bsg-card-desc-{{ section.id }} {
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  line-height: 1.5;
+  color: {{ section.settings.card_desc_color }};
+  margin: 0;
+}
+
+/* Tablet Responsiveness */
+@media (max-width: 1024px) {
+  .bsg-grid-{{ section.id }} {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+  .bsg-container-{{ section.id }} {
+    padding: 0 24px;
+  }
+}
+
+/* Mobile Responsiveness — Smooth Horizontal Swipe */
+@media (max-width: 749px) {
+  .bsg-container-{{ section.id }} {
+    padding: 0 20px;
+  }
+  .bsg-header-{{ section.id }} {
+    margin-bottom: 36px;
+  }
+  .bsg-grid-{{ section.id }} {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    gap: 16px;
+    padding-bottom: 12px;
+    scrollbar-width: none;
+  }
+  .bsg-grid-{{ section.id }}::-webkit-scrollbar {
+    display: none;
+  }
+  .bsg-card-{{ section.id }} {
+    flex: 0 0 78%;
+    min-width: 240px;
+    scroll-snap-align: start;
+  }
+}
+{%- endstyle -%}
+
+<div class="bsg-section-{{ section.id }}" id="bsg-section-{{ section.id }}">
+  <div class="bsg-container-{{ section.id }}">
+    
+    <!-- Section Header -->
+    {% if section.settings.heading != blank %}
+      <div class="bsg-header-{{ section.id }}">
+        <h2 class="bsg-heading-{{ section.id }}">{{ section.settings.heading }}</h2>
+        {% if section.settings.subheading != blank %}
+          <p class="bsg-subheading-{{ section.id }}">{{ section.settings.subheading }}</p>
+        {% endif %}
+      </div>
+    {% endif %}
+
+    <!-- 4-Column Grid / Mobile Swipe Track -->
+    <div class="bsg-grid-{{ section.id }}">
+      {% for block in section.blocks %}
+        {% assign card_url = block.settings.link | default: routes.all_products_collection_url %}
+        <a href="{{ card_url }}" class="bsg-card-{{ section.id }}" {{ block.shopify_attributes }}>
+          
+          <div class="bsg-card-img-wrapper-{{ section.id }}">
+            {% if block.settings.image != blank %}
+              <img 
+                src="{{ block.settings.image | image_url: width: 800 }}" 
+                alt="{{ block.settings.title | default: 'Brand Story' | escape }}" 
+                class="bsg-card-img-{{ section.id }}" 
+                loading="lazy" 
+              />
+            {% else %}
+              {% capture bsg_placeholder %}{% cycle 'collection-1', 'collection-2', 'collection-3', 'collection-4' %}{% endcapture %}
+              {% capture bsg_placeholder_class %}bsg-placeholder-svg-{{ section.id }}{% endcapture %}
+              {{ bsg_placeholder | placeholder_svg_tag: bsg_placeholder_class }}
+            {% endif %}
+          </div>
+
+          <div class="bsg-card-content-{{ section.id }}">
+            {% if block.settings.title != blank %}
+              <h3 class="bsg-card-title-{{ section.id }}">{{ block.settings.title }}</h3>
+            {% endif %}
+            {% if block.settings.description != blank %}
+              <p class="bsg-card-desc-{{ section.id }}">{{ block.settings.description }}</p>
+            {% endif %}
+          </div>
+
+        </a>
+      {% endfor %}
+    </div>
+
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "ASI - Brand Story #1",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Heading & Content"
+    },
+    {
+      "type": "richtext",
+      "id": "heading",
+      "label": "Heading (Supports Italic)",
+      "default": "<p>Discover <em>the story</em> behind our brand and craft.</p>"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading (Optional)"
+    },
+    {
+      "type": "range",
+      "id": "heading_font_size",
+      "min": 24,
+      "max": 64,
+      "step": 2,
+      "unit": "px",
+      "default": 44,
+      "label": "Heading Font Size"
+    },
+    {
+      "type": "header",
+      "content": "Layout Settings"
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "default": 4,
+      "label": "Columns on Desktop"
+    },
+    {
+      "type": "select",
+      "id": "image_aspect_ratio",
+      "label": "Image Aspect Ratio",
+      "options": [
+        {
+          "value": "1 / 1",
+          "label": "Square (1:1)"
+        },
+        {
+          "value": "4 / 5",
+          "label": "Portrait (4:5)"
+        },
+        {
+          "value": "3 / 4",
+          "label": "Tall Portrait (3:4)"
+        },
+        {
+          "value": "16 / 9",
+          "label": "Landscape (16:9)"
+        }
+      ],
+      "default": "1 / 1"
+    },
+    {
+      "type": "range",
+      "id": "card_title_size",
+      "min": 16,
+      "max": 32,
+      "step": 2,
+      "unit": "px",
+      "default": 22,
+      "label": "Card Title Font Size"
+    },
+    {
+      "type": "range",
+      "id": "grid_gap",
+      "min": 16,
+      "max": 48,
+      "step": 4,
+      "unit": "px",
+      "default": 32,
+      "label": "Grid Gap"
+    },
+    {
+      "type": "range",
+      "id": "container_width",
+      "min": 1000,
+      "max": 1600,
+      "step": 50,
+      "unit": "px",
+      "default": 1350,
+      "label": "Container Max Width"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Section Background Color",
+      "default": "#fbfaf8"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Color",
+      "default": "#1a1a1a"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Subheading Color",
+      "default": "#666666"
+    },
+    {
+      "type": "color",
+      "id": "card_title_color",
+      "label": "Card Title Color",
+      "default": "#1a1a1a"
+    },
+    {
+      "type": "color",
+      "id": "card_desc_color",
+      "label": "Card Description Color",
+      "default": "#222222"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 140,
+      "step": 4,
+      "unit": "px",
+      "default": 80,
+      "label": "Padding Top"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 140,
+      "step": 4,
+      "unit": "px",
+      "default": 80,
+      "label": "Padding Bottom"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "story_card",
+      "name": "Story Card",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Card Image",
+          "info": "1000 x 1000px (1:1) recommended"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Card Title",
+          "default": "Our Story"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Card Description",
+          "default": "THE INSPIRATION AND CRAFT BEHIND OUR BAGS."
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Card Link URL"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "ASI - Brand Story #1",
+      "category": "Story",
+      "blocks": [
+        {
+          "type": "story_card",
+          "settings": {
+            "title": "Our Story",
+            "description": "THE INSPIRATION AND CRAFT BEHIND OUR BAGS."
+          }
+        },
+        {
+          "type": "story_card",
+          "settings": {
+            "title": "Blog Update",
+            "description": "STORIES, IDEAS, AND UPDATES FROM OUR STUDIO."
+          }
+        },
+        {
+          "type": "story_card",
+          "settings": {
+            "title": "See Us In Stores",
+            "description": "FIND OUR BAGS IN SELECTED PARTNER STORES"
+          }
+        },
+        {
+          "type": "story_card",
+          "settings": {
+            "title": "Materials",
+            "description": "CAREFULLY CHOSEN MATERIALS FOR LASTING EVERYDAY BAGS"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

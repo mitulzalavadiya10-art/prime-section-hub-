@@ -1,0 +1,476 @@
+{%- comment -%} Section: ASI - Bouncing Cards #1 | ID: bouncing-image-hero {%- endcomment -%}
+{% comment %}
+  ============================================================================
+  Bouncing Image Hero
+  Prime Section Hub
+  Minimalist full-width editorial hero featuring centered dual-shade typography
+  and ultra-smooth gravitational bouncing image cards on mouse/touch interaction.
+  Edge-to-edge zero white space, zero horizontal scrollbar.
+  ============================================================================
+{% endcomment %}
+
+{%- assign raw_card_desk = section.settings.card_size_desktop | default: 18 -%}
+{%- if raw_card_desk > 50 -%}
+  {%- assign desk_vw = 18 -%}
+{%- else -%}
+  {%- assign desk_vw = raw_card_desk -%}
+{%- endif -%}
+
+{%- assign raw_card_mob = section.settings.card_size_mobile | default: 34 -%}
+{%- if raw_card_mob > 70 -%}
+  {%- assign mob_vw = 34 -%}
+{%- else -%}
+  {%- assign mob_vw = raw_card_mob -%}
+{%- endif -%}
+
+{%- style -%}
+  #bih-section-{{ section.id }} {
+    --bih-bg-color: {{ section.settings.bg_color }};
+    --bih-text-color: {{ section.settings.text_color }};
+    --bih-sub-text-color: {{ section.settings.sub_text_color }};
+    --bih-min-height: {{ section.settings.min_height }}vh;
+    --bih-card-size-desk: clamp(180px, {{ desk_vw }}vw, 260px);
+    --bih-card-size-mob: clamp(110px, {{ mob_vw }}vw, 160px);
+    --bih-card-radius: {{ section.settings.card_radius | default: 14 }}px;
+    position: relative !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+    background-color: {{ section.settings.bg_color }} !important;
+    box-sizing: border-box !important;
+    overflow: clip !important;
+  }
+
+  @supports not (overflow: clip) {
+    #bih-section-{{ section.id }} {
+      overflow: hidden !important;
+    }
+  }
+
+  #bih-section-{{ section.id }} .bih-content-wrap {
+    {% if section.settings.text_alignment == 'left' %}
+      align-items: flex-start;
+      text-align: left;
+    {% elsif section.settings.text_alignment == 'right' %}
+      align-items: flex-end;
+      text-align: right;
+    {% else %}
+      align-items: center;
+      text-align: center;
+    {% endif %}
+  }
+
+  #bih-section-{{ section.id }} .bih-headline-group {
+    {% if section.settings.text_alignment == 'left' %}
+      align-items: flex-start;
+      text-align: left;
+    {% elsif section.settings.text_alignment == 'right' %}
+      align-items: flex-end;
+      text-align: right;
+    {% else %}
+      align-items: center;
+      text-align: center;
+    {% endif %}
+  }
+
+  #shopify-section-{{ section.id }} {
+    background-color: {{ section.settings.bg_color }} !important;
+  }
+
+  #bih-section-{{ section.id }} .bih-title-line {
+    font-size: {{ section.settings.title_size_desktop }}px;
+    text-align: {{ section.settings.text_alignment }};
+  }
+
+  #bih-section-{{ section.id }} .bih-title-line--1,
+  #bih-section-{{ section.id }} .bih-title-line--1 * {
+    color: {{ section.settings.text_color }} !important;
+  }
+
+  #bih-section-{{ section.id }} .bih-title-line--2,
+  #bih-section-{{ section.id }} .bih-title-line--2 * {
+    color: {{ section.settings.sub_text_color }} !important;
+  }
+
+  #bih-section-{{ section.id }} .bih-bouncing-card {
+    width: var(--bih-card-size-desk, 240px) !important;
+    height: var(--bih-card-size-desk, 240px) !important;
+    border-radius: {{ section.settings.card_radius | default: 14 }}px !important;
+    {% if section.settings.card_ratio == 'portrait' %}
+      aspect-ratio: 3 / 4;
+      height: calc(var(--bih-card-size-desk, 240px) * 1.333) !important;
+    {% elsif section.settings.card_ratio == 'landscape' %}
+      aspect-ratio: 4 / 3;
+      height: calc(var(--bih-card-size-desk, 240px) * 0.75) !important;
+    {% else %}
+      aspect-ratio: 1 / 1;
+    {% endif %}
+
+    {% if section.settings.enable_card_border %}
+      border: 1px solid {{ section.settings.card_border_color | default: '#333333' }} !important;
+    {% else %}
+      border: none !important;
+    {% endif %}
+
+    {% if section.settings.enable_card_shadow %}
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.16), 0 4px 10px rgba(0, 0, 0, 0.08) !important;
+    {% else %}
+      box-shadow: none !important;
+    {% endif %}
+  }
+
+  @media (max-width: 768px) {
+    #bih-section-{{ section.id }} .bih-bouncing-card {
+      width: var(--bih-card-size-mob, 150px) !important;
+      height: var(--bih-card-size-mob, 150px) !important;
+      {% if section.settings.card_ratio == 'portrait' %}
+        height: calc(var(--bih-card-size-mob, 150px) * 1.333) !important;
+      {% elsif section.settings.card_ratio == 'landscape' %}
+        height: calc(var(--bih-card-size-mob, 150px) * 0.75) !important;
+      {% else %}
+        height: var(--bih-card-size-mob, 150px) !important;
+      {% endif %}
+      border-radius: calc({{ section.settings.card_radius | default: 14 }}px * 0.8) !important;
+    }
+    #bih-section-{{ section.id }} .bih-title-line {
+      font-size: {{ section.settings.title_size_mobile }}px;
+    }
+  }
+{%- endstyle -%}
+
+<section
+  class="bih-section bih-section-{{ section.id }} bih-section--full-width"
+  id="bih-section-{{ section.id }}"
+  data-section-id="{{ section.id }}"
+  data-spawn-distance="{{ section.settings.spawn_distance }}"
+  data-fall-speed="{{ section.settings.fall_speed }}"
+  data-bounce-intensity="{{ section.settings.bounce_intensity }}"
+  data-max-cards="{{ section.settings.max_cards }}"
+>
+  <div class="bih-container">
+    {% comment %} Center Headline (Dual-Shade from Single Heading Field) {% endcomment %}
+    {%- assign raw_heading = section.settings.heading | default: "Move your mouse to make\nimages fall and bounce" -%}
+    {%- assign lines = raw_heading | newline_to_br | split: '<br />' -%}
+
+    <div class="bih-content-wrap">
+      <div class="bih-headline-group">
+        {%- for line in lines -%}
+          {%- assign trimmed = line | strip -%}
+          {%- if trimmed != blank -%}
+            {%- if forloop.first -%}
+              <h1 class="bih-title-line bih-title-line--1">
+                <span>{{ trimmed }}</span>
+              </h1>
+            {%- else -%}
+              <div class="bih-title-line bih-title-line--2">
+                <span>{{ trimmed }}</span>
+              </div>
+            {%- endif -%}
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+
+  {% comment %} Hidden Media Pool for Image Cards {% endcomment %}
+  <div class="bih-media-pool" aria-hidden="true" style="display:none;">
+    {% for block in section.blocks %}
+      {% if block.settings.image != blank %}
+        <img
+          src="{{ block.settings.image | image_url: width: 600 }}"
+          alt="{{ block.settings.image.alt | default: 'Showcase Media' | escape }}"
+          class="bih-pool-item"
+          loading="lazy"
+          {{ block.shopify_attributes }}
+        >
+      {% endif %}
+    {% endfor %}
+  </div>
+
+  {% comment %} Canvas / Stage for dynamically spawned bouncing cards {% endcomment %}
+  <div class="bih-stage" aria-hidden="true"></div>
+</section>
+
+{% schema %}
+{
+  "name": "ASI - Bouncing Cards #1",
+  "tag": "section",
+  "class": "section shopify-section--full-width bih-section-wrapper",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Heading & Content"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Main Heading",
+      "default": "Move your mouse to make\nimages fall and bounce",
+      "info": "Press Enter to create line 2 with shaded gray text."
+    },
+    {
+      "type": "range",
+      "id": "title_size_desktop",
+      "min": 28,
+      "max": 84,
+      "step": 2,
+      "unit": "px",
+      "label": "Heading Size (Desktop)",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "title_size_mobile",
+      "min": 20,
+      "max": 50,
+      "step": 2,
+      "unit": "px",
+      "label": "Heading Size (Mobile)",
+      "default": 34
+    },
+    {
+      "type": "select",
+      "id": "text_alignment",
+      "label": "Text Alignment",
+      "options": [
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "header",
+      "content": "Card Geometry & Appearance"
+    },
+    {
+      "type": "range",
+      "id": "card_size_desktop",
+      "min": 10,
+      "max": 40,
+      "step": 1,
+      "unit": "%",
+      "label": "Card Size (Desktop)",
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "card_size_mobile",
+      "min": 10,
+      "max": 60,
+      "step": 1,
+      "unit": "%",
+      "label": "Card Size (Mobile)",
+      "default": 34
+    },
+    {
+      "type": "range",
+      "id": "card_radius",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "label": "Card Corner Radius",
+      "default": 14
+    },
+    {
+      "type": "select",
+      "id": "card_ratio",
+      "label": "Card Aspect Ratio",
+      "options": [
+        {
+          "value": "square",
+          "label": "Square (1:1)"
+        },
+        {
+          "value": "portrait",
+          "label": "Portrait (3:4)"
+        },
+        {
+          "value": "landscape",
+          "label": "Landscape (4:3)"
+        }
+      ],
+      "default": "square"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_card_border",
+      "label": "Enable Card Border",
+      "default": false
+    },
+    {
+      "type": "color",
+      "id": "card_border_color",
+      "label": "Card Border Color",
+      "default": "#333333"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_card_shadow",
+      "label": "Enable Card Drop Shadow",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Physics & Animation Controls"
+    },
+    {
+      "type": "range",
+      "id": "spawn_distance",
+      "min": 30,
+      "max": 160,
+      "step": 5,
+      "unit": "px",
+      "label": "Spawn Sensitivity (Distance)",
+      "default": 65
+    },
+    {
+      "type": "select",
+      "id": "fall_speed",
+      "label": "Fall Speed Style",
+      "options": [
+        {
+          "value": "floaty",
+          "label": "Floaty & Gentle (Slow)"
+        },
+        {
+          "value": "balanced",
+          "label": "Balanced Natural"
+        },
+        {
+          "value": "snappy",
+          "label": "Snappy & Energetic"
+        }
+      ],
+      "default": "balanced"
+    },
+    {
+      "type": "range",
+      "id": "bounce_intensity",
+      "min": 10,
+      "max": 30,
+      "step": 2,
+      "label": "Bounce Rebound Height",
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "max_cards",
+      "min": 4,
+      "max": 14,
+      "step": 1,
+      "label": "Max Active Cards on Screen",
+      "default": 8
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#121212"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Heading Line 1 (White)",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "sub_text_color",
+      "label": "Heading Line 2 (Shaded Gray)",
+      "default": "#888888"
+    },
+    {
+      "type": "header",
+      "content": "Section Sizing & Spacing"
+    },
+    {
+      "type": "range",
+      "id": "min_height",
+      "min": 50,
+      "max": 100,
+      "step": 5,
+      "unit": "vh",
+      "label": "Section Height",
+      "default": 100
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 10,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 10,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 0
+    }
+  ],
+  "blocks": [
+    {
+      "type": "image",
+      "name": "Image Card",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Card Image",
+          "info": "900 x 1200px (3:4) recommended"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "ASI - Bouncing Cards #1",
+      "blocks": [
+        {
+          "type": "image"
+        },
+        {
+          "type": "image"
+        },
+        {
+          "type": "image"
+        },
+        {
+          "type": "image"
+        },
+        {
+          "type": "image"
+        },
+        {
+          "type": "image"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

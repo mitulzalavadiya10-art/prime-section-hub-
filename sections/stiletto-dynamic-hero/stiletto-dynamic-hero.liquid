@@ -1,0 +1,288 @@
+{%- comment -%} Section: ASI - Dynamic Hero #1 | ID: stiletto-dynamic-hero {%- endcomment -%}
+{%- style -%}
+  .sdh-wrapper-{{ section.id }} {
+    --sdh-height: {{ section.settings.desktop_height }};
+  }
+  {%- if section.settings.content_alignment == 'center' -%}
+    .sdh-wrapper-{{ section.id }} .sdh-content-container {
+      align-items: center;
+    }
+    .sdh-wrapper-{{ section.id }} .sdh-text-content {
+      text-align: center;
+    }
+    .sdh-wrapper-{{ section.id }} .sdh-buttons {
+      justify-content: center;
+    }
+  {%- elsif section.settings.content_alignment == 'right' -%}
+    .sdh-wrapper-{{ section.id }} .sdh-content-container {
+      align-items: flex-end;
+    }
+    .sdh-wrapper-{{ section.id }} .sdh-text-content {
+      text-align: right;
+    }
+    .sdh-wrapper-{{ section.id }} .sdh-buttons {
+      justify-content: flex-end;
+    }
+  {%- endif -%}
+{%- endstyle -%}
+
+<div class="sdh-wrapper sdh-wrapper-{{ section.id }}">
+  
+  {%- comment -%} Background Media {%- endcomment -%}
+  {%- if section.settings.bg_video != blank -%}
+    <video class="sdh-media" autoplay loop muted playsinline>
+      {%- for source in section.settings.bg_video.sources -%}
+        <source src="{{ source.url }}" type="{{ source.mime_type }}">
+      {%- endfor -%}
+    </video>
+  {%- elsif section.settings.bg_image != blank -%}
+    <img src="{{ section.settings.bg_image | image_url: width: 2000 }}" alt="{{ section.settings.heading | escape }}" class="sdh-media" loading="lazy">
+  {%- else -%}
+    {{ 'lifestyle-1' | placeholder_svg_tag: 'sdh-media' }}
+  {%- endif -%}
+
+  {%- comment -%} Overlay Gradient {%- endcomment -%}
+  <div class="sdh-overlay" style="opacity: {{ section.settings.overlay_opacity | divided_by: 100.0 }}"></div>
+
+  {%- comment -%} Text Content {%- endcomment -%}
+  <div class="sdh-content-container">
+    <div class="sdh-text-content">
+      {%- if section.settings.heading != blank -%}
+        <h2 class="sdh-heading">{{ section.settings.heading }}</h2>
+      {%- endif -%}
+      
+      {%- if section.settings.description != blank -%}
+        <p class="sdh-description">{{ section.settings.description }}</p>
+      {%- endif -%}
+
+      <div class="sdh-buttons">
+        {%- if section.settings.btn_1_label != blank -%}
+          <a href="{{ section.settings.btn_1_link | default: '#' }}" class="sdh-btn sdh-btn-solid">{{ section.settings.btn_1_label }}</a>
+        {%- endif -%}
+        {%- if section.settings.btn_2_label != blank -%}
+          <a href="{{ section.settings.btn_2_link | default: '#' }}" class="sdh-btn sdh-btn-outline">{{ section.settings.btn_2_label }}</a>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+
+  {%- comment -%} Floating Product Widget {%- endcomment -%}
+  {%- if section.blocks.size > 0 -%}
+    <div class="sdh-widget-wrapper" data-slide-index="0" data-slide-count="{{ section.blocks.size }}" id="sdh-widget-{{ section.id }}">
+      
+      {%- if section.blocks.size > 1 -%}
+        <div class="sdh-widget-nav">
+          <button class="sdh-nav-btn sdh-prev" aria-label="Previous product">
+            <svg viewBox="0 0 24 24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+          </button>
+          <button class="sdh-nav-btn sdh-next" aria-label="Next product">
+            <svg viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+          </button>
+        </div>
+      {%- endif -%}
+
+      <div class="sdh-widget-card">
+        <div class="sdh-widget-slides" id="sdh-slides-{{ section.id }}">
+          {%- for block in section.blocks -%}
+            {%- assign product = block.settings.product -%}
+            <div class="sdh-slide">
+              {%- if product != blank -%}
+                <img src="{{ product.featured_image | image_url: width: 200 }}" alt="{{ product.title | escape }}" class="sdh-widget-image">
+                <div class="sdh-widget-info">
+                  <h4 class="sdh-widget-title">{{ product.title }}</h4>
+                  <p class="sdh-widget-price">{{ product.price | money }}</p>
+                  <a href="{{ product.url }}" class="sdh-widget-link">Choose options</a>
+                </div>
+              {%- else -%}
+                {{ 'product-1' | placeholder_svg_tag: 'sdh-widget-image' }}
+                <div class="sdh-widget-info">
+                  <h4 class="sdh-widget-title">Example Product</h4>
+                  <p class="sdh-widget-price">$99.00</p>
+                  <a href="#" class="sdh-widget-link">Choose options</a>
+                </div>
+              {%- endif -%}
+            </div>
+          {%- endfor -%}
+        </div>
+      </div>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function() {
+        var wrapper = document.getElementById('sdh-widget-{{ section.id }}');
+        if (!wrapper) return;
+        
+        var slidesContainer = document.getElementById('sdh-slides-{{ section.id }}');
+        var slides = slidesContainer.querySelectorAll('.sdh-slide');
+        var prevBtn = wrapper.querySelector('.sdh-prev');
+        var nextBtn = wrapper.querySelector('.sdh-next');
+        
+        var currentIndex = 0;
+        var totalSlides = slides.length;
+        
+        function updateSlider() {
+          slides.forEach(function(slide) {
+            slide.style.transform = 'translateX(-' + (currentIndex * 100) + '%)';
+          });
+        }
+        
+        if(prevBtn && nextBtn) {
+          prevBtn.addEventListener('click', function() {
+            currentIndex = (currentIndex > 0) ? currentIndex - 1 : totalSlides - 1;
+            updateSlider();
+          });
+          
+          nextBtn.addEventListener('click', function() {
+            currentIndex = (currentIndex < totalSlides - 1) ? currentIndex + 1 : 0;
+            updateSlider();
+          });
+        }
+      });
+    </script>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "ASI - Dynamic Hero #1",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Layout Settings"
+    },
+    {
+      "type": "select",
+      "id": "desktop_height",
+      "label": "Desktop Height",
+      "options": [
+        {
+          "value": "70vh",
+          "label": "Small (70vh)"
+        },
+        {
+          "value": "85vh",
+          "label": "Medium (85vh)"
+        },
+        {
+          "value": "100vh",
+          "label": "Full Screen (100vh)"
+        }
+      ],
+      "default": "100vh"
+    },
+    {
+      "type": "select",
+      "id": "content_alignment",
+      "label": "Content Alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "header",
+      "content": "Background Media"
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_image",
+      "label": "Background Image",
+      "info": "1920 x 1080px (16:9) recommended"
+    },
+    {
+      "type": "video",
+      "id": "bg_video",
+      "label": "Background Video",
+      "info": "Upload a video. If provided, it overrides the image."
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "label": "Overlay Opacity",
+      "default": 100
+    },
+    {
+      "type": "header",
+      "content": "Text Content"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "default": "A PAIR IN MOTION"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Fluid satin separates that move together beautifully."
+    },
+    {
+      "type": "header",
+      "content": "Buttons"
+    },
+    {
+      "type": "text",
+      "id": "btn_1_label",
+      "label": "Primary Button Label",
+      "default": "SHOP NOW"
+    },
+    {
+      "type": "url",
+      "id": "btn_1_link",
+      "label": "Primary Button Link"
+    },
+    {
+      "type": "text",
+      "id": "btn_2_label",
+      "label": "Secondary Button Label",
+      "default": "LOOKBOOK"
+    },
+    {
+      "type": "url",
+      "id": "btn_2_link",
+      "label": "Secondary Button Link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "featured_product",
+      "name": "Featured Product",
+      "limit": 5,
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Select Product"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "ASI - Dynamic Hero #1",
+      "category": "Hero",
+      "blocks": [
+        {
+          "type": "featured_product"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

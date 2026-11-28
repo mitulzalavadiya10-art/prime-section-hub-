@@ -1,0 +1,70 @@
+{
+  "name": "prime-section-hub",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "npm run compile-sections && react-router build",
+    "full-build": "npm run build && node scripts/full-build.mjs",
+    "postinstall": "prisma generate",
+    "compile-sections": "node scripts/compile-sections.js",
+    "dev": "npm run compile-sections && node scripts/warm-db.cjs && shopify app dev",
+    "dev:server": "react-router dev",
+    "dev:vite": "react-router dev",
+    "lint": "eslint --cache --cache-location ./node_modules/.cache/eslint .",
+    "shopify": "shopify",
+    "start": "react-router-serve ./build/server/index.js",
+    "start:production": "cross-env PORT=3000 NODE_ENV=production react-router-serve ./build/server/index.js",
+    "start:staging": "cross-env PORT=3001 NODE_ENV=staging react-router-serve ./build/server/index.js",
+    "start-server": "pm2 start ecosystem.config.cjs --env production",
+    "start-staging-server": "pm2 start ecosystem.config.cjs --env staging",
+    "docker-start": "npm run setup && npm run start",
+    "setup": "prisma generate && prisma migrate deploy",
+    "typecheck": "tsc"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=20.10.0"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.19.0",
+    "@react-router/serve": "^7.15.1",
+    "@shopify/app-bridge-react": "^4.1.6",
+    "@shopify/polaris": "^13.9.5",
+    "@shopify/shopify-app-react-router": "^1.2.0",
+    "@shopify/shopify-app-session-storage-prisma": "^9.0.0",
+    "dotenv": "^16.4.7",
+    "i18next": "^26.4.2",
+    "i18next-browser-languagedetector": "^8.2.1",
+    "instagram-url-direct": "^2.0.7",
+    "isbot": "^5.1.0",
+    "lottie-react": "^2.4.1",
+    "nodemailer": "^8.0.11",
+    "prisma": "^6.19.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-i18next": "^17.0.13",
+    "react-router": "^7.6.2",
+    "resend": "^6.12.4",
+    "winston": "^3.17.0",
+    "winston-daily-rotate-file": "^5.0.0"
+  },
+  "devDependencies": {
+    "@react-router/dev": "^7.6.2",
+    "@shopify/app-bridge-types": "^0.0.8",
+    "@shopify/cli": "3.94.3",
+    "@types/node": "^25.9.1",
+    "@types/nodemailer": "^8.0.1",
+    "@types/react": "^18.2.0",
+    "@types/react-dom": "^18.2.0",
+    "cross-env": "^10.1.0",
+    "eslint": "^8.57.0",
+    "eslint-config-prettier": "^9.1.0",
+    "liquidjs": "^10.29.0",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.3",
+    "vite-tsconfig-paths": "^5.1.4"
+  },
+  "workspaces": [
+    "extensions/*"
+  ]
+}

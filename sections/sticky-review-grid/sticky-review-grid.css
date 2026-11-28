@@ -1,0 +1,407 @@
+/* Sticky Review Grid Section Styles */
+.shopify-section:has(.srg-track) {
+  overflow: visible !important;
+}
+
+/* Outer Scroll Track Container */
+.srg-track {
+  position: relative;
+  width: 100%;
+  height: var(--srg-track-height, 350vh);
+  background-color: var(--srg-bg-color, #eaf2f8);
+  box-sizing: border-box;
+  overflow: visible !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Pinned Viewport Screen (Stays fixed at top: 0, height: 100vh) */
+.srg-sticky-screen {
+  position: -webkit-sticky;
+  position: sticky;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background-color: var(--srg-bg-color, #eaf2f8);
+  box-sizing: border-box;
+  z-index: 2;
+  will-change: transform;
+}
+
+/* Central Pinned Section Header (Fixed dead-center on screen, z-index 10) */
+.srg-header-fixed {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 10 !important; /* Floats above cards */
+  text-align: center;
+  pointer-events: none;
+  width: 100%;
+  max-width: 560px;
+  padding: 0 24px;
+  box-sizing: border-box;
+}
+
+.srg-header {
+  pointer-events: auto;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.srg-subheading {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2.2px;
+  text-transform: uppercase;
+  color: var(--srg-subheading-color, #0f172a);
+  margin-bottom: 12px;
+  display: inline-block;
+}
+
+.srg-heading {
+  font-size: 56px;
+  font-weight: 900;
+  line-height: 1.08;
+  letter-spacing: -1.5px;
+  color: var(--srg-heading-color, #0f172a);
+  margin: 0;
+  text-align: center;
+}
+
+/* 3-Column Layout Tracks (Cards stream through pinned screen) */
+.srg-grid-layout {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 1480px;
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 70px;
+  align-items: start;
+  z-index: 2;
+  padding: 0 40px;
+  box-sizing: border-box;
+}
+
+.srg-grid-layout--full-width {
+  max-width: 100% !important;
+  padding: 0 40px !important;
+}
+
+.srg-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--srg-card-gap, 540px); /* Generous vertical gap between cards to eliminate crowding */
+  will-change: transform;
+}
+
+/* Initial Column Stagger Offsets */
+.srg-col--left {
+  padding-top: 60px;
+}
+
+.srg-col--center {
+  padding-top: 820px; /* Center column first card starts cleanly BELOW sticky header */
+}
+
+.srg-col--right {
+  padding-top: 360px;
+}
+
+/* Individual Review Card */
+.srg-card-item {
+  background: var(--srg-card-bg, #ffffff);
+  border-radius: var(--srg-radius, 22px);
+  overflow: hidden;
+  box-shadow: 0 14px 34px -8px rgba(0, 0, 0, 0.06), 0 4px 12px rgba(0, 0, 0, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Card Shadow Options */
+.srg-card-shadow-none {
+  box-shadow: none;
+}
+
+.srg-card-shadow-subtle {
+  box-shadow: 0 14px 34px -8px rgba(0, 0, 0, 0.06), 0 4px 12px rgba(0, 0, 0, 0.02);
+}
+
+.srg-card-shadow-medium {
+  box-shadow: 0 20px 42px -10px rgba(0, 0, 0, 0.1), 0 6px 16px rgba(0, 0, 0, 0.03);
+}
+
+.srg-card-shadow-elevated {
+  box-shadow: 0 28px 56px -12px rgba(0, 0, 0, 0.14), 0 8px 24px rgba(0, 0, 0, 0.04);
+}
+
+.srg-card-item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 22px 48px -10px rgba(0, 0, 0, 0.1), 0 6px 16px rgba(0, 0, 0, 0.03);
+}
+
+/* Card Media Header - Image framed cleanly inside white card */
+.srg-card-media {
+  position: relative;
+  width: calc(100% - 24px);
+  height: 300px;
+  margin: 12px 12px 0 12px;
+  border-radius: calc(var(--srg-radius, 22px) - 6px);
+  overflow: hidden;
+  background-color: #f1f5f9;
+}
+
+.srg-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.srg-card-placeholder {
+  width: 100%;
+  height: 100%;
+  background: #e2e8f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.srg-placeholder-svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.65;
+}
+
+/* Card Body */
+.srg-card-body {
+  padding: 18px 20px 20px 20px;
+  color: var(--srg-card-text, #334155);
+}
+
+/* Optional Star Rating */
+.srg-card-rating {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  margin-bottom: 10px;
+}
+
+.srg-star {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.srg-star--full {
+  color: var(--srg-star-color, #f59e0b);
+}
+
+.srg-star--empty {
+  color: #cbd5e1;
+}
+
+/* Quote Text */
+.srg-card-quote {
+  font-size: 13.5px;
+  line-height: 1.48;
+  font-weight: 500;
+  color: var(--srg-card-text, #334155);
+  margin: 0 0 12px 0;
+  word-break: break-word;
+}
+
+/* Author Row & Verified Badge */
+.srg-card-author-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.srg-card-author {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--srg-author-color, #0f172a);
+}
+
+.srg-verified-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #059669;
+  background: #ecfdf5;
+  padding: 2px 8px;
+  border-radius: 100px;
+  border: 1px solid #a7f3d0;
+}
+
+.srg-verified-icon {
+  width: 12px;
+  height: 12px;
+}
+
+/* Horizontal Line Divider above Product Chip */
+.srg-product-divider {
+  height: 1px;
+  background-color: #f1f5f9;
+  margin: 14px 0 12px 0;
+  width: 100%;
+}
+
+/* Product Tag Chip */
+.srg-product-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: #0f172a;
+  font-size: 12.5px;
+  font-weight: 700;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.srg-product-thumb {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #f1f5f9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 1px solid #e2e8f0;
+}
+
+.srg-product-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.srg-product-thumb--placeholder {
+  background: #e2e8f0;
+}
+
+.srg-chip-svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.65;
+}
+
+.srg-product-title {
+  color: #0f172a;
+  letter-spacing: -0.2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Tablet Adjustments (769px - 1024px) */
+@media screen and (max-width: 1024px) {
+  .srg-heading {
+    font-size: 42px;
+  }
+
+  .srg-grid-layout {
+    gap: 40px;
+  }
+
+  .srg-col {
+    gap: 280px;
+  }
+
+  .srg-col--center {
+    padding-top: 560px;
+  }
+}
+
+/* Mobile Layout (< 768px): Smooth Horizontal Swipe Carousel */
+@media screen and (max-width: 768px) {
+  .srg-track {
+    height: auto !important;
+  }
+
+  .srg-sticky-screen {
+    position: relative !important;
+    top: 0 !important;
+    height: auto !important;
+    padding: 40px 0 50px 0 !important;
+  }
+
+  .srg-header-fixed {
+    position: relative !important;
+    top: 0 !important;
+    left: 0 !important;
+    transform: none !important;
+    margin-bottom: 24px !important;
+    padding: 0 20px !important;
+    z-index: 5 !important;
+  }
+
+  .srg-grid-layout {
+    position: relative !important;
+    top: 0 !important;
+    left: 0 !important;
+    transform: none !important;
+    height: auto !important;
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    scroll-snap-type: x mandatory !important;
+    gap: 16px !important;
+    padding: 8px 20px 24px 20px !important;
+    margin: 0 !important;
+    scrollbar-width: none !important; /* Firefox */
+    -ms-overflow-style: none !important; /* IE / Edge */
+    -webkit-overflow-scrolling: touch !important; /* iOS Smooth touch swipe */
+  }
+
+  .srg-grid-layout::-webkit-scrollbar,
+  .srg-col::-webkit-scrollbar {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+    background: transparent !important;
+  }
+
+  .srg-col {
+    display: flex !important;
+    flex-direction: row !important;
+    gap: 16px !important;
+    padding-top: 0 !important;
+    transform: none !important;
+    scrollbar-width: none !important;
+    -ms-overflow-style: none !important;
+  }
+
+  .srg-card-item {
+    flex: 0 0 290px !important;
+    width: 290px !important;
+    scroll-snap-align: center !important;
+  }
+
+  .srg-heading {
+    font-size: 28px !important;
+  }
+}

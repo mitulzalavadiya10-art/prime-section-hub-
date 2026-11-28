@@ -1,0 +1,355 @@
+/* Buccellati Inspired Category Carousel CSS */
+
+.bcc-section {
+  width: 100%;
+  position: relative;
+  box-sizing: border-box;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--bcc-bg-color, #ffffff);
+  padding-top: var(--bcc-padding-top, 48px);
+  padding-bottom: var(--bcc-padding-bottom, 56px);
+  overflow: hidden;
+}
+
+.bcc-container {
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  position: relative;
+  box-sizing: border-box;
+}
+
+.bcc-header {
+  text-align: center;
+  margin-bottom: 24px;
+  padding: 0 20px;
+}
+
+.bcc-title {
+  font-family: "Georgia", "Times New Roman", serif;
+  font-size: 20px;
+  font-weight: 400;
+  color: var(--bcc-text-color, #111111);
+  margin: 0;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* Stage Area (Center Active Stage + Absolute Viewport Edge Text Peeking) */
+.bcc-stage {
+  position: relative;
+  width: 100%;
+  min-height: 640px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 10px 0;
+}
+
+.bcc-active-card {
+  position: relative;
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  text-align: center;
+  z-index: 10;
+}
+
+.bcc-active-card.bcc-animate .bcc-img {
+  animation: bccImageEntrance 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.bcc-active-card.bcc-animate .bcc-category-title {
+  animation: bccTitleReveal 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.08s forwards;
+}
+
+.bcc-active-card.bcc-animate .bcc-category-cta {
+  animation: bccCtaFade 0.5s ease 0.18s forwards;
+}
+
+.bcc-card-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-decoration: none;
+  color: inherit;
+  width: 100%;
+}
+
+.bcc-img-wrap {
+  position: relative;
+  width: 100%;
+  height: 500px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 28px;
+}
+
+/* Luxury Background Aura Glow */
+.bcc-img-wrap::before {
+  content: '';
+  position: absolute;
+  width: 380px;
+  height: 380px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(212,175,55,0.08) 0%, rgba(255,255,255,0) 70%);
+  pointer-events: none;
+  z-index: 1;
+  animation: bccHaloPulse 6s ease-in-out infinite alternate;
+}
+
+@keyframes bccHaloPulse {
+  0% { transform: scale(0.92); opacity: 0.5; }
+  100% { transform: scale(1.1); opacity: 0.9; }
+}
+
+@keyframes bccImageEntrance {
+  0% {
+    opacity: 0;
+    transform: scale(0.88) translateY(24px) rotate(-1.5deg);
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0) rotate(0deg);
+    filter: blur(0px);
+  }
+}
+
+.bcc-img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  display: block;
+  z-index: 2;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.bcc-card-link:hover .bcc-img {
+  transform: scale(1.05) translateY(-6px);
+}
+
+.bcc-img-placeholder {
+  width: 340px;
+  height: 340px;
+  fill: #888888;
+  background: transparent;
+  z-index: 2;
+}
+
+.bcc-slide-info {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.bcc-category-title {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 60px;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  color: var(--bcc-text-color, #111111);
+  margin: 0;
+  text-transform: uppercase;
+  white-space: nowrap;
+  line-height: 1.05;
+}
+
+@keyframes bccTitleReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+    letter-spacing: 0.26em;
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    letter-spacing: 0.16em;
+  }
+}
+
+.bcc-category-cta {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.24em;
+  color: var(--bcc-text-color, #111111);
+  border-bottom: 1px solid var(--bcc-text-color, #111111);
+  padding-bottom: 2px;
+  margin-top: 14px;
+  display: inline-block;
+}
+
+@keyframes bccCtaFade {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Viewport Edge Text Peeking (Desktop / Laptop Only) */
+.bcc-edge-peek {
+  position: absolute;
+  bottom: 82px;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  color: #cccccc;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  z-index: 5;
+  transition: opacity 0.3s ease, color 0.3s ease, transform 0.3s ease;
+  opacity: 0.85;
+  display: flex;
+  align-items: center;
+  user-select: none;
+}
+
+.bcc-edge-peek:hover {
+  opacity: 1;
+  color: #999999;
+}
+
+.bcc-edge-peek-left {
+  left: 0;
+  transform: translateX(-40%);
+}
+
+.bcc-edge-peek-left:hover {
+  transform: translateX(-35%);
+}
+
+.bcc-edge-peek-right {
+  right: 0;
+  transform: translateX(40%);
+}
+
+.bcc-edge-peek-right:hover {
+  transform: translateX(35%);
+}
+
+.bcc-edge-title {
+  font-size: 56px;
+  font-weight: 300;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  line-height: 1;
+}
+
+/* Controls Bar Below DISCOVER (Arrows Adjacent to Dots) */
+.bcc-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.bcc-arrow {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: transparent;
+  border: 1px solid #d2d2d2;
+  color: var(--bcc-text-color, #111111);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  transition: all 0.25s ease;
+}
+
+.bcc-arrow:hover {
+  background: var(--bcc-text-color, #111111);
+  color: #ffffff;
+  border-color: var(--bcc-text-color, #111111);
+  transform: scale(1.12);
+}
+
+.bcc-dots {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+.bcc-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #cccccc;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.bcc-dot--active {
+  background: var(--bcc-text-color, #111111);
+  transform: scale(1.6);
+}
+
+/* Responsive Media Queries */
+@media (max-width: 1200px) {
+  .bcc-stage {
+    min-height: 560px;
+  }
+  .bcc-img-wrap {
+    height: 420px;
+  }
+  .bcc-category-title {
+    font-size: 48px;
+  }
+  .bcc-edge-title {
+    font-size: 44px;
+  }
+  .bcc-edge-peek {
+    bottom: 74px;
+  }
+}
+
+@media (max-width: 900px) {
+  .bcc-stage {
+    min-height: 480px;
+  }
+  .bcc-img-wrap {
+    height: 340px;
+  }
+  .bcc-category-title {
+    font-size: 38px;
+  }
+  .bcc-edge-title {
+    font-size: 34px;
+  }
+  .bcc-edge-peek {
+    bottom: 64px;
+  }
+}
+
+/* Mobile View: Hide Side Text Peeking completely (Only 1 product & 1 title shown) */
+@media (max-width: 767px) {
+  .bcc-edge-peek {
+    display: none !important;
+  }
+  .bcc-stage {
+    min-height: 380px;
+  }
+  .bcc-img-wrap {
+    height: 260px;
+    margin-bottom: 20px;
+  }
+  .bcc-category-title {
+    font-size: 26px;
+    letter-spacing: 0.12em;
+  }
+}

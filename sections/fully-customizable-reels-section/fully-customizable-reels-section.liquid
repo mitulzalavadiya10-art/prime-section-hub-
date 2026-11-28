@@ -1,0 +1,510 @@
+{%- comment -%} Section: ASI - Custom Reel #1 | ID: fully-customizable-reels-section {%- endcomment -%}
+{% comment %}
+  Section: Fully Customizable Reels & Stories (Block Architecture Version)
+{% endcomment %}
+
+<!-- STRICT SCOPING WRAPPER -->
+<div id="cr-wrapper-{{ section.id }}" style="
+  --bg-color: {{ section.settings.bg_color }};
+  --margin-left: {{ section.settings.margin_left }}px;
+  --margin-right: {{ section.settings.margin_right }}px;
+  --margin-top: {{ section.settings.margin_top }}px;
+  --margin-bottom: {{ section.settings.margin_bottom }}px;
+  --gap: {{ section.settings.gap }}px;
+  --item-size: {{ section.settings.item_max_size }}px;
+  --arrow-top: calc({{ section.settings.item_max_size }}px / 2);
+  --ring-color: {{ section.settings.ring_color }};
+  --border-radius: {% if section.settings.layout_style == 'circle' %}50%{% else %}12px{% endif %};
+  --aspect-ratio: {% if section.settings.layout_style == 'circle' %}1 / 1{% else %}9 / 16{% endif %};
+  --margin-left-mobile: {{ section.settings.margin_left_mobile }}px;
+  --margin-right-mobile: {{ section.settings.margin_right_mobile }}px;
+  --mobile-flex: 0 0 calc((100% / {{ section.settings.mobile_items }}) - 10px);
+">
+  
+  <div class="cr-main-container">
+    {% if section.settings.heading != blank %}
+      <div class="cr-header">
+        <h2>{{ section.settings.heading }}</h2>
+      </div>
+    {% endif %}
+
+    <div class="cr-slider-container">
+      <button class="cr-nav-arrow cr-prev" id="crPrev-{{ section.id }}">❮</button>
+      <button class="cr-nav-arrow cr-next" id="crNext-{{ section.id }}">❯</button>
+
+      <div class="cr-slider" id="crSlider-{{ section.id }}" data-item-size="{{ section.settings.item_max_size }}" data-gap="{{ section.settings.gap }}">
+        {% assign has_items = false %}
+        {% if section.blocks.size > 0 %}
+          {% assign has_items = true %}
+          {% for b in section.blocks %}
+            {% assign vid = b.settings.video %}
+            {% assign label = b.settings.label %}
+            {% assign product = b.settings.product %}
+            {% if product == blank and b.settings.product_handle != blank %}
+              {% assign product = all_products[b.settings.product_handle] %}
+            {% endif %}
+            {% assign video_url = "" %}
+            {% if vid != blank %}
+              {% for source in vid.sources %}
+                {% if source.format == 'mp4' %}
+                  {% assign video_url = source.url %}
+                {% endif %}
+              {% endfor %}
+              {% if video_url == "" %}
+                {% assign video_url = vid.sources[0].url %}
+              {% endif %}
+            {% endif %}
+
+            {% assign placeholder_num = forloop.index0 | modulo: 6 | plus: 1 %}
+            {% assign placeholder_name = 'product-' | append: placeholder_num %}
+
+            <div class="cr-item-block" 
+                 data-video-url="{{ video_url }}"
+                 data-product-title="{% if product != blank %}{{ product.title | escape }}{% else %}Sample Product{% endif %}"
+                 data-product-price="{% if product != blank %}{{ product.price | money }}{% else %}$29.00{% endif %}"
+                 data-product-image="{% if product != blank %}{{ product.featured_image | image_url: width: 600 }}{% else %}{% endif %}"
+                 data-product-url="{% if product != blank %}{{ product.url }}{% else %}#{% endif %}"
+                 {% if b.settings.item_ring_color != blank %}style="--ring-color: {{ b.settings.item_ring_color }};"{% endif %}
+                 {{ b.shopify_attributes }}>
+              
+              <div class="cr-video-wrapper">
+                {% if vid != blank %}
+                  {{ vid | video_tag: autoplay: true, loop: true, muted: true, playsinline: true }}
+                {% else %}
+                  <div class="cr-placeholder-graphic">
+                    {{ placeholder_name | placeholder_svg_tag: 'cr-placeholder-svg' }}
+                  </div>
+                {% endif %}
+                
+                <div class="cr-play-btn">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M8 5v14l11-7z"/>
+                  </svg>
+                </div>
+              </div>
+
+              {% if label != blank %}
+                <div class="cr-item-title">{{ label }}</div>
+              {% elsif product != blank %}
+                <div class="cr-item-title">{{ product.title | truncate: 20 }}</div>
+              {% else %}
+                <div class="cr-item-title">Story #{{ forloop.index }}</div>
+              {% endif %}
+            </div>
+          {% endfor %}
+        {% endif %}
+
+        {% if has_items == false %}
+          {% assign legacy_has_items = false %}
+          {% for i in (1..6) %}
+            {% assign video_key = 'video_' | append: i %}
+            {% assign label_key = 'label_' | append: i %}
+            {% assign product_picker_key = 'product_' | append: i %}
+            {% assign product_key = 'product_handle_' | append: i %}
+            {% assign vid = section.settings[video_key] %}
+            {% if vid != blank %}
+              {% assign legacy_has_items = true %}
+              {% assign label = section.settings[label_key] %}
+              {% assign product = section.settings[product_picker_key] %}
+              {% if product == blank and section.settings[product_key] != blank %}
+                {% assign product = all_products[section.settings[product_key]] %}
+              {% endif %}
+              {% assign video_url = "" %}
+              {% for source in vid.sources %}
+                {% if source.format == 'mp4' %}
+                  {% assign video_url = source.url %}
+                {% endif %}
+              {% endfor %}
+              {% if video_url == "" %}
+                {% assign video_url = vid.sources[0].url %}
+              {% endif %}
+
+              <div class="cr-item-block" 
+                   data-video-url="{{ video_url }}"
+                   data-product-title="{{ product.title | escape }}"
+                   data-product-price="{{ product.price | money }}"
+                   data-product-image="{{ product.featured_image | image_url: width: 600 }}"
+                   data-product-url="{{ product.url }}">
+                
+                <div class="cr-video-wrapper">
+                  {{ vid | video_tag: autoplay: true, loop: true, muted: true, playsinline: true }}
+                  
+                  <div class="cr-play-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M8 5v14l11-7z"/>
+                    </svg>
+                  </div>
+                </div>
+
+                {% if label != blank %}
+                  <div class="cr-item-title">{{ label }}</div>
+                {% elsif product != blank %}
+                  <div class="cr-item-title">{{ product.title | truncate: 20 }}</div>
+                {% else %}
+                  <div class="cr-item-title">Story #{{ i }}</div>
+                {% endif %}
+              </div>
+            {% endif %}
+          {% endfor %}
+
+          {% if legacy_has_items == false %}
+            {% for i in (1..4) %}
+              {% assign placeholder_num = i | modulo: 6 %}
+              {% if placeholder_num == 0 %}{% assign placeholder_num = 6 %}{% endif %}
+              {% assign placeholder_name = 'product-' | append: placeholder_num %}
+              <div class="cr-item-block" 
+                   data-video-url=""
+                   data-product-title="Sample Product"
+                   data-product-price="$29.00"
+                   data-product-image=""
+                   data-product-url="#">
+                
+                <div class="cr-video-wrapper">
+                  <div class="cr-placeholder-graphic">
+                    {{ placeholder_name | placeholder_svg_tag: 'cr-placeholder-svg' }}
+                  </div>
+                  
+                  <div class="cr-play-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M8 5v14l11-7z"/>
+                    </svg>
+                  </div>
+                </div>
+
+                <div class="cr-item-title">Story #{{ i }}</div>
+              </div>
+            {% endfor %}
+          {% endif %}
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL -->
+  <div class="cr-modal-bg" id="crModal-{{ section.id }}">
+    <div class="cr-modal-inner" id="crModalInner-{{ section.id }}">
+      <button class="cr-close-btn" id="crClose-{{ section.id }}">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M1 1L13 13M1 13L13 1L1 13Z" stroke="black" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+      
+      <div class="cr-modal-video-area">
+        <video id="crVideo-{{ section.id }}" controls playsinline></video>
+      </div>
+      
+      <div class="cr-product-area" id="crProductBox-{{ section.id }}">
+        <img id="crImg-{{ section.id }}" src="" alt="" class="cr-product-img" width="180" height="180">
+        <div class="cr-product-name" id="crTitle-{{ section.id }}"></div>
+        <div class="cr-product-price" id="crPrice-{{ section.id }}"></div>
+        <a href="#" class="cr-shop-link" id="crLink-{{ section.id }}">Shop Now</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "ASI - Custom Reel #1",
+  "target": "section",
+  "stylesheet": "fully-customizable-reels.css",
+  "javascript": "fully-customizable-reels.js",
+  "available_if": "{{ app.metafields.purchases.fully_customizable_reels_section }}",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "SHOP OUR REELS"
+    },
+    {
+      "type": "select",
+      "id": "layout_style",
+      "label": "Display Style",
+      "options": [
+        {
+          "value": "circle",
+          "label": "Round (Instagram Story Style)"
+        },
+        {
+          "value": "rectangle",
+          "label": "Rectangular (TikTok/Reel Style)"
+        }
+      ],
+      "default": "circle"
+    },
+    {
+      "type": "color",
+      "id": "ring_color",
+      "label": "Story Ring Color (If Round)",
+      "default": "#ff8a00"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "item_max_size",
+      "label": "Circle/Video Size (px)",
+      "min": 80,
+      "max": 250,
+      "step": 10,
+      "default": 130
+    },
+    {
+      "type": "range",
+      "id": "gap",
+      "label": "Space Between Items (px)",
+      "min": 5,
+      "max": 50,
+      "step": 5,
+      "default": 15
+    },
+    {
+      "type": "range",
+      "id": "margin_left",
+      "label": "Section Margin Left (px)",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_right",
+      "label": "Section Margin Right (px)",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "mobile_items",
+      "label": "Items Per Row (Mobile)",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "margin_left_mobile",
+      "label": "Mobile Margin Left (px)",
+      "min": 0,
+      "max": 50,
+      "step": 5,
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "margin_right_mobile",
+      "label": "Mobile Margin Right (px)",
+      "min": 0,
+      "max": 50,
+      "step": 5,
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "label": "Margin Top",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "label": "Margin Bottom",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 40
+    },
+    {
+      "type": "header",
+      "content": "Legacy Settings (Or add Blocks below)"
+    },
+    {
+      "type": "video",
+      "id": "video_1",
+      "label": "Upload Video 1"
+    },
+    {
+      "type": "text",
+      "id": "label_1",
+      "label": "Label 1"
+    },
+    {
+      "type": "product",
+      "id": "product_1",
+      "label": "Product 1"
+    },
+    {
+      "type": "text",
+      "id": "product_handle_1",
+      "label": "Product Handle 1"
+    },
+    {
+      "type": "video",
+      "id": "video_2",
+      "label": "Upload Video 2"
+    },
+    {
+      "type": "text",
+      "id": "label_2",
+      "label": "Label 2"
+    },
+    {
+      "type": "product",
+      "id": "product_2",
+      "label": "Product 2"
+    },
+    {
+      "type": "text",
+      "id": "product_handle_2",
+      "label": "Product Handle 2"
+    },
+    {
+      "type": "video",
+      "id": "video_3",
+      "label": "Upload Video 3"
+    },
+    {
+      "type": "text",
+      "id": "label_3",
+      "label": "Label 3"
+    },
+    {
+      "type": "product",
+      "id": "product_3",
+      "label": "Product 3"
+    },
+    {
+      "type": "text",
+      "id": "product_handle_3",
+      "label": "Product Handle 3"
+    },
+    {
+      "type": "video",
+      "id": "video_4",
+      "label": "Upload Video 4"
+    },
+    {
+      "type": "text",
+      "id": "label_4",
+      "label": "Label 4"
+    },
+    {
+      "type": "product",
+      "id": "product_4",
+      "label": "Product 4"
+    },
+    {
+      "type": "text",
+      "id": "product_handle_4",
+      "label": "Product Handle 4"
+    },
+    {
+      "type": "video",
+      "id": "video_5",
+      "label": "Upload Video 5"
+    },
+    {
+      "type": "text",
+      "id": "label_5",
+      "label": "Label 5"
+    },
+    {
+      "type": "product",
+      "id": "product_5",
+      "label": "Product 5"
+    },
+    {
+      "type": "text",
+      "id": "product_handle_5",
+      "label": "Product Handle 5"
+    },
+    {
+      "type": "video",
+      "id": "video_6",
+      "label": "Upload Video 6"
+    },
+    {
+      "type": "text",
+      "id": "label_6",
+      "label": "Label 6"
+    },
+    {
+      "type": "product",
+      "id": "product_6",
+      "label": "Product 6"
+    },
+    {
+      "type": "text",
+      "id": "product_handle_6",
+      "label": "Product Handle 6"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "reel",
+      "name": "Reel / Story Item",
+      "settings": [
+        {
+          "type": "video",
+          "id": "video",
+          "label": "Upload Video",
+          "info": "Vertical video (9:16) recommended."
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Story Label / Title",
+          "info": "Leave blank to auto-use product title"
+        },
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Link Shopify Product"
+        },
+        {
+          "type": "text",
+          "id": "product_handle",
+          "label": "Or Product Handle (Optional)"
+        },
+        {
+          "type": "color",
+          "id": "item_ring_color",
+          "label": "Custom Ring Color (Optional)"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "ASI - Custom Reel #1",
+      "category": "Custom Sections",
+      "blocks": [
+        {
+          "type": "reel"
+        },
+        {
+          "type": "reel"
+        },
+        {
+          "type": "reel"
+        },
+        {
+          "type": "reel"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

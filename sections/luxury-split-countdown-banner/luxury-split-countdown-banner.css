@@ -1,0 +1,258 @@
+/* ── Luxury Split Countdown Banner CSS ── */
+.lsc-section {
+  width: 100%;
+  background-color: var(--lsc-bg, #f5f3ee);
+  padding-top: var(--lsc-pad-top, 60px);
+  padding-bottom: var(--lsc-pad-bottom, 60px);
+  box-sizing: border-box;
+}
+
+.lsc-container {
+  width: 100%;
+  max-width: var(--lsc-max-w, 1320px);
+  margin: 0 auto;
+  padding: 0 24px;
+  box-sizing: border-box;
+  transition: max-width 0.4s ease, padding 0.4s ease;
+}
+
+.lsc-container.lsc-container--full-width {
+  max-width: 100% !important;
+  padding-left: clamp(20px, 4vw, 60px);
+  padding-right: clamp(20px, 4vw, 60px);
+}
+
+/* ── 3-Column Split Grid ── */
+.lsc-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr 1fr;
+  gap: 36px;
+  align-items: center;
+  width: 100%;
+}
+
+/* ── Media Cards (Left & Right) ── */
+.lsc-media-card {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: 12px;
+  overflow: hidden;
+  position: relative;
+  background-color: transparent;
+}
+
+.lsc-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 12px;
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.lsc-img--mobile {
+  display: none !important;
+}
+
+.lsc-media-card:hover .lsc-img {
+  transform: scale(1.03);
+}
+
+.lsc-placeholder {
+  padding: 40px;
+  box-sizing: border-box;
+  opacity: 0.6;
+}
+
+/* ── Center Content Card ── */
+.lsc-content-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 10px 4px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.lsc-subtitle {
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--lsc-text-color, #000000);
+  opacity: 0.9;
+}
+
+/* ── Countdown Timer Grid ── */
+.lsc-timer-wrap {
+  width: 100%;
+  margin: 2px 0;
+}
+
+.lsc-timer-grid {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-family: inherit;
+}
+
+.lsc-timer-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+}
+
+.lsc-num {
+  font-family: inherit;
+  font-size: clamp(34px, 4.2vw, 52px);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  color: var(--lsc-text-color, #000000);
+  font-variant-numeric: tabular-nums;
+}
+
+.lsc-lbl {
+  font-family: inherit;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--lsc-text-color, #000000);
+  opacity: 0.65;
+  margin-top: 6px;
+}
+
+.lsc-dot {
+  font-family: inherit;
+  font-size: 26px;
+  font-weight: 300;
+  color: var(--lsc-text-color, #000000);
+  opacity: 0.55;
+  line-height: 1;
+  align-self: center;
+  margin-bottom: 16px;
+  user-select: none;
+}
+
+/* ── Description ── */
+.lsc-description {
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.48;
+  color: var(--lsc-text-color, #000000);
+  opacity: 0.85;
+  max-width: 360px;
+  margin: 0;
+}
+
+/* ── CTA Button ── */
+.lsc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15px 34px;
+  border-radius: 50px;
+  background-color: var(--lsc-btn-bg, #18181b);
+  color: var(--lsc-btn-text, #ffffff);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, background-color 0.3s ease;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+  margin-top: 4px;
+}
+
+.lsc-btn:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25);
+}
+
+/* ── Responsive Tablet & Mobile ── */
+@media screen and (max-width: 990px) {
+  .lsc-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .lsc-content-card {
+    order: 1;
+  }
+
+  .lsc-media-left {
+    order: 2;
+  }
+
+  .lsc-media-right {
+    order: 3;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .lsc-section {
+    padding-top: calc(var(--sbc-pad-top, 60px) * 0.7);
+    padding-bottom: calc(var(--sbc-pad-bottom, 60px) * 0.7);
+  }
+
+  .lsc-container {
+    padding: 0 16px;
+  }
+
+  .lsc-container.lsc-container--full-width {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .lsc-grid {
+    gap: 24px;
+  }
+
+  .lsc-media-card {
+    border-radius: 12px;
+    aspect-ratio: 16 / 10;
+  }
+
+  /* Responsive Mobile Image Swap */
+  .lsc-img--desktop.lsc-has-mobile-img {
+    display: none !important;
+  }
+
+  .lsc-img--mobile {
+    display: block !important;
+  }
+
+  .lsc-num {
+    font-size: 32px;
+  }
+
+  .lsc-dot {
+    font-size: 22px;
+    margin-bottom: 12px;
+  }
+
+  .lsc-timer-grid {
+    gap: 6px;
+  }
+
+  .lsc-description {
+    font-size: 13px;
+  }
+
+  .lsc-btn {
+    padding: 13px 28px;
+    font-size: 11.5px;
+  }
+}

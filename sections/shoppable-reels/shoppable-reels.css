@@ -1,0 +1,126 @@
+/*
+  Prime Section Hub - Shoppable Reels Stylesheet
+*/
+
+.cust-hide {
+  overflow: hidden !important;
+}
+
+.sr-wrap {
+  padding-top: var(--padding-desktop-top);
+  padding-bottom: var(--padding-desktop-bottom);
+  background-color: var(--bg-color);
+  box-sizing: border-box;
+  position: relative;
+  width: 100vw;
+  left: 50%;
+  transform: translateX(-50%);
+  display: block;
+  overflow: clip;
+}
+
+@media screen and (max-width: 749px) {
+  .sr-wrap {
+    padding-top: var(--padding-mobile-top);
+    padding-bottom: var(--padding-mobile-bottom);
+  }
+}
+
+.sr-wrap * {
+  box-sizing: border-box;
+}
+
+.sr-wrap .sr-inner {
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding-left: 2rem;
+  padding-right: 2rem;
+}
+
+.sr-wrap .sr-heading {
+  font-family: var(--font-heading-family), serif;
+  font-size: var(--heading-size);
+  font-weight: 400;
+  color: var(--heading-color);
+  text-align: center;
+  margin: 0 0 24px;
+  letter-spacing: 0.02em;
+}
+
+.sr-wrap .sr-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--columns-desktop), 1fr);
+  gap: var(--gap);
+}
+
+@media screen and (max-width: 749px) {
+  .sr-wrap .sr-grid {
+    grid-template-columns: repeat(var(--columns-mobile), 1fr);
+    gap: 8px;
+  }
+  .sr-wrap .sr-inner {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}
+
+.sr-wrap .sr-item {
+  position: relative;
+  border-radius: var(--border-radius);
+  overflow: hidden;
+  background: #111;
+  aspect-ratio: 9 / 16;
+}
+
+.sr-wrap .sr-item video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.sr-wrap .sr-item .sr-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.45) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.sr-wrap .sr-item .sr-label {
+  position: absolute;
+  bottom: 48px;
+  left: 12px;
+  right: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #fff;
+  pointer-events: none;
+}
+
+.sr-wrap .sr-item .sr-shop-btn {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  right: 12px;
+  background: var(--btn-bg);
+  color: var(--btn-color);
+  border: none;
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.sr-wrap .sr-item .sr-shop-btn:hover {
+  transform: scale(1.03);
+  opacity: 0.95;
+}

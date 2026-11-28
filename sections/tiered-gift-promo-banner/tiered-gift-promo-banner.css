@@ -1,0 +1,147 @@
+/* Prime Section Hub - Tiered Gift Promo Banner CSS */
+
+.tgp-section {
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.tgp-container {
+  width: 100%;
+  max-width: var(--tgp-container-max-width, 100%);
+  margin: 0 auto;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.tgp-banner-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  background-color: var(--tgp-bg-color, #ececec);
+  padding: 24px 36px;
+  border-radius: var(--tgp-border-radius, 0px);
+  box-sizing: border-box;
+  text-decoration: none;
+  color: inherit;
+  width: 100%;
+}
+
+.tgp-image-wrap {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: var(--tgp-img-max-width, 160px);
+}
+
+.tgp-image {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+.tgp-banner-wrap:hover .tgp-image {
+  transform: scale(1.04);
+}
+
+.tgp-placeholder-img {
+  width: 120px;
+  height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.35;
+}
+
+.tgp-placeholder-img svg {
+  width: 100%;
+  height: 100%;
+}
+
+.tgp-content {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: left;
+}
+
+.tgp-eyebrow {
+  display: inline-block;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 2px !important;
+  margin-bottom: 4px !important;
+  line-height: 1.2 !important;
+}
+
+.tgp-offers-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tgp-offer-item {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  font-size: 14px !important;
+  line-height: 1.4 !important;
+}
+
+.tgp-offer-title {
+  font-weight: 700 !important;
+}
+
+.tgp-offer-desc {
+  font-weight: 400 !important;
+  opacity: 0.85;
+}
+
+.tgp-offer-code {
+  display: inline-block;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 1px !important;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background-color: rgba(0, 0, 0, 0.08);
+  margin-left: 6px;
+}
+
+@media (max-width: 768px) {
+  .tgp-container {
+    padding: 0 16px;
+  }
+
+  .tgp-banner-wrap {
+    flex-direction: column;
+    text-align: center;
+    gap: 16px;
+    padding: 20px 20px;
+  }
+
+  .tgp-content {
+    text-align: center;
+    align-items: center;
+  }
+
+  .tgp-offer-item {
+    justify-content: center;
+    text-align: center;
+    font-size: 13px !important;
+  }
+
+  .tgp-image-wrap {
+    max-width: 120px;
+  }
+}

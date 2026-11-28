@@ -1,0 +1,415 @@
+{%- comment -%} Section: ASI - Stacking Cards #1 | ID: helix-stacking-cards {%- endcomment -%}
+<div class="hsc-section" id="hsc-{{ section.id }}" style="--hsc-bg-color: {{ section.settings.bg_color | default: '#f4f5f7' }}; --hsc-text-color: {{ section.settings.text_color | default: '#0f172a' }}; --hsc-card-radius: {{ section.settings.card_border_radius | default: 24 }}px; --hsc-pt: {{ section.settings.padding_top | default: 80 }}px; --hsc-pb: {{ section.settings.padding_bottom | default: 90 }}px;">
+  <div class="hsc-container">
+    
+    <!-- Section Header -->
+    {% if section.settings.title != blank %}
+      <div class="hsc-header">
+        {% if section.settings.subheading != blank %}
+          <span class="hsc-subheading">{{ section.settings.subheading }}</span>
+        {% endif %}
+        
+        <h2 class="hsc-title">
+          {% assign title_parts = section.settings.title | split: section.settings.highlight_text %}
+          {% if section.settings.highlight_text != blank and title_parts.size > 1 %}
+            {{ title_parts[0] }}
+            <span class="hsc-highlight">
+              {{ section.settings.highlight_text }}
+              {% if section.settings.show_wavy_underline %}
+                <svg class="hsc-wavy-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 142 10" fill="none" preserveAspectRatio="none">
+                  <path d="M1.50003 8.40246C1.50003 8.40246 8.94709 2.12611 14.2618 1.58306C20.8502 0.909872 23.8703 8.11097 30.4727 8.40246C37.8529 8.72828 41.4024 0.596638 48.7531 1.58306C54.1835 2.31178 56.4343 7.60474 61.8598 8.40246C69.4633 9.5204 73.2147 0.640451 80.8301 1.58306C86.5166 2.28693 88.9444 7.63111 94.6266 8.40246C102.496 9.47075 106.395 0.90495 114.287 1.58306C120.623 2.12754 123.46 8.35263 129.808 8.40246C134.061 8.43584 140.5 5.47986 140.5 5.47986" stroke="{{ section.settings.accent_color | default: '#84cc16' }}" stroke-width="3" stroke-linecap="round"/>
+                </svg>
+              {% endif %}
+            </span>
+            {{ title_parts[1] }}
+          {% else %}
+            {{ section.settings.title }}
+          {% endif %}
+        </h2>
+      </div>
+    {% endif %}
+
+    <!-- Sticky Stacking Cards Track -->
+    <div class="hsc-track" data-hsc-track>
+      {% if section.blocks.size > 0 %}
+        {% for block in section.blocks %}
+          {% assign card_index = forloop.index0 %}
+          {% assign p_idx = forloop.index | modulo: 2 | plus: 1 %}
+          <div class="hsc-card-wrapper" data-hsc-card style="--hsc-index: {{ card_index }};" {{ block.shopify_attributes }}>
+            <div class="hsc-card-inner" style="--hsc-overlay-clr: {{ block.settings.overlay_color | default: '#062f5370' }}; --hsc-badge-bg: {{ block.settings.badge_bg_color | default: '#c5f015' }}; --hsc-badge-text-clr: {{ block.settings.badge_text_color | default: '#0f172a' }};">
+              
+              <!-- Full-Card Ambient Background Image Layer -->
+              <div class="hsc-card-bg-layer">
+                {% if block.settings.image != blank %}
+                  <img src="{{ block.settings.image | image_url: width: 2000 }}" alt="" class="hsc-card-bg-img" aria-hidden="true" loading="lazy" width="1200" height="700" />
+                {% else %}
+                  <div class="hsc-card-bg-placeholder">
+                    {% assign bg_p_name = 'lifestyle-' | append: p_idx %}
+                    {{ bg_p_name | placeholder_svg_tag: 'hsc-card-bg-placeholder-svg' }}
+                  </div>
+                {% endif %}
+              </div>
+
+              <!-- Frosted Backdrop Blur Overlay -->
+              <div class="hsc-card-bg-overlay"></div>
+
+              <!-- Card Body (50/50 Split) -->
+              <div class="hsc-card-body">
+                <!-- Left Content Column -->
+                <div class="hsc-card-content">
+                  {% if block.settings.badge_text != blank %}
+                    <div class="hsc-badge-wrapper">
+                      <span class="hsc-badge">
+                        <svg class="hsc-badge-circle" xmlns="http://www.w3.org/2000/svg" width="6" height="6" viewBox="0 0 6 6" fill="none">
+                          <circle cx="3" cy="3" r="3" fill="currentColor"></circle>
+                        </svg>
+                        <span class="hsc-badge-text">{{ block.settings.badge_text }}</span>
+                      </span>
+                    </div>
+                  {% endif %}
+
+                  <div class="hsc-card-spacer"></div>
+
+                  <div class="hsc-card-text-group">
+                    {% if block.settings.title != blank %}
+                      <h3 class="hsc-card-title">{{ block.settings.title }}</h3>
+                    {% endif %}
+                    
+                    {% if block.settings.description != blank %}
+                      <div class="hsc-card-desc">{{ block.settings.description }}</div>
+                    {% endif %}
+
+                    {% if block.settings.button_text != blank %}
+                      <a href="{{ block.settings.button_link | default: '#' }}" class="hsc-card-btn">
+                        <span>{{ block.settings.button_text }}</span>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                      </a>
+                    {% endif %}
+                  </div>
+                </div>
+
+                <!-- Right Crisp Media Column -->
+                <div class="hsc-card-media-wrapper">
+                  <div class="hsc-card-media">
+                    {% if block.settings.image != blank %}
+                      <img src="{{ block.settings.image | image_url: width: 1400 }}" alt="{{ block.settings.title | default: 'Feature showcase' | escape }}" class="hsc-card-img" loading="lazy" width="700" height="600" />
+                    {% else %}
+                      <div class="hsc-card-placeholder">
+                        {% assign p_name = 'lifestyle-' | append: p_idx %}
+                        {{ p_name | placeholder_svg_tag: 'hsc-card-placeholder-svg' }}
+                      </div>
+                    {% endif %}
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        {% endfor %}
+      {% else %}
+        <!-- Default Placeholder Blocks -->
+
+        <!-- Card 1 -->
+        <div class="hsc-card-wrapper" data-hsc-card style="--hsc-index: 0;">
+          <div class="hsc-card-inner" style="--hsc-overlay-clr: #062f5375; --hsc-badge-bg: #c5f015; --hsc-badge-text-clr: #0f172a;">
+            <div class="hsc-card-bg-layer">
+              <div class="hsc-card-bg-placeholder">
+                {{ 'lifestyle-1' | placeholder_svg_tag: 'hsc-card-bg-placeholder-svg' }}
+              </div>
+            </div>
+            <div class="hsc-card-bg-overlay"></div>
+            <div class="hsc-card-body">
+              <div class="hsc-card-content">
+                <div class="hsc-badge-wrapper">
+                  <span class="hsc-badge">
+                    <svg class="hsc-badge-circle" xmlns="http://www.w3.org/2000/svg" width="6" height="6" viewBox="0 0 6 6" fill="none">
+                      <circle cx="3" cy="3" r="3" fill="currentColor"></circle>
+                    </svg>
+                    <span class="hsc-badge-text">ADAPTIVE FIT</span>
+                  </span>
+                </div>
+                <div class="hsc-card-spacer"></div>
+                <div class="hsc-card-text-group">
+                  <h3 class="hsc-card-title">Fits like it's yours</h3>
+                  <div class="hsc-card-desc">Designed to move naturally with your foot, offering a secure yet flexible fit. It adapts to different movements, giving you better control and comfort during every activity.</div>
+                </div>
+              </div>
+              <div class="hsc-card-media-wrapper">
+                <div class="hsc-card-media">
+                  <div class="hsc-card-placeholder">
+                    {{ 'lifestyle-1' | placeholder_svg_tag: 'hsc-card-placeholder-svg' }}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="hsc-card-wrapper" data-hsc-card style="--hsc-index: 1;">
+          <div class="hsc-card-inner" style="--hsc-overlay-clr: #16070075; --hsc-badge-bg: #c5f015; --hsc-badge-text-clr: #0f172a;">
+            <div class="hsc-card-bg-layer">
+              <div class="hsc-card-bg-placeholder">
+                {{ 'lifestyle-2' | placeholder_svg_tag: 'hsc-card-bg-placeholder-svg' }}
+              </div>
+            </div>
+            <div class="hsc-card-bg-overlay"></div>
+            <div class="hsc-card-body">
+              <div class="hsc-card-content">
+                <div class="hsc-badge-wrapper">
+                  <span class="hsc-badge">
+                    <svg class="hsc-badge-circle" xmlns="http://www.w3.org/2000/svg" width="6" height="6" viewBox="0 0 6 6" fill="none">
+                      <circle cx="3" cy="3" r="3" fill="currentColor"></circle>
+                    </svg>
+                    <span class="hsc-badge-text">STRONG GRIP</span>
+                  </span>
+                </div>
+                <div class="hsc-card-spacer"></div>
+                <div class="hsc-card-text-group">
+                  <h3 class="hsc-card-title">Stay grounded anywhere</h3>
+                  <div class="hsc-card-desc">Engineered with a high-traction outsole that keeps you stable across surfaces. Whether you're on smooth gym floors or uneven terrain, you get the confidence to move freely.</div>
+                </div>
+              </div>
+              <div class="hsc-card-media-wrapper">
+                <div class="hsc-card-media">
+                  <div class="hsc-card-placeholder">
+                    {{ 'lifestyle-2' | placeholder_svg_tag: 'hsc-card-placeholder-svg' }}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="hsc-card-wrapper" data-hsc-card style="--hsc-index: 2;">
+          <div class="hsc-card-inner" style="--hsc-overlay-clr: #071d2f75; --hsc-badge-bg: #c5f015; --hsc-badge-text-clr: #0f172a;">
+            <div class="hsc-card-bg-layer">
+              <div class="hsc-card-bg-placeholder">
+                {{ 'lifestyle-1' | placeholder_svg_tag: 'hsc-card-bg-placeholder-svg' }}
+              </div>
+            </div>
+            <div class="hsc-card-bg-overlay"></div>
+            <div class="hsc-card-body">
+              <div class="hsc-card-content">
+                <div class="hsc-badge-wrapper">
+                  <span class="hsc-badge">
+                    <svg class="hsc-badge-circle" xmlns="http://www.w3.org/2000/svg" width="6" height="6" viewBox="0 0 6 6" fill="none">
+                      <circle cx="3" cy="3" r="3" fill="currentColor"></circle>
+                    </svg>
+                    <span class="hsc-badge-text">ENERGY RETURN</span>
+                  </span>
+                </div>
+                <div class="hsc-card-spacer"></div>
+                <div class="hsc-card-text-group">
+                  <h3 class="hsc-card-title">Power every step</h3>
+                  <div class="hsc-card-desc">Responsive cushioning absorbs impact and returns energy with every step, helping reduce fatigue and keep you going longer through intense workouts or long runs.</div>
+                </div>
+              </div>
+              <div class="hsc-card-media-wrapper">
+                <div class="hsc-card-media">
+                  <div class="hsc-card-placeholder">
+                    {{ 'lifestyle-1' | placeholder_svg_tag: 'hsc-card-placeholder-svg' }}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      {% endif %}
+    </div>
+
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "ASI - Stacking Cards #1",
+  "tag": "section",
+  "class": "section-helix-stacking-cards",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section Title & Decorator"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Main Heading Title",
+      "default": "What makes HELIX unique"
+    },
+    {
+      "type": "text",
+      "id": "highlight_text",
+      "label": "Word to Highlight with Wavy Underline",
+      "default": "HELIX"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_wavy_underline",
+      "label": "Show Decorative Wavy Underline SVG",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Wavy Underline Accent Color",
+      "default": "#84cc16"
+    },
+    {
+      "type": "header",
+      "content": "Styling & Layout"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Section Background Color",
+      "default": "#f4f5f7"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Section Text Color",
+      "default": "#0f172a"
+    },
+    {
+      "type": "range",
+      "id": "card_border_radius",
+      "min": 12,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "label": "Card Border Radius",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 140,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 140,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 90
+    }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Feature Card",
+      "settings": [
+        {
+          "type": "text",
+          "id": "badge_text",
+          "label": "Neon Badge Text",
+          "default": "ADAPTIVE FIT"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Card Title",
+          "default": "Fits like it's yours"
+        },
+        {
+          "type": "richtext",
+          "id": "description",
+          "label": "Card Description",
+          "default": "<p>Designed to move naturally with your foot, offering a secure yet flexible fit. It adapts to different movements, giving you better control and comfort during every activity.</p>"
+        },
+        {
+          "type": "text",
+          "id": "button_text",
+          "label": "Button Text"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "Button Link"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Right Column Feature Image",
+          "info": "1200 x 800px (3:2) recommended"
+        },
+        {
+          "type": "color",
+          "id": "content_bg_color",
+          "label": "Content Box Background Color",
+          "default": "#384b56"
+        },
+        {
+          "type": "color",
+          "id": "overlay_color",
+          "label": "Frosted Backdrop Blur Overlay Color",
+          "default": "#062f5380"
+        },
+        {
+          "type": "color",
+          "id": "badge_bg_color",
+          "label": "Badge Background Color",
+          "default": "#c5f015"
+        },
+        {
+          "type": "color",
+          "id": "badge_text_color",
+          "label": "Badge Text Color",
+          "default": "#0f172a"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "ASI - Stacking Cards #1",
+      "category": "Features",
+      "blocks": [
+        {
+          "type": "card",
+          "settings": {
+            "badge_text": "ADAPTIVE FIT",
+            "title": "Fits like it's yours",
+            "content_bg_color": "#384b56",
+            "overlay_color": "#062f5380"
+          }
+        },
+        {
+          "type": "card",
+          "settings": {
+            "badge_text": "STRONG GRIP",
+            "title": "Stay grounded anywhere",
+            "content_bg_color": "#4a3728",
+            "overlay_color": "#16070080"
+          }
+        },
+        {
+          "type": "card",
+          "settings": {
+            "badge_text": "ENERGY RETURN",
+            "title": "Power every step",
+            "content_bg_color": "#273746",
+            "overlay_color": "#071d2f80"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
+

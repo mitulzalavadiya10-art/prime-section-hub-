@@ -1,0 +1,133 @@
+/*
+  Prime Section Hub - Custom Features Bar Stylesheet
+*/
+
+.ff-features-wrapper {
+  background-color: var(--bg-color);
+  padding: 60px 0;
+  color: var(--text-color);
+  font-family: 'Jost', sans-serif;
+  overflow: hidden;
+  width: 100vw;
+  margin-left: 50%;
+  transform: translateX(-50%);
+  display: block;
+  margin-top: 0;
+  margin-bottom: 0;
+  box-sizing: border-box;
+}
+
+.ff-features-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: nowrap;
+  padding: 0 20px;
+}
+
+.ff-feature-block {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0 15px;
+}
+
+.ff-feature-icon {
+  height: 55px;
+  width: auto;
+  margin-bottom: 20px;
+  object-fit: contain;
+}
+
+.ff-feature-title {
+  font-family: 'Times New Roman', serif;
+  font-size: 18px;
+  line-height: 1.4;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin: 0 0 25px 0;
+  font-weight: 400;
+  color: var(--text-color);
+  min-height: 50px;
+}
+
+.ff-feature-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  color: var(--text-color);
+  font-family: sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: opacity 0.3s ease;
+  background-image: var(--btn-border-image);
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.ff-features-wrapper:not(.has-btn-image) .ff-feature-btn {
+  border: 1px solid var(--text-color);
+  padding: 10px 25px;
+  border-radius: 5px;
+}
+
+.ff-features-wrapper.has-btn-image .ff-feature-btn {
+  padding: 12px 35px;
+  min-width: 220px;
+  min-height: 45px;
+}
+
+.ff-feature-btn:hover {
+  opacity: 0.7;
+}
+
+.ff-separator {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 10px;
+}
+
+.ff-separator img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+@media (max-width: 990px) {
+  .ff-features-wrapper {
+    padding: 40px 0;
+  }
+  .ff-features-container {
+    justify-content: flex-start;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    scroll-behavior: smooth;
+  }
+  .ff-features-container::-webkit-scrollbar {
+    display: none;
+  }
+  .ff-feature-block {
+    min-width: 100%;
+    scroll-snap-align: center;
+    padding: 0 20px;
+  }
+  .ff-feature-title {
+    min-height: auto;
+  }
+  .ff-separator {
+    display: none;
+  }
+}

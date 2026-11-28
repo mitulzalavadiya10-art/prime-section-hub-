@@ -1,0 +1,307 @@
+/* ══════════════════════════════════════════════════════════════
+   Stacked Card Deck Testimonials – World-Class CSS
+   Clean Balanced Proportions & Ultra-Smooth 3D Card Shuffle
+   ══════════════════════════════════════════════════════════════ */
+
+.sdt-section {
+  width: 100%;
+  background-color: transparent;
+  padding-top: var(--sdt-pad-top, 60px);
+  padding-bottom: var(--sdt-pad-bottom, 60px);
+  box-sizing: border-box;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.sdt-container {
+  width: 100%;
+  max-width: var(--sdt-max-w, 1150px);
+  margin: 0 auto;
+  padding: 0 24px;
+  box-sizing: border-box;
+  transition: max-width 0.4s ease, padding 0.4s ease;
+}
+
+.sdt-container.sdt-container--full-width {
+  max-width: 100% !important;
+  padding-left: clamp(16px, 3vw, 40px);
+  padding-right: clamp(16px, 3vw, 40px);
+}
+
+/* ── Inner Dark Gradient Box ── */
+.sdt-box {
+  width: 100%;
+  background: linear-gradient(135deg, var(--sdt-bg-1, #3d2528) 0%, var(--sdt-bg-2, #1a162b) 100%);
+  border-radius: 24px;
+  padding: clamp(28px, 4vw, 52px);
+  box-sizing: border-box;
+  color: var(--sdt-text-color, #ffffff);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+  position: relative;
+  overflow: hidden;
+}
+
+.sdt-grid {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: clamp(32px, 4.5vw, 56px);
+  align-items: center;
+}
+
+/* ── Left Column: 3D Stacked Card Deck ── */
+.sdt-deck-col {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  perspective: 1200px;
+  width: 100%;
+}
+
+.sdt-deck {
+  position: relative;
+  width: 100%;
+  max-width: 270px;
+  aspect-ratio: 1 / 1;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── Individual 3D Stacked Cards ── */
+.sdt-card {
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+  transition: transform 0.55s cubic-bezier(0.25, 1, 0.35, 1),
+              opacity 0.5s ease,
+              z-index 0.5s ease;
+  transform-origin: center center;
+  cursor: pointer;
+  will-change: transform, opacity;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background-color: #2a2228;
+}
+
+.sdt-card-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.sdt-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.sdt-placeholder {
+  background-color: #3b3036;
+}
+
+/* ── Dynamic Stack Positions & Organic Rotations ── */
+.sdt-card.sdt-card--pos-0 {
+  z-index: 30;
+  transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  opacity: 1;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+
+.sdt-card.sdt-card--pos-1 {
+  z-index: 20;
+  transform: translate3d(-12px, -8px, 0) rotate(-6deg) scale(0.95);
+  opacity: 0.95;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.3);
+}
+
+.sdt-card.sdt-card--pos-2 {
+  z-index: 10;
+  transform: translate3d(12px, 8px, 0) rotate(5deg) scale(0.90);
+  opacity: 0.85;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+}
+
+.sdt-card.sdt-card--pos-3 {
+  z-index: 5;
+  transform: translate3d(-6px, 12px, 0) rotate(-3deg) scale(0.85);
+  opacity: 0.5;
+}
+
+/* ── Silky Smooth 3D Card Shuffle Slide-Out Animation ── */
+.sdt-card.sdt-card--slide-out {
+  z-index: 50 !important;
+  transform: translate3d(-135%, -15px, 0) rotate(-16deg) scale(0.92) !important;
+  opacity: 0 !important;
+  transition: transform 0.45s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.45s ease-in !important;
+}
+
+/* ── Right Column: Testimonial Content ── */
+.sdt-content-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  position: relative;
+  width: 100%;
+}
+
+.sdt-text-slides {
+  position: relative;
+  width: 100%;
+  min-height: 160px;
+  margin-bottom: 24px;
+}
+
+.sdt-text-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: translateY(16px);
+  pointer-events: none;
+  transition: opacity 0.45s ease, transform 0.45s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.sdt-text-slide.sdt-text-slide--active {
+  position: relative;
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.sdt-stars {
+  color: var(--sdt-star-color, #ff9500);
+  font-size: 18px;
+  letter-spacing: 3px;
+  margin-bottom: 16px;
+}
+
+.sdt-quote {
+  font-family: inherit;
+  font-size: clamp(17px, 2.1vw, 26px);
+  font-weight: 400;
+  line-height: 1.48;
+  color: currentColor;
+  margin: 0 0 20px 0;
+  width: 100%;
+}
+
+.sdt-author-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+}
+
+.sdt-author-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+}
+
+.sdt-badge-check {
+  flex-shrink: 0;
+}
+
+.sdt-author-name {
+  font-weight: 600;
+  color: currentColor;
+}
+
+.sdt-purchased-tag {
+  opacity: 0.85;
+  font-weight: 400;
+  font-size: 12px;
+}
+
+.sdt-prod-title {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  color: currentColor;
+}
+
+/* ── Navigation Control Pill ── */
+.sdt-nav-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 14px;
+  background-color: #ffffff;
+  color: #1c1c1c;
+  border-radius: 30px;
+  margin-top: 4px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+.sdt-nav-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: #1c1c1c;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.sdt-nav-btn:hover {
+  transform: scale(1.15);
+}
+
+.sdt-nav-progress {
+  width: 32px;
+  height: 3px;
+  background-color: rgba(0, 0, 0, 0.15);
+  border-radius: 3px;
+  overflow: hidden;
+  position: relative;
+}
+
+.sdt-nav-bar {
+  height: 100%;
+  background-color: #1c1c1c;
+  border-radius: 3px;
+  width: 33%;
+  transition: width 0.4s ease;
+}
+
+/* Mobile Responsiveness */
+@media screen and (max-width: 768px) {
+  .sdt-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .sdt-deck {
+    max-width: 240px;
+  }
+
+  .sdt-content-col {
+    align-items: center;
+    text-align: center;
+  }
+
+  .sdt-text-slide {
+    align-items: center;
+    text-align: center;
+  }
+
+  .sdt-quote {
+    font-size: 16px;
+    margin-bottom: 16px;
+  }
+}

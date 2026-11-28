@@ -1,0 +1,1361 @@
+{%- comment -%} Section: ASI - Scratch Card #1 | ID: interactive-scratch-modal-popup {%- endcomment -%}
+{%- comment -%}
+  ============================================================================
+  © Copyright 2026 Prime Section Hub (Mitul Zalavadiya). All Rights Reserved.
+  Protected under International Copyright Laws & Shopify Partner Policy.
+  ============================================================================
+{%- endcomment -%}
+
+{%- style -%}
+  .ism-popup-root-{{ section.id }} {
+    position: fixed;
+    inset: 0;
+    z-index: {{ section.settings.z_index | default: 999999 }};
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  .ism-popup-root-{{ section.id }}.ism-active {
+    display: flex !important;
+  }
+
+  /* High-specificity device overrides to guarantee 100% hide when toggled OFF */
+  {% unless section.settings.show_on_desktop %}
+    @media (min-width: 769px) {
+      div.ism-popup-root-{{ section.id }}.ism-hide-desktop,
+      .ism-popup-root-{{ section.id }}.ism-hide-desktop {
+        display: none !important;
+      }
+    }
+  {% endunless %}
+
+  {% unless section.settings.show_on_mobile %}
+    @media (max-width: 768px) {
+      div.ism-popup-root-{{ section.id }}.ism-hide-mobile,
+      .ism-popup-root-{{ section.id }}.ism-hide-mobile {
+        display: none !important;
+      }
+    }
+  {% endunless %}
+
+  .ism-overlay-{{ section.id }} {
+    position: absolute;
+    inset: 0;
+    background-color: {{ section.settings.overlay_color | default: 'rgba(0,0,0,0.6)' }};
+    backdrop-filter: blur({{ section.settings.overlay_blur | default: 6 }}px);
+    -webkit-backdrop-filter: blur({{ section.settings.overlay_blur | default: 6 }}px);
+    transition: opacity 0.35s ease;
+    cursor: pointer;
+  }
+
+  .ism-container-{{ section.id }} {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: {{ section.settings.modal_max_width | default: 960 }}px;
+    background-color: {{ section.settings.bg_color | default: '#ffffff' }};
+    border-radius: {{ section.settings.border_radius | default: 0 }}px;
+    overflow: hidden;
+    box-shadow: 0 30px 70px -15px rgba(0, 0, 0, 0.35);
+    display: flex;
+    flex-direction: row;
+    min-height: {{ section.settings.modal_min_height | default: 520 }}px;
+    animation: ismPopIn-{{ section.id }} 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  .ism-popup-root-{{ section.id }}.ism-closing .ism-container-{{ section.id }} {
+    animation: ismPopOut-{{ section.id }} 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards !important;
+  }
+
+  .ism-popup-root-{{ section.id }}.ism-closing .ism-overlay-{{ section.id }} {
+    opacity: 0;
+  }
+
+  @keyframes ismPopIn-{{ section.id }} {
+    from { opacity: 0; transform: scale(0.92) translateY(20px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  @keyframes ismPopOut-{{ section.id }} {
+    from { opacity: 1; transform: scale(1) translateY(0); }
+    to { opacity: 0; transform: scale(0.9) translateY(20px); }
+  }
+
+  /* Preset Design 4: Reversed Soft Pink Layout */
+  {% if section.settings.preset_mode == 'design_4' %}
+    .ism-container-{{ section.id }} {
+      flex-direction: row-reverse;
+    }
+    .ism-content-col-{{ section.id }} {
+      background-color: {{ section.settings.preset4_bg_color | default: '#fde8ef' }};
+    }
+    .ism-title-{{ section.id }} {
+      font-family: 'Georgia', serif;
+      font-weight: 400;
+      font-size: 30px;
+    }
+  {% endif %}
+
+  /* Close Button Position */
+  .ism-close-btn-{{ section.id }} {
+    position: absolute;
+    top: 20px;
+    {% if section.settings.preset_mode == 'design_4' %}
+      right: 20px;
+      left: auto;
+    {% else %}
+      left: 20px;
+      right: auto;
+    {% endif %}
+    z-index: 20;
+    background: none;
+    border: none;
+    color: {{ section.settings.title_color | default: '#111827' }};
+    font-size: 26px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 6px;
+    transition: transform 0.2s ease;
+  }
+
+  .ism-close-btn-{{ section.id }}:hover {
+    transform: scale(1.2);
+  }
+
+  /* Content Column */
+  .ism-content-col-{{ section.id }} {
+    flex: 1;
+    padding: 48px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    box-sizing: border-box;
+    position: relative;
+  }
+
+  .ism-logo-wrap-{{ section.id }} {
+    margin-bottom: 20px;
+    max-width: 140px;
+  }
+
+  .ism-logo-img-{{ section.id }} {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+  }
+
+  .ism-logo-text-{{ section.id }} {
+    font-size: 28px;
+    font-weight: 900;
+    letter-spacing: -0.5px;
+    margin: 0 0 16px 0;
+    {% if section.settings.preset_mode == 'design_1' %}
+      color: #b91c1c;
+      text-transform: lowercase;
+    {% else %}
+      color: #111827;
+      font-family: 'Georgia', serif;
+      font-style: italic;
+      text-transform: none;
+      font-size: 26px;
+    {% endif %}
+  }
+
+  .ism-title-{{ section.id }} {
+    font-size: {{ section.settings.title_size | default: 34 }}px;
+    font-weight: 800;
+    color: {{ section.settings.title_color | default: '#111827' }};
+    margin: 0 0 10px 0;
+    line-height: 1.15;
+    letter-spacing: -0.5px;
+  }
+
+  .ism-subtitle-{{ section.id }} {
+    font-size: 14px;
+    color: {{ section.settings.subtitle_color | default: '#374151' }};
+    margin: 0 0 24px 0;
+    line-height: 1.45;
+    font-weight: 500;
+  }
+
+  /* Scratch Box Area */
+  .ism-scratch-box-{{ section.id }} {
+    position: relative;
+    width: 100%;
+    max-width: 300px;
+    height: 170px;
+    margin: 0 auto 16px;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .ism-reward-underlay-{{ section.id }} {
+    position: absolute;
+    inset: 0;
+    background: #fdfbf7;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    text-align: center;
+    box-sizing: border-box;
+    border-radius: 20px;
+  }
+
+  .ism-reward-cloud-badge-{{ section.id }} {
+    background: {{ section.settings.reward_badge_bg | default: '#991b1b' }};
+    color: #ffffff;
+    padding: 16px 20px;
+    border-radius: 36px;
+    width: 90%;
+    box-shadow: 0 6px 16px rgba(153, 27, 27, 0.3);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .ism-reward-headline-{{ section.id }} {
+    font-size: 18px;
+    font-weight: 900;
+    margin: 0 0 2px 0;
+    line-height: 1.25;
+    color: #ffffff;
+  }
+
+  .ism-reward-sub-{{ section.id }} {
+    font-size: 12px;
+    opacity: 0.95;
+    font-weight: 700;
+    color: #ffffff;
+  }
+
+  .ism-scratch-canvas-{{ section.id }} {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+    touch-action: none;
+  }
+
+  /* Media Column & Multi-Image Cross-Fade */
+  .ism-media-col-{{ section.id }} {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+    background-color: #f3f4f6;
+    min-height: 320px;
+  }
+
+  .ism-media-img-{{ section.id }} {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: opacity 0.45s ease, transform 0.45s ease;
+  }
+
+  .ism-media-img-{{ section.id }}.ism-media-hidden {
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(1.04);
+  }
+
+  .ism-media-img-{{ section.id }}.ism-media-active {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .ism-media-placeholder-{{ section.id }} {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #e5e7eb 0%, #d1d5db 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #9ca3af;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  /* Form & Coupon Views */
+  .ism-state-scratch-{{ section.id }} {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .ism-state-form-{{ section.id }},
+  .ism-state-success-{{ section.id }} {
+    display: none;
+    width: 100%;
+    max-width: 320px;
+    margin: 0 auto;
+  }
+
+  .ism-state-form-{{ section.id }}.ism-active-state,
+  .ism-state-success-{{ section.id }}.ism-active-state {
+    display: block;
+    animation: ismFadeUp-{{ section.id }} 0.35s ease;
+  }
+
+  .ism-state-scratch-{{ section.id }}.ism-hidden-state {
+    display: none !important;
+  }
+
+  @keyframes ismFadeUp-{{ section.id }} {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Form Controls */
+  .ism-input-group-{{ section.id }} {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    margin-bottom: 12px;
+  }
+
+  .ism-input-{{ section.id }} {
+    width: 100%;
+    padding: 14px 16px;
+    border-radius: 4px;
+    border: 1px solid #d1d5db;
+    background: #fafafa;
+    color: #111827;
+    font-size: 14px;
+    outline: none;
+    box-sizing: border-box;
+    text-align: center;
+  }
+
+  .ism-btn-{{ section.id }} {
+    width: 100%;
+    padding: 14px 20px;
+    border-radius: 4px;
+    border: none;
+    background-color: {{ section.settings.btn_bg_color | default: '#262626' }};
+    color: {{ section.settings.btn_text_color | default: '#ffffff' }};
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+  }
+
+  .ism-btn-{{ section.id }}:hover {
+    background-color: #000000;
+    transform: translateY(-1px);
+  }
+
+  .ism-disclaimer-{{ section.id }} {
+    font-size: 10.5px;
+    color: #6b7280;
+    line-height: 1.4;
+    margin-top: 12px;
+  }
+
+  /* Coupon Box */
+  .ism-coupon-box-{{ section.id }} {
+    border: 1.5px dashed {{ section.settings.coupon_border_color | default: '#db2777' }};
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 16px 0 6px;
+    gap: 10px;
+  }
+
+  .ism-coupon-code-{{ section.id }} {
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: {{ section.settings.coupon_text_color | default: '#db2777' }};
+  }
+
+  .ism-copy-icon-btn-{{ section.id }} {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: {{ section.settings.coupon_text_color | default: '#db2777' }};
+    display: flex;
+    align-items: center;
+    padding: 6px;
+    border-radius: 6px;
+    transition: background 0.2s ease;
+  }
+
+  .ism-copy-icon-btn-{{ section.id }}:hover {
+    background: rgba(219, 39, 119, 0.1);
+  }
+
+  .ism-copy-subtext-{{ section.id }} {
+    font-size: 11px;
+    color: #6b7280;
+    margin-bottom: 16px;
+  }
+
+  .ism-continue-btn-{{ section.id }} {
+    border: 1.5px solid {{ section.settings.coupon_border_color | default: '#db2777' }};
+    background: transparent;
+    color: {{ section.settings.coupon_text_color | default: '#db2777' }};
+    border-radius: 20px;
+    padding: 10px 24px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-block;
+  }
+
+  .ism-continue-btn-{{ section.id }}:hover {
+    background: {{ section.settings.coupon_border_color | default: '#db2777' }};
+    color: #ffffff;
+  }
+
+  .ism-skip-btn-{{ section.id }} {
+    background: none;
+    border: none;
+    color: #6b7280;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 8px;
+    text-decoration: underline;
+  }
+
+  .ism-skip-btn-{{ section.id }}:hover {
+    color: #111827;
+  }
+
+  @media (max-width: 768px) {
+    .ism-container-{{ section.id }} {
+      flex-direction: column !important;
+      max-width: 420px;
+      min-height: auto;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .ism-media-col-{{ section.id }} {
+      height: 180px;
+      min-height: 180px;
+      flex: none;
+    }
+    .ism-content-col-{{ section.id }} {
+      padding: 32px 24px;
+    }
+    .ism-title-{{ section.id }} {
+      font-size: 26px;
+    }
+  }
+{%- endstyle -%}
+
+<div
+  id="ISM-Popup-{{ section.id }}"
+  class="ism-popup-root-{{ section.id }} {% unless section.settings.show_on_desktop %}ism-hide-desktop{% endunless %} {% unless section.settings.show_on_mobile %}ism-hide-mobile{% endunless %}"
+  data-popup-id="{{ section.id }}"
+  data-delay="{{ section.settings.popup_delay | default: 5 }}"
+  data-trigger-type="{{ section.settings.trigger_type | default: 'delay' }}"
+  data-scroll-threshold="{{ section.settings.scroll_threshold | default: 50 | divided_by: 100.0 }}"
+  data-cookie-days="{{ section.settings.cookie_days | default: 7 }}"
+  data-preset-mode="{{ section.settings.preset_mode | default: 'design_1' }}"
+  data-foil-style="{{ section.settings.foil_style | default: 'rose_gold' }}"
+  data-foil-text="{{ section.settings.foil_text | default: 'Scratch here' }}"
+  data-custom-foil="{{ section.settings.custom_foil_color | default: '#d4ceaa' }}"
+>
+  <div class="ism-overlay-{{ section.id }}" id="ISM-Overlay-{{ section.id }}"></div>
+
+  <div class="ism-container-{{ section.id }} ism-preset-{{ section.settings.preset_mode | default: 'design_1' }}">
+    <!-- Close Button -->
+    <button class="ism-close-btn-{{ section.id }} {% if section.settings.preset_mode == 'design_4' %}ism-close-right{% endif %}" id="ISM-Close-{{ section.id }}" aria-label="Close Popup">
+      &times;
+    </button>
+
+    <!-- Content Column -->
+    <div class="ism-content-col-{{ section.id }}">
+      <!-- Logo -->
+      {% if section.settings.logo_image != blank %}
+        <div class="ism-logo-wrap-{{ section.id }}">
+          <img src="{{ section.settings.logo_image | image_url: width: 280 }}" alt="{{ shop.name }}" class="ism-logo-img-{{ section.id }}" loading="lazy">
+        </div>
+      {% elsif section.settings.logo_text != blank %}
+        <h3 class="ism-logo-text-{{ section.id }}">{{ section.settings.logo_text }}</h3>
+      {% endif %}
+
+      <!-- Dynamic Header Text -->
+      <h2 class="ism-title-{{ section.id }}" id="ISM-Title-{{ section.id }}">
+        {% if section.settings.preset_mode == 'design_3' %}
+          {{ section.settings.form_title | default: "You've Got 40% OFF!" }}
+        {% elsif section.settings.preset_mode == 'design_4' %}
+          {{ section.settings.success_title | default: "You're In!" }}
+        {% else %}
+          {{ section.settings.title | default: "Try Your Luck" }}
+        {% endif %}
+      </h2>
+
+      <p class="ism-subtitle-{{ section.id }}" id="ISM-Sub-{{ section.id }}">
+        {% if section.settings.preset_mode == 'design_4' %}
+          {{ section.settings.success_subtitle | default: "Enjoy your exclusive discount:" }}
+        {% elsif section.settings.preset_mode == 'design_3' %}
+          <!-- Clean Form Subtitle -->
+        {% else %}
+          {{ section.settings.subtitle | default: "Scratch below to see what you win" }}
+        {% endif %}
+      </p>
+
+      {% if section.settings.preset_mode == 'design_3' %}
+        <!-- Design 3 ONLY: Direct Email Lead Capture State -->
+        <div class="ism-state-form-{{ section.id }} ism-active-state" id="ISM-StateForm-{{ section.id }}">
+          <form id="ISM-Form-{{ section.id }}" action="{{ section.settings.form_action_url | default: '' }}" method="post" onsubmit="return false;">
+            <input type="hidden" name="recipient_email" value="{{ section.settings.recipient_email | default: shop.email }}">
+            <div class="ism-input-group-{{ section.id }}">
+              <input
+                type="email"
+                class="ism-input-{{ section.id }}"
+                placeholder="{{ section.settings.input_placeholder | default: 'Your email address' }}"
+                required
+              >
+              <button type="submit" class="ism-btn-{{ section.id }}">
+                {{ section.settings.claim_btn_text | default: "CLAIM 40% OFF" }}
+              </button>
+            </div>
+            <p class="ism-disclaimer-{{ section.id }}">
+              {{ section.settings.disclaimer | default: "By signing up you agree to receive email marketing. You can unsubscribe at any time." }}
+            </p>
+          </form>
+        </div>
+
+        <div class="ism-state-success-{{ section.id }}" id="ISM-StateSuccess-{{ section.id }}">
+          <div class="ism-coupon-box-{{ section.id }}">
+            <span class="ism-coupon-code-{{ section.id }}" id="ISM-CouponCode-{{ section.id }}">
+              {{ section.settings.coupon_code | default: "WELCOME10" }}
+            </span>
+            <button class="ism-copy-icon-btn-{{ section.id }}" id="ISM-CopyBtn-{{ section.id }}" title="Copy Code">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+            </button>
+          </div>
+          <p class="ism-copy-subtext-{{ section.id }}">Tap to copy</p>
+          <button class="ism-continue-btn-{{ section.id }}" id="ISM-ContinueBtn-{{ section.id }}">
+            Continue shopping
+          </button>
+        </div>
+
+      {% elsif section.settings.preset_mode == 'design_4' %}
+        <!-- Design 4 ONLY: Reversed Soft Pink Coupon Copy State -->
+        <div class="ism-state-success-{{ section.id }} ism-active-state" id="ISM-StateSuccess-{{ section.id }}">
+          <div class="ism-coupon-box-{{ section.id }}">
+            <span class="ism-coupon-code-{{ section.id }}" id="ISM-CouponCode-{{ section.id }}">
+              {{ section.settings.coupon_code | default: "WELCOME10" }}
+            </span>
+            <button class="ism-copy-icon-btn-{{ section.id }}" id="ISM-CopyBtn-{{ section.id }}" title="Copy Code">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+            </button>
+          </div>
+          <p class="ism-copy-subtext-{{ section.id }}">Tap to copy</p>
+          <button class="ism-continue-btn-{{ section.id }}" id="ISM-ContinueBtn-{{ section.id }}">
+            Continue shopping
+          </button>
+        </div>
+
+      {% else %}
+        <!-- Design 1 & Design 2 ONLY: Interactive Scratch Card States -->
+        <div class="ism-state-scratch-{{ section.id }}" id="ISM-StateScratch-{{ section.id }}">
+          <div class="ism-scratch-box-{{ section.id }}">
+            <div class="ism-reward-underlay-{{ section.id }}">
+              <div class="ism-reward-cloud-badge-{{ section.id }}">
+                <h3 class="ism-reward-headline-{{ section.id }}">
+                  {{ section.settings.reward_headline | default: "You've Won Up To 30% Off" }}
+                </h3>
+                <span class="ism-reward-sub-{{ section.id }}">
+                  {{ section.settings.reward_subtext | default: "+FREE Gifts" }}
+                </span>
+              </div>
+            </div>
+            <canvas class="ism-scratch-canvas-{{ section.id }}" id="ISM-Canvas-{{ section.id }}"></canvas>
+          </div>
+          <button class="ism-skip-btn-{{ section.id }}" id="ISM-SkipScratch-{{ section.id }}">
+            No, thanks
+          </button>
+        </div>
+
+        <!-- Form State after scratch -->
+        <div class="ism-state-form-{{ section.id }}" id="ISM-StateForm-{{ section.id }}">
+          <form id="ISM-Form-{{ section.id }}" action="{{ section.settings.form_action_url | default: '' }}" method="post" onsubmit="return false;">
+            <input type="hidden" name="recipient_email" value="{{ section.settings.recipient_email | default: shop.email }}">
+            <div class="ism-input-group-{{ section.id }}">
+              <input
+                type="email"
+                class="ism-input-{{ section.id }}"
+                placeholder="{{ section.settings.input_placeholder | default: 'Your email address' }}"
+                required
+              >
+              <button type="submit" class="ism-btn-{{ section.id }}">
+                {{ section.settings.claim_btn_text | default: "CLAIM 40% OFF" }}
+              </button>
+            </div>
+            <p class="ism-disclaimer-{{ section.id }}">
+              {{ section.settings.disclaimer | default: "By signing up you agree to receive email marketing. You can unsubscribe at any time." }}
+            </p>
+          </form>
+        </div>
+
+        <!-- Success Coupon State -->
+        <div class="ism-state-success-{{ section.id }}" id="ISM-StateSuccess-{{ section.id }}">
+          <div class="ism-coupon-box-{{ section.id }}">
+            <span class="ism-coupon-code-{{ section.id }}" id="ISM-CouponCode-{{ section.id }}">
+              {{ section.settings.coupon_code | default: "WELCOME10" }}
+            </span>
+            <button class="ism-copy-icon-btn-{{ section.id }}" id="ISM-CopyBtn-{{ section.id }}" title="Copy Code">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+            </button>
+          </div>
+          <p class="ism-copy-subtext-{{ section.id }}">Tap to copy</p>
+          <button class="ism-continue-btn-{{ section.id }}" id="ISM-ContinueBtn-{{ section.id }}">
+            Continue shopping
+          </button>
+        </div>
+      {% endif %}
+    </div>
+
+    <!-- Media Column with Multi-Image Cross-Fade Support -->
+    <div class="ism-media-col-{{ section.id }}">
+      {% if section.settings.scratch_image != blank %}
+        <img id="ISM-MediaScratch-{{ section.id }}" src="{{ section.settings.scratch_image | image_url: width: 900 }}" alt="Scratch State Media" class="ism-media-img-{{ section.id }} ism-media-active" loading="lazy">
+      {% elsif section.settings.lifestyle_image != blank %}
+        <img id="ISM-MediaDefault-{{ section.id }}" src="{{ section.settings.lifestyle_image | image_url: width: 900 }}" alt="Lifestyle Media" class="ism-media-img-{{ section.id }} ism-media-active" loading="lazy">
+      {% else %}
+        <div class="ism-media-placeholder-{{ section.id }}">
+          <!-- Blank Clean Placeholder per Project Rules -->
+        </div>
+      {% endif %}
+
+      {% if section.settings.form_image != blank %}
+        <img id="ISM-MediaForm-{{ section.id }}" src="{{ section.settings.form_image | image_url: width: 900 }}" alt="Form State Media" class="ism-media-img-{{ section.id }} ism-media-hidden" loading="lazy">
+      {% endif %}
+
+      {% if section.settings.success_image != blank %}
+        <img id="ISM-MediaSuccess-{{ section.id }}" src="{{ section.settings.success_image | image_url: width: 900 }}" alt="Success State Media" class="ism-media-img-{{ section.id }} ism-media-hidden" loading="lazy">
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+<script>
+  (function() {
+    const sectionId = "{{ section.id }}";
+    const rootEl = document.getElementById("ISM-Popup-" + sectionId);
+    if (!rootEl) return;
+
+    const overlay = document.getElementById("ISM-Overlay-" + sectionId);
+    const closeBtn = document.getElementById("ISM-Close-" + sectionId);
+    const skipBtn = document.getElementById("ISM-SkipScratch-" + sectionId);
+    const canvas = document.getElementById("ISM-Canvas-" + sectionId);
+    const stateScratch = document.getElementById("ISM-StateScratch-" + sectionId);
+    const stateForm = document.getElementById("ISM-StateForm-" + sectionId);
+    const stateSuccess = document.getElementById("ISM-StateSuccess-" + sectionId);
+    const form = document.getElementById("ISM-Form-" + sectionId);
+    const copyBtn = document.querySelector("#ISM-Popup-" + sectionId + " .ism-copy-icon-btn-{{ section.id }}");
+    const copyText = document.querySelector("#ISM-Popup-" + sectionId + " .ism-copy-subtext-{{ section.id }}");
+    const couponCode = document.getElementById("ISM-CouponCode-" + sectionId);
+    const continueBtn = document.getElementById("ISM-ContinueBtn-" + sectionId);
+    const titleEl = document.getElementById("ISM-Title-" + sectionId);
+    const subEl = document.getElementById("ISM-Sub-" + sectionId);
+
+    const mediaScratch = document.getElementById("ISM-MediaScratch-" + sectionId) || document.getElementById("ISM-MediaDefault-" + sectionId);
+    const mediaForm = document.getElementById("ISM-MediaForm-" + sectionId);
+    const mediaSuccess = document.getElementById("ISM-MediaSuccess-" + sectionId);
+
+    const isDesignMode = typeof window !== "undefined" && window.Shopify && Boolean(window.Shopify.designMode);
+
+    const delay = parseInt(rootEl.getAttribute("data-delay") || "5", 10) * 1000;
+    const triggerType = rootEl.getAttribute("data-trigger-type") || "delay";
+    const scrollThreshold = parseFloat(rootEl.getAttribute("data-scroll-threshold") || "0.5");
+    const cookieDays = parseInt(rootEl.getAttribute("data-cookie-days") || "7", 10);
+    const presetMode = rootEl.getAttribute("data-preset-mode") || "design_1";
+    const foilStyle = rootEl.getAttribute("data-foil-style") || "rose_gold";
+    const foilText = rootEl.getAttribute("data-foil-text") || "Scratch here";
+    const customFoilColor = rootEl.getAttribute("data-custom-foil") || "#d4ceaa";
+    const cookieKey = "ism_closed_" + sectionId;
+
+    let canvasInited = false;
+    let ctx = null;
+    let isDrawing = false;
+    let isCleared = false;
+    let lastPos = null;
+
+    function isExpiredCookie() {
+      const savedTime = localStorage.getItem(cookieKey);
+      if (!savedTime) return true;
+      if (cookieDays === 0) return true;
+      const now = new Date().getTime();
+      const elapsedDays = (now - parseInt(savedTime, 10)) / (1000 * 60 * 60 * 24);
+      return elapsedDays > cookieDays;
+    }
+
+    function showPopup() {
+      if (!isDesignMode && !isExpiredCookie()) return;
+      rootEl.classList.remove("ism-closing");
+      rootEl.classList.add("ism-active");
+
+      if (canvas && (presetMode === "design_1" || presetMode === "design_2") && !canvasInited) {
+        setTimeout(initCanvas, 50);
+      }
+    }
+
+    function hidePopup() {
+      rootEl.classList.add("ism-closing");
+      setTimeout(function() {
+        rootEl.classList.remove("ism-active");
+        rootEl.classList.remove("ism-closing");
+      }, 350);
+
+      if (!isDesignMode) {
+        localStorage.setItem(cookieKey, new Date().getTime().toString());
+      }
+    }
+
+    if (isDesignMode) {
+      showPopup();
+      if (document.addEventListener) {
+        document.addEventListener("shopify:section:select", function(e) {
+          if (e.detail && e.detail.sectionId === sectionId) showPopup();
+        });
+        document.addEventListener("shopify:section:deselect", function(e) {
+          if (e.detail && e.detail.sectionId === sectionId) hidePopup();
+        });
+        document.addEventListener("shopify:section:load", function(e) {
+          if (e.detail && e.detail.sectionId === sectionId) {
+            canvasInited = false;
+            showPopup();
+          }
+        });
+      }
+    } else {
+      if (triggerType === "immediate") {
+        showPopup();
+      } else if (triggerType === "exit_intent") {
+        const handleExit = function(e) {
+          if (e.clientY <= 10) {
+            showPopup();
+            document.removeEventListener("mouseleave", handleExit);
+          }
+        };
+        document.addEventListener("mouseleave", handleExit);
+        container._exitHandler = handleExit;
+      } else if (triggerType === "scroll_depth") {
+        const handleScroll = function() {
+          const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
+          if (totalHeight > 0 && (window.scrollY / totalHeight) >= scrollThreshold) {
+            showPopup();
+            window.removeEventListener("scroll", handleScroll);
+          }
+        };
+        window.addEventListener("scroll", handleScroll, { passive: true });
+        container._scrollHandler = handleScroll;
+      } else {
+        const timer = setTimeout(showPopup, delay);
+        container._delayTimer = timer;
+      }
+    }
+
+    container._cleanup = function() {
+      if (container._scrollHandler) window.removeEventListener("scroll", container._scrollHandler);
+      if (container._exitHandler) document.removeEventListener("mouseleave", container._exitHandler);
+      if (container._delayTimer) clearTimeout(container._delayTimer);
+      container.classList.remove("ism-active");
+    };
+
+    if (closeBtn) closeBtn.addEventListener("click", function(e) { e.preventDefault(); hidePopup(); });
+    if (overlay) overlay.addEventListener("click", function(e) { e.preventDefault(); hidePopup(); });
+    if (skipBtn) skipBtn.addEventListener("click", function(e) { e.preventDefault(); hidePopup(); });
+    if (continueBtn) continueBtn.addEventListener("click", function(e) { e.preventDefault(); hidePopup(); });
+
+    // Canvas Scratch Engine
+    function initCanvas() {
+      if (!canvas) return;
+      ctx = canvas.getContext("2d");
+      const parent = canvas.parentNode;
+      const rect = parent.getBoundingClientRect();
+
+      const width = rect.width > 0 ? rect.width : 300;
+      const height = rect.height > 0 ? rect.height : 170;
+
+      canvas.width = width;
+      canvas.height = height;
+
+      if (presetMode === "design_2" || foilStyle === "warm_sand") {
+        ctx.fillStyle = customFoilColor || "#d4ceaa";
+        ctx.fillRect(0, 0, width, height);
+
+        ctx.font = "bold 15px sans-serif";
+        ctx.fillStyle = "rgba(110, 100, 70, 0.55)";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(foilText.toUpperCase() || "SCRATCH HERE", width / 2, height / 2);
+      } else if (foilStyle === "silver_chrome") {
+        const grad = ctx.createLinearGradient(0, 0, width, height);
+        grad.addColorStop(0, '#e2e8f0');
+        grad.addColorStop(0.3, '#cbd5e1');
+        grad.addColorStop(0.6, '#f8fafc');
+        grad.addColorStop(1, '#94a3b8');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, width, height);
+
+        ctx.font = "bold italic 22px Georgia, serif";
+        ctx.fillStyle = "rgba(71, 85, 105, 0.65)";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(foilText || "Scratch here", width / 2, height / 2);
+      } else if (foilStyle === "custom_color") {
+        ctx.fillStyle = customFoilColor || "#d4ceaa";
+        ctx.fillRect(0, 0, width, height);
+
+        ctx.font = "bold 16px sans-serif";
+        ctx.fillStyle = "rgba(0, 0, 0, 0.35)";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(foilText || "Scratch here", width / 2, height / 2);
+      } else {
+        const grad = ctx.createLinearGradient(0, 0, width, height);
+        grad.addColorStop(0, '#e0a98b');
+        grad.addColorStop(0.3, '#f7d0b5');
+        grad.addColorStop(0.6, '#c88665');
+        grad.addColorStop(1, '#e0a98b');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, width, height);
+
+        ctx.font = "italic 26px Georgia, serif";
+        ctx.fillStyle = "rgba(255, 255, 255, 0.75)";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(foilText || "Scratch here", width / 2, height / 2);
+      }
+
+      canvasInited = true;
+    }
+
+    function getPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      let clientX = e.clientX;
+      let clientY = e.clientY;
+      if (e.touches && e.touches.length > 0) {
+        clientX = e.touches[0].clientX;
+        clientY = e.touches[0].clientY;
+      }
+      return {
+        x: clientX - rect.left,
+        y: clientY - rect.top
+      };
+    }
+
+    function scratch(e) {
+      if (!isDrawing || isCleared || !ctx) return;
+      if (e.type === 'touchmove') e.preventDefault();
+
+      const pos = getPos(e);
+      ctx.globalCompositeOperation = "destination-out";
+      ctx.lineWidth = 40;
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+
+      ctx.beginPath();
+      if (lastPos) {
+        ctx.moveTo(lastPos.x, lastPos.y);
+        ctx.lineTo(pos.x, pos.y);
+        ctx.stroke();
+      } else {
+        ctx.arc(pos.x, pos.y, 20, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      lastPos = pos;
+      checkThreshold();
+    }
+
+    function checkThreshold() {
+      if (isCleared || !ctx) return;
+      try {
+        const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+        let clearCount = 0;
+        for (let i = 3; i < imgData.data.length; i += 16) {
+          if (imgData.data[i] === 0) clearCount++;
+        }
+        const ratio = clearCount / (imgData.data.length / 16);
+        if (ratio > 0.28) {
+          isCleared = true;
+          canvas.style.transition = "opacity 0.4s ease";
+          canvas.style.opacity = "0";
+          setTimeout(revealFormState, 350);
+        }
+      } catch (_) {}
+    }
+
+    if (canvas && (presetMode === "design_1" || presetMode === "design_2")) {
+      canvas.addEventListener("mousedown", (e) => { isDrawing = true; lastPos = getPos(e); scratch(e); });
+      canvas.addEventListener("mousemove", scratch);
+      canvas.addEventListener("mouseup", () => { isDrawing = false; lastPos = null; });
+      canvas.addEventListener("mouseleave", () => { isDrawing = false; lastPos = null; });
+
+      canvas.addEventListener("touchstart", (e) => { isDrawing = true; lastPos = getPos(e); scratch(e); });
+      canvas.addEventListener("touchmove", scratch, { passive: false });
+      canvas.addEventListener("touchend", () => { isDrawing = false; lastPos = null; });
+    }
+
+    function revealFormState() {
+      if (stateScratch) stateScratch.classList.add("ism-hidden-state");
+      if (titleEl) titleEl.innerText = `{{ section.settings.form_title | default: "You've Got 40% OFF!" }}`;
+      if (subEl) subEl.innerText = "";
+      if (stateForm) stateForm.classList.add("ism-active-state");
+
+      if (mediaForm) {
+        if (mediaScratch) mediaScratch.classList.replace("ism-media-active", "ism-media-hidden");
+        mediaForm.classList.replace("ism-media-hidden", "ism-media-active");
+      }
+    }
+
+    if (form) {
+      form.addEventListener("submit", function(e) {
+        e.preventDefault();
+        if (stateForm) stateForm.classList.remove("ism-active-state");
+        if (titleEl) titleEl.innerText = `{{ section.settings.success_title | default: "You're In!" }}`;
+        if (subEl) subEl.innerText = `{{ section.settings.success_subtitle | default: "Enjoy your exclusive discount:" }}`;
+        if (stateSuccess) stateSuccess.classList.add("ism-active-state");
+
+        if (mediaSuccess) {
+          if (mediaForm) mediaForm.classList.replace("ism-media-active", "ism-media-hidden");
+          if (mediaScratch) mediaScratch.classList.replace("ism-media-active", "ism-media-hidden");
+          mediaSuccess.classList.replace("ism-media-hidden", "ism-media-active");
+        }
+      });
+    }
+
+    if (copyBtn && couponCode) {
+      copyBtn.addEventListener("click", function(e) {
+        e.preventDefault();
+        const textToCopy = couponCode.innerText.trim();
+        navigator.clipboard.writeText(textToCopy).then(function() {
+          if (copyText) copyText.innerText = "Copied to clipboard! ✓";
+          setTimeout(function() {
+            if (copyText) copyText.innerText = "Tap to copy";
+          }, 2500);
+        });
+      });
+    }
+
+    document.addEventListener("shopify:section:unload", function(e) {
+      if (e.detail && e.detail.sectionId === "{{ section.id }}") {
+        const root = document.querySelector("#ism-modal-{{ section.id }}");
+        if (root && root._cleanup) root._cleanup();
+      }
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "ASI - Scratch Card #1",
+  "tag": "section",
+  "class": "section-scratch-modal-popup",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Preset Design Modes"
+    },
+    {
+      "type": "select",
+      "id": "preset_mode",
+      "label": "Choose Preset Design",
+      "options": [
+        {
+          "value": "design_1",
+          "label": "Design 1: Unda Rose Gold Scratch Split"
+        },
+        {
+          "value": "design_2",
+          "label": "Design 2: Roli Warm Sand Gold Scratch Split"
+        },
+        {
+          "value": "design_3",
+          "label": "Design 3: Clean Email Claim Form Lead Capture"
+        },
+        {
+          "value": "design_4",
+          "label": "Design 4: Beauty Soft Pink Coupon Copy State"
+        }
+      ],
+      "default": "design_1"
+    },
+    {
+      "type": "header",
+      "content": "Popup Display & Trigger Rules"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_on_desktop",
+      "label": "Show on Desktop Devices",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_on_mobile",
+      "label": "Show on Mobile Devices",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "trigger_type",
+      "label": "Popup Show Trigger Mode",
+      "options": [
+        {
+          "value": "delay",
+          "label": "Time Delay (Seconds)"
+        },
+        {
+          "value": "exit_intent",
+          "label": "Exit Intent (Cursor Leaves Window)"
+        },
+        {
+          "value": "scroll_depth",
+          "label": "Scroll Depth %"
+        },
+        {
+          "value": "immediate",
+          "label": "Immediate (Instant Load)"
+        }
+      ],
+      "default": "delay"
+    },
+    {
+      "type": "range",
+      "id": "popup_delay",
+      "min": 0,
+      "max": 300,
+      "step": 5,
+      "unit": "s",
+      "label": "Time Delay (Seconds)",
+      "default": 5,
+      "info": "Set after how many seconds to show popup (e.g., 5s, 60s = 1 min, 120s = 2 min, 300s = 5 min)."
+    },
+    {
+      "type": "range",
+      "id": "scroll_threshold",
+      "min": 10,
+      "max": 90,
+      "step": 5,
+      "unit": "%",
+      "label": "Scroll Depth Threshold",
+      "default": 50,
+      "info": "Active when Trigger Mode is set to Scroll Depth %."
+    },
+    {
+      "type": "select",
+      "id": "cookie_days",
+      "label": "Dismiss Memory (Days)",
+      "info": "How many days until closed popup reappears to the same visitor.",
+      "options": [
+        {
+          "value": "0",
+          "label": "Always Show (0 Days)"
+        },
+        {
+          "value": "1",
+          "label": "1 Day"
+        },
+        {
+          "value": "7",
+          "label": "7 Days"
+        },
+        {
+          "value": "14",
+          "label": "14 Days"
+        },
+        {
+          "value": "30",
+          "label": "30 Days"
+        }
+      ],
+      "default": "7"
+    },
+    {
+      "type": "header",
+      "content": "Foil & Scratch Canvas Customization"
+    },
+    {
+      "type": "select",
+      "id": "foil_style",
+      "label": "Foil Metallic Texture",
+      "options": [
+        {
+          "value": "rose_gold",
+          "label": "Rose Gold Metallic Gloss"
+        },
+        {
+          "value": "warm_sand",
+          "label": "Warm Sand Gold Matte (Roli)"
+        },
+        {
+          "value": "silver_chrome",
+          "label": "Silver Chrome Gloss"
+        },
+        {
+          "value": "custom_color",
+          "label": "Custom Solid Color"
+        }
+      ],
+      "default": "rose_gold"
+    },
+    {
+      "type": "color",
+      "id": "custom_foil_color",
+      "label": "Custom Foil Solid Color",
+      "default": "#d4ceaa"
+    },
+    {
+      "type": "text",
+      "id": "foil_text",
+      "label": "Foil Overlay Text",
+      "default": "Scratch here"
+    },
+    {
+      "type": "header",
+      "content": "Header & Reward Content"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo_image",
+      "label": "Brand Logo Image",
+      "info": "300 x 100px (PNG with transparent background) recommended"
+    },
+    {
+      "type": "text",
+      "id": "logo_text",
+      "label": "Brand Logo Text",
+      "default": "unda"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Scratch State Heading",
+      "default": "Try Your Luck"
+    },
+    {
+      "type": "range",
+      "id": "title_size",
+      "min": 20,
+      "max": 48,
+      "step": 1,
+      "unit": "px",
+      "label": "Heading Font Size",
+      "default": 34
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Scratch State Subtitle",
+      "default": "Scratch below to see what you win"
+    },
+    {
+      "type": "text",
+      "id": "reward_headline",
+      "label": "Reward Hidden Headline",
+      "default": "You've Won Up To 30% Off"
+    },
+    {
+      "type": "text",
+      "id": "reward_subtext",
+      "label": "Reward Hidden Subtext",
+      "default": "+FREE Gifts"
+    },
+    {
+      "type": "color",
+      "id": "reward_badge_bg",
+      "label": "Reward Cloud Badge Color",
+      "default": "#991b1b"
+    },
+    {
+      "type": "header",
+      "content": "Email Claim Form State"
+    },
+    {
+      "type": "text",
+      "id": "recipient_email",
+      "label": "Notification Target Email Address",
+      "info": "Where captured leads will be sent. Leave empty to use default Shopify Store Email."
+    },
+    {
+      "type": "text",
+      "id": "form_action_url",
+      "label": "Custom Webhook / Integration URL",
+      "info": "Optional: Enter Klaviyo, Mailchimp, Formspree, or custom webhook URL to forward leads directly."
+    },
+    {
+      "type": "text",
+      "id": "form_title",
+      "label": "Form State Title",
+      "default": "You've Got 40% OFF!"
+    },
+    {
+      "type": "text",
+      "id": "input_placeholder",
+      "label": "Email Input Placeholder",
+      "default": "Your email address"
+    },
+    {
+      "type": "text",
+      "id": "claim_btn_text",
+      "label": "Claim Button Text",
+      "default": "CLAIM 40% OFF"
+    },
+    {
+      "type": "text",
+      "id": "disclaimer",
+      "label": "Marketing Disclaimer",
+      "default": "By signing up you agree to receive email marketing. You can unsubscribe at any time."
+    },
+    {
+      "type": "header",
+      "content": "Success & Coupon Reveal"
+    },
+    {
+      "type": "text",
+      "id": "success_title",
+      "label": "Success State Title",
+      "default": "You're In!"
+    },
+    {
+      "type": "text",
+      "id": "success_subtitle",
+      "label": "Success State Subtitle",
+      "default": "Enjoy your exclusive discount:"
+    },
+    {
+      "type": "text",
+      "id": "coupon_code",
+      "label": "Discount Coupon Code",
+      "default": "WELCOME10"
+    },
+    {
+      "type": "header",
+      "content": "Media Settings (State-Specific Multi-Images)"
+    },
+    {
+      "type": "image_picker",
+      "id": "lifestyle_image",
+      "label": "Default Lifestyle Media Image",
+      "info": "1200 x 800px (3:2) recommended. Primary image used across all states if state-specific images are unassigned."
+    },
+    {
+      "type": "image_picker",
+      "id": "scratch_image",
+      "label": "Step 1: Scratch State Media Image",
+      "info": "1200 x 800px (3:2) recommended. Optional custom media displayed during Scratch Card state."
+    },
+    {
+      "type": "image_picker",
+      "id": "form_image",
+      "label": "Step 2: Email Claim Form Media Image",
+      "info": "1200 x 800px (3:2) recommended. Optional custom media displayed during Email Lead Capture Form state."
+    },
+    {
+      "type": "image_picker",
+      "id": "success_image",
+      "label": "Step 3: Success Coupon State Media Image",
+      "info": "1200 x 800px (3:2) recommended. Optional custom media displayed during Coupon Code Reveal state."
+    },
+    {
+      "type": "header",
+      "content": "Color Palette & Styling"
+    },
+    {
+      "type": "color",
+      "id": "overlay_color",
+      "label": "Backdrop Overlay Color",
+      "default": "rgba(0, 0, 0, 0.6)"
+    },
+    {
+      "type": "range",
+      "id": "overlay_blur",
+      "min": 0,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Backdrop Blur Radius",
+      "default": 6
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Modal Card Background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "preset4_bg_color",
+      "label": "Design 4 Soft Background",
+      "default": "#fde8ef"
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "Heading Text Color",
+      "default": "#111827"
+    },
+    {
+      "type": "color",
+      "id": "subtitle_color",
+      "label": "Subtitle Text Color",
+      "default": "#374151"
+    },
+    {
+      "type": "color",
+      "id": "btn_bg_color",
+      "label": "Primary Button Background",
+      "default": "#262626"
+    },
+    {
+      "type": "color",
+      "id": "btn_text_color",
+      "label": "Primary Button Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "coupon_border_color",
+      "label": "Coupon Box Border Color",
+      "default": "#db2777"
+    },
+    {
+      "type": "color",
+      "id": "coupon_text_color",
+      "label": "Coupon Code Text Color",
+      "default": "#db2777"
+    }
+  ],
+  "presets": [
+    {
+      "name": "ASI - Scratch Card #1",
+      "category": "Lead Capture"
+    }
+  ]
+}
+{% endschema %}

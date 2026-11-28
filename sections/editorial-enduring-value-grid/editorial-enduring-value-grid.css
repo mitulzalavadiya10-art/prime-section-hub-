@@ -1,0 +1,229 @@
+/* Editorial Enduring Value Grid - Stylesheet */
+
+.eev-section {
+  width: 100%;
+  background-color: var(--eev-bg-color, #ffffff);
+  padding-top: var(--eev-padding-top, 60px);
+  padding-bottom: var(--eev-padding-bottom, 60px);
+  box-sizing: border-box;
+}
+
+.eev-container {
+  max-width: var(--eev-max-width, 1320px);
+  margin: 0 auto;
+  padding-left: 24px;
+  padding-right: 24px;
+  box-sizing: border-box;
+}
+
+/* Edge-To-Edge Full Width Mode */
+.eev-section.eev-full-width .eev-container {
+  max-width: 100% !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+.eev-section.eev-full-width .eev-header,
+.eev-section.eev-full-width .eev-header-divider {
+  padding-left: 24px;
+  padding-right: 24px;
+  box-sizing: border-box;
+}
+
+.eev-section.eev-full-width .eev-grid {
+  padding-left: 24px;
+  padding-right: 24px;
+  box-sizing: border-box;
+}
+
+/* Header Area */
+.eev-header {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.eev-header-subtitle {
+  font-size: 13px;
+  font-weight: 500;
+  color: #71717a;
+  letter-spacing: 0.02em;
+}
+
+.eev-header-title {
+  font-family: var(--heading-font-family, "Playfair Display", "Cormorant Garamond", Georgia, serif);
+  font-size: clamp(28px, 3.5vw, 40px);
+  font-weight: 400;
+  color: #18181b;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.eev-header-divider {
+  width: 100%;
+  height: 1px;
+  background-color: #e4e4e7;
+  margin-bottom: 48px;
+}
+
+/* 3-Column Grid */
+.eev-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--eev-gap, 32px);
+}
+
+@media screen and (min-width: 750px) {
+  .eev-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media screen and (min-width: 990px) {
+  .eev-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Card Styling */
+.eev-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.eev-media-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 4.8;
+  background-color: #f4f4f5;
+  overflow: hidden;
+  margin-bottom: 24px;
+}
+
+/* 90-degree Rotated Vertical Index Number */
+.eev-vertical-num {
+  position: absolute;
+  top: 14px;
+  left: -2px;
+  transform: rotate(-90deg);
+  transform-origin: left top;
+  font-size: 11px;
+  font-weight: 600;
+  color: #18181b;
+  letter-spacing: 0.1em;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.eev-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.eev-media-wrap:hover .eev-image {
+  transform: scale(1.04);
+}
+
+.eev-placeholder-svg {
+  background-color: #e4e4e7;
+}
+
+/* Card Content Below Image */
+.eev-card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.eev-card-title {
+  font-family: var(--heading-font-family, "Playfair Display", "Cormorant Garamond", Georgia, serif);
+  font-size: 22px;
+  font-weight: 400;
+  color: #18181b;
+  margin: 0;
+  line-height: 1.3;
+}
+
+.eev-title-link {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+.eev-title-link:hover {
+  text-decoration: underline;
+}
+
+.eev-card-description {
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #3f3f46;
+  margin: 0;
+}
+
+.eev-card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #18181b;
+  text-decoration: none;
+  margin-top: 6px;
+  letter-spacing: 0.02em;
+}
+
+.eev-card-link:hover .eev-link-arrow {
+  transform: translateX(4px);
+}
+
+.eev-link-arrow {
+  transition: transform 0.2s ease;
+}
+
+/* Mobile Responsive Overrides */
+@media screen and (max-width: 749px) {
+  .eev-section {
+    padding-top: max(24px, calc(var(--eev-padding-top, 60px) * 0.55));
+    padding-bottom: max(24px, calc(var(--eev-padding-bottom, 60px) * 0.55));
+  }
+
+  .eev-container {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+
+  .eev-grid.eev-mobile-swipe {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    scroll-snap-type: x mandatory !important;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    gap: 16px !important;
+    padding-bottom: 16px !important;
+    scrollbar-width: none;
+    width: 100% !important;
+    margin: 0 !important;
+  }
+
+  .eev-grid.eev-mobile-swipe::-webkit-scrollbar {
+    display: none;
+  }
+
+  .eev-grid.eev-mobile-swipe .eev-card {
+    flex: 0 0 calc(85% - 8px) !important;
+    min-width: 260px !important;
+    scroll-snap-align: start;
+    box-sizing: border-box;
+  }
+
+  .eev-media-wrap {
+    aspect-ratio: 4 / 4.5;
+    margin-bottom: 16px;
+  }
+}

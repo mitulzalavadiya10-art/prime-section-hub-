@@ -1,0 +1,465 @@
+{%- comment -%} Section: ASI - Sticky Layered #1 | ID: sticky-duo-hero-product-grid {%- endcomment -%}
+{% comment %}
+  Section Name: Sticky Layered Hero & Product Showcase
+  Description: Sticky left-side dual-layered image collage with right-side 2-column scrolling product grid.
+{% endcomment %}
+
+<div class="sdh-section{% if section.settings.enable_full_width %} sdh-full-width{% endif %}" id="shopify-section-{{ section.id }}" style="--sdh-bg: {{ section.settings.bg_color | default: '#ffffff' }}; --sdh-text: {{ section.settings.text_color | default: '#111827' }}; --sdh-subtext: {{ section.settings.subtext_color | default: '#6b7280' }}; --sdh-card-bg: {{ section.settings.card_bg | default: '#f9f8f6' }}; --sdh-accent: {{ section.settings.accent_color | default: '#111827' }}; --sdh-radius: {{ section.settings.border_radius | default: 16 }}px; --sdh-hero-height: {{ section.settings.hero_height | default: 800 }}px; --sdh-padding-top: {{ section.settings.padding_top | default: 60 }}px; --sdh-padding-bottom: {{ section.settings.padding_bottom | default: 60 }}px; --sdh-max-width: {{ section.settings.max_width | default: 1400 }}px; --sdh-header-align: {{ section.settings.header_alignment | default: 'left' }};">
+  <div class="sdh-container">
+    {% if section.settings.heading != blank or section.settings.eyebrow != blank %}
+      <div class="sdh-header-wrapper">
+        {% if section.settings.eyebrow != blank %}
+          <span class="sdh-eyebrow">{{ section.settings.eyebrow | escape }}</span>
+        {% endif %}
+        {% if section.settings.heading != blank %}
+          <h2 class="sdh-heading">{{ section.settings.heading | escape }}</h2>
+        {% endif %}
+        {% if section.settings.subheading != blank %}
+          <p class="sdh-subheading">{{ section.settings.subheading | escape }}</p>
+        {% endif %}
+      </div>
+    {% endif %}
+
+    <div class="sdh-layout">
+      <!-- LEFT SIDE STICKY HERO -->
+      <div class="sdh-sticky-wrapper">
+        <div class="sdh-hero-card">
+          <!-- Base Image -->
+          <div class="sdh-base-img-wrap">
+            {% if section.settings.base_image != blank %}
+              <img
+                src="{{ section.settings.base_image | image_url: width: 1000 }}"
+                alt="{{ section.settings.base_image.alt | escape }}"
+                loading="lazy"
+              >
+            {% else %}
+              {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}
+            {% endif %}
+          </div>
+
+          <!-- Floating Overlay Image -->
+          <div class="sdh-overlay-img-wrap">
+            {% if section.settings.overlay_image != blank %}
+              <img
+                src="{{ section.settings.overlay_image | image_url: width: 800 }}"
+                alt="{{ section.settings.overlay_image.alt | escape }}"
+                loading="lazy"
+              >
+            {% else %}
+              {{ 'lifestyle-2' | placeholder_svg_tag: 'placeholder-svg' }}
+            {% endif %}
+          </div>
+
+          <!-- Caption Overlay at Bottom -->
+          {% if section.settings.hero_caption != blank %}
+            <div class="sdh-hero-caption-bar">
+              <h3 class="sdh-hero-caption-title">{{ section.settings.hero_caption | escape }}</h3>
+            </div>
+          {% endif %}
+        </div>
+      </div>
+
+      <!-- RIGHT SIDE PRODUCTS GRID (6 ITEMS) -->
+      <div class="sdh-products-grid">
+        {% assign total_items = 0 %}
+
+        {% for block in section.blocks %}
+          {% assign total_items = total_items | plus: 1 %}
+          {% assign p = block.settings.product %}
+
+          <div class="sdh-product-card" {{ block.shopify_attributes }}>
+            <div class="sdh-product-media">
+              <div class="sdh-badges-wrap">
+                {% if block.settings.show_bestseller %}
+                  <span class="sdh-badge sdh-badge-bestseller">BESTSELLER</span>
+                {% endif %}
+                {% if block.settings.show_new %}
+                  <span class="sdh-badge sdh-badge-new">NEW</span>
+                {% endif %}
+                {% if block.settings.show_sale %}
+                  <span class="sdh-badge sdh-badge-sale">SALE</span>
+                {% endif %}
+              </div>
+
+              {% if p != blank and p.featured_image != blank %}
+                <img
+                  src="{{ p.featured_image | image_url: width: 600 }}"
+                  alt="{{ p.title | escape }}"
+                  loading="lazy"
+                >
+              {% elsif block.settings.custom_image != blank %}
+                <img
+                  src="{{ block.settings.custom_image | image_url: width: 600 }}"
+                  alt="{{ block.settings.title | escape }}"
+                  loading="lazy"
+                >
+              {% else %}
+                {% assign svg_index = forloop.index | modulo: 6 | plus: 1 %}
+                {{ 'product-' | append: svg_index | placeholder_svg_tag: 'placeholder-svg' }}
+              {% endif %}
+            </div>
+
+            <div class="sdh-product-content">
+              <div class="sdh-product-tag">{{ block.settings.category_tag | default: 'Routine' }}</div>
+
+              <a href="{{ p.url | default: '#' }}" class="sdh-product-title">
+                {{ p.title | default: block.settings.title | default: 'Skin Routine Product' }}
+              </a>
+
+              <div class="sdh-product-price-wrap">
+                {% if p != blank %}
+                  <span class="sdh-price-regular">{{ p.price | money }}</span>
+                  {% if p.compare_at_price > p.price %}
+                    <span class="sdh-price-compare">{{ p.compare_at_price | money }}</span>
+                  {% endif %}
+                {% else %}
+                  <span class="sdh-price-regular">{{ block.settings.price | default: '$42.00' }}</span>
+                  {% if block.settings.compare_at_price != blank %}
+                    <span class="sdh-price-compare">{{ block.settings.compare_at_price }}</span>
+                  {% endif %}
+                {% endif %}
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+
+        {% comment %} Fallback items if blocks count is 0 in customizer preview {% endcomment %}
+        {% if total_items == 0 %}
+          {% for i in (1..6) %}
+            <div class="sdh-product-card">
+              <div class="sdh-product-media">
+                <div class="sdh-badges-wrap">
+                  {% if i == 1 or i == 4 %}
+                    <span class="sdh-badge sdh-badge-bestseller">BESTSELLER</span>
+                  {% endif %}
+                  {% if i == 2 or i == 5 %}
+                    <span class="sdh-badge sdh-badge-new">NEW ARRIVALS</span>
+                  {% endif %}
+                </div>
+                {{ 'product-' | append: i | placeholder_svg_tag: 'placeholder-svg' }}
+              </div>
+              <div class="sdh-product-content">
+                <div class="sdh-product-tag">Routine</div>
+                <a href="#" class="sdh-product-title">
+                  {% case i %}
+                    {% when 1 %}Vitamin C Serum
+                    {% when 2 %}Cleansing Balm
+                    {% when 3 %}Exfoliating Powder
+                    {% when 4 %}Milky Toner
+                    {% when 5 %}Barrier Repair Cream
+                    {% when 6 %}Hydrating Essence
+                  {% endcase %}
+                </a>
+                <div class="sdh-product-price-wrap">
+                  <span class="sdh-price-regular">
+                    {% case i %}
+                      {% when 1 %}$43.00
+                      {% when 2 %}$33.00
+                      {% when 3 %}$30.00
+                      {% when 4 %}$28.00
+                      {% when 5 %}$48.00
+                      {% when 6 %}$36.00
+                    {% endcase %}
+                  </span>
+                  {% if i == 1 %}
+                    <span class="sdh-price-compare">$51.00</span>
+                  {% endif %}
+                </div>
+              </div>
+            </div>
+          {% endfor %}
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "ASI - Sticky Layered #1",
+  "tag": "section",
+  "class": "section-sticky-duo-hero-product-grid",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section Header"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow / Category Tag",
+      "default": "CURATED ROUTINE"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Essentials for Skin Barrier Health"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Explore our top recommended products engineered for daily skin nourishment."
+    },
+    {
+      "type": "select",
+      "id": "header_alignment",
+      "label": "Header Alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "header",
+      "content": "Left Sticky Hero Images"
+    },
+    {
+      "type": "image_picker",
+      "id": "base_image",
+      "label": "Background Base Image",
+      "info": "1920 x 1080px (16:9) recommended"
+    },
+    {
+      "type": "image_picker",
+      "id": "overlay_image",
+      "label": "Floating Center Overlay Image",
+      "info": "1920 x 1080px (16:9) recommended"
+    },
+    {
+      "type": "text",
+      "id": "hero_caption",
+      "label": "Hero Bottom Caption",
+      "default": "Understanding the skin barrier"
+    },
+    {
+      "type": "range",
+      "id": "hero_height",
+      "min": 500,
+      "max": 1000,
+      "step": 20,
+      "unit": "px",
+      "label": "Hero Card Height (Desktop)",
+      "default": 750
+    },
+    {
+      "type": "header",
+      "content": "Colors & Layout"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_full_width",
+      "label": "Enable Full Width Layout",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#111827"
+    },
+    {
+      "type": "color",
+      "id": "subtext_color",
+      "label": "Subtext Color",
+      "default": "#6b7280"
+    },
+    {
+      "type": "color",
+      "id": "card_bg",
+      "label": "Product Card Background",
+      "default": "#f9f8f6"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent Color",
+      "default": "#111827"
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "min": 1000,
+      "max": 1600,
+      "step": 50,
+      "unit": "px",
+      "label": "Container Max Width",
+      "default": 1400
+    },
+    {
+      "type": "range",
+      "id": "border_radius",
+      "min": 0,
+      "max": 32,
+      "step": 2,
+      "unit": "px",
+      "label": "Border Radius",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 20,
+      "max": 120,
+      "step": 10,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 20,
+      "max": 120,
+      "step": 10,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 60
+    }
+  ],
+  "blocks": [
+    {
+      "type": "product_item",
+      "name": "Product Item",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Select Shopify Product"
+        },
+        {
+          "type": "text",
+          "id": "category_tag",
+          "label": "Subheading / Category",
+          "default": "Routine"
+        },
+        {
+          "type": "header",
+          "content": "Fallback Custom Product Settings"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Custom Title",
+          "default": "Vitamin C Serum"
+        },
+        {
+          "type": "text",
+          "id": "price",
+          "label": "Custom Price",
+          "default": "$43.00"
+        },
+        {
+          "type": "text",
+          "id": "compare_at_price",
+          "label": "Custom Compare At Price",
+          "default": "$51.00"
+        },
+        {
+          "type": "image_picker",
+          "id": "custom_image",
+          "label": "Custom Product Image",
+          "info": "1920 x 1080px (16:9) recommended"
+        },
+        {
+          "type": "header",
+          "content": "Badges"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_bestseller",
+          "label": "Show BESTSELLER Badge",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "show_new",
+          "label": "Show NEW ARRIVALS Badge",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "show_sale",
+          "label": "Show SALE Badge",
+          "default": false
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "ASI - Sticky Layered #1",
+      "category": "Product Showcase",
+      "blocks": [
+        {
+          "type": "product_item",
+          "settings": {
+            "title": "Vitamin C Serum",
+            "price": "$43.00",
+            "compare_at_price": "$51.00",
+            "category_tag": "Routine",
+            "show_bestseller": true
+          }
+        },
+        {
+          "type": "product_item",
+          "settings": {
+            "title": "Cleansing Balm",
+            "price": "$33.00",
+            "category_tag": "Routine"
+          }
+        },
+        {
+          "type": "product_item",
+          "settings": {
+            "title": "Exfoliating Powder",
+            "price": "$30.00",
+            "category_tag": "Routine"
+          }
+        },
+        {
+          "type": "product_item",
+          "settings": {
+            "title": "Milky Toner",
+            "price": "$28.00",
+            "category_tag": "Routine",
+            "show_bestseller": true,
+            "show_new": true
+          }
+        },
+        {
+          "type": "product_item",
+          "settings": {
+            "title": "Barrier Repair Cream",
+            "price": "$48.00",
+            "category_tag": "Routine"
+          }
+        },
+        {
+          "type": "product_item",
+          "settings": {
+            "title": "Hydrating Essence",
+            "price": "$36.00",
+            "category_tag": "Routine",
+            "show_new": true
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

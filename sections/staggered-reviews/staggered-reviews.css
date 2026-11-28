@@ -1,0 +1,277 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Outfit:wght@300;400;500;600&display=swap');
+
+/* --- MAIN SECTION WRAP --- */
+.sr-wrap {
+  background-color: var(--bg-color);
+  padding-top: var(--padding-mobile-top);
+  padding-bottom: var(--padding-mobile-bottom);
+  width: 100vw;
+  margin-left: 50%;
+  transform: translateX(-50%);
+  display: block;
+  box-sizing: border-box;
+  overflow: clip;
+}
+
+@media (min-width: 769px) {
+  .sr-wrap {
+    padding-top: var(--padding-desktop-top);
+    padding-bottom: var(--padding-desktop-bottom);
+  }
+}
+
+.sr-container {
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: 0 24px;
+  box-sizing: border-box;
+}
+
+.sr-full-width .sr-container {
+  max-width: 100%;
+  padding-left: 48px;
+  padding-right: 48px;
+}
+
+@media (max-width: 768px) {
+  .sr-full-width .sr-container {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+}
+
+/* --- HEADER STYLES --- */
+.sr-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40px;
+  box-sizing: border-box;
+}
+
+.sr-heading {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--heading-color);
+  margin: 0;
+  letter-spacing: -0.5px;
+}
+
+@media (min-width: 769px) {
+  .sr-heading {
+    font-size: 44px;
+  }
+}
+
+/* Navigation Arrow Buttons */
+.sr-nav-arrows {
+  display: flex;
+  gap: 12px;
+}
+
+.sr-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1.5px solid var(--heading-color);
+  background: transparent;
+  color: var(--heading-color);
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  padding: 0;
+}
+
+.sr-arrow svg {
+  width: 20px;
+  height: 20px;
+  transition: transform 0.3s ease;
+}
+
+.sr-arrow:hover {
+  background-color: var(--heading-color);
+  color: var(--bg-color);
+  transform: scale(1.05);
+}
+
+.sr-arrow:active {
+  transform: scale(0.95);
+}
+
+.sr-arrow-prev:hover svg {
+  transform: translateX(-2px);
+}
+
+.sr-arrow-next:hover svg {
+  transform: translateX(2px);
+}
+
+/* --- SLIDER TRACK --- */
+.sr-track {
+  display: flex;
+  gap: 24px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none; /* Hide scrollbars Firefox */
+  -ms-overflow-style: none;  /* Hide scrollbars IE/Edge */
+  padding-bottom: 10px;
+  box-sizing: border-box;
+}
+
+.sr-track::-webkit-scrollbar {
+  display: none; /* Hide scrollbars Chrome/Safari */
+}
+
+/* --- CARD STYLING --- */
+.sr-card {
+  flex: 0 0 290px; /* Mobile width */
+  scroll-snap-align: start;
+  border-radius: 12px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (min-width: 769px) {
+  .sr-card {
+    flex: 0 0 350px; /* Desktop width to match reference mockup precisely */
+  }
+  .sr-card:hover {
+    transform: translateY(-8px);
+  }
+}
+
+/* 1. Text Card Style */
+.sr-card-text {
+  border: 1px solid var(--card-border-color);
+  background-color: var(--card-bg-color);
+  padding: 32px;
+  justify-content: space-between;
+  min-height: 380px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.02);
+}
+
+.sr-stars {
+  font-size: 15px;
+  letter-spacing: 2px;
+  color: var(--star-color);
+  margin-bottom: 20px;
+}
+
+.sr-card-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--heading-color);
+  margin: 0 0 14px 0;
+  line-height: 1.3;
+}
+
+.sr-card-body {
+  font-family: 'Outfit', sans-serif;
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 1.6;
+  color: var(--text-color);
+  margin: 0 0 24px 0;
+  flex-grow: 1;
+}
+
+.sr-card-footer {
+  font-family: 'Outfit', sans-serif;
+  font-size: 13px;
+  margin-top: auto;
+}
+
+.sr-author {
+  font-weight: 500;
+  color: var(--heading-color);
+}
+
+.sr-meta {
+  color: #8c9196;
+  font-weight: 300;
+  margin-left: 4px;
+}
+
+/* 2. Image Card Style */
+.sr-card-image {
+  background-color: transparent;
+  padding: 0;
+  justify-content: flex-start;
+  min-height: 380px;
+}
+
+.sr-card-img-wrap {
+  width: 100%;
+  height: 250px; /* Desktop image height */
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 20px;
+  background-color: #f5f5f5;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.03);
+}
+
+@media (max-width: 768px) {
+  .sr-card-img-wrap {
+    height: 200px;
+  }
+}
+
+.sr-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: transform 0.6s ease;
+}
+
+.sr-card-image:hover .sr-card-img {
+  transform: scale(1.05);
+}
+
+.sr-card-image .sr-card-content {
+  display: flex;
+  flex-direction: column;
+  padding: 0 4px;
+}
+
+.sr-card-image .sr-stars {
+  margin-bottom: 12px;
+}
+
+.sr-card-image .sr-card-title {
+  margin: 0 0 8px 0;
+}
+
+/* --- ENTRANCE ANIMATIONS --- */
+.sr-entrance-anim .sr-heading,
+.sr-entrance-anim .sr-nav-arrows,
+.sr-entrance-anim .sr-card {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1), transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.sr-entrance-anim.sr-animated .sr-heading,
+.sr-entrance-anim.sr-animated .sr-nav-arrows,
+.sr-entrance-anim.sr-animated .sr-card {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Stagger card loads */
+.sr-entrance-anim.sr-animated .sr-heading { transition-delay: 0.1s; }
+.sr-entrance-anim.sr-animated .sr-nav-arrows { transition-delay: 0.2s; }
+.sr-entrance-anim.sr-animated .sr-card:nth-child(1) { transition-delay: 0.25s; }
+.sr-entrance-anim.sr-animated .sr-card:nth-child(2) { transition-delay: 0.35s; }
+.sr-entrance-anim.sr-animated .sr-card:nth-child(3) { transition-delay: 0.45s; }
+.sr-entrance-anim.sr-animated .sr-card:nth-child(4) { transition-delay: 0.55s; }
+.sr-entrance-anim.sr-animated .sr-card:nth-child(5) { transition-delay: 0.65s; }
+.sr-entrance-anim.sr-animated .sr-card:nth-child(6) { transition-delay: 0.75s; }

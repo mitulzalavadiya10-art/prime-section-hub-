@@ -1,0 +1,271 @@
+{%- comment -%} Section: ASI - Video Marquee #1 | ID: expandable-marquee-hero-banner {%- endcomment -%}
+{% comment %}
+  Expandable Marquee Hero Banner
+  Prime Section Hub
+  Scroll-driven expanding media banner starting from a centered marquee ticker circle to a full-screen hero section.
+{% endcomment %}
+
+<div
+  class="emh-section emh-section-{{ section.id }}"
+  id="emh-section-{{ section.id }}"
+  style="
+    --emh-bg: {{ section.settings.section_bg | default: '#fcfaf7' }};
+    --emh-marquee-border: {{ section.settings.marquee_border_color | default: 'rgba(80, 60, 60, 0.25)' }};
+    --emh-marquee-text-color: {{ section.settings.marquee_text_color | default: '#503c3c' }};
+    --emh-overlay-text-color: {{ section.settings.overlay_text_color | default: '#ffffff' }};
+    --emh-scrim-opacity: {{ section.settings.overlay_scrim_opacity | default: 30 | divided_by: 100.0 }};
+    --emh-speed: {{ section.settings.marquee_speed | default: 25 }}s;
+    --emh-pad-top: {{ section.settings.padding_top | default: 0 }}px;
+    --emh-pad-bottom: {{ section.settings.padding_bottom | default: 0 }}px;
+    --emh-btn-bg: {{ section.settings.button_bg | default: '#ffffff' }};
+    --emh-btn-text: {{ section.settings.button_text | default: '#000000' }};
+    --emh-btn-arrow-bg: {{ section.settings.button_arrow_bg | default: '#000000' }};
+    --emh-btn-arrow-text: {{ section.settings.button_arrow_text | default: '#ffffff' }};
+  "
+>
+  <div class="emh-track">
+    <div class="emh-sticky">
+      {% comment %} Background Dual-Line Marquee Ticker Pill Box {% endcomment %}
+      <div class="emh-marquee-pill">
+        <!-- Top Marquee Row (Scrolls Left) -->
+        <div class="emh-marquee-row emh-marquee-row--top">
+          <div class="emh-marquee-track emh-marquee-track--left">
+            {% for i in (1..6) %}
+              <div class="emh-marquee-content">
+                <span class="emh-marquee-text">{{ section.settings.marquee_text_1 | default: 'Confidence ❊ Always Flexibility ≈ Confidence ❊ Always' }}</span>
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+
+        <!-- Middle Horizontal Divider Line -->
+        <div class="emh-marquee-divider"></div>
+
+        <!-- Bottom Marquee Row (Scrolls Right) -->
+        <div class="emh-marquee-row emh-marquee-row--bottom">
+          <div class="emh-marquee-track emh-marquee-track--right">
+            {% for i in (1..6) %}
+              <div class="emh-marquee-content">
+                <span class="emh-marquee-text">{{ section.settings.marquee_text_2 | default: 'Flexibility ≈ Confidence ❊ Always Flexibility ≈ Confidence' }}</span>
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+
+      {% comment %} Expanding Centered Media Container {% endcomment %}
+      <div class="emh-expand-wrap">
+        <div class="emh-media-inner">
+          {% if section.settings.image != blank %}
+            <img
+              src="{{ section.settings.image | image_url: width: 2400 }}"
+              alt="{{ section.settings.heading | default: 'Hero image' | escape }}"
+              loading="lazy"
+              class="emh-img"
+              width="2400"
+              height="1350"
+            >
+          {% else %}
+            <div class="emh-placeholder-wrap">
+              {{ 'lifestyle-1' | placeholder_svg_tag: 'emh-img emh-placeholder' }}
+            </div>
+          {% endif %}
+          <div class="emh-media-scrim"></div>
+        </div>
+
+        {% comment %} Hero Content Overlay (Reveals on Full Expansion) {% endcomment %}
+        <div class="emh-overlay-content">
+          {% if section.settings.heading != blank %}
+            <h2 class="emh-heading">{{ section.settings.heading }}</h2>
+          {% endif %}
+
+          {% if section.settings.subheading != blank %}
+            <p class="emh-subheading">{{ section.settings.subheading }}</p>
+          {% endif %}
+
+          {% if section.settings.button_label != blank %}
+            <div class="emh-btn-wrap">
+              <a href="{{ section.settings.button_link | default: '#' }}" class="emh-btn">
+                <span class="emh-btn-text">{{ section.settings.button_label }}</span>
+                <span class="emh-btn-icon">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="7" y1="17" x2="17" y2="7"></line>
+                    <polyline points="7 7 17 7 17 17"></polyline>
+                  </svg>
+                </span>
+              </a>
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "ASI - Video Marquee #1",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Marquee Settings"
+    },
+    {
+      "type": "text",
+      "id": "marquee_text_1",
+      "label": "Top Marquee Text",
+      "default": "Confidence ❊ Always Flexibility ≈ Confidence ❊ Always"
+    },
+    {
+      "type": "text",
+      "id": "marquee_text_2",
+      "label": "Bottom Marquee Text",
+      "default": "Flexibility ≈ Confidence ❊ Always Flexibility ≈ Confidence"
+    },
+    {
+      "type": "range",
+      "id": "marquee_speed",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "unit": "s",
+      "label": "Marquee Animation Speed",
+      "default": 25
+    },
+    {
+      "type": "header",
+      "content": "Hero Image Settings"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Hero Image (Expanding)",
+      "info": "1920 x 1080px (16:9) recommended"
+    },
+    {
+      "type": "header",
+      "content": "Overlay Content Settings"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Headline",
+      "default": "Born to move, designed to inspire"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Our mission is to empower you with high-performance activewear that blends style, comfort, and innovation"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button Label",
+      "default": "Shop now"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+    },
+    {
+      "type": "header",
+      "content": "Color & Styling Settings"
+    },
+    {
+      "type": "color",
+      "id": "section_bg",
+      "label": "Section Background",
+      "default": "#fcfaf7"
+    },
+    {
+      "type": "color",
+      "id": "marquee_border_color",
+      "label": "Marquee Pill Border",
+      "default": "rgba(80, 60, 60, 0.25)"
+    },
+    {
+      "type": "color",
+      "id": "marquee_text_color",
+      "label": "Marquee Text Color",
+      "default": "#503c3c"
+    },
+    {
+      "type": "color",
+      "id": "overlay_text_color",
+      "label": "Overlay Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "overlay_scrim_opacity",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "unit": "%",
+      "label": "Image Dark Scrim Overlay",
+      "default": 30
+    },
+    {
+      "type": "color",
+      "id": "button_bg",
+      "label": "Button Background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "button_text",
+      "label": "Button Text Color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "button_arrow_bg",
+      "label": "Button Arrow Background",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "button_arrow_text",
+      "label": "Button Arrow Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Section Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Top Padding",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom Padding",
+      "default": 0
+    }
+  ],
+  "presets": [
+    {
+      "name": "ASI - Video Marquee #1",
+      "category": "Image & Video",
+      "settings": {
+        "heading": "Born to move, designed to inspire",
+        "subheading": "Our mission is to empower you with high-performance activewear that blends style, comfort, and innovation",
+        "button_label": "Shop now"
+      }
+    }
+  ]
+}
+{% endschema %}

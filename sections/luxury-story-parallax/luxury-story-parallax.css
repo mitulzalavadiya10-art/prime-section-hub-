@@ -1,0 +1,312 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Outfit:wght@300;400;500;600&display=swap');
+
+/* --- MAIN SECTION WRAP --- */
+.lsp-wrap {
+  background-color: var(--bg-color);
+  padding-top: var(--padding-mobile-top);
+  padding-bottom: var(--padding-mobile-bottom);
+  width: 100vw;
+  margin-left: 50%;
+  transform: translateX(-50%);
+  display: block;
+  box-sizing: border-box;
+  position: relative;
+  z-index: 2;
+  overflow: hidden;
+}
+
+@media (min-width: 769px) {
+  .lsp-wrap {
+    padding-top: var(--padding-desktop-top);
+    padding-bottom: var(--padding-desktop-bottom);
+  }
+}
+
+.lsp-container {
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 48px;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+@media (min-width: 769px) {
+  .lsp-container {
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 80px;
+  }
+  .lsp-pos-right {
+    grid-template-columns: 0.9fr 1.1fr;
+  }
+  .lsp-pos-right .lsp-image-col {
+    order: 2;
+  }
+  .lsp-pos-right .lsp-content-col {
+    order: 1;
+  }
+}
+
+.lsp-full-width .lsp-container {
+  max-width: 100%;
+  padding-left: 48px;
+  padding-right: 48px;
+}
+
+@media (max-width: 768px) {
+  .lsp-full-width .lsp-container {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+}
+
+/* --- IMAGE COLUMN STYLING --- */
+.lsp-image-col {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.lsp-image-box {
+  position: relative;
+  width: 100%;
+  height: var(--mobile-height);
+  box-sizing: border-box;
+}
+
+@media (min-width: 769px) {
+  .lsp-image-box {
+    height: var(--desktop-height);
+  }
+}
+
+.lsp-img-wrapper {
+  position: absolute;
+  overflow: hidden;
+  border-radius: var(--border-radius);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.07);
+  box-sizing: border-box;
+  background-color: #f5f5f5;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); /* Premium inertia/momentum curve */
+}
+
+/* Back Image (Upper Right) */
+.lsp-img-back-wrapper {
+  top: 0;
+  right: 0;
+  width: 62%;
+  height: 80%;
+  z-index: 1;
+}
+
+/* Front Image (Lower Left) */
+.lsp-img-front-wrapper {
+  bottom: 0;
+  left: 0;
+  width: 58%;
+  height: 75%;
+  z-index: 2;
+  border: 4px solid var(--bg-color); /* Overlap separation border */
+}
+
+.lsp-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.lsp-placeholder {
+  width: 100%;
+  height: 100%;
+  background-color: #eee;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lsp-placeholder-svg {
+  width: 50%;
+  height: 50%;
+  fill: #ccc;
+}
+
+/* --- CONTENT COLUMN STYLING --- */
+.lsp-content-col {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+.lsp-subheading {
+  font-family: 'Outfit', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 2.5px;
+  color: var(--accent-color);
+  margin-bottom: 20px;
+  text-transform: uppercase;
+}
+
+.lsp-heading {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 36px;
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--heading-color);
+  margin: 0 0 32px 0;
+  letter-spacing: -0.5px;
+}
+
+@media (min-width: 769px) {
+  .lsp-heading {
+    font-size: 52px;
+  }
+}
+
+/* Heading Underline styling */
+.lsp-underline {
+  position: relative;
+  display: inline-block;
+}
+
+.lsp-underline::after {
+  content: '';
+  position: absolute;
+  bottom: 4px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: var(--accent-color);
+  opacity: 0.8;
+}
+
+/* Points list */
+.lsp-points-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-bottom: 40px;
+}
+
+.lsp-point-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.lsp-point-icon {
+  font-size: 14px;
+  color: var(--accent-color);
+  line-height: 1.5;
+  flex-shrink: 0;
+}
+
+.lsp-point-text {
+  font-family: 'Outfit', sans-serif;
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 1.6;
+  color: var(--text-color);
+  margin: 0;
+  letter-spacing: 0.2px;
+}
+
+@media (min-width: 769px) {
+  .lsp-point-text {
+    font-size: 15px;
+  }
+}
+
+/* Action button */
+.lsp-btn-wrap {
+  margin-top: 8px;
+}
+
+.lsp-btn {
+  display: inline-block;
+  font-family: 'Outfit', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  letter-spacing: 2px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  text-transform: uppercase;
+}
+
+/* Underline link design */
+.lsp-btn-underline {
+  color: var(--heading-color);
+  position: relative;
+  padding-bottom: 6px;
+}
+
+.lsp-btn-underline::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 1.5px;
+  background-color: var(--heading-color);
+  transition: transform 0.3s ease, background-color 0.3s ease;
+  transform-origin: left;
+  transform: scaleX(0.35);
+}
+
+.lsp-btn-underline:hover {
+  color: var(--accent-color);
+}
+
+.lsp-btn-underline:hover::after {
+  background-color: var(--accent-color);
+  transform: scaleX(1);
+}
+
+/* Outline button style */
+.lsp-btn-outline {
+  color: var(--heading-color);
+  border: 1.5px solid var(--heading-color);
+  padding: 12px 28px;
+  border-radius: 4px;
+}
+
+.lsp-btn-outline:hover {
+  color: var(--bg-color);
+  background-color: var(--heading-color);
+}
+
+/* Solid button style */
+.lsp-btn-filled {
+  color: var(--bg-color);
+  background-color: var(--heading-color);
+  border: 1.5px solid var(--heading-color);
+  padding: 12px 28px;
+  border-radius: 4px;
+}
+
+.lsp-btn-filled:hover {
+  background-color: var(--accent-color);
+  border-color: var(--accent-color);
+}
+
+/* --- ENTRANCE ANIMATION --- */
+.lsp-entrance-anim .lsp-content-col > * {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1), transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.lsp-entrance-anim.lsp-animated .lsp-content-col > * {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Stagger content load */
+.lsp-entrance-anim.lsp-animated .lsp-subheading { transition-delay: 0.1s; }
+.lsp-entrance-anim.lsp-animated .lsp-heading { transition-delay: 0.25s; }
+.lsp-entrance-anim.lsp-animated .lsp-points-list { transition-delay: 0.4s; }
+.lsp-entrance-anim.lsp-animated .lsp-btn-wrap { transition-delay: 0.55s; }

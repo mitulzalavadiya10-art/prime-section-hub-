@@ -1,0 +1,880 @@
+{%- comment -%} Section: ASI - Luxury Product #1 | ID: luxury-editorial-product-spotlight {%- endcomment -%}
+{%- style -%}
+  @import url('https://fonts.googleapis.com/css2?family=Marcellus&display=swap');
+
+  .leps-wrapper-{{ section.id }} {
+    --leps-bg-color: {{ section.settings.bg_color }};
+    --leps-text-color: {{ section.settings.text_color }};
+    --leps-sale-color: {{ section.settings.sale_badge_color }};
+    --leps-title-size: {{ section.settings.vertical_title_size }}px;
+    --leps-card-width: {{ section.settings.card_max_width }}px;
+    --leps-padding-top: {{ section.settings.padding_top }}px;
+    --leps-padding-bottom: {{ section.settings.padding_bottom }}px;
+    --leps-padding-horizontal: {{ section.settings.padding_horizontal }}px;
+    {%- if section.settings.full_width -%}
+      --leps-max-width: 100%;
+    {%- else -%}
+      --leps-max-width: {{ section.settings.max_width }}px;
+    {%- endif -%}
+
+    background-color: var(--leps-bg-color);
+    padding-top: var(--leps-padding-top);
+    padding-bottom: var(--leps-padding-bottom);
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .leps-container-{{ section.id }} {
+    max-width: var(--leps-max-width);
+    margin: 0 auto;
+    padding-left: var(--leps-padding-horizontal);
+    padding-right: var(--leps-padding-horizontal);
+    box-sizing: border-box;
+    position: relative;
+  }
+
+  .leps-grid-{{ section.id }} {
+    display: grid;
+    grid-template-columns: 1.1fr 100px 1fr;
+    align-items: center;
+    gap: 24px;
+    width: 100%;
+  }
+
+  /* Left Banner */
+  .leps-banner-wrap-{{ section.id }} {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    border-radius: {{ section.settings.banner_radius }}px;
+    background-color: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .leps-banner-img-{{ section.id }} {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .leps-banner-wrap-{{ section.id }} svg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    background-color: transparent;
+  }
+
+  /* Center Vertical Title (90-deg rotated on Desktop) */
+  .leps-badge-wrap-{{ section.id }} {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+  }
+
+  .leps-vertical-title-{{ section.id }} {
+    font-family: "Marcellus", Georgia, serif !important;
+    font-size: var(--leps-title-size);
+    font-weight: 400;
+    color: var(--leps-text-color);
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    margin: 0;
+    white-space: nowrap;
+    letter-spacing: -0.01em;
+    user-select: none;
+  }
+
+  /* Right Product Spotlight Slider Stage */
+  .leps-slider-stage-{{ section.id }} {
+    position: relative;
+    width: 100%;
+    max-width: var(--leps-card-width);
+    margin: 0 auto;
+  }
+
+  .leps-slider-track-{{ section.id }} {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    border-radius: {{ section.settings.card_radius }}px;
+  }
+
+  .leps-slider-track-{{ section.id }}::-webkit-scrollbar {
+    display: none;
+  }
+
+  .leps-card-item-{{ section.id }} {
+    flex: 0 0 100%;
+    min-width: 100%;
+    scroll-snap-align: start;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Product Card Image Box */
+  .leps-card-img-box-{{ section.id }} {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    background-color: transparent;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    box-sizing: border-box;
+    border-radius: {{ section.settings.card_radius }}px;
+  }
+
+  .leps-card-img-{{ section.id }} {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .leps-card-img-box-{{ section.id }} svg {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .leps-card-item-{{ section.id }}:hover .leps-card-img-{{ section.id }} {
+    transform: scale(1.06);
+  }
+
+  /* Sale / Custom Badge inside top-left corner */
+  .leps-sale-badge-{{ section.id }} {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    background-color: #FFF0F0;
+    color: var(--leps-sale-color);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 8px;
+    border-radius: 4px;
+    text-transform: capitalize;
+    z-index: 3;
+    line-height: 1;
+  }
+
+  /* Quick Add Cart Button bottom-right */
+  .leps-quick-add-{{ section.id }} {
+    position: absolute;
+    bottom: 8px;
+    right: 8px;
+    width: 38px;
+    height: 38px;
+    background-color: #111111;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 3;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .leps-quick-add-{{ section.id }}:hover {
+    background-color: #333333;
+    transform: scale(1.05);
+  }
+
+  /* Product Card Info */
+  .leps-card-info-{{ section.id }} {
+    padding-top: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .leps-card-title-{{ section.id }} {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--leps-text-color);
+    margin: 0;
+    text-decoration: none;
+  }
+
+  .leps-price-box-{{ section.id }} {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+  }
+
+  .leps-price-sale-{{ section.id }} {
+    color: var(--leps-sale-color);
+    font-weight: 600;
+  }
+
+  .leps-price-compare-{{ section.id }} {
+    color: #888888;
+    text-decoration: line-through;
+    font-size: 13px;
+  }
+
+  .leps-price-regular-{{ section.id }} {
+    color: var(--leps-text-color);
+    font-weight: 500;
+  }
+
+  /* Navigation Arrow Buttons */
+  .leps-arrow-{{ section.id }} {
+    position: absolute;
+    top: 42%;
+    transform: translateY(-50%);
+    width: 36px;
+    height: 36px;
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 50%;
+    color: #111111;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 4;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: transform 0.2s ease, background-color 0.2s ease;
+  }
+
+  .leps-arrow-{{ section.id }}:hover {
+    transform: translateY(-50%) scale(1.08);
+    background-color: #ffffff;
+  }
+
+  .leps-prev-{{ section.id }} {
+    left: -18px;
+  }
+
+  .leps-next-{{ section.id }} {
+    right: -18px;
+  }
+
+  /* Dot Pagination Indicators */
+  .leps-dots-{{ section.id }} {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  .leps-dot-{{ section.id }} {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: #D1D1D1;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .leps-dot-{{ section.id }}.is-active {
+    background-color: #000000;
+    transform: scale(1.2);
+  }
+
+  @media screen and (max-width: 990px) {
+    .leps-grid-{{ section.id }} {
+      grid-template-columns: 1fr 60px 1fr;
+      gap: 16px;
+    }
+  }
+
+  /* Mobile Layout Enhancements */
+  @media screen and (max-width: 749px) {
+    .leps-wrapper-{{ section.id }} {
+      padding-top: calc(var(--leps-padding-top) * 0.6);
+      padding-bottom: calc(var(--leps-padding-bottom) * 0.6);
+    }
+
+    .leps-container-{{ section.id }} {
+      padding-left: 16px;
+      padding-right: 16px;
+    }
+
+    .leps-grid-{{ section.id }} {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Order 1: Title Header at Top */
+    .leps-badge-wrap-{{ section.id }} {
+      order: 1;
+      height: auto;
+      margin-bottom: 4px;
+    }
+
+    .leps-vertical-title-{{ section.id }} {
+      writing-mode: horizontal-tb !important;
+      transform: none !important;
+      font-size: clamp(24px, 7vw, 32px) !important;
+      text-align: center;
+      letter-spacing: 0.02em;
+    }
+
+    /* Order 2: Lifestyle Hero Photo */
+    .leps-banner-wrap-{{ section.id }} {
+      order: 2;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+    }
+
+    /* Order 3: Product Spotlight Carousel */
+    .leps-slider-stage-{{ section.id }} {
+      order: 3;
+      width: 100%;
+      max-width: 100%;
+    }
+
+    .leps-card-img-box-{{ section.id }} {
+      aspect-ratio: 1 / 1;
+    }
+
+    .leps-arrow-{{ section.id }} {
+      width: 32px;
+      height: 32px;
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 50%;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      top: 36%;
+    }
+
+    .leps-prev-{{ section.id }} {
+      left: 4px;
+    }
+
+    .leps-next-{{ section.id }} {
+      right: 4px;
+    }
+
+    .leps-card-info-{{ section.id }} {
+      text-align: center;
+      align-items: center;
+    }
+
+    .leps-price-box-{{ section.id }} {
+      justify-content: center;
+    }
+  }
+{%- endstyle -%}
+
+<div class="leps-wrapper-{{ section.id }}" id="leps-wrapper-{{ section.id }}">
+  <div class="leps-container-{{ section.id }}">
+    <div class="leps-grid-{{ section.id }}">
+      
+      <!-- Left Column: Lifestyle Hero Banner -->
+      <div class="leps-banner-wrap-{{ section.id }}">
+        {%- if section.settings.banner_image != blank -%}
+          <img src="{{ section.settings.banner_image | image_url: width: 1200 }}" alt="{{ section.settings.vertical_title | escape }}" loading="lazy" class="leps-banner-img-{{ section.id }}">
+        {%- else -%}
+          {{ 'lifestyle-1' | placeholder_svg_tag: 'leps-placeholder-svg' }}
+        {%- endif -%}
+      </div>
+
+      <!-- Center Column: Rotated Vertical Title on Desktop / Centered Title Header on Mobile -->
+      <div class="leps-badge-wrap-{{ section.id }}">
+        <h2 class="leps-vertical-title-{{ section.id }}">
+          {{ section.settings.vertical_title | default: "Best Seller" }}
+        </h2>
+      </div>
+
+      <!-- Right Column: Product Spotlight Slider -->
+      <div class="leps-slider-stage-{{ section.id }}">
+        <div class="leps-slider-track-{{ section.id }}">
+          
+          {%- if section.blocks.size > 0 -%}
+            {%- for block in section.blocks -%}
+              {%- assign prod = block.settings.product -%}
+              {%- assign cycle_index = forloop.index0 | modulo: 6 | plus: 1 -%}
+              {%- assign placeholder_name = 'product-' | append: cycle_index -%}
+              
+              <div class="leps-card-item-{{ section.id }}" data-index="{{ forloop.index0 }}" {{ block.shopify_attributes }}>
+                <div class="leps-card-img-box-{{ section.id }}">
+                  {%- if block.settings.show_sale_badge -%}
+                    <span class="leps-sale-badge-{{ section.id }}">
+                      {{ block.settings.badge_text | default: "Sale" }}
+                    </span>
+                  {%- elsif prod != blank and prod.compare_at_price > prod.price -%}
+                    <span class="leps-sale-badge-{{ section.id }}">
+                      {{ block.settings.badge_text | default: "Sale" }}
+                    </span>
+                  {%- endif -%}
+
+                  {%- if block.settings.custom_image != blank -%}
+                    <img src="{{ block.settings.custom_image | image_url: width: 600 }}" alt="{{ block.settings.custom_title | default: prod.title | escape }}" class="leps-card-img-{{ section.id }}" loading="lazy">
+                  {%- elsif prod != blank and prod.featured_image != blank -%}
+                    <img src="{{ prod.featured_image | image_url: width: 600 }}" alt="{{ prod.title | escape }}" class="leps-card-img-{{ section.id }}" loading="lazy">
+                  {%- else -%}
+                    {{ placeholder_name | placeholder_svg_tag: 'eipg-placeholder-svg' }}
+                  {%- endif -%}
+
+                  <!-- Quick Add Button -->
+                  <button type="button" class="leps-quick-add-{{ section.id }}" data-variant-id="{{ prod.selected_or_first_available_variant.id | default: '' }}" aria-label="Quick add to cart">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                      <line x1="3" y1="6" x2="21" y2="6"></line>
+                      <path d="M16 10a4 4 0 0 1-8 0"></path>
+                      <line x1="12" y1="14" x2="12" y2="18"></line>
+                      <line x1="10" y1="16" x2="14" y2="16"></line>
+                    </svg>
+                  </button>
+                </div>
+
+                <div class="leps-card-info-{{ section.id }}">
+                  <a href="{{ prod.url | default: '#' }}" class="leps-card-title-{{ section.id }}">
+                    {%- if block.settings.custom_title != blank -%}
+                      {{ block.settings.custom_title }}
+                    {%- elsif prod != blank -%}
+                      {{ prod.title }}
+                    {%- else -%}
+                      Halo Setting Ring
+                    {%- endif -%}
+                  </a>
+
+                  <div class="leps-price-box-{{ section.id }}">
+                    {%- if block.settings.custom_sale_price != blank -%}
+                      <span class="leps-price-sale-{{ section.id }}">{{ block.settings.custom_sale_price }}</span>
+                      {%- if block.settings.custom_compare_price != blank -%}
+                        <span class="leps-price-compare-{{ section.id }}">{{ block.settings.custom_compare_price }}</span>
+                      {%- endif -%}
+                    {%- elsif prod != blank -%}
+                      {%- if prod.compare_at_price > prod.price -%}
+                        <span class="leps-price-sale-{{ section.id }}">{{ prod.price | money }}</span>
+                        <span class="leps-price-compare-{{ section.id }}">{{ prod.compare_at_price | money }}</span>
+                      {%- else -%}
+                        <span class="leps-price-regular-{{ section.id }}">{{ prod.price | money }}</span>
+                      {%- endif -%}
+                    {%- else -%}
+                      <span class="leps-price-sale-{{ section.id }}">$320.00</span>
+                      <span class="leps-price-compare-{{ section.id }}">$410.00</span>
+                    {%- endif -%}
+                  </div>
+                </div>
+              </div>
+            {%- endfor -%}
+          {%- else -%}
+            {%- comment -%} Default Onboarding Preset Cards {%- endcomment -%}
+            
+            <!-- Card 1 -->
+            <div class="leps-card-item-{{ section.id }}" data-index="0">
+              <div class="leps-card-img-box-{{ section.id }}">
+                <span class="leps-sale-badge-{{ section.id }}">Sale</span>
+                {{ 'product-1' | placeholder_svg_tag: 'eipg-placeholder-svg' }}
+                <button type="button" class="leps-quick-add-{{ section.id }}" aria-label="Quick add">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/><line x1="12" y1="14" x2="12" y2="18"/><line x1="10" y1="16" x2="14" y2="16"/></svg>
+                </button>
+              </div>
+              <div class="leps-card-info-{{ section.id }}">
+                <a href="#" class="leps-card-title-{{ section.id }}">Halo Setting Ring</a>
+                <div class="leps-price-box-{{ section.id }}">
+                  <span class="leps-price-sale-{{ section.id }}">$320.00</span>
+                  <span class="leps-price-compare-{{ section.id }}">$410.00</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="leps-card-item-{{ section.id }}" data-index="1">
+              <div class="leps-card-img-box-{{ section.id }}">
+                <span class="leps-sale-badge-{{ section.id }}">Sale</span>
+                {{ 'product-2' | placeholder_svg_tag: 'eipg-placeholder-svg' }}
+                <button type="button" class="leps-quick-add-{{ section.id }}" aria-label="Quick add">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/><line x1="12" y1="14" x2="12" y2="18"/><line x1="10" y1="16" x2="14" y2="16"/></svg>
+                </button>
+              </div>
+              <div class="leps-card-info-{{ section.id }}">
+                <a href="#" class="leps-card-title-{{ section.id }}">Pear Solitaire Pendant</a>
+                <div class="leps-price-box-{{ section.id }}">
+                  <span class="leps-price-sale-{{ section.id }}">$280.00</span>
+                  <span class="leps-price-compare-{{ section.id }}">$350.00</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="leps-card-item-{{ section.id }}" data-index="2">
+              <div class="leps-card-img-box-{{ section.id }}">
+                {{ 'product-3' | placeholder_svg_tag: 'eipg-placeholder-svg' }}
+                <button type="button" class="leps-quick-add-{{ section.id }}" aria-label="Quick add">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/><line x1="12" y1="14" x2="12" y2="18"/><line x1="10" y1="16" x2="14" y2="16"/></svg>
+                </button>
+              </div>
+              <div class="leps-card-info-{{ section.id }}">
+                <a href="#" class="leps-card-title-{{ section.id }}">Loop Diamond Drop Earrings</a>
+                <div class="leps-price-box-{{ section.id }}">
+                  <span class="leps-price-regular-{{ section.id }}">$195.00</span>
+                </div>
+              </div>
+            </div>
+          {%- endif -%}
+
+        </div>
+
+        <!-- Slider Arrow Navigation -->
+        <button type="button" class="leps-arrow-{{ section.id }} leps-prev-{{ section.id }}" aria-label="Previous slide">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <button type="button" class="leps-arrow-{{ section.id }} leps-next-{{ section.id }}" aria-label="Next slide">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+
+        <!-- Pagination Dots -->
+        <div class="leps-dots-{{ section.id }}"></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  'use strict';
+
+  function initLepsSlider(wrapper) {
+    if (!wrapper) return;
+    const track = wrapper.querySelector('[class*="leps-slider-track-"]');
+    const cards = wrapper.querySelectorAll('[class*="leps-card-item-"]');
+    const prevBtn = wrapper.querySelector('[class*="leps-prev-"]');
+    const nextBtn = wrapper.querySelector('[class*="leps-next-"]');
+    const dotsContainer = wrapper.querySelector('[class*="leps-dots-"]');
+
+    if (!track || !cards.length) return;
+
+    let currentIndex = 0;
+
+    // Render pagination dots dynamically
+    if (dotsContainer) {
+      dotsContainer.innerHTML = '';
+      cards.forEach((_, idx) => {
+        const dot = document.createElement('span');
+        dot.className = `leps-dot-{{ section.id }} ${idx === 0 ? 'is-active' : ''}`;
+        dot.addEventListener('click', () => scrollToSlide(idx));
+        dotsContainer.appendChild(dot);
+      });
+    }
+
+    const dots = dotsContainer ? dotsContainer.querySelectorAll('.leps-dot-{{ section.id }}') : [];
+
+    function updateActiveState(index) {
+      currentIndex = index;
+      dots.forEach((dot, idx) => {
+        if (idx === index) dot.classList.add('is-active');
+        else dot.classList.remove('is-active');
+      });
+    }
+
+    function scrollToSlide(index) {
+      if (index < 0) index = cards.length - 1;
+      if (index >= cards.length) index = 0;
+      const targetCard = cards[index];
+      if (targetCard) {
+        track.scrollTo({
+          left: targetCard.offsetLeft,
+          behavior: 'smooth'
+        });
+        updateActiveState(index);
+      }
+    }
+
+    if (prevBtn) {
+      prevBtn.addEventListener('click', () => scrollToSlide(currentIndex - 1));
+    }
+    if (nextBtn) {
+      nextBtn.addEventListener('click', () => scrollToSlide(currentIndex + 1));
+    }
+
+    // Scroll listener for swipe/touch track updates
+    track.addEventListener('scroll', () => {
+      const scrollPos = track.scrollLeft;
+      const cardWidth = cards[0].offsetWidth;
+      const newIndex = Math.round(scrollPos / cardWidth);
+      if (newIndex !== currentIndex && newIndex >= 0 && newIndex < cards.length) {
+        updateActiveState(newIndex);
+      }
+    });
+
+    // Quick add to cart handler
+    const quickAddBtns = wrapper.querySelectorAll('[class*="leps-quick-add-"]');
+    quickAddBtns.forEach(btn => {
+      btn.addEventListener('click', async (e) => {
+        e.preventDefault();
+        const variantId = btn.getAttribute('data-variant-id');
+        if (!variantId) return;
+        try {
+          btn.style.opacity = '0.5';
+          await fetch('/cart/add.js', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ items: [{ id: parseInt(variantId, 10), quantity: 1 }] })
+          });
+          btn.style.opacity = '1';
+          if (window.Shopify && window.Shopify.theme && window.Shopify.theme.cart) {
+            window.location.reload();
+          }
+        } catch (err) {
+          btn.style.opacity = '1';
+        }
+      });
+    });
+  }
+
+  function initAll() {
+    document.querySelectorAll('[id^="leps-wrapper-"]').forEach(initLepsSlider);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initAll);
+  } else {
+    initAll();
+  }
+
+  if (window.Shopify && window.Shopify.designMode) {
+    document.addEventListener('shopify:section:load', function(event) {
+      const sec = event.target.querySelector('[id^="leps-wrapper-"]');
+      if (sec) initLepsSlider(sec);
+    });
+  }
+})();
+</script>
+
+{% schema %}
+{
+  "name": "ASI - Luxury Product #1",
+  "tag": "section",
+  "class": "section-luxury-editorial-product-spotlight",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Lifestyle Hero Banner"
+    },
+    {
+      "type": "image_picker",
+      "id": "banner_image",
+      "label": "Left Lifestyle Banner Image",
+      "info": "800 x 1000px (4:5) recommended"
+    },
+    {
+      "type": "range",
+      "id": "banner_radius",
+      "min": 0,
+      "max": 30,
+      "step": 2,
+      "unit": "px",
+      "label": "Banner Border Radius",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Vertical Typography Badge"
+    },
+    {
+      "type": "text",
+      "id": "vertical_title",
+      "label": "Vertical Badge Title",
+      "default": "Best Seller"
+    },
+    {
+      "type": "range",
+      "id": "vertical_title_size",
+      "min": 32,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "label": "Vertical Title Font Size",
+      "default": 54
+    },
+    {
+      "type": "header",
+      "content": "Product Card Styling"
+    },
+    {
+      "type": "range",
+      "id": "card_max_width",
+      "min": 260,
+      "max": 500,
+      "step": 10,
+      "unit": "px",
+      "label": "Product Card Maximum Width",
+      "default": 360
+    },
+    {
+      "type": "color",
+      "id": "sale_badge_color",
+      "label": "Sale Badge & Sale Price Color",
+      "default": "#D93838"
+    },
+    {
+      "type": "range",
+      "id": "card_radius",
+      "min": 0,
+      "max": 30,
+      "step": 2,
+      "unit": "px",
+      "label": "Product Card Border Radius",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Colors & Layout Spacing"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Section Background",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#111111"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Enable Edge-To-Edge Full Width",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "min": 1000,
+      "max": 2000,
+      "step": 50,
+      "unit": "px",
+      "label": "Maximum Container Width (When Full Width Disabled)",
+      "default": 1600
+    },
+    {
+      "type": "range",
+      "id": "padding_horizontal",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Side Padding (Left & Right)",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 20,
+      "max": 140,
+      "step": 10,
+      "unit": "px",
+      "label": "Top Padding",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 20,
+      "max": 140,
+      "step": 10,
+      "unit": "px",
+      "label": "Bottom Padding",
+      "default": 80
+    }
+  ],
+  "blocks": [
+    {
+      "type": "product",
+      "name": "Featured Product",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Select Product"
+        },
+        {
+          "type": "image_picker",
+          "id": "custom_image",
+          "label": "Custom Product Image (Optional Override)",
+          "info": "800 x 1000px (4:5) recommended"
+        },
+        {
+          "type": "text",
+          "id": "custom_title",
+          "label": "Custom Title (Optional Override)"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_sale_badge",
+          "label": "Show Badge",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "badge_text",
+          "label": "Custom Badge Text (e.g. Sale, Hot, New)",
+          "default": "Sale"
+        },
+        {
+          "type": "text",
+          "id": "custom_sale_price",
+          "label": "Custom Sale Price (Optional Override)",
+          "placeholder": "$320.00"
+        },
+        {
+          "type": "text",
+          "id": "custom_compare_price",
+          "label": "Custom Compare Price (Optional Override)",
+          "placeholder": "$410.00"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "ASI - Luxury Product #1",
+      "category": "Products",
+      "blocks": [
+        {
+          "type": "product",
+          "settings": {
+            "custom_title": "Halo Setting Ring",
+            "custom_sale_price": "$320.00",
+            "custom_compare_price": "$410.00",
+            "show_sale_badge": true,
+            "badge_text": "Sale"
+          }
+        },
+        {
+          "type": "product",
+          "settings": {
+            "custom_title": "Pear Solitaire Pendant",
+            "custom_sale_price": "$280.00",
+            "custom_compare_price": "$350.00",
+            "show_sale_badge": true,
+            "badge_text": "Sale"
+          }
+        },
+        {
+          "type": "product",
+          "settings": {
+            "custom_title": "Loop Diamond Drop Earrings",
+            "custom_sale_price": "$195.00",
+            "show_sale_badge": false
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

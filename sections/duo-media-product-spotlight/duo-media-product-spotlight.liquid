@@ -1,0 +1,571 @@
+{%- comment -%} Section: ASI - Duo Media #1 | ID: duo-media-product-spotlight {%- endcomment -%}
+{%- assign s_id = section.id -%}
+{%- assign selected_product = all_products[section.settings.product] -%}
+
+<div class="dmps-section-wrap dmps-wrap-{{ s_id }}" data-section-id="{{ s_id }}" style="--bg-color: {{ section.settings.bg_color }}; --bento-bg-color: {{ section.settings.bento_bg_color }}; --border-radius: {{ section.settings.border_radius }}px; --padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px; --img-fit: {% if section.settings.image_fit == 'cover_top' or section.settings.image_fit == 'cover_center' %}cover{% else %}contain{% endif %}; --img-pos: {% if section.settings.image_fit == 'cover_center' %}center center{% else %}center top{% endif %};">
+  <div class="dmps-container {% if section.settings.section_width == 'full' %}dmps-container-full{% endif %}">
+    
+    <div class="dmps-grid">
+      
+      <!-- ── MEDIA CARD 1 ── -->
+      <div class="dmps-media-card dmps-card-1">
+        {% if section.settings.media_1_label != blank %}
+          <span class="dmps-media-badge">{{ section.settings.media_1_label | escape }}</span>
+        {% endif %}
+
+        {% if section.settings.media_1_video != blank %}
+          {{ section.settings.media_1_video | video_tag: autoplay: true, loop: true, muted: true, controls: false, playsinline: true, class: 'dmps-media-element' }}
+        {% elsif section.settings.media_1_video_url != blank %}
+          <video class="dmps-media-element" autoplay loop muted playsinline poster="{{ section.settings.media_1_image | image_url: width: 800 }}">
+            <source src="{{ section.settings.media_1_video_url }}" type="video/mp4">
+          </video>
+        {% elsif section.settings.media_1_image != blank %}
+          <img
+            class="dmps-media-element"
+            src="{{ section.settings.media_1_image | image_url: width: 1000 }}"
+            alt="{{ section.settings.media_1_alt | default: section.settings.title | escape }}"
+            loading="lazy"
+            width="{{ section.settings.media_1_image.width | default: 1000 }}"
+            height="{{ section.settings.media_1_image.height | default: 1200 }}"
+          />
+        {% else %}
+          <div class="dmps-media-placeholder-card">
+            {{ 'collection-1' | placeholder_svg_tag: 'dmps-placeholder-svg' }}
+          </div>
+        {% endif %}
+      </div>
+
+      <!-- ── MEDIA CARD 2 ── -->
+      <div class="dmps-media-card dmps-card-2">
+        {% if section.settings.media_2_label != blank %}
+          <span class="dmps-media-badge">{{ section.settings.media_2_label | escape }}</span>
+        {% endif %}
+
+        {% if section.settings.media_2_video != blank %}
+          {{ section.settings.media_2_video | video_tag: autoplay: true, loop: true, muted: true, controls: false, playsinline: true, class: 'dmps-media-element' }}
+        {% elsif section.settings.media_2_video_url != blank %}
+          <video class="dmps-media-element" autoplay loop muted playsinline poster="{{ section.settings.media_2_image | image_url: width: 800 }}">
+            <source src="{{ section.settings.media_2_video_url }}" type="video/mp4">
+          </video>
+        {% elsif section.settings.media_2_image != blank %}
+          <img
+            class="dmps-media-element"
+            src="{{ section.settings.media_2_image | image_url: width: 1000 }}"
+            alt="{{ section.settings.media_2_alt | default: section.settings.title | escape }}"
+            loading="lazy"
+            width="{{ section.settings.media_2_image.width | default: 1000 }}"
+            height="{{ section.settings.media_2_image.height | default: 1200 }}"
+          />
+        {% else %}
+          <div class="dmps-media-placeholder-card">
+            {{ 'collection-2' | placeholder_svg_tag: 'dmps-placeholder-svg' }}
+          </div>
+        {% endif %}
+      </div>
+
+      <!-- ── PRODUCT DETAILS BENTO CARD (RIGHT COLUMN) ── -->
+      <div class="dmps-product-card-bento">
+        
+        <!-- 1. Header Info Bento Box -->
+        <div class="dmps-bento-box dmps-box-header">
+          {%- assign vendor_text = section.settings.vendor -%}
+          {%- if selected_product != blank and selected_product.vendor != blank -%}
+            {%- assign vendor_text = selected_product.vendor -%}
+          {%- endif -%}
+          {% if vendor_text != blank %}
+            <span class="dmps-vendor">{{ vendor_text | escape }}</span>
+          {% endif %}
+
+          <h2 class="dmps-title">
+            {%- if selected_product != blank -%}
+              {{ selected_product.title | escape }}
+            {%- else -%}
+              {{ section.settings.title | escape }}
+            {%- endif -%}
+          </h2>
+
+          <div class="dmps-price-row">
+            <span class="dmps-price-current">
+              {%- if selected_product != blank -%}
+                {{ selected_product.price | money }}
+              {%- else -%}
+                {{ section.settings.price | escape }}
+              {%- endif -%}
+            </span>
+
+            {%- assign comp_price = section.settings.compare_price -%}
+            {%- if selected_product != blank and selected_product.compare_at_price > selected_product.price -%}
+              {%- assign comp_price = selected_product.compare_at_price | money -%}
+            {%- endif -%}
+
+            {% if comp_price != blank %}
+              <span class="dmps-price-compare">{{ comp_price | escape }}</span>
+            {% endif %}
+          </div>
+
+          <div class="dmps-divider"></div>
+
+          <div class="dmps-description">
+            {%- if selected_product != blank and selected_product.description != blank -%}
+              {{ selected_product.description | strip_html | truncatewords: 30 }}
+            {%- else -%}
+              {{ section.settings.description | escape }}
+            {%- endif -%}
+          </div>
+        </div>
+
+        <!-- 2. Dynamic Variant Selectors Bento Row -->
+        {%- assign has_colors = false -%}
+        {%- assign color_values = '' -%}
+        {%- assign has_sizes = false -%}
+        {%- assign size_values = '' -%}
+
+        {%- if selected_product != blank -%}
+          {%- for option in selected_product.options_with_values -%}
+            {%- assign opt_name = option.name | downcase -%}
+            {%- if opt_name contains 'color' or opt_name contains 'colour' -%}
+              {%- assign has_colors = true -%}
+              {%- assign color_values = option.values | join: ',' -%}
+            {%- elsif opt_name contains 'size' -%}
+              {%- assign has_sizes = true -%}
+              {%- assign size_values = option.values | join: ',' -%}
+            {%- endif -%}
+          {%- endfor -%}
+        {%- else -%}
+          {%- if section.settings.colors_list != blank -%}
+            {%- assign has_colors = true -%}
+            {%- assign color_values = section.settings.colors_list -%}
+          {%- endif -%}
+          {%- if section.settings.sizes_list != blank -%}
+            {%- assign has_sizes = true -%}
+            {%- assign size_values = section.settings.sizes_list -%}
+          {%- endif -%}
+        {%- endif -%}
+
+        {%- if has_colors or has_sizes -%}
+          <div class="dmps-bento-row">
+            <!-- Color Box -->
+            {%- if has_colors and color_values != blank -%}
+              {% assign colors = color_values | split: ',' %}
+              <div class="dmps-bento-box dmps-box-color">
+                <label class="dmps-option-label">Color: <strong class="dmps-selected-color">{{ colors.first | strip }}</strong></label>
+                <div class="dmps-swatch-list">
+                  {% for color in colors %}
+                    {% assign c_name = color | strip %}
+                    <button type="button" class="dmps-swatch-btn {% if forloop.first %}is-active{% endif %}" data-color-name="{{ c_name }}">
+                      <span class="dmps-swatch-dot" style="background-color: {{ c_name | downcase }};"></span>
+                    </button>
+                  {% endfor %}
+                </div>
+              </div>
+            {%- endif -%}
+
+            <!-- Size Box -->
+            {%- if has_sizes and size_values != blank -%}
+              {% assign sizes = size_values | split: ',' %}
+              <div class="dmps-bento-box dmps-box-size">
+                <div class="dmps-size-header">
+                  <label class="dmps-option-label">Size: <strong class="dmps-selected-size">{{ sizes.first | strip }}</strong></label>
+                </div>
+                <div class="dmps-size-list">
+                  {% for size in sizes %}
+                    {% assign s_name = size | strip %}
+                    <button type="button" class="dmps-size-pill {% if forloop.first %}is-active{% endif %}" data-size-name="{{ s_name }}">
+                      {{ s_name }}
+                    </button>
+                  {% endfor %}
+                </div>
+              </div>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+
+        <!-- 3. Stock Urgency Bento Box -->
+        {% if section.settings.enable_stock_bar %}
+          <div class="dmps-bento-box dmps-box-stock">
+            <div class="dmps-stock-header">
+              <span class="dmps-stock-text">Hurry, only <strong>{{ section.settings.stock_count }} items</strong> left in stock!</span>
+            </div>
+            <div class="dmps-stock-bar-track">
+              {% assign stock_pct = section.settings.stock_count | times: 100 | divided_by: section.settings.stock_max %}
+              <div class="dmps-stock-bar-fill" style="width: {{ stock_pct }}%;"></div>
+            </div>
+          </div>
+        {% endif %}
+
+        <!-- 4. Action Form Bento Box (Quantity + Add to Cart + Buy Now) -->
+        <div class="dmps-bento-box dmps-box-actions">
+          {%- if selected_product != blank -%}
+            {% form 'product', selected_product, class: 'dmps-add-form' %}
+              <input type="hidden" name="id" value="{{ selected_product.selected_or_first_available_variant.id }}">
+
+              <div class="dmps-action-row">
+                <div class="dmps-qty-picker">
+                  <button type="button" class="dmps-qty-btn dmps-qty-minus" aria-label="Decrease quantity">−</button>
+                  <input type="number" class="dmps-qty-input" name="quantity" value="1" min="1" readonly />
+                  <button type="button" class="dmps-qty-btn dmps-qty-plus" aria-label="Increase quantity">+</button>
+                </div>
+
+                <button type="submit" class="dmps-btn-add-cart">
+                  <span>Add to cart</span>
+                </button>
+              </div>
+
+              {% if section.settings.enable_buy_now %}
+                <button type="button" class="dmps-btn-buy-now">
+                  Buy it now
+                </button>
+              {% endif %}
+            {% endform %}
+          {%- else -%}
+            <form action="/cart/add" method="post" class="dmps-add-form" enctype="multipart/form-data">
+              <input type="hidden" name="id" value="12345678">
+
+              <div class="dmps-action-row">
+                <div class="dmps-qty-picker">
+                  <button type="button" class="dmps-qty-btn dmps-qty-minus" aria-label="Decrease quantity">−</button>
+                  <input type="number" class="dmps-qty-input" name="quantity" value="1" min="1" readonly />
+                  <button type="button" class="dmps-qty-btn dmps-qty-plus" aria-label="Increase quantity">+</button>
+                </div>
+
+                <button type="submit" class="dmps-btn-add-cart">
+                  <span>Add to cart</span>
+                </button>
+              </div>
+
+              {% if section.settings.enable_buy_now %}
+                <button type="button" class="dmps-btn-buy-now">
+                  Buy it now
+                </button>
+              {% endif %}
+            </form>
+          {%- endif -%}
+        </div>
+
+        <!-- 5. Footer Share & Support Bento Box -->
+        <div class="dmps-bento-box dmps-box-footer">
+          {% if section.settings.enable_share_bar %}
+            <div class="dmps-share-group">
+              <span class="dmps-share-label">Share:</span>
+              <div class="dmps-share-icons">
+                {% if section.settings.facebook_url != blank %}
+                  <a href="{{ section.settings.facebook_url }}" target="_blank" rel="noopener" class="dmps-share-btn" aria-label="Share on Facebook">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03.62-1.5 1.75-1.5H17V2.14c-.32-.04-1.42-.14-2.7-.14-2.7 0-4.3 1.64-4.3 4.5v3H7v4h3V22h4v-8.5z"/></svg>
+                  </a>
+                {% else %}
+                  <button type="button" class="dmps-share-btn" data-share="facebook" aria-label="Share on Facebook">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03.62-1.5 1.75-1.5H17V2.14c-.32-.04-1.42-.14-2.7-.14-2.7 0-4.3 1.64-4.3 4.5v3H7v4h3V22h4v-8.5z"/></svg>
+                  </button>
+                {% endif %}
+
+                {% if section.settings.twitter_url != blank %}
+                  <a href="{{ section.settings.twitter_url }}" target="_blank" rel="noopener" class="dmps-share-btn" aria-label="Share on X">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                  </a>
+                {% else %}
+                  <button type="button" class="dmps-share-btn" data-share="twitter" aria-label="Share on X">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                  </a>
+                {% endif %}
+
+                {% if section.settings.snapchat_url != blank %}
+                  <a href="{{ section.settings.snapchat_url }}" target="_blank" rel="noopener" class="dmps-share-btn" aria-label="Share on Snapchat">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.75c-3.17 0-5.75 2.36-5.75 5.27 0 1.25.43 2.4 1.15 3.32-.32.55-.78 1.1-1.35 1.54-.42.33-.89.6-1.4.82-.41.17-.65.6-.58 1.04.07.45.45.79.9.82.78.05 1.55.25 2.26.6.35.17.67.4.95.68.32.32.54.72.63 1.16.1.51.34.98.7 1.35.53.53 1.23.83 1.99.83s1.46-.3 1.99-.83c.36-.37.6-.84.7-1.35.09-.44.31-.84.63-1.16.28-.28.6-.51.95-.68.71-.35 1.48-.55 2.26-.6.45-.03.83-.37.9-.82.07-.44-.17-.87-.58-1.04-.51-.22-.98-.49-1.4-.82-.57-.44-1.03-.99-1.35-1.54.72-.92 1.15-2.07 1.15-3.32 0-2.91-2.58-5.27-5.75-5.27z"/></svg>
+                  </a>
+                {% endif %}
+
+                <button type="button" class="dmps-share-btn" data-share="copy" aria-label="Copy link">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"></path></svg>
+                </button>
+              </div>
+            </div>
+          {% endif %}
+
+          {% if section.settings.help_link_text != blank %}
+            <a href="{{ section.settings.help_link_url | default: '#' }}" class="dmps-help-link">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+              {{ section.settings.help_link_text | escape }}
+            </a>
+          {% endif %}
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+{% schema %}
+{
+  "name": "ASI - Duo Media #1",
+  "tag": "section",
+  "class": "section-duo-media-spotlight",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section Layout"
+    },
+    {
+      "type": "select",
+      "id": "section_width",
+      "label": "Section Width",
+      "options": [
+        {
+          "value": "container",
+          "label": "Container"
+        },
+        {
+          "value": "full",
+          "label": "Full Width"
+        }
+      ],
+      "default": "container"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Section Background",
+      "default": "#f6f6f6"
+    },
+    {
+      "type": "select",
+      "id": "image_fit",
+      "label": "Media Fit Mode",
+      "options": [
+        {
+          "value": "contain",
+          "label": "Contain (Uncropped)"
+        },
+        {
+          "value": "cover_top",
+          "label": "Cover (Top Aligned)"
+        },
+        {
+          "value": "cover_center",
+          "label": "Cover (Centered)"
+        }
+      ],
+      "default": "contain"
+    },
+    {
+      "type": "color",
+      "id": "bento_bg_color",
+      "label": "Bento Sub-Box Background",
+      "default": "#f8f8f8"
+    },
+    {
+      "type": "range",
+      "id": "border_radius",
+      "min": 0,
+      "max": 32,
+      "step": 2,
+      "unit": "px",
+      "label": "Card Border Radius",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 48
+    },
+    {
+      "type": "header",
+      "content": "Media Card 1"
+    },
+    {
+      "type": "image_picker",
+      "id": "media_1_image",
+      "label": "Image 1",
+      "info": "1000 x 1000px (1:1) recommended"
+    },
+    {
+      "type": "video",
+      "id": "media_1_video",
+      "label": "Video 1 (Shopify Video)"
+    },
+    {
+      "type": "text",
+      "id": "media_1_video_url",
+      "label": "Video 1 Direct MP4 Link",
+      "info": "Paste direct MP4 link if not using Shopify Video picker above"
+    },
+    {
+      "type": "text",
+      "id": "media_1_label",
+      "label": "Badge Label 1",
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "media_1_alt",
+      "label": "Image 1 Alt Text"
+    },
+    {
+      "type": "header",
+      "content": "Media Card 2"
+    },
+    {
+      "type": "image_picker",
+      "id": "media_2_image",
+      "label": "Image 2",
+      "info": "1000 x 1000px (1:1) recommended"
+    },
+    {
+      "type": "video",
+      "id": "media_2_video",
+      "label": "Video 2 (Shopify Video)"
+    },
+    {
+      "type": "text",
+      "id": "media_2_video_url",
+      "label": "Video 2 Direct MP4 Link",
+      "info": "Paste direct MP4 link if not using Shopify Video picker above"
+    },
+    {
+      "type": "text",
+      "id": "media_2_label",
+      "label": "Badge Label 2",
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "media_2_alt",
+      "label": "Image 2 Alt Text"
+    },
+    {
+      "type": "header",
+      "content": "Product Details Card"
+    },
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Select Shopify Product"
+    },
+    {
+      "type": "text",
+      "id": "vendor",
+      "label": "Brand / Subtitle",
+      "default": "Arctos®"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Product Title",
+      "default": "WHITE PANEL JACKET"
+    },
+    {
+      "type": "text",
+      "id": "price",
+      "label": "Price",
+      "default": "$132.00"
+    },
+    {
+      "type": "text",
+      "id": "compare_price",
+      "label": "Compare At Price",
+      "default": "$162.00"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Short Description",
+      "default": "A bold white jacket with orange and black panel inserts. Oversized fit and lightweight design for striking streetwear styling."
+    },
+    {
+      "type": "text",
+      "id": "colors_list",
+      "label": "Color Swatches (Comma Separated)",
+      "default": "White"
+    },
+    {
+      "type": "text",
+      "id": "sizes_list",
+      "label": "Size Options (Comma Separated)",
+      "default": "S, M, L"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_stock_bar",
+      "label": "Enable Low Stock Urgency Bar",
+      "default": true
+    },
+    {
+      "type": "number",
+      "id": "stock_count",
+      "label": "Stock Left Count",
+      "default": 20
+    },
+    {
+      "type": "number",
+      "id": "stock_max",
+      "label": "Initial Total Stock",
+      "default": 50
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_buy_now",
+      "label": "Enable Buy It Now Button",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Social Share & Support Links"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_share_bar",
+      "label": "Enable Social Share Links",
+      "default": true
+    },
+    {
+      "type": "url",
+      "id": "facebook_url",
+      "label": "Facebook Custom Share Link"
+    },
+    {
+      "type": "url",
+      "id": "twitter_url",
+      "label": "X (Twitter) Custom Share Link"
+    },
+    {
+      "type": "url",
+      "id": "snapchat_url",
+      "label": "Snapchat Custom Share Link"
+    },
+    {
+      "type": "text",
+      "id": "help_link_text",
+      "label": "Help Link Text",
+      "default": "Need help?"
+    },
+    {
+      "type": "url",
+      "id": "help_link_url",
+      "label": "Help Link URL"
+    }
+  ],
+  "presets": [
+    {
+      "name": "ASI - Duo Media #1",
+      "category": "Features"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,392 @@
+{%- comment -%} Section: ASI - Luxury Deals #1 | ID: luxury-deals-countdown {%- endcomment -%}
+{%- style -%}
+  .ldc-section-{{ section.id }} {
+    --ldc-bg: {{ section.settings.bg_color | default: '#fdf9f3' }};
+    --ldc-heading-color: {{ section.settings.heading_color | default: '#111111' }};
+    --ldc-desc-color: {{ section.settings.desc_color | default: '#666666' }};
+    --ldc-card-bg: {{ section.settings.timer_card_bg | default: '#ffffff' }};
+    --ldc-card-num-color: {{ section.settings.timer_num_color | default: '#111111' }};
+    --ldc-card-label-color: {{ section.settings.timer_label_color | default: '#777777' }};
+    --ldc-btn-bg: {{ section.settings.btn_bg | default: '#1e1e1e' }};
+    --ldc-btn-text: {{ section.settings.btn_text | default: '#ffffff' }};
+    --ldc-brush-scale: {{ section.settings.brush_image_scale | default: 100 | divided_by: 100.0 }};
+    --ldc-product-scale: {{ section.settings.product_image_scale | default: 100 | divided_by: 100.0 }};
+    --ldc-brush-color: {{ section.settings.brush_color | default: '#ebdcc8' }};
+    --ldc-padding-top: {{ section.settings.padding_top | default: 80 }}px;
+    --ldc-padding-bottom: {{ section.settings.padding_bottom | default: 80 }}px;
+  }
+{%- endstyle -%}
+
+<div class="ldc-section ldc-section-{{ section.id }} {% if section.settings.enable_full_width %}ldc-full-width{% endif %}" data-section-id="{{ section.id }}">
+  <div class="ldc-container">
+    <div class="ldc-grid">
+      
+      <!-- Left Visual Composition: Layer 1 (Brush Shade) + Layer 2 (Bottle Product) + Layer 3 (Stamp) + Layer 4 (Floating Particles) -->
+      <div class="ldc-visual-col">
+        <div class="ldc-visual-wrapper">
+          
+          <!-- Ambient Radial Product Spotlight Glow -->
+          <div class="ldc-product-glow"></div>
+
+          <!-- Layer 1: Background Brush Stroke Shade -->
+          <div class="ldc-layer-brush">
+            {%- if section.settings.bg_brush_image != blank -%}
+              <img src="{{ section.settings.bg_brush_image | image_url: width: 1000 }}" alt="Background Shade" loading="lazy" width="500" height="500" class="ldc-img-brush">
+            {%- else -%}
+              <!-- Built-in Realistic Artistic Watercolor Brush Stroke SVG -->
+              <svg viewBox="0 0 500 500" width="100%" height="100%" class="ldc-svg-brush" preserveAspectRatio="xMidYMid meet">
+                <g fill="var(--ldc-brush-color, #ebdcc8)">
+                  <path d="M75,220 C40,140 120,70 240,85 C360,100 440,150 420,240 C400,330 320,410 200,390 C100,375 30,300 75,220 Z" opacity="0.9" />
+                  <path d="M110,180 C80,110 180,50 290,75 C390,100 450,180 410,270 C370,360 270,420 160,395 C90,370 60,260 110,180 Z" opacity="0.65" />
+                  <path d="M50,190 C30,170 40,130 90,110 C140,90 280,60 380,110 C430,135 460,170 440,210 C410,270 330,320 230,340 C140,360 70,310 50,240 Z" opacity="0.4" />
+                  <path d="M130,240 Q190,150 280,130 Q370,110 400,180 Q430,250 360,310 Q280,370 190,340 Z" opacity="0.3" />
+                  <!-- Organic Feathered Brush Splatters -->
+                  <circle cx="85" cy="115" r="8" opacity="0.5" />
+                  <circle cx="65" cy="135" r="4" opacity="0.4" />
+                  <circle cx="410" cy="350" r="10" opacity="0.45" />
+                  <circle cx="435" cy="325" r="5" opacity="0.5" />
+                </g>
+              </svg>
+            {%- endif -%}
+          </div>
+
+          <!-- Layer 2: Product / Bottle Spotlight Image -->
+          <div class="ldc-layer-product">
+            {%- if section.settings.product_image != blank -%}
+              <img src="{{ section.settings.product_image | image_url: width: 900 }}" alt="{{ section.settings.heading | strip_html | escape }}" loading="lazy" width="450" height="600" class="ldc-img-product">
+            {%- else -%}
+              <div class="ldc-placeholder-wrapper">
+                {{ 'lifestyle-1' | placeholder_svg_tag: 'ldc-placeholder-svg' }}
+              </div>
+            {%- endif -%}
+          </div>
+
+          <!-- Floating Botanical Parallax Particles -->
+          <div class="ldc-particle ldc-particle-left">
+            <svg viewBox="0 0 40 40" width="34" height="34" fill="#a48c6e" opacity="0.6">
+              <path d="M20 0 C30 10 40 20 20 40 C0 20 10 10 20 0 Z"/>
+            </svg>
+          </div>
+          <div class="ldc-particle ldc-particle-right">
+            <svg viewBox="0 0 30 30" width="24" height="24" fill="#c4aa86" opacity="0.7">
+              <circle cx="15" cy="15" r="12"/>
+            </svg>
+          </div>
+
+          <!-- Layer 3: Circular Clinical Stamp Badge Overlay -->
+          {%- if section.settings.show_stamp_badge -%}
+            <div class="ldc-layer-stamp">
+              <div class="ldc-stamp-circle">
+                <svg viewBox="0 0 100 100" class="ldc-stamp-svg">
+                  <path id="ldcStampPath-{{ section.id }}" d="M 50, 50 m -36, 0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0" fill="none"/>
+                  <text font-size="8.8" font-weight="600" letter-spacing="1.6" fill="#3a342c">
+                    <textPath href="#ldcStampPath-{{ section.id }}" startOffset="0%">
+                      {{ section.settings.stamp_text | default: 'DEVELOPED WITH PLASTIC SURGEONS • CLINICAL RESULTS • ' }}
+                    </textPath>
+                  </text>
+                </svg>
+                <div class="ldc-stamp-center">
+                  <span class="ldc-stamp-hashtag">#1</span>
+                </div>
+              </div>
+            </div>
+          {%- endif -%}
+
+        </div>
+      </div>
+
+      <!-- Right Content & Live Countdown Column -->
+      <div class="ldc-content-col">
+        <div class="ldc-content-inner">
+          
+          {%- if section.settings.show_offer_badge -%}
+            <div class="ldc-offer-badge">
+              <span class="ldc-badge-dot"></span>
+              <span>{{ section.settings.offer_badge_text | default: 'SPECIAL WEEKLY OFFER' }}</span>
+            </div>
+          {%- endif -%}
+
+          {%- if section.settings.heading != blank -%}
+            <h2 class="ldc-heading">{{ section.settings.heading }}</h2>
+          {%- endif -%}
+
+          {%- if section.settings.description != blank -%}
+            <p class="ldc-description">{{ section.settings.description }}</p>
+          {%- endif -%}
+
+          <!-- Live Countdown Timer Cards (4 Grid) -->
+          <div class="ldc-countdown-wrapper"
+            data-ldc-timer
+            data-end-date="{{ section.settings.end_date | default: '2026-12-31' }}"
+            data-end-time="{{ section.settings.end_time | default: '23:59' }}">
+            
+            <div class="ldc-timer-card">
+              <span class="ldc-timer-num" data-ldc-days>00</span>
+              <span class="ldc-timer-label">{{ section.settings.label_days | default: 'DAYS' }}</span>
+            </div>
+
+            <div class="ldc-timer-card">
+              <span class="ldc-timer-num" data-ldc-hours>00</span>
+              <span class="ldc-timer-label">{{ section.settings.label_hours | default: 'HOURS' }}</span>
+            </div>
+
+            <div class="ldc-timer-card">
+              <span class="ldc-timer-num" data-ldc-mins>00</span>
+              <span class="ldc-timer-label">{{ section.settings.label_mins | default: 'MINS' }}</span>
+            </div>
+
+            <div class="ldc-timer-card">
+              <span class="ldc-timer-num" data-ldc-secs>00</span>
+              <span class="ldc-timer-label">{{ section.settings.label_secs | default: 'SECS' }}</span>
+            </div>
+
+          </div>
+
+          {%- if section.settings.btn_label != blank -%}
+            <div class="ldc-btn-wrapper">
+              <a href="{{ section.settings.btn_link | default: '#' }}" class="ldc-btn">
+                <span>{{ section.settings.btn_label | escape }}</span>
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="7" y1="17" x2="17" y2="7"></line>
+                  <polyline points="7 7 17 7 17 17"></polyline>
+                </svg>
+              </a>
+            </div>
+          {%- endif -%}
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "ASI - Luxury Deals #1",
+  "target": "section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enable_full_width",
+      "label": "Enable Full Width",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Visual Media Settings (2-Layer)"
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_brush_image",
+      "label": "Layer 1: Background Brush Shade Image",
+      "info": "1000 x 1000px (1:1) recommended"
+    },
+    {
+      "type": "range",
+      "id": "brush_image_scale",
+      "min": 50,
+      "max": 150,
+      "step": 5,
+      "unit": "%",
+      "label": "Layer 1: Brush Shade Size",
+      "default": 100
+    },
+    {
+      "type": "image_picker",
+      "id": "product_image",
+      "label": "Layer 2: Foreground Product / Bottle Image",
+      "info": "1000 x 1000px (1:1) recommended"
+    },
+    {
+      "type": "range",
+      "id": "product_image_scale",
+      "min": 50,
+      "max": 150,
+      "step": 5,
+      "unit": "%",
+      "label": "Layer 2: Product Bottle Size",
+      "default": 100
+    },
+    {
+      "type": "checkbox",
+      "id": "show_stamp_badge",
+      "label": "Show Circular Stamp Badge",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "stamp_text",
+      "label": "Stamp Badge Rotating Text",
+      "default": "DEVELOPED WITH PLASTIC SURGEONS • CLINICAL RESULTS • "
+    },
+    {
+      "type": "header",
+      "content": "Content & Typography"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_offer_badge",
+      "label": "Show Offer Eyebrow Badge",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "offer_badge_text",
+      "label": "Offer Eyebrow Text",
+      "default": "SPECIAL WEEKLY OFFER"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Weekly Deals You'll Love"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Discover exclusive weekly offers on thoughtfully selected beauty essentials, curated to support your everyday care routine with quality, comfort, and lasting value."
+    },
+    {
+      "type": "text",
+      "id": "btn_label",
+      "label": "Button Label",
+      "default": "Shop Now"
+    },
+    {
+      "type": "url",
+      "id": "btn_link",
+      "label": "Button Link"
+    },
+    {
+      "type": "header",
+      "content": "Live Countdown Timer"
+    },
+    {
+      "type": "text",
+      "id": "end_date",
+      "label": "Target End Date (YYYY-MM-DD)",
+      "default": "2026-12-31"
+    },
+    {
+      "type": "text",
+      "id": "end_time",
+      "label": "Target End Time (HH:MM 24h)",
+      "default": "23:59"
+    },
+    {
+      "type": "text",
+      "id": "label_days",
+      "label": "Days Label",
+      "default": "DAYS"
+    },
+    {
+      "type": "text",
+      "id": "label_hours",
+      "label": "Hours Label",
+      "default": "HOURS"
+    },
+    {
+      "type": "text",
+      "id": "label_mins",
+      "label": "Minutes Label",
+      "default": "MINS"
+    },
+    {
+      "type": "text",
+      "id": "label_secs",
+      "label": "Seconds Label",
+      "default": "SECS"
+    },
+    {
+      "type": "header",
+      "content": "Color Customization"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Section Background",
+      "default": "#fdf9f3"
+    },
+    {
+      "type": "color",
+      "id": "brush_color",
+      "label": "Layer 1: Brush Shade Color",
+      "default": "#ebdcc8"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Color",
+      "default": "#111111"
+    },
+    {
+      "type": "color",
+      "id": "desc_color",
+      "label": "Description Color",
+      "default": "#666666"
+    },
+    {
+      "type": "color",
+      "id": "timer_card_bg",
+      "label": "Timer Card Background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "timer_num_color",
+      "label": "Timer Number Color",
+      "default": "#111111"
+    },
+    {
+      "type": "color",
+      "id": "timer_label_color",
+      "label": "Timer Label Color",
+      "default": "#777777"
+    },
+    {
+      "type": "color",
+      "id": "btn_bg",
+      "label": "Button Background",
+      "default": "#1e1e1e"
+    },
+    {
+      "type": "color",
+      "id": "btn_text",
+      "label": "Button Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Section Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 20,
+      "max": 120,
+      "step": 5,
+      "unit": "px",
+      "label": "Top Padding",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 20,
+      "max": 120,
+      "step": 5,
+      "unit": "px",
+      "label": "Bottom Padding",
+      "default": 80
+    }
+  ],
+  "presets": [
+    {
+      "name": "ASI - Luxury Deals #1",
+      "category": "Countdown"
+    }
+  ]
+}
+{% endschema %}

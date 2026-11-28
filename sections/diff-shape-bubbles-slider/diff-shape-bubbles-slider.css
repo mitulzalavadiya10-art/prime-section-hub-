@@ -1,0 +1,257 @@
+/* DIFF Eyewear Inspired Category Bubble Slider CSS */
+
+.dsbs-section {
+  width: 100%;
+  position: relative;
+  box-sizing: border-box;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--dsbs-bg-color, #ffffff);
+  padding-top: var(--dsbs-padding-top, 48px);
+  padding-bottom: var(--dsbs-padding-bottom, 48px);
+  overflow: hidden;
+}
+
+.dsbs-container {
+  width: 100%;
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 0 20px;
+  position: relative;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.dsbs-header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.dsbs-title {
+  font-family: "Georgia", "Playfair Display", "Times New Roman", serif;
+  font-size: 32px;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--dsbs-text-color, #111111);
+  margin: 0 0 8px 0;
+  letter-spacing: -0.01em;
+}
+
+.dsbs-subtitle {
+  font-size: 14px;
+  color: #666666;
+  margin: 0;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Slider Outer Wrapper - Centered in section, wraps tightly around bubbles */
+.dsbs-slider-outer {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.dsbs-slider-wrapper {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  padding: 0 24px; /* Space for arrows anchored right next to 1st & last bubble */
+  box-sizing: border-box;
+}
+
+.dsbs-slider-track {
+  display: flex;
+  gap: 24px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE/Edge */
+  padding: 16px 20px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Center items if they don't fill the track width */
+@media (min-width: 769px) {
+  .dsbs-slider-track {
+    justify-content: center;
+  }
+}
+
+.dsbs-slider-track::-webkit-scrollbar {
+  display: none; /* Chrome/Safari */
+}
+
+.dsbs-bubble-item {
+  flex: 0 0 auto;
+  width: 130px;
+  text-align: center;
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+}
+
+.dsbs-bubble-img-wrap {
+  position: relative;
+  width: 125px;
+  height: 125px;
+  border-radius: 50%;
+  padding: 4px;
+  border: 1px solid var(--dsbs-border-color, #e5e0d8);
+  box-shadow: 0 0 0 4px rgba(255,255,255,0.9), 0 4px 14px rgba(0,0,0,0.05);
+  transition: all 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+  background: #ffffff;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.dsbs-bubble-item:hover .dsbs-bubble-img-wrap {
+  transform: translateY(-4px);
+  border-color: #111111;
+  box-shadow: 0 0 0 4px rgba(255,255,255,1), 0 8px 22px rgba(0,0,0,0.12);
+}
+
+.dsbs-img-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #f8f6f3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dsbs-primary-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.dsbs-hover-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 12px;
+  box-sizing: border-box;
+  opacity: 0;
+  transform: scale(0.92);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+  background: #fdfbf7;
+}
+
+.dsbs-placeholder {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #f4f3ef;
+  fill: #888888;
+}
+
+.dsbs-bubble-item:hover .dsbs-primary-img {
+  opacity: 0;
+  transform: scale(1.08);
+}
+
+.dsbs-bubble-item:hover .dsbs-hover-img {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.dsbs-bubble-label {
+  margin-top: 14px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--dsbs-text-color, #222222);
+  letter-spacing: 0.02em;
+  transition: color 0.2s ease, font-weight 0.2s ease;
+}
+
+.dsbs-bubble-item:hover .dsbs-bubble-label {
+  color: #000000;
+  font-weight: 700;
+}
+
+/* Slider Arrows - Positioned right next to 1st and last bubble */
+.dsbs-arrow {
+  position: absolute;
+  top: 62px; /* Vertically centered to 125px circle bubble */
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  color: #111111;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 20;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.25s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.dsbs-arrow:hover {
+  background: #111111;
+  color: #ffffff;
+  border-color: #111111;
+  transform: translateY(-50%) scale(1.08);
+}
+
+.dsbs-arrow--prev {
+  left: -20px; /* Positioned directly adjacent to 1st bubble */
+}
+
+.dsbs-arrow--next {
+  right: -20px; /* Positioned directly adjacent to last bubble */
+}
+
+/* Hidden Arrow class when at start / end of scroll or no scroll needed */
+.dsbs-arrow.dsbs-arrow--hidden {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+@media (max-width: 768px) {
+  .dsbs-container {
+    padding: 0 8px;
+  }
+  .dsbs-slider-wrapper {
+    padding: 0;
+  }
+  .dsbs-slider-track {
+    padding: 12px 12px;
+    gap: 16px;
+  }
+  .dsbs-title {
+    font-size: 24px;
+  }
+  .dsbs-bubble-item {
+    width: 100px;
+  }
+  .dsbs-bubble-img-wrap {
+    width: 90px;
+    height: 90px;
+  }
+  .dsbs-arrow {
+    display: none !important;
+  }
+}

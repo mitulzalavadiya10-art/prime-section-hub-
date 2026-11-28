@@ -1,0 +1,80 @@
+/* Prime Section Hub - Scrolling Announcement Bar CSS */
+
+.sab-section {
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  user-select: none;
+}
+
+.sab-marquee-wrap {
+  display: flex;
+  width: 100%;
+  overflow: hidden;
+  user-select: none;
+  position: relative;
+}
+
+.sab-marquee-wrap.has-edge-fade::before,
+.sab-marquee-wrap.has-edge-fade::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: clamp(20px, 5vw, 70px);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.sab-track {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  white-space: nowrap;
+  will-change: transform;
+}
+
+.sab-item {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  text-decoration: none;
+}
+
+.sab-text {
+  font-family: inherit;
+  line-height: 1.2;
+  text-decoration: none;
+  display: inline-block;
+  white-space: nowrap;
+  transition: color 0.2s ease, opacity 0.2s ease;
+}
+
+.sab-separator {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.sab-separator svg {
+  display: block;
+}
+
+.sab-separator-dot {
+  background-color: currentColor;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+@keyframes sabScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(calc(-100% - var(--sab-item-gap, 50px)), 0, 0);
+  }
+}

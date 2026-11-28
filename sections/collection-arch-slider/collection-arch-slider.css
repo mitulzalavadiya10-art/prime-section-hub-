@@ -1,0 +1,178 @@
+/*
+  Prime Section Hub - Collection Arch Slider Stylesheet
+  Clean, scoped CSS using CSS custom properties.
+*/
+
+.cust-hide {
+  overflow: hidden !important;
+}
+
+.tc-wrap-block {
+  background-color: var(--bg-color);
+  padding-top: var(--padding-top);
+  padding-bottom: var(--padding-bottom);
+  box-sizing: border-box;
+  position: relative;
+  width: 100vw;
+  left: 50%;
+  transform: translateX(-50%);
+  display: block;
+  overflow: clip;
+  font-family: 'Cormorant Garamond', serif;
+  overflow: hidden;
+}
+
+.tc-wrap-block * {
+  box-sizing: border-box;
+}
+
+.tc-arch-header {
+  text-align: center;
+  margin-bottom: var(--title-gap);
+  padding: 0 20px;
+}
+
+.tc-arch-header h2 {
+  font-size: var(--heading-size-desktop);
+  color: var(--text-color-main);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin: 0;
+}
+
+.tc-arch-wrapper {
+  position: relative;
+  padding: 0;
+}
+
+.tc-arch-slider {
+  display: flex;
+  gap: var(--card-gap);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  scroll-behavior: smooth;
+  padding-bottom: 20px;
+}
+
+.tc-arch-slider::-webkit-scrollbar {
+  display: none;
+}
+
+.tc-arch-card {
+  flex: 0 0 calc(100% / var(--items-per-row) - (var(--card-gap) * (var(--items-per-row) - 1) / var(--items-per-row)));
+  scroll-snap-align: start;
+  position: relative;
+  aspect-ratio: 1 / 1.4;
+  overflow: hidden;
+  border-radius: 0px;
+  transition: border-radius var(--anim-speed) cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  cursor: pointer;
+  display: flex;
+  align-items: flex-end;
+}
+
+.tc-arch-card:hover {
+  border-radius: var(--arch-radius) var(--arch-radius) 0 0;
+}
+
+.tc-bg-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--anim-speed) ease;
+  z-index: 1;
+}
+
+.tc-arch-card:hover .tc-bg-img {
+  transform: scale(1.1);
+}
+
+.tc-nav-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 45px;
+  height: 45px;
+  background: var(--arrow-bg-color);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  border: none;
+}
+
+.tc-arch-wrapper:hover .tc-nav-arrow {
+  opacity: 1;
+}
+
+.tc-nav-arrow svg {
+  width: 20px;
+  height: 20px;
+  fill: var(--arrow-icon-color);
+}
+
+.tc-nav-prev {
+  left: 10px;
+}
+
+.tc-nav-next {
+  right: 10px;
+}
+
+.tc-arch-overlay {
+  position: absolute;
+  inset: 0;
+  background: var(--overlay-color);
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.tc-arch-card:hover .tc-arch-overlay {
+  opacity: 1;
+}
+
+.tc-arch-bottom-title {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  padding: 20px;
+  color: #fff;
+  text-transform: uppercase;
+  font-size: 13px;
+  letter-spacing: 1px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.5), transparent);
+}
+
+@media (max-width: 767px) {
+  .tc-arch-header h2 {
+    font-size: var(--heading-size-mobile);
+  }
+  .tc-arch-wrapper {
+    padding: 0 15px;
+  }
+  .tc-arch-card {
+    flex: 0 0 48%;
+    aspect-ratio: 1 / 1.3;
+  }
+  .tc-nav-arrow {
+    display: none !important;
+  }
+}

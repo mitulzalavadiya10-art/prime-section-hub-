@@ -1,0 +1,333 @@
+/* Interactive Shop the Look Hotspots Section CSS */
+
+.ilh-section {
+  width: 100%;
+  position: relative;
+  box-sizing: border-box;
+  background-color: var(--ilh-bg-color, #ffffff);
+  color: var(--ilh-text-color, #111111);
+  padding-top: var(--ilh-pad-top, 60px);
+  padding-bottom: var(--ilh-pad-bottom, 60px);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  overflow: hidden;
+}
+
+.ilh-container {
+  width: 100%;
+  max-width: var(--ilh-max-w, 1200px);
+  margin: 0 auto;
+  padding-left: var(--ilh-pad-x, 24px);
+  padding-right: var(--ilh-pad-x, 24px);
+  box-sizing: border-box;
+  position: relative;
+}
+
+/* Header */
+.ilh-header {
+  margin-bottom: 36px;
+  text-align: center;
+}
+
+.ilh-eyebrow {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--ilh-eyebrow-color, #2b3b36);
+  margin-bottom: 8px;
+}
+
+.ilh-heading {
+  font-family: "Cardo", "Petrona", "Georgia", serif;
+  font-size: 32px;
+  font-weight: 400;
+  color: var(--ilh-text-color, #111111);
+  margin: 0;
+  line-height: 1.2;
+}
+
+/* 2-Column Split Grid */
+.ilh-grid {
+  display: grid;
+  grid-template-columns: var(--ilh-img-ratio, 1.2fr) 1fr;
+  gap: var(--ilh-gap, 60px);
+  align-items: center;
+  position: relative;
+}
+
+/* ─── LEFT: MAIN LIFESTYLE IMAGE WITH HOTSPOTS ──────────────────────── */
+.ilh-lifestyle-wrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: var(--ilh-aspect, 1 / 1);
+  background: #f4f2eb;
+  overflow: hidden;
+  border-radius: var(--ilh-radius, 0px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+
+.ilh-lifestyle-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ilh-lifestyle-placeholder {
+  width: 100%;
+  height: 100%;
+  background: #f4f2eb;
+  fill: #888888;
+}
+
+/* Interactive Hotspot Pins */
+.ilh-hotspot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 10;
+  border: none;
+  background: transparent;
+  padding: 0;
+  outline: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ilh-hotspot:hover {
+  transform: translate(-50%, -50%) scale(1.15);
+}
+
+.ilh-hotspot-circle {
+  width: 14px;
+  height: 14px;
+  background: #ffffff;
+  border-radius: 50%;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  position: relative;
+  z-index: 2;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.ilh-hotspot-ripple {
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(2px);
+  z-index: 1;
+  animation: ilhPulse 2.2s infinite cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+.ilh-hotspot.is-active .ilh-hotspot-circle {
+  background: var(--ilh-btn-bg, #2b3b36);
+  transform: scale(1.1);
+  box-shadow: 0 0 0 2px #ffffff;
+}
+
+.ilh-hotspot.is-active .ilh-hotspot-ripple {
+  background: rgba(43, 59, 54, 0.4);
+}
+
+@keyframes ilhPulse {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.8;
+  }
+  70% {
+    transform: scale(1.4);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.4);
+    opacity: 0;
+  }
+}
+
+/* ─── RIGHT: CONNECTED PRODUCT CARD ──────────────────────────────────── */
+.ilh-product-col {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.ilh-cards-slider {
+  position: relative;
+  width: 100%;
+  min-height: 480px;
+}
+
+.ilh-product-card {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateX(20px);
+  transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+              visibility 0.45s;
+}
+
+.ilh-product-card.is-active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateX(0);
+  position: relative;
+}
+
+/* Product Media */
+.ilh-card-media {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background-color: var(--ilh-card-bg, #f9f8f4);
+  border-radius: var(--ilh-radius, 0px);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24px;
+  position: relative;
+}
+
+.ilh-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ilh-card-media:hover .ilh-card-img {
+  transform: scale(1.04);
+}
+
+.ilh-card-placeholder {
+  width: 100%;
+  height: 100%;
+  background: #f4f2eb;
+  fill: #888888;
+}
+
+/* Product Info */
+.ilh-card-info {
+  width: 100%;
+}
+
+.ilh-card-title {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--ilh-text-color, #111111);
+  margin: 0 0 8px 0;
+  line-height: 1.3;
+}
+
+.ilh-card-price {
+  font-size: 13px;
+  color: #555555;
+  letter-spacing: 0.04em;
+  margin-bottom: 20px;
+}
+
+.ilh-card-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 180px;
+  padding: 13px 28px;
+  background-color: var(--ilh-btn-bg, #2b3b36);
+  color: var(--ilh-btn-text, #ffffff);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  text-decoration: none;
+  border: none;
+  border-radius: var(--ilh-btn-radius, 0px);
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.ilh-card-btn:hover {
+  background-color: var(--ilh-btn-hover, #1d2925);
+  transform: translateY(-1px);
+}
+
+
+/* Dots Navigation */
+.ilh-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.ilh-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #cccccc;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.ilh-dot.is-active {
+  background: var(--ilh-btn-bg, #2b3b36);
+  transform: scale(1.3);
+}
+
+/* ─── RESPONSIVE BREAKPOINTS ─────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .ilh-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+  .ilh-product-col {
+    max-width: 360px;
+  }
+  .ilh-cards-slider {
+    min-height: 420px;
+  }
+}
+
+@media (max-width: 640px) {
+  .ilh-section {
+    padding-top: 40px;
+    padding-bottom: 40px;
+  }
+  .ilh-lifestyle-wrapper {
+    aspect-ratio: 4 / 5;
+  }
+  .ilh-hotspot {
+    width: 28px;
+    height: 28px;
+  }
+  .ilh-hotspot-circle {
+    width: 12px;
+    height: 12px;
+  }
+  .ilh-card-btn {
+    width: 100%;
+  }
+}

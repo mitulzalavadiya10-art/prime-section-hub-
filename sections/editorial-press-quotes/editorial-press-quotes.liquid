@@ -1,0 +1,806 @@
+{%- comment -%} Section: ASI - Press Quote #1 | ID: editorial-press-quotes {%- endcomment -%}
+{%- comment -%}
+  Editorial Press Quotes ("Quote of the week") Section
+  A high-end luxury press quote and testimonial carousel:
+  - Header: Centered serif heading ("Quote of the week")
+  - Cards: Publication logo/text + elegant editorial quote
+  - Controls: Minimal centered `< • • • • • >` arrow & dot navigation
+{%- endcomment -%}
+
+{%- style -%}
+.epq-section-{{ section.id }} {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background-color: {{ section.settings.bg_color }};
+  padding-top: {{ section.settings.padding_top }}px;
+  padding-bottom: {{ section.settings.padding_bottom }}px;
+  box-sizing: border-box;
+}
+
+.epq-container-{{ section.id }} {
+  max-width: {{ section.settings.container_max_width }}px;
+  margin: 0 auto;
+  padding-left: {{ section.settings.side_padding }}px;
+  padding-right: {{ section.settings.side_padding }}px;
+  box-sizing: border-box;
+}
+
+/* Header */
+.epq-header-{{ section.id }} {
+  text-align: center;
+  margin-bottom: {{ section.settings.header_margin_bottom }}px;
+}
+
+.epq-heading-{{ section.id }} {
+  font-family: var(--font-heading-family, var(--heading-font-family, "Playfair Display", "Cormorant Garamond", Georgia, serif));
+  font-size: clamp(26px, 3.5vw, {{ section.settings.heading_font_size }}px);
+  font-weight: {{ section.settings.heading_font_weight }};
+  line-height: 1.25;
+  color: {{ section.settings.heading_color }};
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.epq-subheading-{{ section.id }} {
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: {{ section.settings.subheading_color }};
+  margin-top: 10px;
+  margin-bottom: 0;
+}
+
+/* Carousel / Track */
+.epq-carousel-wrapper-{{ section.id }} {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.epq-track-{{ section.id }} {
+  display: flex;
+  transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+  will-change: transform;
+}
+
+/* Quote Card */
+.epq-card-{{ section.id }} {
+  flex: 0 0 calc(100% / {{ section.settings.cols_desktop }});
+  max-width: calc(100% / {{ section.settings.cols_desktop }});
+  padding: 0 {{ section.settings.card_gap | divided_by: 2 }}px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* Publication Logo / Header */
+.epq-pub-wrapper-{{ section.id }} {
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24px;
+}
+
+.epq-pub-logo-{{ section.id }} {
+  max-height: 36px;
+  max-width: 160px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.epq-pub-name-{{ section.id }} {
+  font-family: var(--font-heading-family, var(--heading-font-family, "Playfair Display", "Cinzel", "Bodoni MT", Georgia, serif));
+  font-size: {{ section.settings.pub_font_size }}px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: {{ section.settings.pub_color }};
+  margin: 0;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.epq-pub-name-{{ section.id }} em {
+  font-family: var(--font-body-family, sans-serif);
+  font-style: italic;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+/* Star Rating */
+.epq-stars-{{ section.id }} {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 16px;
+  color: {{ section.settings.star_color }};
+}
+
+.epq-stars-{{ section.id }} svg {
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+}
+
+/* Quote Text */
+.epq-quote-text-{{ section.id }} {
+  font-family: var(--font-heading-family, var(--heading-font-family, "Playfair Display", "Cormorant Garamond", Georgia, serif));
+  font-size: {{ section.settings.quote_font_size }}px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: {{ section.settings.quote_color }};
+  margin: 0 0 16px 0;
+  max-width: {{ section.settings.quote_max_width }}px;
+  box-sizing: border-box;
+}
+
+/* Author / Subtext */
+.epq-author-{{ section.id }} {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: {{ section.settings.author_color }};
+  margin: 0;
+}
+
+/* Bottom Controls (Arrows + Dots) */
+.epq-controls-{{ section.id }} {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: {{ section.settings.controls_margin_top }}px;
+}
+
+.epq-nav-btn-{{ section.id }} {
+  background: transparent;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  padding: 6px 10px;
+  color: {{ section.settings.arrow_color }};
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  user-select: none;
+}
+
+.epq-nav-btn-{{ section.id }}:hover {
+  opacity: 0.7;
+  transform: scale(1.15);
+}
+
+.epq-nav-btn-{{ section.id }} svg {
+  width: 12px;
+  height: 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.epq-dots-{{ section.id }} {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.epq-dot-{{ section.id }} {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: {{ section.settings.dot_inactive_color }};
+  border: none;
+  outline: none;
+  padding: 0;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.epq-dot-{{ section.id }}.active {
+  background-color: {{ section.settings.dot_active_color }};
+  transform: scale(1.3);
+}
+
+/* Responsive Tablet */
+@media (max-width: 990px) {
+  .epq-card-{{ section.id }} {
+    flex: 0 0 50%;
+    max-width: 50%;
+  }
+}
+
+/* Responsive Mobile */
+@media (max-width: 640px) {
+  .epq-card-{{ section.id }} {
+    flex: 0 0 100%;
+    max-width: 100%;
+    padding: 0 16px;
+  }
+  .epq-header-{{ section.id }} {
+    margin-bottom: 32px;
+  }
+  .epq-controls-{{ section.id }} {
+    margin-top: 32px;
+  }
+}
+{%- endstyle -%}
+
+<div class="epq-section-{{ section.id }}" id="epq-section-{{ section.id }}" data-autoplay="{{ section.settings.enable_autoplay }}" data-autoplay-speed="{{ section.settings.autoplay_speed | times: 1000 }}">
+  <div class="epq-container-{{ section.id }}">
+    
+    <!-- Section Header -->
+    {% if section.settings.heading != blank or section.settings.subheading != blank %}
+      <div class="epq-header-{{ section.id }}">
+        {% if section.settings.heading != blank %}
+          <h2 class="epq-heading-{{ section.id }}">{{ section.settings.heading }}</h2>
+        {% endif %}
+        {% if section.settings.subheading != blank %}
+          <p class="epq-subheading-{{ section.id }}">{{ section.settings.subheading }}</p>
+        {% endif %}
+      </div>
+    {% endif %}
+
+    <!-- Quotes Slider Track -->
+    <div class="epq-carousel-wrapper-{{ section.id }}">
+      <div class="epq-track-{{ section.id }}" id="epq-track-{{ section.id }}">
+        {% for block in section.blocks %}
+          <div class="epq-card-{{ section.id }}" data-index="{{ forloop.index0 }}" {{ block.shopify_attributes }}>
+            
+            <!-- Publication Logo or Styled Name -->
+            <div class="epq-pub-wrapper-{{ section.id }}">
+              {% if block.settings.logo_image != blank %}
+                <img 
+                  src="{{ block.settings.logo_image | image_url: width: 320 }}" 
+                  alt="{{ block.settings.publication_name | default: 'Publication Logo' | escape }}" 
+                  class="epq-pub-logo-{{ section.id }}" 
+                  loading="lazy" 
+                />
+              {% elsif block.settings.publication_name != blank %}
+                <h3 class="epq-pub-name-{{ section.id }}">{{ block.settings.publication_name }}</h3>
+              {% endif %}
+            </div>
+
+            <!-- Optional Star Rating -->
+            {% if block.settings.show_stars %}
+              <div class="epq-stars-{{ section.id }}">
+                {% for i in (1..5) %}
+                  <svg viewBox="0 0 20 20"><polygon points="10 1.5 12.6 6.8 18.5 7.6 14.2 11.8 15.2 17.6 10 14.8 4.8 17.6 5.8 11.8 1.5 7.6 7.4 6.8 10 1.5"/></svg>
+                {% endfor %}
+              </div>
+            {% endif %}
+
+            <!-- Quote Text -->
+            {% if block.settings.quote_text != blank %}
+              <blockquote class="epq-quote-text-{{ section.id }}">
+                {{ block.settings.quote_text }}
+              </blockquote>
+            {% endif %}
+
+            <!-- Optional Author / Subtext -->
+            {% if block.settings.author_text != blank %}
+              <p class="epq-author-{{ section.id }}">{{ block.settings.author_text }}</p>
+            {% endif %}
+
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- Centered Navigation Controls: < • • • • • > -->
+    {% if section.blocks.size > 1 %}
+      <div class="epq-controls-{{ section.id }}">
+        <button type="button" class="epq-nav-btn-{{ section.id }} epq-prev-btn-{{ section.id }}" aria-label="Previous quotes">
+          <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+
+        <div class="epq-dots-{{ section.id }}" id="epq-dots-{{ section.id }}">
+          {% for block in section.blocks %}
+            <button type="button" class="epq-dot-{{ section.id }} {% if forloop.first %}active{% endif %}" data-slide-to="{{ forloop.index0 }}" aria-label="Go to slide {{ forloop.index }}"></button>
+          {% endfor %}
+        </div>
+
+        <button type="button" class="epq-nav-btn-{{ section.id }} epq-next-btn-{{ section.id }}" aria-label="Next quotes">
+          <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+      </div>
+    {% endif %}
+
+  </div>
+</div>
+
+<script>
+(function() {
+  function initEditorialQuotes() {
+    var section = document.getElementById('epq-section-{{ section.id }}');
+    if (!section) return;
+    if (section.dataset.initialized === 'true') return;
+    section.dataset.initialized = 'true';
+
+    var track = section.querySelector('#epq-track-{{ section.id }}');
+    var cards = section.querySelectorAll('.epq-card-{{ section.id }}');
+    var prevBtn = section.querySelector('.epq-prev-btn-{{ section.id }}');
+    var nextBtn = section.querySelector('.epq-next-btn-{{ section.id }}');
+    var dots = section.querySelectorAll('.epq-dot-{{ section.id }}');
+    var totalCards = cards.length;
+
+    if (!track || totalCards === 0) return;
+
+    var currentIndex = 0;
+    var autoplayInterval = null;
+    var isAutoplay = section.getAttribute('data-autoplay') === 'true';
+    var autoplaySpeed = parseInt(section.getAttribute('data-autoplay-speed'), 10) || 5000;
+
+    function getVisibleCols() {
+      if (window.innerWidth <= 640) return 1;
+      if (window.innerWidth <= 990) return 2;
+      return {{ section.settings.cols_desktop }};
+    }
+
+    function getMaxIndex() {
+      var cols = getVisibleCols();
+      return Math.max(0, totalCards - cols);
+    }
+
+    function updateSlider(index) {
+      var maxIdx = getMaxIndex();
+      if (index < 0) {
+        currentIndex = maxIdx;
+      } else if (index > maxIdx) {
+        currentIndex = 0;
+      } else {
+        currentIndex = index;
+      }
+
+      var cols = getVisibleCols();
+      var cardPercent = 100 / cols;
+      var movePercent = currentIndex * cardPercent;
+      track.style.transform = 'translateX(-' + movePercent + '%)';
+
+      // Update dots
+      dots.forEach(function(dot, idx) {
+        if (idx === currentIndex) {
+          dot.classList.add('active');
+        } else {
+          dot.classList.remove('active');
+        }
+      });
+    }
+
+    function nextSlide() {
+      updateSlider(currentIndex + 1);
+    }
+
+    function prevSlide() {
+      updateSlider(currentIndex - 1);
+    }
+
+    if (nextBtn) nextBtn.addEventListener('click', nextSlide);
+    if (prevBtn) prevBtn.addEventListener('click', prevSlide);
+
+    dots.forEach(function(dot) {
+      dot.addEventListener('click', function() {
+        var targetIndex = parseInt(this.getAttribute('data-slide-to'), 10);
+        updateSlider(targetIndex);
+      });
+    });
+
+    // Touch Swipe Handling
+    var touchStartX = 0;
+    var touchEndX = 0;
+    track.addEventListener('touchstart', function(e) {
+      touchStartX = e.changedTouches[0].screenX;
+      if (autoplayInterval) clearInterval(autoplayInterval);
+    }, { passive: true });
+
+    track.addEventListener('touchend', function(e) {
+      touchEndX = e.changedTouches[0].screenX;
+      var diff = touchStartX - touchEndX;
+      if (Math.abs(diff) > 40) {
+        if (diff > 0) nextSlide();
+        else prevSlide();
+      }
+      startAutoplay();
+    }, { passive: true });
+
+    // Autoplay
+    function startAutoplay() {
+      if (!isAutoplay) return;
+      if (autoplayInterval) clearInterval(autoplayInterval);
+      autoplayInterval = setInterval(nextSlide, autoplaySpeed);
+    }
+
+    startAutoplay();
+
+    section.addEventListener('mouseenter', function() {
+      if (autoplayInterval) clearInterval(autoplayInterval);
+    });
+
+    section.addEventListener('mouseleave', function() {
+      startAutoplay();
+    });
+
+    var onResize = function() {
+      updateSlider(currentIndex);
+    };
+    window.addEventListener('resize', onResize, { passive: true });
+
+    section._cleanup = function() {
+      if (autoplayInterval) clearInterval(autoplayInterval);
+      window.removeEventListener('resize', onResize);
+      delete section.dataset.initialized;
+    };
+
+    // Shopify Block Select in Theme Editor
+    document.addEventListener('shopify:block:select', function(event) {
+      if (event.detail.sectionId === '{{ section.id }}') {
+        var targetCard = event.target.closest('.epq-card-{{ section.id }}');
+        if (targetCard) {
+          var blockIdx = parseInt(targetCard.getAttribute('data-index'), 10);
+          updateSlider(blockIdx);
+        }
+      }
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initEditorialQuotes);
+  } else {
+    initEditorialQuotes();
+  }
+  document.addEventListener('shopify:section:load', initEditorialQuotes);
+  document.addEventListener('shopify:section:unload', function(event) {
+    if (event.detail && event.detail.sectionId === '{{ section.id }}') {
+      var section = document.getElementById('epq-section-{{ section.id }}');
+      if (section && section._cleanup) section._cleanup();
+    }
+  });
+})();
+</script>
+
+{% schema %}
+{
+  "name": "ASI - Press Quote #1",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section Header"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Quote of the week"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading (Optional)"
+    },
+    {
+      "type": "range",
+      "id": "heading_font_size",
+      "min": 24,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 36,
+      "label": "Heading Font Size"
+    },
+    {
+      "type": "select",
+      "id": "heading_font_weight",
+      "label": "Heading Weight",
+      "options": [
+        {
+          "value": "300",
+          "label": "Light (300)"
+        },
+        {
+          "value": "400",
+          "label": "Regular (400)"
+        },
+        {
+          "value": "500",
+          "label": "Medium (500)"
+        },
+        {
+          "value": "600",
+          "label": "Semi-Bold (600)"
+        }
+      ],
+      "default": "400"
+    },
+    {
+      "type": "range",
+      "id": "header_margin_bottom",
+      "min": 20,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "default": 48,
+      "label": "Header Bottom Spacing"
+    },
+    {
+      "type": "header",
+      "content": "Layout & Display"
+    },
+    {
+      "type": "range",
+      "id": "cols_desktop",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "default": 3,
+      "label": "Quotes Visible (Desktop)"
+    },
+    {
+      "type": "range",
+      "id": "card_gap",
+      "min": 16,
+      "max": 64,
+      "step": 4,
+      "unit": "px",
+      "default": 40,
+      "label": "Gap Between Quotes"
+    },
+    {
+      "type": "range",
+      "id": "quote_max_width",
+      "min": 280,
+      "max": 500,
+      "step": 10,
+      "unit": "px",
+      "default": 360,
+      "label": "Max Quote Width"
+    },
+    {
+      "type": "range",
+      "id": "quote_font_size",
+      "min": 14,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 17,
+      "label": "Quote Font Size"
+    },
+    {
+      "type": "range",
+      "id": "pub_font_size",
+      "min": 14,
+      "max": 28,
+      "step": 1,
+      "unit": "px",
+      "default": 20,
+      "label": "Publication Name Size"
+    },
+    {
+      "type": "header",
+      "content": "Autoplay & Navigation"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_autoplay",
+      "label": "Enable Auto Slide",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "autoplay_speed",
+      "min": 3,
+      "max": 10,
+      "step": 1,
+      "unit": "s",
+      "default": 5,
+      "label": "Auto Slide Interval"
+    },
+    {
+      "type": "range",
+      "id": "controls_margin_top",
+      "min": 20,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "default": 48,
+      "label": "Controls Top Spacing"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#f6f4ee"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Color",
+      "default": "#1a1a1a"
+    },
+    {
+      "type": "color",
+      "id": "subheading_color",
+      "label": "Subheading Color",
+      "default": "#777777"
+    },
+    {
+      "type": "color",
+      "id": "pub_color",
+      "label": "Publication Text Color",
+      "default": "#1a1a1a"
+    },
+    {
+      "type": "color",
+      "id": "quote_color",
+      "label": "Quote Text Color",
+      "default": "#222222"
+    },
+    {
+      "type": "color",
+      "id": "author_color",
+      "label": "Author / Subtext Color",
+      "default": "#888888"
+    },
+    {
+      "type": "color",
+      "id": "star_color",
+      "label": "Star Rating Color",
+      "default": "#1a1a1a"
+    },
+    {
+      "type": "color",
+      "id": "arrow_color",
+      "label": "Arrow Icon Color",
+      "default": "#1a1a1a"
+    },
+    {
+      "type": "color",
+      "id": "dot_active_color",
+      "label": "Active Dot Color",
+      "default": "#1a1a1a"
+    },
+    {
+      "type": "color",
+      "id": "dot_inactive_color",
+      "label": "Inactive Dot Color",
+      "default": "#cccccc"
+    },
+    {
+      "type": "header",
+      "content": "Section Spacing"
+    },
+    {
+      "type": "range",
+      "id": "container_max_width",
+      "min": 1000,
+      "max": 1600,
+      "step": 50,
+      "unit": "px",
+      "default": 1300,
+      "label": "Container Max Width"
+    },
+    {
+      "type": "range",
+      "id": "side_padding",
+      "min": 16,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "default": 40,
+      "label": "Side Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 160,
+      "step": 8,
+      "unit": "px",
+      "default": 80,
+      "label": "Padding Top"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 8,
+      "unit": "px",
+      "default": 80,
+      "label": "Padding Bottom"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "quote_item",
+      "name": "Press Quote",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "logo_image",
+          "label": "Publication Logo Image (Optional)",
+          "info": "300 x 100px (PNG with transparent background) recommended"
+        },
+        {
+          "type": "text",
+          "id": "publication_name",
+          "label": "Publication Name",
+          "default": "VOGUE"
+        },
+        {
+          "type": "textarea",
+          "id": "quote_text",
+          "label": "Quote Text",
+          "default": "“ Love my new lamp! Super fast shipping, great selection and appreciate the sold out items actually come back in stock!”"
+        },
+        {
+          "type": "text",
+          "id": "author_text",
+          "label": "Author / Date / Subtext (Optional)"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_stars",
+          "label": "Show 5-Star Rating",
+          "default": false
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "ASI - Press Quote #1",
+      "category": "Testimonials",
+      "blocks": [
+        {
+          "type": "quote_item",
+          "settings": {
+            "publication_name": "VOGUE",
+            "quote_text": "“ Love my new lamp! Super fast shipping, great selection and appreciate the sold out items actually come back in stock!”"
+          }
+        },
+        {
+          "type": "quote_item",
+          "settings": {
+            "publication_name": "BUSTLE",
+            "quote_text": "“Love them all! The packaging and delivery was superb too. Can't wait to visit their shop!”"
+          }
+        },
+        {
+          "type": "quote_item",
+          "settings": {
+            "publication_name": "NORI studio",
+            "quote_text": "“An elegant symphony of silent whispers, perfectly crafted for the unseen.”"
+          }
+        },
+        {
+          "type": "quote_item",
+          "settings": {
+            "publication_name": "ELLE",
+            "quote_text": "“The attention to detail and exquisite craftsmanship elevate every single piece into timeless luxury.”"
+          }
+        },
+        {
+          "type": "quote_item",
+          "settings": {
+            "publication_name": "HARPER'S BAZAAR",
+            "quote_text": "“A rare balance of pure aesthetic refinement and enduring everyday functionality.”"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

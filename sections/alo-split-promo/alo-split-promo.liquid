@@ -1,0 +1,192 @@
+{%- comment -%} Section: ASI - Alo Split #1 | ID: alo-split-promo {%- endcomment -%}
+{%- style -%}
+  .asp-container-{{ section.id }} {
+    --asp-bg-color: {{ section.settings.bg_color }};
+    --asp-text-color: {{ section.settings.text_color }};
+    --asp-section-bg: {{ section.settings.section_bg }};
+    --asp-aspect-ratio: {{ section.settings.aspect_ratio }}%;
+  }
+{%- endstyle -%}
+
+<div class="asp-container asp-container-{{ section.id }}">
+  <div class="asp-grid">
+    
+    <!-- Block 1 -->
+    <div class="asp-block">
+      <div class="asp-image-wrapper">
+        {%- if section.settings.image_1 != blank -%}
+          <img src="{{ section.settings.image_1 | image_url: width: 800 }}" alt="{{ section.settings.heading_1 | escape }}" class="asp-image" loading="lazy">
+        {%- else -%}
+          {{ 'lifestyle-1' | placeholder_svg_tag: 'asp-image' }}
+        {%- endif -%}
+      </div>
+      
+      <div class="asp-text-box">
+        {%- if section.settings.subtitle_1 != blank -%}
+          <p class="asp-subtitle">{{ section.settings.subtitle_1 }}</p>
+        {%- endif -%}
+        
+        {%- if section.settings.heading_1 != blank -%}
+          <h3 class="asp-heading">{{ section.settings.heading_1 }}</h3>
+        {%- endif -%}
+        
+        {%- if section.settings.link_text_1 != blank and section.settings.link_url_1 != blank -%}
+          <a href="{{ section.settings.link_url_1 }}" class="asp-link">{{ section.settings.link_text_1 }}</a>
+        {%- endif -%}
+      </div>
+    </div>
+
+    <!-- Block 2 -->
+    <div class="asp-block">
+      <div class="asp-image-wrapper">
+        {%- if section.settings.image_2 != blank -%}
+          <img src="{{ section.settings.image_2 | image_url: width: 800 }}" alt="{{ section.settings.heading_2 | escape }}" class="asp-image" loading="lazy">
+        {%- else -%}
+          {{ 'lifestyle-2' | placeholder_svg_tag: 'asp-image' }}
+        {%- endif -%}
+      </div>
+      
+      <div class="asp-text-box">
+        {%- if section.settings.subtitle_2 != blank -%}
+          <p class="asp-subtitle">{{ section.settings.subtitle_2 }}</p>
+        {%- endif -%}
+        
+        {%- if section.settings.heading_2 != blank -%}
+          <h3 class="asp-heading">{{ section.settings.heading_2 }}</h3>
+        {%- endif -%}
+        
+        {%- if section.settings.link_text_2 != blank and section.settings.link_url_2 != blank -%}
+          <a href="{{ section.settings.link_url_2 }}" class="asp-link">{{ section.settings.link_text_2 }}</a>
+        {%- endif -%}
+      </div>
+    </div>
+
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "ASI - Alo Split #1",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Design Settings"
+    },
+    {
+      "type": "color",
+      "id": "section_bg",
+      "label": "Section Background Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Text Box Background Color",
+      "default": "#ffffff",
+      "info": "Creates the overlapping cutout effect."
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#000000"
+    },
+    {
+      "type": "select",
+      "id": "aspect_ratio",
+      "label": "Image Aspect Ratio",
+      "options": [
+        {
+          "value": "100",
+          "label": "Square (1:1)"
+        },
+        {
+          "value": "110",
+          "label": "Portrait (Slightly Tall)"
+        },
+        {
+          "value": "125",
+          "label": "Portrait (4:5)"
+        },
+        {
+          "value": "150",
+          "label": "Tall (2:3)"
+        }
+      ],
+      "default": "110"
+    },
+    {
+      "type": "header",
+      "content": "Left Block"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_1",
+      "label": "Image",
+      "info": "1200 x 1200px (1:1) recommended"
+    },
+    {
+      "type": "text",
+      "id": "subtitle_1",
+      "label": "Subtitle",
+      "default": "ALO SUNGLASSES"
+    },
+    {
+      "type": "textarea",
+      "id": "heading_1",
+      "label": "Heading",
+      "default": "A fresh perspective on everyday luxury."
+    },
+    {
+      "type": "text",
+      "id": "link_text_1",
+      "label": "Link Text",
+      "default": "Shop The Collection"
+    },
+    {
+      "type": "url",
+      "id": "link_url_1",
+      "label": "Link URL"
+    },
+    {
+      "type": "header",
+      "content": "Right Block"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_2",
+      "label": "Image",
+      "info": "1200 x 1200px (1:1) recommended"
+    },
+    {
+      "type": "text",
+      "id": "subtitle_2",
+      "label": "Subtitle",
+      "default": "SEASONAL ESSENTIALS"
+    },
+    {
+      "type": "textarea",
+      "id": "heading_2",
+      "label": "Heading",
+      "default": "Best-selling styles made for everyday wear."
+    },
+    {
+      "type": "text",
+      "id": "link_text_2",
+      "label": "Link Text",
+      "default": "Shop Men's Best Sellers"
+    },
+    {
+      "type": "url",
+      "id": "link_url_2",
+      "label": "Link URL"
+    }
+  ],
+  "presets": [
+    {
+      "name": "ASI - Alo Split #1",
+      "category": "Promo"
+    }
+  ]
+}
+{% endschema %}

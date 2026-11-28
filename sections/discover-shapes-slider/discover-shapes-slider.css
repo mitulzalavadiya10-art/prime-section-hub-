@@ -1,0 +1,376 @@
+/*
+  Prime Section Hub — Discover Shapes Slider (Luxury Edition)
+  High-end luxury design system featuring Cormorant Garamond typography,
+  ambient glow backlight, floating diamond micro-animations, glassmorphism nav,
+  and elegant pill CTA buttons.
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+/* ── Root & Reset ── */
+.dss-wrap *, .dss-wrap *::before, .dss-wrap *::after { box-sizing: border-box; }
+
+/* ── Wrapper ── */
+.dss-wrap {
+  width: 100%;
+  overflow: hidden;
+  background: var(--dss-bg-mobile, #faf9f6);
+  padding-top: var(--dss-pt-mobile, 48px);
+  padding-bottom: var(--dss-pb-mobile, 48px);
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  position: relative;
+}
+
+@media (min-width: 769px) {
+  .dss-wrap {
+    background: var(--dss-bg-desktop, linear-gradient(180deg, #F8F7F4 0%, rgba(255,255,255,0) 20%, rgba(255,255,255,0) 80%, #F5F4F0 100%));
+    padding-top: var(--dss-pt-desktop, 72px);
+    padding-bottom: var(--dss-pb-desktop, 72px);
+  }
+}
+
+/* ── Header ── */
+.dss-header {
+  text-align: center;
+  padding: 0 24px;
+  margin-bottom: 36px;
+  position: relative;
+  z-index: 2;
+  opacity: 1;
+}
+
+.dss-eyebrow {
+  display: inline-block;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #b89758;
+  margin-bottom: 10px;
+}
+
+.dss-heading {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(28px, 4.5vw, 46px);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--dss-title-color, #111111);
+  margin: 0 0 12px;
+  line-height: 1.15;
+}
+
+.dss-subheading {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(13px, 1.6vw, 15px);
+  color: var(--dss-subtitle-color, #555555);
+  line-height: 1.65;
+  margin: 0 auto;
+  max-width: 540px;
+  font-weight: 400;
+}
+
+/* ── Slider Outer ── */
+.dss-slider-outer {
+  width: 100%;
+  overflow: hidden;
+  opacity: 1;
+  position: relative;
+  padding: 16px 0;
+}
+
+/* ── Track Wrapper ── */
+.dss-track-wrapper {
+  width: 100%;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.dss-track-wrapper.dss--dragging {
+  cursor: grabbing;
+}
+
+/* ── Track ── */
+.dss-track {
+  display: flex;
+  align-items: center;
+  gap: var(--dss-slide-gap, 24px);
+  will-change: transform;
+  transition: transform 0.42s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.dss-track-wrapper.dss--dragging .dss-track {
+  transition: none;
+}
+
+/* ── Individual Slide ── */
+.dss-slide {
+  flex: 0 0 var(--dss-slide-width-mobile, 240px);
+  width: var(--dss-slide-width-mobile, 240px);
+  cursor: pointer;
+  outline: none;
+  position: relative;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+              opacity 0.45s ease,
+              filter 0.45s ease;
+  transform: scale(0.85);
+  opacity: 0.45;
+  filter: grayscale(0.2);
+}
+
+@media (min-width: 769px) {
+  .dss-slide {
+    flex: 0 0 var(--dss-slide-width-desktop, 360px);
+    width: var(--dss-slide-width-desktop, 360px);
+  }
+}
+
+/* Active (center) slide */
+.dss-slide--active {
+  transform: scale(1.05);
+  opacity: 1;
+  filter: grayscale(0);
+  z-index: 3;
+}
+
+/* ── Slide Image Wrapper ── */
+.dss-slide-img-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: var(--dss-img-radius, 16px);
+  mix-blend-mode: multiply;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.5s ease, box-shadow 0.5s ease;
+}
+
+.dss-slide-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  transition: transform 0.5s ease;
+  pointer-events: none;
+}
+
+.dss-slide-overlay {
+  position: absolute;
+  inset: 0;
+  background: transparent;
+  pointer-events: none;
+}
+
+/* ── Content Area (nav + text panel) ── */
+.dss-content-area {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  padding: 32px 24px 0;
+  opacity: 1;
+  position: relative;
+  z-index: 4;
+}
+
+/* ── Text Panel ── */
+.dss-text-panel {
+  text-align: center;
+  flex: 1;
+  max-width: 480px;
+  min-height: 100px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.dss-item-badge {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #b89758;
+  margin-bottom: 6px;
+}
+
+.dss-item-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(24px, 3.5vw, 34px);
+  font-weight: 600;
+  color: var(--dss-item-title-color, #111111);
+  margin: 0 0 8px;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.dss-item-desc {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(12px, 1.5vw, 14px);
+  color: var(--dss-item-desc-color, #555555);
+  line-height: 1.6;
+  margin: 0 0 16px;
+  font-weight: 400;
+  transition: opacity 0.25s ease 0.04s, transform 0.25s ease 0.04s;
+}
+
+/* Luxury Pill CTA Button */
+.dss-item-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  color: #ffffff;
+  background: var(--dss-item-title-color, #111111);
+  padding: 10px 24px;
+  border-radius: 40px;
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+}
+
+.dss-item-link:empty {
+  display: none;
+}
+
+.dss-item-link:hover {
+  background: #b89758;
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(184, 151, 88, 0.35);
+}
+
+.dss-item-link-arrow {
+  font-size: 14px;
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+
+.dss-item-link:hover .dss-item-link-arrow {
+  transform: translateX(4px);
+}
+
+/* Text fade states */
+.dss-text-panel.dss--fading .dss-item-badge,
+.dss-text-panel.dss--fading .dss-item-title,
+.dss-text-panel.dss--fading .dss-item-desc,
+.dss-text-panel.dss--fading .dss-item-link {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+/* ── Navigation Arrows (Glassmorphism) ── */
+.dss-nav {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--dss-nav-color, #111111);
+  padding: 0;
+  border-radius: 50%;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dss-nav:hover {
+  color: var(--dss-nav-hover-color, #ffffff);
+  background: #111111;
+  border-color: #111111;
+  transform: translateY(-2px) scale(1.08);
+  box-shadow: 0 8px 22px rgba(0,0,0,0.18);
+}
+
+.dss-nav:active {
+  transform: scale(0.94);
+}
+
+.dss-nav svg {
+  width: 20px;
+  height: 20px;
+  transition: transform 0.2s ease;
+}
+
+.dss-nav--prev:hover svg {
+  transform: translateX(-2px);
+}
+
+.dss-nav--next:hover svg {
+  transform: translateX(2px);
+}
+
+/* ── Dot Indicators ── */
+.dss-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 24px;
+  padding: 0 24px;
+  opacity: 1;
+}
+
+.dss-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  padding: 0;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dss-dot--active {
+  background: #b89758;
+  width: 24px;
+  border-radius: 4px;
+  transform: scaleY(1.1);
+  box-shadow: 0 2px 8px rgba(184, 151, 88, 0.3);
+}
+
+/* ── Keyboard focus styles ── */
+.dss-slide:focus-visible {
+  outline: 2px solid #b89758;
+  outline-offset: 4px;
+}
+
+/* ── Mobile tweaks ── */
+@media screen and (max-width: 480px) {
+  .dss-content-area {
+    gap: 12px;
+    padding: 24px 16px 0;
+  }
+
+  .dss-nav {
+    width: 40px;
+    height: 40px;
+  }
+
+  .dss-nav svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .dss-heading {
+    font-size: 26px;
+  }
+}

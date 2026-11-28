@@ -1,0 +1,287 @@
+/* Arch Category Showcase CSS */
+.ach-section {
+  width: 100%;
+  background-color: var(--ach-bg, #ffffff);
+  padding-top: var(--ach-padding-top, 80px);
+  padding-bottom: var(--ach-padding-bottom, 80px);
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.ach-container {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 24px;
+  box-sizing: border-box;
+}
+
+.ach-full-width .ach-container {
+  max-width: 100%;
+  padding-left: clamp(20px, 4vw, 60px);
+  padding-right: clamp(20px, 4vw, 60px);
+}
+
+.ach-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(40px, 6vw, 80px);
+  align-items: center;
+}
+
+/* --- Left Visual Column: Dynamic Arch Frame --- */
+.ach-visual-col {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  position: relative;
+}
+
+.ach-arch-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  aspect-ratio: 4 / 5;
+  margin-top: 16px;
+  margin-left: 16px;
+}
+
+/* Arch Double Outline Stroke */
+.ach-arch-outline {
+  position: absolute;
+  top: -18px;
+  left: -18px;
+  width: 100%;
+  height: 100%;
+  border: 1.5px solid var(--ach-arch-border, #b67b4b);
+  border-radius: 260px 260px 16px 16px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Arch Inner Container */
+.ach-arch-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 250px 250px 16px 16px;
+  overflow: hidden;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.08);
+  background-color: #f6f2ec;
+  z-index: 2;
+}
+
+.ach-main-image-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.ach-main-image-slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.5s cubic-bezier(0.25, 1, 0.5, 1), visibility 0.5s ease;
+  z-index: 1;
+}
+
+.ach-main-image-slide.is-active {
+  opacity: 1;
+  visibility: visible;
+  z-index: 2;
+}
+
+.ach-img-main {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ach-placeholder-wrapper {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f2ede5;
+}
+
+.ach-placeholder-svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  fill: #9e9182;
+}
+
+/* --- Right Content Column --- */
+.ach-content-col {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.ach-content-inner {
+  max-width: 580px;
+}
+
+.ach-heading {
+  font-family: "Playfair Display", "Didot", "Georgia", serif;
+  font-size: clamp(32px, 3.8vw, 48px);
+  font-weight: 500;
+  line-height: 1.15;
+  color: var(--ach-heading-color, #111111);
+  margin: 0 0 16px 0;
+  letter-spacing: -0.01em;
+}
+
+.ach-description {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--ach-desc-color, #666666);
+  margin: 0 0 40px 0;
+}
+
+/* Interactive Category List */
+.ach-category-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.ach-category-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  text-decoration: none;
+  color: var(--ach-item-color, #111111);
+  transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+  position: relative;
+  cursor: pointer;
+}
+
+.ach-category-item:first-child {
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.ach-item-title {
+  font-family: "Playfair Display", "Georgia", serif;
+  font-size: clamp(22px, 2.2vw, 30px);
+  font-weight: 700;
+  font-style: italic;
+  line-height: 1.2;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.ach-category-item:hover .ach-item-title,
+.ach-category-item.is-active .ach-item-title {
+  color: var(--ach-active-color, #c46b2b);
+  transform: translateX(4px);
+}
+
+/* Hover Mini Preview Pill & Arrow Wrap */
+.ach-item-hover-wrap {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Floating Cursor Mini Thumbnail Preview Pill */
+.ach-item-thumb {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.6);
+  width: 84px;
+  height: 100px;
+  border-radius: 42px 42px 10px 10px;
+  overflow: hidden;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.16);
+  border: 2px solid #ffffff;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.25, 1, 0.5, 1), visibility 0.25s ease;
+  background-color: #f2ede5;
+  z-index: 100;
+}
+
+.ach-category-item.is-hovered .ach-item-thumb {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.ach-img-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ach-thumb-placeholder-svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  fill: #9e9182;
+}
+
+/* Directional Arrow Indicator */
+.ach-item-arrow {
+  color: var(--ach-active-color, #c46b2b);
+  opacity: 0;
+  transform: translateX(-8px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ach-category-item:hover .ach-item-arrow,
+.ach-category-item.is-active .ach-item-arrow {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* --- Responsive Media Queries --- */
+@media (max-width: 991px) {
+  .ach-grid {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+
+  .ach-arch-wrapper {
+    max-width: 420px;
+    margin-left: 0;
+  }
+
+  .ach-content-inner {
+    max-width: 100%;
+  }
+
+  .ach-item-thumb {
+    width: 60px;
+    height: 72px;
+  }
+}
+
+@media (max-width: 575px) {
+  .ach-section {
+    padding-top: 50px;
+    padding-bottom: 50px;
+  }
+
+  .ach-item-title {
+    font-size: 20px;
+  }
+
+  .ach-item-thumb {
+    width: 50px;
+    height: 60px;
+  }
+}

@@ -1,0 +1,411 @@
+/* ─── Luxury Category Mosaic Grid Styling ───────────────────────────── */
+
+.lmc-section {
+  width: 100%;
+  background-color: var(--lmc-bg, #ffffff);
+  padding-top: var(--lmc-pad-top, 40px);
+  padding-bottom: var(--lmc-pad-bottom, 60px);
+  box-sizing: border-box;
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+.lmc-container {
+  max-width: var(--lmc-max-w, 1400px);
+  margin: 0 auto;
+  padding: 0 24px;
+  box-sizing: border-box;
+}
+
+/* ─── Section Header ────────────────────────────────────────────── */
+.lmc-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 28px;
+  gap: 20px;
+}
+
+.lmc-header--left {
+  text-align: left;
+}
+
+.lmc-header--center {
+  text-align: center;
+  flex-direction: column;
+  align-items: center;
+}
+
+.lmc-header--right {
+  text-align: right;
+  flex-direction: row-reverse;
+}
+
+.lmc-header__titles {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.lmc-subheading {
+  font-size: 12px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: #71717a;
+}
+
+.lmc-heading {
+  margin: 0;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #111827;
+  line-height: 1.2;
+}
+
+.lmc-heading--sm {
+  font-size: 24px;
+}
+
+.lmc-heading--md {
+  font-size: 32px;
+}
+
+.lmc-heading--lg {
+  font-size: 42px;
+}
+
+.lmc-view-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #111827;
+  text-decoration: none;
+  border-bottom: 1.5px solid transparent;
+  transition: all 0.2s ease;
+  padding-bottom: 2px;
+}
+
+.lmc-view-all:hover {
+  border-bottom-color: #111827;
+  gap: 10px;
+}
+
+/* ─── 3-Column Mosaic Grid ───────────────────────────────────────── */
+.lmc-mosaic-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: var(--lmc-gap, 20px);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.lmc-col {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+}
+
+.lmc-col--hero {
+  height: 100%;
+}
+
+.lmc-col--stacked {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lmc-gap, 20px);
+  height: 100%;
+}
+
+.lmc-col--tall {
+  height: 100%;
+}
+
+.lmc-card-wrapper {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+}
+
+/* ─── Card Container ────────────────────────────────────────────── */
+.lmc-card {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--lmc-radius, 10px);
+  overflow: hidden;
+  text-decoration: none;
+  background-color: #f6f6f7;
+  box-sizing: border-box;
+  transform: translateZ(0);
+}
+
+.lmc-card--hero {
+  min-height: 540px;
+}
+
+.lmc-card--stacked {
+  min-height: 260px;
+  flex: 1;
+}
+
+.lmc-card--tall {
+  min-height: 540px;
+}
+
+/* ─── Media Container & Hover Zoom ───────────────────────────────── */
+.lmc-card__media {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.lmc-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.lmc-card:hover .lmc-card__img {
+  transform: scale(1.05);
+}
+
+.lmc-placeholder-svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background-color: #f4f4f5;
+  fill: #71717a;
+  stroke: #71717a;
+  display: block;
+}
+
+/* ─── Tag Badge (Optional, top right) ────────────────────────────── */
+.lmc-badge {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 3;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: rgba(18, 18, 18, 0.85);
+  color: #ffffff;
+  padding: 4px 10px;
+  border-radius: 999px;
+  backdrop-filter: blur(4px);
+}
+
+/* ─── Floating Pill Button ───────────────────────────────────────── */
+.lmc-pill-wrapper {
+  position: absolute;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.lmc-pill-pos--bottom-center {
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: auto;
+  max-width: 90%;
+}
+
+.lmc-pill-pos--bottom-left {
+  bottom: 24px;
+  left: 24px;
+}
+
+.lmc-pill-pos--bottom-right {
+  bottom: 24px;
+  right: 24px;
+}
+
+.lmc-pill-pos--center {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.lmc-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--lmc-pill-bg, #ffffff);
+  color: var(--lmc-pill-color, #121212);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  padding: 12px 28px;
+  border-radius: 999px;
+  white-space: nowrap;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.09), 0 1px 3px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: auto;
+}
+
+.lmc-card:hover .lmc-pill-btn {
+  background-color: var(--lmc-pill-hover-bg, #121212);
+  color: var(--lmc-pill-hover-color, #ffffff);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+}
+
+/* ─── Mobile Slider & Indicators ─────────────────────────────────── */
+.lmc-mobile-dots {
+  display: none;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.lmc-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #e4e4e7;
+  transition: all 0.25s ease;
+  cursor: pointer;
+}
+
+.lmc-dot--active {
+  width: 24px;
+  border-radius: 999px;
+  background-color: #18181b;
+}
+
+/* ─── Responsive Breakpoints ─────────────────────────────────────── */
+
+@media (max-width: 989px) {
+  .lmc-mosaic-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .lmc-col--hero {
+    grid-column: span 2;
+    min-height: 400px;
+  }
+
+  .lmc-card--hero {
+    min-height: 400px;
+  }
+
+  .lmc-card--tall {
+    min-height: 280px;
+  }
+}
+
+@media (max-width: 749px) {
+  .lmc-container {
+    padding: 0 16px;
+  }
+
+  .lmc-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .lmc-header--center {
+    align-items: center;
+    text-align: center;
+  }
+
+  /* ── Mobile Layout Option 1: Horizontal Swipe Slider ── */
+  .lmc-mobile--slider {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    gap: 12px;
+    padding-bottom: 8px;
+    scrollbar-width: none;
+  }
+
+  .lmc-mobile--slider::-webkit-scrollbar {
+    display: none;
+  }
+
+  .lmc-mobile--slider .lmc-col {
+    flex: 0 0 82%;
+    scroll-snap-align: start;
+  }
+
+  .lmc-mobile--slider .lmc-card--hero,
+  .lmc-mobile--slider .lmc-card--tall,
+  .lmc-mobile--slider .lmc-card--stacked {
+    min-height: 380px;
+    height: 380px;
+  }
+
+  .lmc-mobile--slider .lmc-col--stacked {
+    display: flex;
+    flex-direction: row;
+    gap: 12px;
+    flex: 0 0 164%;
+  }
+
+  .lmc-mobile--slider .lmc-col--stacked .lmc-card-wrapper {
+    flex: 0 0 50%;
+  }
+
+  .lmc-mobile-dots {
+    display: flex;
+  }
+
+  /* ── Mobile Layout Option 2: 2-Column Grid ── */
+  .lmc-mobile--grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .lmc-mobile--grid .lmc-col--hero {
+    grid-column: span 2;
+    min-height: 320px;
+  }
+
+  .lmc-mobile--grid .lmc-card--hero {
+    min-height: 320px;
+  }
+
+  .lmc-mobile--grid .lmc-card--stacked,
+  .lmc-mobile--grid .lmc-card--tall {
+    min-height: 220px;
+  }
+
+  /* ── Mobile Layout Option 3: Stacked ── */
+  .lmc-mobile--stacked {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .lmc-mobile--stacked .lmc-card {
+    min-height: 320px;
+  }
+
+  .lmc-pill-btn {
+    padding: 10px 22px;
+    font-size: 13px;
+  }
+
+  .lmc-pill-pos--bottom-center {
+    bottom: 18px;
+  }
+}

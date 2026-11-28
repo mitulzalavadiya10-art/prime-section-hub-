@@ -1,0 +1,247 @@
+{
+  "dataset_info": {
+    "domain": "Prime Section Hub Support Helpdesk",
+    "total_conversations": 7,
+    "customer_types": [
+      "non-technical beginner",
+      "frustrated merchant",
+      "developer",
+      "impatient store manager",
+      "growth hacker"
+    ],
+    "version": "1.0"
+  },
+  "conversations": [
+    {
+      "id": 1,
+      "domain": "Prime Section Hub Support",
+      "problem": "Installed sections not displaying on storefront",
+      "customer_type": "non-technical beginner",
+      "dialogue": [
+        {
+          "role": "customer",
+          "text": "Hi, I installed the Arch Slider section into my theme but nothing is showing up on my store page. Please help!"
+        },
+        {
+          "role": "agent",
+          "text": "Hello! I'd be happy to help you get the Arch Slider showing. This is usually because the Prime Section Hub App Embed has not been enabled in your active theme. Have you toggled it on?"
+        },
+        {
+          "role": "customer",
+          "text": "No, I didn't know about that. How do I do it?"
+        },
+        {
+          "role": "agent",
+          "text": "No worries at all! Just open your Shopify Admin -> Online Store -> Themes -> Click 'Customize' on your active theme. In the left menu, select the third icon representing 'App Embeds'. Find 'Prime Section Hub' in the list, toggle it ON, and click 'Save' in the top right."
+        },
+        {
+          "role": "customer",
+          "text": "Okay, I just followed those steps and toggled Prime Section Hub to ON. Let me refresh my live page."
+        },
+        {
+          "role": "agent",
+          "text": "Perfect. Let me know if the Arch Slider displays correctly now!"
+        },
+        {
+          "role": "customer",
+          "text": "Wow, yes! It's showing up now. Thank you so much for the quick help!"
+        },
+        {
+          "role": "agent",
+          "text": "You are very welcome! Don't hesitate to reach out if you need help customizing the images or text inside the slider settings."
+        }
+      ],
+      "resolution": "Guided merchant to activate Prime Section Hub App Embed within the Shopify Theme Editor."
+    },
+    {
+      "id": 2,
+      "domain": "Prime Section Hub Support",
+      "problem": "Custom CSS styling not compiling",
+      "customer_type": "developer",
+      "dialogue": [
+        {
+          "role": "customer",
+          "text": "Hey support, I'm trying to override some padding on the testimonial grid section using custom CSS, but it doesn't seem to apply to the frontend."
+        },
+        {
+          "role": "agent",
+          "text": "Hi there! I can help you with your custom CSS styles. Are you injecting the custom CSS rules into the 'Advanced Custom CSS' input field at the bottom of the section settings inside the Shopify Theme Editor?"
+        },
+        {
+          "role": "customer",
+          "text": "Yes, I pasted my custom classes there. I wrote `.prime-section-hub-grid-item { padding: 40px !important; }` but the live page is still loading the original styles."
+        },
+        {
+          "role": "agent",
+          "text": "Got it. Sometimes the Shopify Theme Customizer preview retains cached styles. Could you try checking in a private/incognito window, or clearing your local browser cache? Also, please verify that you clicked the 'Save' button in the top-right corner of the editor."
+        },
+        {
+          "role": "customer",
+          "text": "Aha! I cleared my browser cache and checked in a private window, and the custom padding is applying perfectly now. Thank you!"
+        },
+        {
+          "role": "agent",
+          "text": "Awesome! I'm glad to hear it worked. Let me know if you need help with any other custom CSS selectors."
+        }
+      ],
+      "resolution": "Resolved caching delay by advising developer to save theme modifications and hard-refresh local cache."
+    },
+    {
+      "id": 3,
+      "domain": "Prime Section Hub Support",
+      "problem": "Setting up product bundle discount rates",
+      "customer_type": "growth hacker",
+      "dialogue": [
+        {
+          "role": "customer",
+          "text": "I want to create a product bundle that gives 20% off when a customer buys our hoodie and cap together. How do I set this up?"
+        },
+        {
+          "role": "agent",
+          "text": "Hello! That's a great strategy to boost your conversion rates. To set up this bundle, go to the 'Bundle & Save' tab in the Prime Section Hub app admin panel, and click 'Create New Bundle'."
+        },
+        {
+          "role": "customer",
+          "text": "Okay, I'm in the creation menu now. What settings should I pick?"
+        },
+        {
+          "role": "agent",
+          "text": "Select your hoodie and cap from the product picker list. Under the 'Discount Settings' section, select 'Percentage Discount' and enter '20' in the rate value field. Make sure to toggle the bundle status to 'Active', then click 'Save'!"
+        },
+        {
+          "role": "customer",
+          "text": "Will this render a discount offer widget on the product detail page?"
+        },
+        {
+          "role": "agent",
+          "text": "Yes! Prime Section Hub will automatically display a high-converting bundle offer widget on both the hoodie and cap product pages, allowing customers to add both items to the cart with one click."
+        },
+        {
+          "role": "customer",
+          "text": "Perfect, just published it and it looks incredible. Thanks!"
+        }
+      ],
+      "resolution": "Assisted store merchant in setting up a percentage-based product bundle under Bundle & Save."
+    },
+    {
+      "id": 4,
+      "domain": "Prime Section Hub Support",
+      "problem": "Understanding app load performance impacts",
+      "customer_type": "impatient store manager",
+      "dialogue": [
+        {
+          "role": "customer",
+          "text": "I'm worried about installing multiple sections. Will these extra blocks slow down my store's loading speed?"
+        },
+        {
+          "role": "agent",
+          "text": "Hi! That is a very valid concern. Speed is critical for sales. Unlike other apps that load heavy external React scripts and block page rendering, Prime Section Hub creates native liquid sections."
+        },
+        {
+          "role": "customer",
+          "text": "So does that mean it doesn't run external JS queries?"
+        },
+        {
+          "role": "agent",
+          "text": "Exactly! The HTML, CSS, and JS files are generated natively and cached on Shopify's global CDN servers. All styles are minified to keep code footprint tiny, guaranteeing a 0% impact on your Lighthouse scores."
+        },
+        {
+          "role": "customer",
+          "text": "Okay, that makes me feel much safer. I'll go ahead and add the grid banner sections now."
+        },
+        {
+          "role": "agent",
+          "text": "Great choice! Feel free to run a speed test before and after, you will see it remains blazing fast."
+        }
+      ],
+      "resolution": "Addressed page speed queries by explaining the native Shopify CDN liquid rendering structure."
+    },
+    {
+      "id": 5,
+      "domain": "Prime Section Hub Support",
+      "problem": "Configuring VIP tiers inside grow & loyalty program",
+      "customer_type": "growth hacker",
+      "dialogue": [
+        {
+          "role": "customer",
+          "text": "I'm trying to configure the Grow & Loyalty system. Can I set up different VIP levels based on customer point totals?"
+        },
+        {
+          "role": "agent",
+          "text": "Hello! Yes, you can. Navigate to the 'Grow & Rewards' page and click on the 'VIP Levels' configuration tab."
+        },
+        {
+          "role": "customer",
+          "text": "Can I define custom milestones, like 500 points for Silver and 1000 for Gold?"
+        },
+        {
+          "role": "agent",
+          "text": "Absolutely! You can customize milestone levels, assign custom names (e.g., Bronze, Silver, Gold), and set points thresholds. You can also specify multipliers so Gold members earn 2x points on purchase actions."
+        },
+        {
+          "role": "customer",
+          "text": "That's exactly what I wanted. Setting it up now!"
+        }
+      ],
+      "resolution": "Detailed VIP Levels and multipliers setup within the Grow & Rewards module."
+    },
+    {
+      "id": 6,
+      "domain": "Prime Section Hub Support",
+      "problem": "App billing and pricing plans cancellation",
+      "customer_type": "frustrated merchant",
+      "dialogue": [
+        {
+          "role": "customer",
+          "text": "I am being billed for a plan but I want to downgrade to the free option. How can I stop charges?"
+        },
+        {
+          "role": "agent",
+          "text": "I understand. To cancel your premium subscription, navigate to the 'Pricing' page inside the app dashboard, and select the 'Downgrade to Free Plan' option."
+        },
+        {
+          "role": "customer",
+          "text": "Will I be charged again next month if I downgrade today?"
+        },
+        {
+          "role": "agent",
+          "text": "No, once you downgrade, your premium subscription is instantly cancelled, and Shopify billing will stop all charges on your next monthly cycle. You will retain free starter section templates."
+        },
+        {
+          "role": "customer",
+          "text": "Okay, downgrade completed. Thanks for the quick info."
+        }
+      ],
+      "resolution": "Assisted merchant with premium billing plan cancellation steps."
+    },
+    {
+      "id": 7,
+      "domain": "Prime Section Hub Support",
+      "problem": "Reverting installed section liquid assets",
+      "customer_type": "developer",
+      "dialogue": [
+        {
+          "role": "customer",
+          "text": "I uninstalled a grid section block from the Shopify customizer, but the liquid asset files are still in my theme code. How do I clean them up?"
+        },
+        {
+          "role": "agent",
+          "text": "Hello! That's a great question. Deleting a block from the customizer only removes it from the page configuration. To completely delete the liquid code from your theme assets, go to the 'Explore Sections' -> 'Installed Sections' list inside our app."
+        },
+        {
+          "role": "customer",
+          "text": "Ah, okay. I see a list of installed files there. Do I just click uninstall?"
+        },
+        {
+          "role": "agent",
+          "text": "Yes! Find the section you want to remove, and click the 'Uninstall File' button. Our automated installer will safely delete the asset file from your theme code, keeping your theme lightweight and clean."
+        },
+        {
+          "role": "customer",
+          "text": "Perfect, uninstalled and the theme folder is clean. Appreciate the support!"
+        }
+      ],
+      "resolution": "Instructed developer on how to cleanly delete asset files from theme directory using app panel."
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{%- comment -%} Section: ASI - Premium Text #1 | ID: jewelry-reveal-text {%- endcomment -%}
+<div class="tc-smooth-reveal" id="{{ block.id }}-js" style="
+  --bg-color: {{ block.settings.bg_color }};
+  --text-color: {{ block.settings.text_color }};
+  --font-size-desktop: {{ block.settings.font_size_desktop }}px;
+  --font-size-mobile: {{ block.settings.font_size_mobile }}px;
+" {{ block.shopify_attributes }}>
+  <div class="tc-smooth-container">
+    
+    {% if block.settings.star_icon != blank %}
+      <div class="tc-smooth-icon">
+        <img src="{{ block.settings.star_icon | image_url: width: 100 }}" alt="top icon" loading="lazy" width="100" height="100">
+      </div>
+    {% endif %}
+
+    <div class="tc-smooth-text js-smooth-text">
+      {{ block.settings.description }}
+    </div>
+
+    {% if block.settings.btn_label != blank %}
+      <div class="tc-smooth-btn-wrap">
+        <a href="{{ block.settings.btn_link }}" class="tc-smooth-btn">
+          {{ block.settings.btn_label }}
+        </a>
+      </div>
+    {% endif %}
+
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "ASI - Premium Text #1",
+  "target": "section",
+  "stylesheet": "jewelry-reveal-text.css",
+  "javascript": "jewelry-reveal-text.js",
+  "available_if": "{{ app.metafields.purchases.jewelry_reveal_text }}",
+  "settings": [
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#F9F6F1"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#2B2F2E"
+    },
+    {
+      "type": "image_picker",
+      "id": "star_icon",
+      "label": "Top Icon Image",
+      "info": "120 x 120px (SVG or transparent PNG) recommended"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Text Content",
+      "default": "Your jewelry story revealed perfectly and smoothly word by word as you scroll down the page..."
+    },
+    {
+      "type": "range",
+      "id": "font_size_desktop",
+      "min": 20,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "label": "Font Size Desktop",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "font_size_mobile",
+      "min": 16,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "label": "Font Size Mobile",
+      "default": 28
+    },
+    {
+      "type": "text",
+      "id": "btn_label",
+      "label": "Button Label",
+      "default": "DISCOVER NOW"
+    },
+    {
+      "type": "url",
+      "id": "btn_link",
+      "label": "Button Link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "ASI - Premium Text #1",
+      "category": "Custom Sections"
+    }
+  ]
+}
+{% endschema %}

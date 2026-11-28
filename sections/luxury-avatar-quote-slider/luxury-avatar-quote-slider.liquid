@@ -1,0 +1,286 @@
+{%- comment -%} Section: ASI - Avatar Quote #1 | ID: luxury-avatar-quote-slider {%- endcomment -%}
+{% comment %}
+  Prime Section Hub — Luxury Avatar Quote Slider
+  Minimalist dark luxury testimonial quote slider with interactive customer avatar navigation.
+{% endcomment %}
+
+{%- assign speed_ms = section.settings.autoplay_speed | times: 1000 -%}
+
+<div
+  class="laqs-section"
+  id="laqs-{{ section.id }}"
+  data-autoplay="{{ section.settings.autoplay }}"
+  data-speed="{{ speed_ms }}"
+  style="
+    --laqs-bg: {{ section.settings.bg_color }};
+    --laqs-quote-color: {{ section.settings.quote_color }};
+    --laqs-eyebrow-color: {{ section.settings.eyebrow_color }};
+    --laqs-author-color: {{ section.settings.author_color }};
+    --laqs-ring-color: {{ section.settings.ring_color }};
+    --laqs-star-color: {{ section.settings.star_color }};
+    --laqs-max-w: {{ section.settings.max_width }}px;
+    --laqs-pt: {{ section.settings.padding_top }}px;
+    --laqs-pb: {{ section.settings.padding_bottom }}px;
+  "
+>
+  <div class="laqs-container">
+    {%- if section.settings.eyebrow != blank -%}
+      <span class="laqs-eyebrow">{{ section.settings.eyebrow | escape }}</span>
+    {%- endif -%}
+
+    {%- if section.settings.show_stars -%}
+      <div class="laqs-stars" aria-label="{{ section.settings.star_count }} out of 5 stars">
+        {%- for i in (1..section.settings.star_count) -%}
+          <span class="laqs-star">★</span>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+
+    {% comment %} ─── Quote Slides ─── {% endcomment %}
+    <div class="laqs-quotes-wrapper">
+      {%- for block in section.blocks -%}
+        <div
+          class="laqs-quote-slide{% if forloop.first %} is-active{% endif %}"
+          data-slide-index="{{ forloop.index0 }}"
+          {{ block.shopify_attributes }}
+        >
+          <blockquote class="laqs-quote-text">
+            “{{ block.settings.quote | escape }}”
+          </blockquote>
+        </div>
+      {%- endfor -%}
+    </div>
+
+    {% comment %} ─── Interactive Customer Avatars ─── {% endcomment %}
+    <div class="laqs-nav" role="tablist" aria-label="Customer Reviews Navigation">
+      {%- for block in section.blocks -%}
+        <button
+          type="button"
+          class="laqs-avatar-btn{% if forloop.first %} is-active{% endif %}"
+          data-slide-index="{{ forloop.index0 }}"
+          data-block-id="{{ block.id }}"
+          role="tab"
+          aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+          aria-label="View review by {{ block.settings.name | escape }}"
+        >
+          <div class="laqs-avatar-img-wrap">
+            {%- if block.settings.avatar != blank -%}
+              {{ block.settings.avatar | image_url: width: 200 | image_tag:
+                loading: 'lazy',
+                class: 'laqs-avatar-img',
+                sizes: '60px',
+                widths: '100, 200'
+              }}
+            {%- else -%}
+              <div class="laqs-avatar-placeholder">
+                {{ block.settings.name | slice: 0 | upcase }}
+              </div>
+            {%- endif -%}
+          </div>
+
+          <div class="laqs-author-meta">
+            <span class="laqs-author-name">{{ block.settings.name | escape }}</span>
+            {%- if block.settings.role != blank -%}
+              <span class="laqs-author-sep">|</span>
+              <span class="laqs-author-role">{{ block.settings.role | escape }}</span>
+            {%- endif -%}
+          </div>
+        </button>
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "ASI - Avatar Quote #1",
+  "tag": "section",
+  "class": "section-luxury-avatar-quote-slider",
+  "stylesheet": "luxury-avatar-quote-slider.css",
+  "javascript": "luxury-avatar-quote-slider.js",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Header & Rating"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow Text (Optional)"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_stars",
+      "label": "Show Star Rating",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "star_count",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "label": "Star Rating Count",
+      "default": 5
+    },
+    {
+      "type": "header",
+      "content": "Autoplay"
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "Enable Autoplay",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "autoplay_speed",
+      "min": 3,
+      "max": 10,
+      "step": 1,
+      "unit": "s",
+      "label": "Autoplay Transition Interval",
+      "default": 5
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#1f2d28"
+    },
+    {
+      "type": "color",
+      "id": "quote_color",
+      "label": "Quote Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "eyebrow_color",
+      "label": "Eyebrow Color",
+      "default": "#8ba89e"
+    },
+    {
+      "type": "color",
+      "id": "author_color",
+      "label": "Author Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "ring_color",
+      "label": "Active Avatar Ring Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "star_color",
+      "label": "Stars Color",
+      "default": "#e5b869"
+    },
+    {
+      "type": "header",
+      "content": "Layout & Spacing"
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "min": 700,
+      "max": 1200,
+      "step": 20,
+      "unit": "px",
+      "label": "Max Container Width",
+      "default": 980
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 140,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 92
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 140,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 100
+    }
+  ],
+  "blocks": [
+    {
+      "type": "testimonial",
+      "name": "Customer Review",
+      "settings": [
+        {
+          "type": "textarea",
+          "id": "quote",
+          "label": "Review Quote",
+          "default": "It's simple, I love it! Strass does not disappoint me, the quality is there. I wear their jewelry on all occasions."
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Customer Name",
+          "default": "Alison"
+        },
+        {
+          "type": "text",
+          "id": "role",
+          "label": "Customer Role / Tag",
+          "default": "Customer"
+        },
+        {
+          "type": "image_picker",
+          "id": "avatar",
+          "label": "Customer Photo / Avatar",
+          "info": "200 x 200px (1:1) recommended"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "ASI - Avatar Quote #1",
+      "category": "Testimonials",
+      "blocks": [
+        {
+          "type": "testimonial",
+          "settings": {
+            "quote": "It's simple, I love it! Strass does not disappoint me, the quality is there. I wear their jewelry on all occasions.",
+            "name": "Alison",
+            "role": "Customer"
+          }
+        },
+        {
+          "type": "testimonial",
+          "settings": {
+            "quote": "Exquisite craftsmanship and timeless elegance. Every piece feels unique and personally tailored to perfection.",
+            "name": "Gillian",
+            "role": "Customer"
+          }
+        },
+        {
+          "type": "testimonial",
+          "settings": {
+            "quote": "The attention to detail in their atelier is unmatched. Outstanding customer experience from start to finish.",
+            "name": "Sophia",
+            "role": "Verified Buyer"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

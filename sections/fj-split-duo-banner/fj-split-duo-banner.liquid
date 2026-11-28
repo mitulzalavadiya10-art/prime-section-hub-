@@ -1,0 +1,485 @@
+{%- comment -%} Section: ASI - Fernando Jorge #1 | ID: fj-split-duo-banner {%- endcomment -%}
+<div class="fjs-section" id="fjs-{{ section.id }}" style="--fjs-bg-color: {{ section.settings.bg_color }}; --fjs-text-color: {{ section.settings.text_color }}; --fjs-padding-top: {{ section.settings.padding_top }}px; --fjs-padding-bottom: {{ section.settings.padding_bottom }}px;">
+  <div class="fjs-container">
+    {% if section.settings.title != blank or section.settings.subtitle != blank %}
+      <div class="fjs-header" style="text-align: {{ section.settings.header_alignment | default: 'center' }};">
+        {% if section.settings.subtitle != blank %}
+          <span class="fjs-subtitle">{{ section.settings.subtitle }}</span>
+        {% endif %}
+        {% if section.settings.title != blank %}
+          <h2 class="fjs-title">{{ section.settings.title }}</h2>
+        {% endif %}
+      </div>
+    {% endif %}
+
+    <div class="fjs-grid {% if section.settings.reverse_desktop %}fjs-grid--reverse{% endif %}">
+      <!-- Left Split Block -->
+      <div class="fjs-card fjs-card--left">
+        <a href="{{ section.settings.left_link | default: '#' }}" class="fjs-card-link">
+          <div class="fjs-img-wrapper" style="aspect-ratio: {{ section.settings.aspect_ratio | default: '1/1' }};">
+            {% if section.settings.left_video != blank %}
+              {{ section.settings.left_video | video_tag: autoplay: true, loop: true, muted: true, controls: false, playsinline: true, class: 'fjs-img fjs-video' }}
+            {% elsif section.settings.left_video_url != blank %}
+              <video src="{{ section.settings.left_video_url }}" autoplay loop muted playsinline class="fjs-img fjs-video"></video>
+            {% elsif section.settings.left_image != blank %}
+              <img src="{{ section.settings.left_image | image_url: width: 1200 }}" alt="{{ section.settings.left_title | default: 'Lifestyle portrait' | escape }}" class="fjs-img" loading="lazy" width="600" height="700" />
+            {% else %}
+              {{ 'lifestyle-1' | placeholder_svg_tag: 'fjs-img fjs-placeholder' }}
+            {% endif %}
+            <div class="fjs-overlay fjs-overlay--{{ section.settings.left_overlay_style | default: 'gradient-bottom' }}"></div>
+          </div>
+          {% if section.settings.left_title != blank or section.settings.left_subtitle != blank or section.settings.left_button_text != blank %}
+            <div class="fjs-card-content fjs-pos--{{ section.settings.left_content_position | default: 'bottom-left' }} fjs-text--{{ section.settings.left_text_align | default: 'left' }}" style="--fjs-card-text: {{ section.settings.left_text_color | default: '#ffffff' }};">
+              <div class="fjs-content-inner">
+                {% if section.settings.left_subtitle != blank %}
+                  <span class="fjs-card-tag">{{ section.settings.left_subtitle }}</span>
+                {% endif %}
+                {% if section.settings.left_title != blank %}
+                  <h3 class="fjs-card-title">{{ section.settings.left_title }}</h3>
+                {% endif %}
+                {% if section.settings.left_button_text != blank %}
+                  <span class="fjs-card-cta">
+                    {{ section.settings.left_button_text }}
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                  </span>
+                {% endif %}
+              </div>
+            </div>
+          {% endif %}
+        </a>
+      </div>
+
+      <!-- Right Split Block -->
+      <div class="fjs-card fjs-card--right">
+        <a href="{{ section.settings.right_link | default: '#' }}" class="fjs-card-link">
+          <div class="fjs-img-wrapper" style="aspect-ratio: {{ section.settings.aspect_ratio | default: '1/1' }};">
+            {% if section.settings.right_video != blank %}
+              {{ section.settings.right_video | video_tag: autoplay: true, loop: true, muted: true, controls: false, playsinline: true, class: 'fjs-img fjs-video' }}
+            {% elsif section.settings.right_video_url != blank %}
+              <video src="{{ section.settings.right_video_url }}" autoplay loop muted playsinline class="fjs-img fjs-video"></video>
+            {% elsif section.settings.right_image != blank %}
+              <img src="{{ section.settings.right_image | image_url: width: 1200 }}" alt="{{ section.settings.right_title | default: 'Craftsmanship detail' | escape }}" class="fjs-img" loading="lazy" width="600" height="700" />
+            {% else %}
+              {{ 'product-1' | placeholder_svg_tag: 'fjs-img fjs-placeholder' }}
+            {% endif %}
+            <div class="fjs-overlay fjs-overlay--{{ section.settings.right_overlay_style | default: 'gradient-bottom' }}"></div>
+          </div>
+          {% if section.settings.right_title != blank or section.settings.right_subtitle != blank or section.settings.right_button_text != blank %}
+            <div class="fjs-card-content fjs-pos--{{ section.settings.right_content_position | default: 'bottom-left' }} fjs-text--{{ section.settings.right_text_align | default: 'left' }}" style="--fjs-card-text: {{ section.settings.right_text_color | default: '#ffffff' }};">
+              <div class="fjs-content-inner">
+                {% if section.settings.right_subtitle != blank %}
+                  <span class="fjs-card-tag">{{ section.settings.right_subtitle }}</span>
+                {% endif %}
+                {% if section.settings.right_title != blank %}
+                  <h3 class="fjs-card-title">{{ section.settings.right_title }}</h3>
+                {% endif %}
+                {% if section.settings.right_button_text != blank %}
+                  <span class="fjs-card-cta">
+                    {{ section.settings.right_button_text }}
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                  </span>
+                {% endif %}
+              </div>
+            </div>
+          {% endif %}
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "ASI - Fernando Jorge #1",
+  "tag": "section",
+  "class": "section-fj-split-duo",
+  "settings": [
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subheading",
+      "default": "HIGH JEWELLERY"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "The Flame & Wave Collection"
+    },
+    {
+      "type": "select",
+      "id": "header_alignment",
+      "label": "Header Text Alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "header",
+      "content": "Left Split Card"
+    },
+    {
+      "type": "image_picker",
+      "id": "left_image",
+      "label": "Left Lifestyle Image",
+      "info": "1000 x 1000px (1:1) recommended"
+    },
+    {
+      "type": "video",
+      "id": "left_video",
+      "label": "Or Left Video (Shopify File)"
+    },
+    {
+      "type": "text",
+      "id": "left_video_url",
+      "label": "Or Left MP4 Video URL"
+    },
+    {
+      "type": "text",
+      "id": "left_subtitle",
+      "label": "Left Tagline",
+      "default": "EDITORIAL PORTRAIT"
+    },
+    {
+      "type": "text",
+      "id": "left_title",
+      "label": "Left Title",
+      "default": "Fluid Gold Ear Cuffs"
+    },
+    {
+      "type": "text",
+      "id": "left_button_text",
+      "label": "Left CTA Label",
+      "default": "Explore Editorial"
+    },
+    {
+      "type": "url",
+      "id": "left_link",
+      "label": "Left Link"
+    },
+    {
+      "type": "select",
+      "id": "left_content_position",
+      "label": "Left Text Position",
+      "options": [
+        {
+          "value": "top-left",
+          "label": "Top Left"
+        },
+        {
+          "value": "top-center",
+          "label": "Top Center"
+        },
+        {
+          "value": "top-right",
+          "label": "Top Right"
+        },
+        {
+          "value": "middle-left",
+          "label": "Middle Left"
+        },
+        {
+          "value": "middle-center",
+          "label": "Center"
+        },
+        {
+          "value": "middle-right",
+          "label": "Middle Right"
+        },
+        {
+          "value": "bottom-left",
+          "label": "Bottom Left (Default)"
+        },
+        {
+          "value": "bottom-center",
+          "label": "Bottom Center"
+        },
+        {
+          "value": "bottom-right",
+          "label": "Bottom Right"
+        }
+      ],
+      "default": "bottom-left"
+    },
+    {
+      "type": "select",
+      "id": "left_text_align",
+      "label": "Left Text Alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "color",
+      "id": "left_text_color",
+      "label": "Left Text Color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "select",
+      "id": "left_overlay_style",
+      "label": "Left Image Shadow / Overlay",
+      "options": [
+        {
+          "value": "gradient-bottom",
+          "label": "Bottom Shadow (Best for bottom text)"
+        },
+        {
+          "value": "gradient-top",
+          "label": "Top Shadow (Best for top text)"
+        },
+        {
+          "value": "gradient-full",
+          "label": "Vignette (Best for center text)"
+        },
+        {
+          "value": "dark-dim",
+          "label": "Soft Dim Overlay"
+        },
+        {
+          "value": "none",
+          "label": "No Shadow"
+        }
+      ],
+      "default": "gradient-bottom"
+    },
+    {
+      "type": "header",
+      "content": "Right Split Card"
+    },
+    {
+      "type": "image_picker",
+      "id": "right_image",
+      "label": "Right Product Image",
+      "info": "1000 x 1000px (1:1) recommended"
+    },
+    {
+      "type": "video",
+      "id": "right_video",
+      "label": "Or Right Video (Shopify File)"
+    },
+    {
+      "type": "text",
+      "id": "right_video_url",
+      "label": "Or Right MP4 Video URL"
+    },
+    {
+      "type": "text",
+      "id": "right_subtitle",
+      "label": "Right Tagline",
+      "default": "MACRO CRAFTSMANSHIP"
+    },
+    {
+      "type": "text",
+      "id": "right_title",
+      "label": "Right Title",
+      "default": "Sculptural Diamond Stacks"
+    },
+    {
+      "type": "text",
+      "id": "right_button_text",
+      "label": "Right CTA Label",
+      "default": "Discover Collection"
+    },
+    {
+      "type": "url",
+      "id": "right_link",
+      "label": "Right Link"
+    },
+    {
+      "type": "select",
+      "id": "right_content_position",
+      "label": "Right Text Position",
+      "options": [
+        {
+          "value": "top-left",
+          "label": "Top Left"
+        },
+        {
+          "value": "top-center",
+          "label": "Top Center"
+        },
+        {
+          "value": "top-right",
+          "label": "Top Right"
+        },
+        {
+          "value": "middle-left",
+          "label": "Middle Left"
+        },
+        {
+          "value": "middle-center",
+          "label": "Center"
+        },
+        {
+          "value": "middle-right",
+          "label": "Middle Right"
+        },
+        {
+          "value": "bottom-left",
+          "label": "Bottom Left (Default)"
+        },
+        {
+          "value": "bottom-center",
+          "label": "Bottom Center"
+        },
+        {
+          "value": "bottom-right",
+          "label": "Bottom Right"
+        }
+      ],
+      "default": "bottom-left"
+    },
+    {
+      "type": "select",
+      "id": "right_text_align",
+      "label": "Right Text Alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "color",
+      "id": "right_text_color",
+      "label": "Right Text Color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "select",
+      "id": "right_overlay_style",
+      "label": "Right Image Shadow / Overlay",
+      "options": [
+        {
+          "value": "gradient-bottom",
+          "label": "Bottom Shadow (Best for bottom text)"
+        },
+        {
+          "value": "gradient-top",
+          "label": "Top Shadow (Best for top text)"
+        },
+        {
+          "value": "gradient-full",
+          "label": "Vignette (Best for center text)"
+        },
+        {
+          "value": "dark-dim",
+          "label": "Soft Dim Overlay"
+        },
+        {
+          "value": "none",
+          "label": "No Shadow"
+        }
+      ],
+      "default": "gradient-bottom"
+    },
+    {
+      "type": "header",
+      "content": "Layout & Design Settings"
+    },
+    {
+      "type": "select",
+      "id": "aspect_ratio",
+      "label": "Card Image Aspect Ratio",
+      "options": [
+        {
+          "value": "1 / 1",
+          "label": "Square (1:1)"
+        },
+        {
+          "value": "4 / 5",
+          "label": "Portrait (4:5)"
+        },
+        {
+          "value": "3 / 4",
+          "label": "Tall Editorial (3:4)"
+        },
+        {
+          "value": "16 / 9",
+          "label": "Wide (16:9)"
+        }
+      ],
+      "default": "1 / 1"
+    },
+    {
+      "type": "checkbox",
+      "id": "reverse_desktop",
+      "label": "Swap Left & Right Columns",
+      "default": false
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#fafaf7"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#1d1d1b"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Top Padding",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom Padding",
+      "default": 48
+    }
+  ],
+  "presets": [
+    {
+      "name": "ASI - Fernando Jorge #1",
+      "category": "Image"
+    }
+  ]
+}
+{% endschema %}

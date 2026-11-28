@@ -1,0 +1,452 @@
+{%- comment -%} Section: ASI - Accord FAQ #1 | ID: beauty-essentials-accordion {%- endcomment -%}
+{%- style -%}
+  .bea-section-{{ section.id }} {
+    --bea-bg: {{ section.settings.bg_color | default: '#faf7f2' }};
+    --bea-heading-color: {{ section.settings.heading_color | default: '#111111' }};
+    --bea-desc-color: {{ section.settings.desc_color | default: '#666666' }};
+    --bea-accent-color: {{ section.settings.accent_color | default: '#111111' }};
+    --bea-border-color: {{ section.settings.border_color | default: '#eee6dc' }};
+    --bea-card-radius: {{ section.settings.card_radius | default: 16 }}px;
+    --bea-spin-text-color: {{ section.settings.spin_text_color | default: '#ffffff' }};
+    --bea-play-bg: {{ section.settings.play_bg_color | default: '#ffffff' }};
+    --bea-play-icon-color: {{ section.settings.play_icon_color | default: '#111111' }};
+    --bea-padding-top: {{ section.settings.padding_top | default: 80 }}px;
+    --bea-padding-bottom: {{ section.settings.padding_bottom | default: 80 }}px;
+  }
+{%- endstyle -%}
+
+<div class="bea-section bea-section-{{ section.id }} {% if section.settings.enable_full_width %}bea-full-width{% endif %}" data-section-id="{{ section.id }}">
+  <div class="bea-container">
+    <div class="bea-grid">
+      
+      <!-- Left Column: Title, Subtitle, Landscape Spotlight Media -->
+      <div class="bea-left-col">
+        <div class="bea-left-header">
+          {%- if section.settings.heading != blank -%}
+            <h2 class="bea-main-heading">{{ section.settings.heading }}</h2>
+          {%- endif -%}
+          {%- if section.settings.description != blank -%}
+            <p class="bea-main-desc">{{ section.settings.description | escape }}</p>
+          {%- endif -%}
+        </div>
+
+        <!-- Landscape Media Container -->
+        <div class="bea-media-frame">
+          {%- if section.settings.left_image != blank -%}
+            <img
+              src="{{ section.settings.left_image | image_url: width: 1200 }}"
+              alt="{{ section.settings.heading | strip_html | escape }}"
+              loading="lazy"
+              width="800"
+              height="500"
+              class="bea-media-img"
+            >
+          {%- else -%}
+            <!-- Clean Light Gray Vector Outline Placeholder (Landscape) -->
+            <div class="bea-placeholder-wrapper">
+              <svg class="bea-placeholder-svg" viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg" fill="none">
+                <rect width="800" height="500" fill="#f4f4f4"/>
+                <rect x="320" y="160" width="160" height="260" rx="30" stroke="#b0b0b0" stroke-width="3" fill="#ebebeb"/>
+                <path d="M 320 200 Q 320 160 400 160 Q 480 160 480 200" stroke="#b0b0b0" stroke-width="3" fill="none"/>
+                <rect x="368" y="115" width="64" height="50" rx="8" stroke="#b0b0b0" stroke-width="3" fill="#e0e0e0"/>
+                <rect x="345" y="90" width="110" height="30" rx="15" stroke="#b0b0b0" stroke-width="3" fill="#d4d4d4"/>
+                <rect x="335" y="230" width="130" height="130" rx="10" stroke="#c8c8c8" stroke-width="2" fill="#e5e5e5"/>
+                <line x1="350" y1="260" x2="450" y2="260" stroke="#c0c0c0" stroke-width="2"/>
+                <line x1="350" y1="285" x2="435" y2="285" stroke="#c0c0c0" stroke-width="2"/>
+              </svg>
+            </div>
+          {%- endif -%}
+
+          <!-- Interactive Rotating Circular Text Play Badge -->
+          <button
+            type="button"
+            class="bea-circular-play-badge js-bea-play-btn {% if section.settings.left_video_url == blank %}bea-static-play{% endif %}"
+            {% if section.settings.left_video_url != blank %}data-video-url="{{ section.settings.left_video_url | escape }}"{% endif %}
+            aria-label="Play Video"
+          >
+            <!-- Outer Spinning Text Ring -->
+            <svg class="bea-badge-spin-svg" viewBox="0 0 160 160" width="136" height="136">
+              <path id="bea-circle-path-{{ section.id }}" d="M 80, 80 m -56, 0 a 56,56 0 1,1 112,0 a 56,56 0 1,1 -112,0" fill="none"></path>
+              <text class="bea-badge-spin-text">
+                <textPath href="#bea-circle-path-{{ section.id }}">
+                  {{ section.settings.play_badge_text | default: 'PRESS PLAY • IMMERSE YOURSELF IN VIDEO • ' | escape }}
+                </textPath>
+              </text>
+            </svg>
+
+            <!-- Inner Solid Circle with Play Triangle Icon -->
+            <div class="bea-center-play-circle">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                <polygon points="7 4 19 12 7 20 7 4"></polygon>
+              </svg>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Right Column: Interactive Accordion List + Floating Portrait Card -->
+      <div class="bea-right-col">
+        <div class="bea-accordion-wrapper">
+          
+          {%- if section.blocks.size > 0 -%}
+            {%- for block in section.blocks -%}
+              <div class="bea-accordion-item {% if forloop.first %}is-active{% endif %}" data-index="{{ forloop.index0 }}" {{ block.shopify_attributes }}>
+                
+                <!-- Accordion Header Row -->
+                <button type="button" class="bea-accordion-header js-bea-acc-trigger">
+                  <span class="bea-acc-title">{{ block.settings.title | escape }}</span>
+                  <span class="bea-acc-chevron">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                  </span>
+                </button>
+
+                <!-- Accordion Expandable Body Block -->
+                <div class="bea-accordion-body">
+                  <div class="bea-acc-body-content">
+                    <div class="bea-acc-text-side">
+                      {%- if block.settings.description != blank -%}
+                        <p class="bea-acc-desc">{{ block.settings.description | escape }}</p>
+                      {%- endif -%}
+
+                      {%- if block.settings.button_label != blank -%}
+                        <a href="{{ block.settings.button_link | default: '#' }}" class="bea-acc-btn">
+                          <span>{{ block.settings.button_label | escape }}</span>
+                          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="7" y1="17" x2="17" y2="7"></line>
+                            <polyline points="7 7 17 7 17 17"></polyline>
+                          </svg>
+                        </a>
+                      {%- endif -%}
+                    </div>
+
+                    <!-- Right Portrait Visual Card -->
+                    <div class="bea-acc-media-side">
+                      {%- if block.settings.image != blank -%}
+                        <img
+                          src="{{ block.settings.image | image_url: width: 600 }}"
+                          alt="{{ block.settings.title | strip_html | escape }}"
+                          loading="lazy"
+                          width="300"
+                          height="380"
+                          class="bea-portrait-img"
+                        >
+                      {%- else -%}
+                        <!-- Clean Light Gray Vector Outline Placeholder (Portrait) -->
+                        <div class="bea-placeholder-wrapper bea-portrait-placeholder">
+                          {%- capture pattern -%}{% cycle 'p1', 'p2', 'p3', 'p4' %}{%- endcapture -%}
+                          {%- if pattern == 'p1' -%}
+                            <svg class="bea-placeholder-svg" viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg" fill="none">
+                              <rect width="400" height="500" fill="#f4f4f4"/>
+                              <circle cx="200" cy="220" r="110" fill="#ebebeb" stroke="#b0b0b0" stroke-width="2"/>
+                              <path d="M 120 450 Q 200 300 280 450 Z" stroke="#b0b0b0" stroke-width="2.5" fill="#e2e2e2"/>
+                            </svg>
+                          {%- elsif pattern == 'p2' -%}
+                            <svg class="bea-placeholder-svg" viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg" fill="none">
+                              <rect width="400" height="500" fill="#f4f4f4"/>
+                              <rect x="140" y="180" width="120" height="220" rx="20" stroke="#b0b0b0" stroke-width="2.5" fill="#ebebeb"/>
+                              <ellipse cx="200" cy="140" rx="30" ry="30" stroke="#b0b0b0" stroke-width="2.5" fill="#d8d8d8"/>
+                            </svg>
+                          {%- elsif pattern == 'p3' -%}
+                            <svg class="bea-placeholder-svg" viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg" fill="none">
+                              <rect width="400" height="500" fill="#f4f4f4"/>
+                              <rect x="120" y="220" width="160" height="150" rx="16" stroke="#b0b0b0" stroke-width="2.5" fill="#ebebeb"/>
+                              <ellipse cx="200" cy="220" rx="80" ry="20" stroke="#b0b0b0" stroke-width="2.5" fill="#e0e0e0"/>
+                            </svg>
+                          {%- else -%}
+                            <svg class="bea-placeholder-svg" viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg" fill="none">
+                              <rect width="400" height="500" fill="#f4f4f4"/>
+                              <rect x="145" y="150" width="110" height="240" rx="14" stroke="#b0b0b0" stroke-width="2.5" fill="#ebebeb"/>
+                            </svg>
+                          {%- endif -%}
+                        </div>
+                      {%- endif -%}
+                    </div>
+
+                  </div>
+                </div>
+
+              </div>
+            {%- endfor -%}
+          {%- else -%}
+            <!-- Preset Default 4 Accordion Items -->
+            {%- assign default_titles = "What's Hot in Beauty,Trending Beauty Picks,The Beauty Edit,Fresh Beauty Highlights" | split: "," -%}
+            {%- for title in default_titles -%}
+              {%- assign idx = forloop.index0 -%}
+              <div class="bea-accordion-item {% if forloop.first %}is-active{% endif %}" data-index="{{ idx }}">
+                <button type="button" class="bea-accordion-header js-bea-acc-trigger">
+                  <span class="bea-acc-title">{{ title }}</span>
+                  <span class="bea-acc-chevron">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                  </span>
+                </button>
+                <div class="bea-accordion-body">
+                  <div class="bea-acc-body-content">
+                    <div class="bea-acc-text-side">
+                      <p class="bea-acc-desc">Discover the latest beauty favorites gaining attention for their results, textures, and effortless appeal across today's most-loved skincare trends.</p>
+                      <a href="#" class="bea-acc-btn">
+                        <span>Learn More</span>
+                        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                          <line x1="7" y1="17" x2="17" y2="7"></line>
+                          <polyline points="7 7 17 7 17 17"></polyline>
+                        </svg>
+                      </a>
+                    </div>
+                    <div class="bea-acc-media-side">
+                      <div class="bea-placeholder-wrapper bea-portrait-placeholder">
+                        {%- if idx == 0 -%}
+                          <svg class="bea-placeholder-svg" viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg" fill="none">
+                            <rect width="400" height="500" fill="#f4f4f4"/>
+                            <circle cx="200" cy="220" r="110" fill="#ebebeb" stroke="#b0b0b0" stroke-width="2"/>
+                            <path d="M 120 450 Q 200 300 280 450 Z" stroke="#b0b0b0" stroke-width="2.5" fill="#e2e2e2"/>
+                          </svg>
+                        {%- elsif idx == 1 -%}
+                          <svg class="bea-placeholder-svg" viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg" fill="none">
+                            <rect width="400" height="500" fill="#f4f4f4"/>
+                            <rect x="140" y="180" width="120" height="220" rx="20" stroke="#b0b0b0" stroke-width="2.5" fill="#ebebeb"/>
+                            <ellipse cx="200" cy="140" rx="30" ry="30" stroke="#b0b0b0" stroke-width="2.5" fill="#d8d8d8"/>
+                          </svg>
+                        {%- elsif idx == 2 -%}
+                          <svg class="bea-placeholder-svg" viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg" fill="none">
+                            <rect width="400" height="500" fill="#f4f4f4"/>
+                            <rect x="120" y="220" width="160" height="150" rx="16" stroke="#b0b0b0" stroke-width="2.5" fill="#ebebeb"/>
+                            <ellipse cx="200" cy="220" rx="80" ry="20" stroke="#b0b0b0" stroke-width="2.5" fill="#e0e0e0"/>
+                          </svg>
+                        {%- else -%}
+                          <svg class="bea-placeholder-svg" viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg" fill="none">
+                            <rect width="400" height="500" fill="#f4f4f4"/>
+                            <rect x="145" y="150" width="110" height="240" rx="14" stroke="#b0b0b0" stroke-width="2.5" fill="#ebebeb"/>
+                          </svg>
+                        {%- endif -%}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            {%- endfor -%}
+          {%- endif -%}
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Video Modal Popup -->
+<div class="bea-video-modal js-bea-video-modal">
+  <div class="bea-modal-backdrop js-bea-modal-close"></div>
+  <div class="bea-modal-dialog">
+    <button type="button" class="bea-modal-close-btn js-bea-modal-close" aria-label="Close modal">&times;</button>
+    <div class="bea-video-container js-bea-video-container"></div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "ASI - Accord FAQ #1",
+  "target": "section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enable_full_width",
+      "label": "Enable Full Width Layout",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Left Column Content & Media"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Section Heading",
+      "default": "Today's Beauty Essentials"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Section Subtitle / Description",
+      "default": "Carefully curated daily must-haves designed to enhance your natural glow with effortless elegance, trusted performance, and a modern approach to skincare."
+    },
+    {
+      "type": "image_picker",
+      "id": "left_image",
+      "label": "Left Spotlight Image",
+      "info": "1200 x 750px (16:10) recommended"
+    },
+    {
+      "type": "text",
+      "id": "left_video_url",
+      "label": "Video Embed URL (Optional)",
+      "info": "Paste YouTube or Vimeo URL for Play button modal"
+    },
+    {
+      "type": "header",
+      "content": "Rotating Play Badge Settings"
+    },
+    {
+      "type": "text",
+      "id": "play_badge_text",
+      "label": "Circular Rotating Text",
+      "default": "PRESS PLAY • IMMERSE YOURSELF IN VIDEO • "
+    },
+    {
+      "type": "color",
+      "id": "spin_text_color",
+      "label": "Circular Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "play_bg_color",
+      "label": "Center Play Circle Background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "play_icon_color",
+      "label": "Center Play Icon Color",
+      "default": "#111111"
+    },
+    {
+      "type": "header",
+      "content": "Styling & Colors"
+    },
+    {
+      "type": "range",
+      "id": "card_radius",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "label": "Card Corner Radius",
+      "default": 16
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Section Background",
+      "default": "#faf7f2"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Text Color",
+      "default": "#111111"
+    },
+    {
+      "type": "color",
+      "id": "desc_color",
+      "label": "Description Text Color",
+      "default": "#666666"
+    },
+    {
+      "type": "color",
+      "id": "border_color",
+      "label": "Accordion Divider Border",
+      "default": "#eee6dc"
+    },
+    {
+      "type": "header",
+      "content": "Section Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 20,
+      "max": 140,
+      "step": 5,
+      "unit": "px",
+      "label": "Top Padding",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 20,
+      "max": 140,
+      "step": 5,
+      "unit": "px",
+      "label": "Bottom Padding",
+      "default": 80
+    }
+  ],
+  "blocks": [
+    {
+      "type": "accordion_item",
+      "name": "Accordion Item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Item Headline",
+          "default": "What's Hot in Beauty"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Item Body Paragraph",
+          "default": "Discover the latest beauty favorites gaining attention for their results, textures, and effortless appeal across today's most-loved skincare trends."
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Button Label",
+          "default": "Learn More"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "Button Link"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Item Portrait Image",
+          "info": "1200 x 750px (16:10) recommended"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "ASI - Accord FAQ #1",
+      "category": "Features",
+      "blocks": [
+        {
+          "type": "accordion_item",
+          "settings": {
+            "title": "What's Hot in Beauty",
+            "button_label": "Learn More"
+          }
+        },
+        {
+          "type": "accordion_item",
+          "settings": {
+            "title": "Trending Beauty Picks",
+            "button_label": "Learn More"
+          }
+        },
+        {
+          "type": "accordion_item",
+          "settings": {
+            "title": "The Beauty Edit",
+            "button_label": "Learn More"
+          }
+        },
+        {
+          "type": "accordion_item",
+          "settings": {
+            "title": "Fresh Beauty Highlights",
+            "button_label": "Learn More"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

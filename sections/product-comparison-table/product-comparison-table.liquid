@@ -1,0 +1,560 @@
+{%- comment -%} Section: ASI - Compare Table #1 | ID: product-comparison-table {%- endcomment -%}
+{% comment %}
+  Product Comparison Table Section
+  Created for Shopify Theme Storefronts
+  Dynamic 2-4 product comparison matrix with column hover highlight, Pinyon Script cursive typography & checkmarks.
+{% endcomment %}
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+{{ 'product-comparison-table.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'product-comparison-table.js' | asset_url }}" defer="defer"></script>
+
+{% style %}
+  #shopify-section-{{ section.id }} .pct-section {
+    background-color: {{ section.settings.bg_color }};
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+    --pct-highlight-bg: {{ section.settings.highlight_bg_color }};
+    --pct-highlight-header-bg: {{ section.settings.highlight_header_bg_color }};
+    --pct-check-color: {{ section.settings.check_color }};
+  }
+
+  #shopify-section-{{ section.id }} .pct-heading {
+    color: {{ section.settings.heading_color }};
+  }
+
+  #shopify-section-{{ section.id }} .pct-subheading {
+    color: {{ section.settings.subheading_color }};
+  }
+{% endstyle %}
+
+{%- assign product_blocks = section.blocks | where: 'type', 'product' -%}
+{%- assign feature_blocks = section.blocks | where: 'type', 'feature' -%}
+
+<div class="pct-section">
+  <div class="pct-container {% if section.settings.full_width %}pct-full-width{% endif %}">
+    
+    {%- if section.settings.heading != blank or section.settings.subheading != blank or section.settings.description != blank -%}
+      <div class="pct-header">
+        {%- if section.settings.subheading != blank -%}
+          <div class="pct-subheading">{{ section.settings.subheading }}</div>
+        {%- endif -%}
+
+        {%- if section.settings.heading != blank -%}
+          <h2 class="pct-heading">{{ section.settings.heading }}</h2>
+        {%- endif -%}
+
+        {%- if section.settings.description != blank -%}
+          <div class="pct-description">{{ section.settings.description }}</div>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    <div class="pct-table-wrapper">
+      <table class="pct-table" data-pct-hover-enable="true">
+        
+        <!-- Product Images Row -->
+        <tr class="pct-images-row">
+          <td class="pct-feature-label-head"></td>
+          {%- for block in product_blocks -%}
+            {%- assign col_idx = forloop.index -%}
+            {%- assign is_highlight = block.settings.highlight_column -%}
+            <td
+              class="pct-image-cell {% if is_highlight %}pct-default-highlight{% endif %}"
+              data-col-index="{{ col_idx }}"
+              {{ block.shopify_attributes }}
+            >
+              {%- if block.settings.badge_text != blank -%}
+                <span class="pct-badge">{{ block.settings.badge_text }}</span>
+              {%- endif -%}
+              
+              <div class="pct-product-img-wrapper">
+                {%- if block.settings.image != blank -%}
+                  <img
+                    src="{{ block.settings.image | image_url: width: 300 }}"
+                    alt="{{ block.settings.title | escape }}"
+                    class="pct-product-img"
+                    loading="lazy"
+                    width="150"
+                    height="150"
+                  >
+                {%- else -%}
+                  <div class="pct-img-placeholder">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                    </svg>
+                  </div>
+                {%- endif -%}
+              </div>
+            </td>
+          {%- endfor -%}
+        </tr>
+
+        <!-- Product Titles Row -->
+        <tr class="pct-titles-row">
+          <td class="pct-feature-label-head"></td>
+          {%- for block in product_blocks -%}
+            {%- assign col_idx = forloop.index -%}
+            {%- assign is_highlight = block.settings.highlight_column -%}
+            <td
+              class="{% if is_highlight %}pct-default-highlight{% endif %}"
+              data-col-index="{{ col_idx }}"
+            >
+              <div class="pct-product-title">{{ block.settings.title }}</div>
+              {%- if block.settings.subtitle != blank -%}
+                <div class="pct-product-subtitle">{{ block.settings.subtitle }}</div>
+              {%- endif -%}
+            </td>
+          {%- endfor -%}
+        </tr>
+
+        <!-- Feature Rows -->
+        {%- for feature in feature_blocks -%}
+          <tr class="pct-feature-row" {{ feature.shopify_attributes }}>
+            <td>{{ feature.settings.title }}</td>
+
+            {%- for block in product_blocks -%}
+              {%- assign col_idx = forloop.index -%}
+              {%- assign is_highlight = block.settings.highlight_column -%}
+              
+              {%- assign val_type = 'val_' | append: col_idx | append: '_type' -%}
+              {%- assign val_text = 'val_' | append: col_idx | append: '_text' -%}
+              
+              {%- assign current_type = feature.settings[val_type] -%}
+              {%- assign current_text = feature.settings[val_text] -%}
+
+              <td
+                class="{% if is_highlight %}pct-default-highlight{% endif %}"
+                data-col-index="{{ col_idx }}"
+              >
+                {%- if current_type == 'check' -%}
+                  <span class="pct-icon-check">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                      <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                  </span>
+                {%- elsif current_type == 'cross' -%}
+                  <span class="pct-icon-cross">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                      <line x1="18" y1="6" x2="6" y2="18"></line>
+                      <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                  </span>
+                {%- elsif current_type == 'text' -%}
+                  <span class="pct-value-text">{{ current_text }}</span>
+                {%- endif -%}
+              </td>
+            {%- endfor -%}
+          </tr>
+        {%- endfor -%}
+
+        <!-- Optional Buttons Row -->
+        {%- assign show_buttons = false -%}
+        {%- for block in product_blocks -%}
+          {%- if block.settings.button_label != blank -%}
+            {%- assign show_buttons = true -%}
+          {%- endif -%}
+        {%- endfor -%}
+
+        {%- if show_buttons -%}
+          <tr class="pct-btn-row">
+            <td class="pct-feature-label-head"></td>
+            {%- for block in product_blocks -%}
+              {%- assign col_idx = forloop.index -%}
+              {%- assign is_highlight = block.settings.highlight_column -%}
+              <td
+                class="{% if is_highlight %}pct-default-highlight{% endif %}"
+                data-col-index="{{ col_idx }}"
+              >
+                {%- if block.settings.button_label != blank -%}
+                  <a href="{{ block.settings.button_link | default: '#' }}" class="pct-buy-btn">
+                    {{ block.settings.button_label }}
+                  </a>
+                {%- endif -%}
+              </td>
+            {%- endfor -%}
+          </tr>
+        {%- endif -%}
+
+      </table>
+    </div>
+
+    <!-- Conclusion Section -->
+    {%- if section.settings.show_conclusion -%}
+      <div class="pct-conclusion">
+        <div class="pct-conclusion-title">{{ section.settings.conclusion_heading }}</div>
+        <div class="pct-conclusion-text">{{ section.settings.conclusion_text_1 }}</div>
+        <div class="pct-conclusion-text">{{ section.settings.conclusion_text_2 }}</div>
+      </div>
+    {%- endif -%}
+
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "ASI - Compare Table #1",
+  "tag": "section",
+  "class": "section-product-comparison-table",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Enable Full Width Layout",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Section Header"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "A side-by-side look at our face care essentials — so you can choose what your skin will love most."
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading (Use <em>word</em> for Pinyon Script cursive font)",
+      "default": "Find your <em>perfect</em> match!"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": ""
+    },
+    {
+      "type": "header",
+      "content": "Colors & Styling"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#f9f8f3"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Color",
+      "default": "#1a1a1a"
+    },
+    {
+      "type": "color",
+      "id": "subheading_color",
+      "label": "Subheading Color",
+      "default": "#666666"
+    },
+    {
+      "type": "color",
+      "id": "highlight_bg_color",
+      "label": "Hovered/Featured Column Highlight Background",
+      "default": "#fff9ee"
+    },
+    {
+      "type": "color",
+      "id": "highlight_header_bg_color",
+      "label": "Hovered/Featured Title Background",
+      "default": "#fdf5e6"
+    },
+    {
+      "type": "color",
+      "id": "check_color",
+      "label": "Checkmark Color",
+      "default": "#3b3b3b"
+    },
+    {
+      "type": "header",
+      "content": "Conclusion Footer Block"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_conclusion",
+      "label": "Show Conclusion Footer",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "conclusion_heading",
+      "label": "Conclusion Heading",
+      "default": "Conclusion:"
+    },
+    {
+      "type": "textarea",
+      "id": "conclusion_text_1",
+      "label": "Left Conclusion Text",
+      "default": "HC+ Complex™ is carefully blended to support your body and skin as hormones fluctuate over time."
+    },
+    {
+      "type": "textarea",
+      "id": "conclusion_text_2",
+      "label": "Right Conclusion Text",
+      "default": "From mid 40s and beyond (including all stages of the menopause). Blended to give you and your skin more."
+    },
+    {
+      "type": "header",
+      "content": "Section Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 20,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Top Padding",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 20,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Bottom Padding",
+      "default": 60
+    }
+  ],
+  "blocks": [
+    {
+      "type": "product",
+      "name": "Product Column",
+      "limit": 4,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Product Image",
+          "info": "1000 x 1000px (1:1) recommended"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Product Title",
+          "default": "Argan Milk Serum"
+        },
+        {
+          "type": "text",
+          "id": "subtitle",
+          "label": "Product Subtitle",
+          "default": ""
+        },
+        {
+          "type": "checkbox",
+          "id": "highlight_column",
+          "label": "Highlight This Column By Default",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "badge_text",
+          "label": "Badge Tag",
+          "default": ""
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Button Label",
+          "default": ""
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "Button Link"
+        }
+      ]
+    },
+    {
+      "type": "feature",
+      "name": "Feature Comparison Row",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Feature / Concern Name",
+          "default": "Sensitive skin"
+        },
+        {
+          "type": "select",
+          "id": "val_1_type",
+          "label": "Product 1 Value Type",
+          "options": [
+            {
+              "value": "check",
+              "label": "Checkmark"
+            },
+            {
+              "value": "cross",
+              "label": "Crossmark"
+            },
+            {
+              "value": "text",
+              "label": "Text Value"
+            }
+          ],
+          "default": "check"
+        },
+        {
+          "type": "text",
+          "id": "val_1_text",
+          "label": "Product 1 Text (if Text Value)"
+        },
+        {
+          "type": "select",
+          "id": "val_2_type",
+          "label": "Product 2 Value Type",
+          "options": [
+            {
+              "value": "check",
+              "label": "Checkmark"
+            },
+            {
+              "value": "cross",
+              "label": "Crossmark"
+            },
+            {
+              "value": "text",
+              "label": "Text Value"
+            }
+          ],
+          "default": "check"
+        },
+        {
+          "type": "text",
+          "id": "val_2_text",
+          "label": "Product 2 Text (if Text Value)"
+        },
+        {
+          "type": "select",
+          "id": "val_3_type",
+          "label": "Product 3 Value Type",
+          "options": [
+            {
+              "value": "check",
+              "label": "Checkmark"
+            },
+            {
+              "value": "cross",
+              "label": "Crossmark"
+            },
+            {
+              "value": "text",
+              "label": "Text Value"
+            }
+          ],
+          "default": "check"
+        },
+        {
+          "type": "text",
+          "id": "val_3_text",
+          "label": "Product 3 Text (if Text Value)"
+        },
+        {
+          "type": "select",
+          "id": "val_4_type",
+          "label": "Product 4 Value Type",
+          "options": [
+            {
+              "value": "check",
+              "label": "Checkmark"
+            },
+            {
+              "value": "cross",
+              "label": "Crossmark"
+            },
+            {
+              "value": "text",
+              "label": "Text Value"
+            }
+          ],
+          "default": "check"
+        },
+        {
+          "type": "text",
+          "id": "val_4_text",
+          "label": "Product 4 Text (if Text Value)"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "ASI - Compare Table #1",
+      "blocks": [
+        {
+          "type": "product",
+          "settings": {
+            "title": "Argan Milk Serum",
+            "highlight_column": false
+          }
+        },
+        {
+          "type": "product",
+          "settings": {
+            "title": "Whipped Argan Oil Body Butter",
+            "highlight_column": false
+          }
+        },
+        {
+          "type": "product",
+          "settings": {
+            "title": "Beautifying Oil Face",
+            "highlight_column": true
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "title": "Sensitive skin",
+            "val_1_type": "check",
+            "val_2_type": "check",
+            "val_3_type": "cross"
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "title": "Dry skin",
+            "val_1_type": "check",
+            "val_2_type": "check",
+            "val_3_type": "check"
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "title": "Oily skin",
+            "val_1_type": "check",
+            "val_2_type": "cross",
+            "val_3_type": "check"
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "title": "Normal skin",
+            "val_1_type": "check",
+            "val_2_type": "check",
+            "val_3_type": "check"
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "title": "Combination skin",
+            "val_1_type": "check",
+            "val_2_type": "cross",
+            "val_3_type": "cross"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

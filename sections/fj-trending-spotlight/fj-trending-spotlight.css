@@ -1,0 +1,296 @@
+/* Fernando Jorge Curated Trending Duo Product Showcase CSS */
+
+.fj-trending-section {
+  width: 100%;
+  position: relative;
+  box-sizing: border-box;
+  background-color: var(--fjt-bg-color, #ffffff);
+  color: var(--fjt-text-color, #111111);
+  padding-top: var(--fjt-pad-top, 56px);
+  padding-bottom: var(--fjt-pad-bottom, 64px);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  overflow: hidden;
+}
+
+.fjt-container {
+  width: 100%;
+  max-width: var(--fjt-max-w, 1200px);
+  margin: 0 auto;
+  padding-left: var(--fjt-pad-x, 24px);
+  padding-right: var(--fjt-pad-x, 24px);
+  box-sizing: border-box;
+}
+
+/* Header */
+.fjt-header {
+  margin-bottom: 40px;
+  box-sizing: border-box;
+}
+
+.fjt-header--center {
+  text-align: center;
+}
+
+.fjt-header--left {
+  text-align: left;
+}
+
+.fjt-header--right {
+  text-align: right;
+}
+
+.fjt-eyebrow {
+  display: block;
+  font-size: var(--fjt-eyebrow-size, 13px);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: var(--fjt-eyebrow-spacing, 0.2em);
+  color: var(--fjt-eyebrow-color, #2b3b36);
+  margin-bottom: 8px;
+}
+
+.fjt-heading {
+  font-family: "Cardo", "Petrona", "Georgia", "Times New Roman", serif;
+  font-size: var(--fjt-heading-size, 32px);
+  font-weight: 400;
+  color: var(--fjt-text-color, #111111);
+  margin: 0 0 10px 0;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.fjt-subtitle {
+  font-size: 15px;
+  color: #666666;
+  margin: 0;
+  line-height: 1.5;
+  max-width: 640px;
+}
+
+.fjt-header--center .fjt-subtitle {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Grid Layout */
+.fjt-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--fjt-cols, 2), 1fr);
+  gap: var(--fjt-gap, 24px);
+  align-items: stretch;
+  width: 100%;
+}
+
+/* Card */
+.fjt-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  text-decoration: none;
+  color: inherit;
+  background: transparent;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.fjt-card-link {
+  display: block;
+  width: 100%;
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Media Box */
+.fjt-media-wrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: var(--fjt-aspect, 1 / 1);
+  background-color: var(--fjt-card-bg, #f9f8f4);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--fjt-card-radius, 0px);
+}
+
+.fjt-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.5s ease;
+}
+
+.fjt-img--primary {
+  z-index: 1;
+  opacity: 1;
+}
+
+.fjt-img--secondary {
+  z-index: 2;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Hover Effects */
+.fjt-card:hover .fjt-img--primary {
+  transform: scale(1.035);
+}
+
+.fjt-card.fjt-has-secondary:hover .fjt-img--secondary {
+  opacity: 1;
+  transform: scale(1.035);
+}
+
+.fjt-card.fjt-has-secondary:hover .fjt-img--primary {
+  opacity: 0;
+}
+
+.fjt-placeholder {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: #f4f2eb;
+  fill: #999999;
+}
+
+/* Badge */
+.fjt-badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 4;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  padding: 4px 10px;
+  background: #ffffff;
+  color: #111111;
+  border-radius: 2px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* Quick Add Button on Hover */
+.fjt-quick-action {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%) translateY(10px);
+  z-index: 5;
+  background: #111111;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 999px;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), background 0.2s ease;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.fjt-card:hover .fjt-quick-action {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+
+.fjt-quick-action:hover {
+  background: #333333;
+}
+
+/* Card Content / Details */
+.fjt-details {
+  padding-top: 18px;
+  box-sizing: border-box;
+}
+
+.fjt-details--center {
+  text-align: center;
+}
+
+.fjt-details--left {
+  text-align: left;
+}
+
+.fjt-details--right {
+  text-align: right;
+}
+
+.fjt-card-title {
+  font-size: var(--fjt-title-size, 13px);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--fjt-text-color, #111111);
+  margin: 0 0 6px 0;
+  line-height: 1.35;
+  transition: opacity 0.2s ease;
+}
+
+.fjt-card:hover .fjt-card-title {
+  opacity: 0.75;
+}
+
+.fjt-price-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--fjt-price-size, 13px);
+  font-weight: 500;
+  color: var(--fjt-price-color, #444444);
+  letter-spacing: 0.04em;
+}
+
+.fjt-details--center .fjt-price-wrap {
+  justify-content: center;
+}
+
+.fjt-details--left .fjt-price-wrap {
+  justify-content: flex-start;
+}
+
+.fjt-details--right .fjt-price-wrap {
+  justify-content: flex-end;
+}
+
+.fjt-compare-price {
+  text-decoration: line-through;
+  opacity: 0.5;
+  font-size: 0.9em;
+}
+
+/* Responsive Viewports */
+@media (max-width: 900px) {
+  .fj-trending-section {
+    padding-top: 40px;
+    padding-bottom: 48px;
+  }
+  .fjt-grid {
+    gap: 16px;
+  }
+}
+
+@media (max-width: 640px) {
+  .fjt-grid {
+    grid-template-columns: repeat(var(--fjt-cols-mob, 1), 1fr);
+    gap: 20px;
+  }
+  .fjt-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.16em;
+  }
+  .fjt-card-title {
+    font-size: 12px;
+  }
+}

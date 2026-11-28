@@ -1,0 +1,186 @@
+/* Curated Category Mosaic Section CSS */
+
+.ccm-section {
+  width: 100%;
+  position: relative;
+  box-sizing: border-box;
+  background-color: var(--ccm-bg, #ffffff);
+  padding-top: var(--ccm-pad-top, 56px);
+  padding-bottom: var(--ccm-pad-bottom, 64px);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.ccm-container {
+  width: 100%;
+  max-width: var(--ccm-max-w, 1320px);
+  margin: 0 auto;
+  padding: 0 24px;
+  box-sizing: border-box;
+}
+
+/* Header */
+.ccm-header {
+  margin-bottom: 36px;
+}
+.ccm-header--center { text-align: center; }
+.ccm-header--left { text-align: left; }
+.ccm-header--right { text-align: right; }
+
+.ccm-eyebrow {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #666666;
+  margin-bottom: 8px;
+}
+
+.ccm-heading {
+  font-family: var(--font-heading-family, serif);
+  font-size: clamp(24px, 3.5vw, 42px);
+  font-weight: 400;
+  margin: 0 0 10px 0;
+  line-height: 1.2;
+  color: #111111;
+}
+
+.ccm-subtitle {
+  font-size: 15px;
+  color: #666666;
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* Mosaic Grid: 3-column asymmetric layout */
+.ccm-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr 1fr;
+  gap: var(--ccm-gap, 20px);
+  align-items: stretch;
+  width: 100%;
+}
+
+@media (max-width: 900px) {
+  .ccm-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Middle Column for 2 stacked cards */
+.ccm-mid-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ccm-gap, 20px);
+  height: 100%;
+}
+
+/* Cards */
+.ccm-card {
+  position: relative;
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  text-decoration: none;
+  border-radius: var(--ccm-radius, 0px);
+  background-color: #f6f6f6;
+  box-sizing: border-box;
+}
+
+.ccm-card--left {
+  height: 100%;
+  min-height: 540px;
+}
+
+.ccm-card--mid {
+  height: calc(50% - (var(--ccm-gap, 20px) / 2));
+  min-height: 260px;
+}
+
+.ccm-card--right {
+  height: 100%;
+  min-height: 540px;
+}
+
+@media (max-width: 900px) {
+  .ccm-card--left,
+  .ccm-card--right {
+    min-height: 380px;
+  }
+  .ccm-card--mid {
+    min-height: 280px;
+  }
+}
+
+/* Image & Placeholder Wrappers */
+.ccm-img-wrap {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.ccm-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ccm-card:hover .ccm-img {
+  transform: scale(1.045);
+}
+
+/* Placeholder Container */
+.ccm-placeholder-wrap {
+  width: 100%;
+  height: 100%;
+  background-color: #f4f3ef;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  inset: 0;
+}
+
+.ccm-placeholder-svg {
+  width: 60%;
+  height: 60%;
+  max-width: 100%;
+  max-height: 100%;
+  fill: #8e8b82;
+  opacity: 0.65;
+}
+
+/* Bottom White Floating Pill Button */
+.ccm-pill {
+  position: absolute;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  background-color: var(--ccm-pill-bg, #ffffff);
+  color: var(--ccm-pill-text, #111111);
+  padding: 12px 32px;
+  border-radius: 999px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+  white-space: nowrap;
+  pointer-events: none;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, background-color 0.3s ease;
+}
+
+.ccm-card:hover .ccm-pill {
+  transform: translateX(-50%) translateY(-3px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+}
+
+.ccm-pill-text {
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+  color: inherit;
+  display: inline-block;
+}

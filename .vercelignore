@@ -1,0 +1,11 @@
+node_modules
+.git
+.github
+.shopify
+scratch
+blocks_backup
+extensions
+build/client
+.react-router
+*.log
+temp_*.txt

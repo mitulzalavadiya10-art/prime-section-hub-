@@ -1,0 +1,255 @@
+.ist-section {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.ist-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 100%;
+  min-height: 85vh;
+  align-items: stretch;
+  box-sizing: border-box;
+}
+
+.ist-left-col {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 550px;
+  overflow: hidden;
+}
+
+.ist-lifestyle-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.6s;
+  transform: scale(1.03);
+  z-index: 1;
+}
+
+.ist-lifestyle-layer.active {
+  opacity: 1;
+  visibility: visible;
+  transform: scale(1);
+  z-index: 2;
+}
+
+.ist-lifestyle-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.ist-right-col {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 60px 40px;
+  box-sizing: border-box;
+}
+
+.ist-content-inner {
+  width: 100%;
+  max-width: 580px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.ist-eyebrow {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  margin: 0 0 36px 0;
+}
+
+.ist-tabs-nav {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 48px;
+  width: 100%;
+}
+
+.ist-tab-btn {
+  background: transparent;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  padding: 4px 12px;
+  font-family: var(--font-heading-family, var(--heading-font-family, "Playfair Display", "Cormorant Garamond", Georgia, serif));
+  font-weight: 400;
+  line-height: 1.25;
+  position: relative;
+  transition: color 0.35s ease, transform 0.35s ease, opacity 0.35s ease;
+  user-select: none;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.ist-tab-btn.active {
+  font-style: italic;
+  opacity: 1;
+}
+
+.ist-tab-btn::after {
+  content: '';
+  display: block;
+  width: 0;
+  height: 1.5px;
+  transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  margin-top: 4px;
+}
+
+.ist-tab-btn.active::after {
+  width: 100%;
+}
+
+.ist-products-stage {
+  position: relative;
+  width: 100%;
+  min-height: 180px;
+  margin-bottom: 44px;
+}
+
+.ist-products-panel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(14px);
+  transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.5s;
+  pointer-events: none;
+}
+
+.ist-products-panel.active {
+  position: relative;
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.ist-product-card {
+  flex: 0 1 150px;
+  max-width: 160px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ist-product-card:hover {
+  transform: translateY(-8px);
+}
+
+.ist-product-img-wrapper {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+}
+
+.ist-product-img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.ist-product-card:hover .ist-product-img {
+  transform: scale(1.05);
+}
+
+.ist-product-title {
+  font-size: 12px;
+  font-weight: 500;
+  margin-top: 10px;
+  margin-bottom: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.ist-product-card:hover .ist-product-title {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.ist-cta-wrapper {
+  margin-top: 8px;
+}
+
+.ist-cta-link {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  text-decoration: none;
+  border-bottom: 1.5px solid currentColor;
+  padding-bottom: 4px;
+  transition: opacity 0.25s ease, letter-spacing 0.25s ease;
+  display: inline-block;
+}
+
+.ist-cta-link:hover {
+  opacity: 0.75;
+  letter-spacing: 0.26em;
+}
+
+@media (max-width: 990px) {
+  .ist-grid {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+  .ist-left-col {
+    position: relative;
+    height: 52vh;
+    min-height: 380px;
+  }
+  .ist-right-col {
+    padding: 60px 24px;
+  }
+  .ist-products-panel {
+    gap: 16px;
+  }
+  .ist-product-card {
+    flex: 0 1 110px;
+  }
+}

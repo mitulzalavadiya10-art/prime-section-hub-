@@ -1,0 +1,295 @@
+{%- comment -%} Section: ASI - Expand Banner #1 | ID: luxury-expandable-banner-grid {%- endcomment -%}
+{%- style -%}
+  .leb-section-{{ section.id }} {
+    --leb-bg: {{ section.settings.bg_color | default: '#ffffff' }};
+    --leb-height: {{ section.settings.section_height | default: 560 }}px;
+    --leb-mobile-height: {{ section.settings.mobile_section_height | default: 480 }}px;
+    --leb-gap: {{ section.settings.card_gap | default: 16 }}px;
+    --leb-radius: {{ section.settings.card_radius | default: 16 }}px;
+    --leb-padding-top: {{ section.settings.padding_top | default: 60 }}px;
+    --leb-padding-bottom: {{ section.settings.padding_bottom | default: 60 }}px;
+  }
+{%- endstyle -%}
+
+<div class="leb-section leb-section-{{ section.id }} {% if section.settings.enable_full_width %}leb-full-width{% endif %}" data-section-id="{{ section.id }}">
+  <div class="leb-container">
+    <div class="leb-accordion-grid" data-leb-grid>
+      
+      {%- for block in section.blocks -%}
+        <div
+          class="leb-card {% if forloop.first %}is-expanded{% endif %}"
+          data-leb-card
+          {{ block.shopify_attributes }}
+        >
+          <!-- Background Image -->
+          {%- if block.settings.image != blank -%}
+            <img
+              src="{{ block.settings.image | image_url: width: 1400 }}"
+              alt="{{ block.settings.heading | strip_html | escape }}"
+              loading="lazy"
+              width="700"
+              height="800"
+              class="leb-card-img"
+            >
+          {%- else -%}
+            <div class="leb-placeholder-wrapper">
+              {%- capture svg_pattern -%}{% cycle 'pattern-1', 'pattern-2', 'pattern-3' %}{%- endcapture -%}
+              {%- if svg_pattern == 'pattern-1' -%}
+                <svg viewBox="0 0 800 1000" width="100%" height="100%" class="leb-placeholder-svg" preserveAspectRatio="xMidYMid slice">
+                  <rect width="800" height="1000" fill="#e7ded3"/>
+                  <path d="M 200 1000 L 200 400 A 200 200 0 0 1 600 400 L 600 1000 Z" fill="#d8cbba" opacity="0.8"/>
+                  <rect x="360" y="440" width="80" height="180" rx="20" fill="#a89580"/>
+                  <rect x="385" y="400" width="30" height="40" rx="4" fill="#847360"/>
+                  <circle cx="400" cy="370" r="16" fill="#847360"/>
+                </svg>
+              {%- elsif svg_pattern == 'pattern-2' -%}
+                <svg viewBox="0 0 800 1000" width="100%" height="100%" class="leb-placeholder-svg" preserveAspectRatio="xMidYMid slice">
+                  <rect width="800" height="1000" fill="#ded4c7"/>
+                  <circle cx="400" cy="500" r="260" fill="#cebfac" opacity="0.75"/>
+                  <path d="M 400 300 Q 450 450 400 650 Q 350 450 400 300 Z" fill="#988773"/>
+                  <path d="M 400 450 Q 520 400 580 480 Q 480 520 400 450 Z" fill="#988773"/>
+                  <path d="M 400 520 Q 280 470 220 550 Q 320 590 400 520 Z" fill="#988773"/>
+                </svg>
+              {%- else -%}
+                <svg viewBox="0 0 800 1000" width="100%" height="100%" class="leb-placeholder-svg" preserveAspectRatio="xMidYMid slice">
+                  <rect width="800" height="1000" fill="#ebdcd0"/>
+                  <circle cx="350" cy="450" r="220" fill="#dac5b3" opacity="0.8"/>
+                  <path d="M 150 900 C 350 700, 600 750, 750 950 L 750 1000 L 150 1000 Z" fill="#c3ae9b"/>
+                </svg>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+
+          <!-- Gradient Overlay -->
+          <div class="leb-card-overlay"></div>
+
+          <!-- Card Content Overlay -->
+          <div class="leb-card-content">
+            
+            <!-- Top Left Tag Badge -->
+            {%- if block.settings.tag_text != blank -%}
+              <div class="leb-tag">
+                <span class="leb-tag-icon">✦</span>
+                <span>{{ block.settings.tag_text | escape }}</span>
+              </div>
+            {%- else -%}
+              <div class="leb-tag-placeholder"></div>
+            {%- endif -%}
+
+            <!-- Bottom Text & CTA Group -->
+            <div class="leb-content-bottom">
+              <div class="leb-text-group">
+                {%- if block.settings.heading != blank -%}
+                  <h3 class="leb-heading">{{ block.settings.heading }}</h3>
+                {%- endif -%}
+                
+                {%- if block.settings.subheading != blank -%}
+                  <p class="leb-subheading">{{ block.settings.subheading }}</p>
+                {%- endif -%}
+              </div>
+
+              <!-- Bottom Right Circular Arrow Button -->
+              <a
+                href="{{ block.settings.button_link | default: '#' }}"
+                class="leb-circle-btn"
+                aria-label="{{ block.settings.heading | strip_html | escape }}"
+              >
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="7" y1="17" x2="17" y2="7"></line>
+                  <polyline points="7 7 17 7 17 17"></polyline>
+                </svg>
+              </a>
+            </div>
+
+          </div>
+        </div>
+      {%- endfor -%}
+
+      {%- if section.blocks.size == 0 -%}
+        <div class="leb-card is-expanded">
+          <div class="leb-placeholder-wrapper">
+            <svg viewBox="0 0 800 1000" width="100%" height="100%" class="leb-placeholder-svg" preserveAspectRatio="xMidYMid slice">
+              <rect width="800" height="1000" fill="#e7ded3"/>
+              <path d="M 200 1000 L 200 400 A 200 200 0 0 1 600 400 L 600 1000 Z" fill="#d8cbba" opacity="0.8"/>
+              <rect x="360" y="440" width="80" height="180" rx="20" fill="#a89580"/>
+              <rect x="385" y="400" width="30" height="40" rx="4" fill="#847360"/>
+              <circle cx="400" cy="370" r="16" fill="#847360"/>
+            </svg>
+          </div>
+          <div class="leb-card-overlay"></div>
+          <div class="leb-card-content">
+            <div class="leb-tag"><span class="leb-tag-icon">✦</span><span>Eye Powder</span></div>
+            <div class="leb-content-bottom">
+              <div class="leb-text-group">
+                <h3 class="leb-heading">Boosting Masks With 35% Off</h3>
+                <p class="leb-subheading">Refresh and revive your skin with masks designed for instant, visible radiance results.</p>
+              </div>
+              <a href="#" class="leb-circle-btn">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      {%- endif -%}
+
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "ASI - Expand Banner #1",
+  "target": "section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enable_full_width",
+      "label": "Enable Full Width",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "section_height",
+      "min": 400,
+      "max": 800,
+      "step": 20,
+      "unit": "px",
+      "label": "Desktop Height",
+      "default": 560
+    },
+    {
+      "type": "range",
+      "id": "mobile_section_height",
+      "min": 350,
+      "max": 650,
+      "step": 20,
+      "unit": "px",
+      "label": "Mobile Height",
+      "default": 480
+    },
+    {
+      "type": "range",
+      "id": "card_gap",
+      "min": 8,
+      "max": 32,
+      "step": 2,
+      "unit": "px",
+      "label": "Card Gap",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "card_radius",
+      "min": 4,
+      "max": 32,
+      "step": 2,
+      "unit": "px",
+      "label": "Card Corner Radius",
+      "default": 16
+    },
+    {
+      "type": "header",
+      "content": "Color Customization"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Section Background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Section Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 5,
+      "unit": "px",
+      "label": "Top Padding",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 5,
+      "unit": "px",
+      "label": "Bottom Padding",
+      "default": 60
+    }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Banner Card",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Card Background Image",
+          "info": "1920 x 1080px (16:9) recommended"
+        },
+        {
+          "type": "text",
+          "id": "tag_text",
+          "label": "Top Tag Text",
+          "default": "Eye Powder"
+        },
+        {
+          "type": "textarea",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Boosting Masks With 35% Off"
+        },
+        {
+          "type": "textarea",
+          "id": "subheading",
+          "label": "Subheading",
+          "default": "Refresh and revive your skin with masks designed for instant, visible radiance results."
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "Button Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "ASI - Expand Banner #1",
+      "category": "Hero",
+      "blocks": [
+        {
+          "type": "card",
+          "settings": {
+            "tag_text": "Eye Powder",
+            "heading": "Boosting Masks With 35% Off",
+            "subheading": "Refresh and revive your skin with masks designed for instant, visible radiance results."
+          }
+        },
+        {
+          "type": "card",
+          "settings": {
+            "tag_text": "Skin Care",
+            "heading": "Radiance Creams With 40% Off",
+            "subheading": "Nourishing formulas that boost glow while improving skin texture over time."
+          }
+        },
+        {
+          "type": "card",
+          "settings": {
+            "tag_text": "Body Cream",
+            "heading": "Premium Skincare Picks",
+            "subheading": "Discover expertly curated essentials for healthier, naturally glowing skin every day."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

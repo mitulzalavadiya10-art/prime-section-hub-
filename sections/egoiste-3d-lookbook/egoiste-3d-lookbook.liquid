@@ -1,0 +1,312 @@
+{%- comment -%} Section: ASI - Egoiste 3D #1 | ID: egoiste-3d-lookbook {%- endcomment -%}
+<div class="e3dl-section" id="e3dl-{{ section.id }}" style="--e3dl-height: {{ section.settings.section_height | default: '100vh' }}; --e3dl-bg-color: {{ section.settings.bg_color | default: '#0d0e10' }}; --e3dl-text-color: {{ section.settings.text_color | default: '#ffffff' }}; --e3dl-card-width: {{ section.settings.card_width | default: 360 }}px; --e3dl-card-height: {{ section.settings.card_height | default: 520 }}px; --e3dl-bg-img-opacity: {{ section.settings.bg_img_opacity | default: 85 | divided_by: 100.0 }}; --e3dl-bg-blur: {{ section.settings.bg_blur_amount | default: 2 }}px; --e3dl-pt: {{ section.settings.padding_top | default: 0 }}px; --e3dl-pb: {{ section.settings.padding_bottom | default: 0 }}px;">
+
+  <!-- Full-Bleed Ambient Background Slides -->
+  <div class="e3dl-bg-container">
+    <div class="e3dl-bg-overlay"></div>
+    {% if section.blocks.size > 0 %}
+      {% for block in section.blocks %}
+        {% assign bg_placeholder_index = forloop.index | modulo: 6 | plus: 1 %}
+        <div class="e3dl-bg-slide {% if forloop.first %}e3dl-bg-active{% endif %}" data-e3dl-bg-index="{{ forloop.index0 }}">
+          {% if block.settings.image != blank %}
+            <img src="{{ block.settings.image | image_url: width: 2000 }}" alt="{{ block.settings.title | default: 'Lookbook background' | escape }}" class="e3dl-bg-img" loading="lazy" width="1200" height="800" />
+          {% else %}
+            <div class="e3dl-bg-placeholder">
+              {% assign p_name = 'lifestyle-' | append: bg_placeholder_index %}
+              {{ p_name | placeholder_svg_tag: 'e3dl-bg-placeholder-svg' }}
+            </div>
+          {% endif %}
+        </div>
+      {% endfor %}
+    {% else %}
+      {% for i in (1..4) %}
+        <div class="e3dl-bg-slide {% if forloop.first %}e3dl-bg-active{% endif %}" data-e3dl-bg-index="{{ forloop.index0 }}">
+          <div class="e3dl-bg-placeholder">
+            {% assign p_name = 'lifestyle-' | append: i %}
+            {{ p_name | placeholder_svg_tag: 'e3dl-bg-placeholder-svg' }}
+          </div>
+        </div>
+      {% endfor %}
+    {% endif %}
+  </div>
+
+  <!-- Left Editorial Title -->
+  <div class="e3dl-left-col">
+    {% if section.settings.title != blank %}
+      <h2 class="e3dl-heading">{{ section.settings.title }}</h2>
+    {% endif %}
+  </div>
+
+  <!-- Right Action Link -->
+  <div class="e3dl-right-col">
+    {% if section.settings.link_text != blank %}
+      <a href="{{ section.settings.link_url | default: '#' }}" class="e3dl-discover-link">
+        <span class="e3dl-bullet">•</span>
+        <span class="e3dl-link-text">{{ section.settings.link_text }}</span>
+      </a>
+    {% endif %}
+  </div>
+
+  <!-- Center 3D Cylinder Carousel Viewport -->
+  <div class="e3dl-viewport" data-e3dl-viewport>
+    <!-- Up Navigation Button (Left Side of Card) -->
+    <button type="button" class="e3dl-nav-btn e3dl-prev" data-e3dl-prev aria-label="Previous Slide">
+      <svg width="14" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>
+    </button>
+
+    <!-- Down Navigation Button (Right Side of Card) -->
+    <button type="button" class="e3dl-nav-btn e3dl-next" data-e3dl-next aria-label="Next Slide">
+      <svg width="14" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></svg>
+    </button>
+
+    <!-- 3D Track Container -->
+    <div class="e3dl-track" data-e3dl-track>
+      {% if section.blocks.size > 0 %}
+        {% for block in section.blocks %}
+          {% assign placeholder_index = forloop.index | modulo: 6 | plus: 1 %}
+          <div class="e3dl-card {% if forloop.first %}e3dl-card-active{% endif %}" data-e3dl-card data-e3dl-card-index="{{ forloop.index0 }}" {{ block.shopify_attributes }}>
+            <a href="{{ block.settings.link | default: '#' }}" class="e3dl-card-link">
+              <div class="e3dl-img-wrapper">
+                {% if block.settings.image != blank %}
+                  <img src="{{ block.settings.image | image_url: width: 1000 }}" alt="{{ block.settings.title | default: 'Lookbook item' | escape }}" class="e3dl-card-img" loading="lazy" width="500" height="700" />
+                {% else %}
+                  <div class="e3dl-card-placeholder">
+                    {% assign p_item_name = 'product-' | append: placeholder_index %}
+                    {{ p_item_name | placeholder_svg_tag: 'e3dl-card-placeholder-svg' }}
+                  </div>
+                {% endif %}
+
+                <div class="e3dl-card-overlay"></div>
+
+                <!-- Bottom-Left Caption -->
+                <div class="e3dl-card-caption">
+                  <span class="e3dl-caption-bullet">•</span>
+                  <span class="e3dl-caption-title">{{ block.settings.title | default: 'Athletic Club Item' }}</span>
+                </div>
+              </div>
+            </a>
+          </div>
+        {% endfor %}
+      {% else %}
+        <!-- Default Placeholder Cards -->
+        {% assign default_titles = "Athletic Club Quarter-Zip|Athletic Crest Hoodie|Utility Cargo Joggers|Heritage Wool Sweater" | split: "|" %}
+        {% for title_item in default_titles %}
+          {% assign card_idx = forloop.index0 %}
+          {% assign p_idx = forloop.index %}
+          <div class="e3dl-card {% if forloop.first %}e3dl-card-active{% endif %}" data-e3dl-card data-e3dl-card-index="{{ card_idx }}">
+            <a href="#" class="e3dl-card-link">
+              <div class="e3dl-img-wrapper">
+                <div class="e3dl-card-placeholder">
+                  {% assign p_item_name = 'product-' | append: p_idx %}
+                  {{ p_item_name | placeholder_svg_tag: 'e3dl-card-placeholder-svg' }}
+                </div>
+                <div class="e3dl-card-overlay"></div>
+                <div class="e3dl-card-caption">
+                  <span class="e3dl-caption-bullet">•</span>
+                  <span class="e3dl-caption-title">{{ title_item }}</span>
+                </div>
+              </div>
+            </a>
+          </div>
+        {% endfor %}
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "ASI - Egoiste 3D #1",
+  "tag": "section",
+  "class": "section-egoiste-3d-lookbook",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section Header & Sidebar"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Left Section Title",
+      "default": "Lookbook"
+    },
+    {
+      "type": "text",
+      "id": "link_text",
+      "label": "Right Link Text",
+      "default": "Discover All"
+    },
+    {
+      "type": "url",
+      "id": "link_url",
+      "label": "Right Link URL"
+    },
+    {
+      "type": "select",
+      "id": "section_height",
+      "label": "Section Height",
+      "options": [
+        {
+          "value": "100vh",
+          "label": "Full Screen (100vh)"
+        },
+        {
+          "value": "850px",
+          "label": "Large (850px)"
+        },
+        {
+          "value": "750px",
+          "label": "Medium (750px)"
+        },
+        {
+          "value": "650px",
+          "label": "Small (650px)"
+        }
+      ],
+      "default": "100vh"
+    },
+    {
+      "type": "header",
+      "content": "Background Image Controls"
+    },
+    {
+      "type": "range",
+      "id": "bg_img_opacity",
+      "min": 10,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "label": "Background Image Opacity",
+      "default": 85
+    },
+    {
+      "type": "range",
+      "id": "bg_blur_amount",
+      "min": 0,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Background Blur Amount",
+      "default": 2
+    },
+    {
+      "type": "header",
+      "content": "3D Carousel Card Dimensions"
+    },
+    {
+      "type": "range",
+      "id": "card_width",
+      "min": 260,
+      "max": 520,
+      "step": 10,
+      "unit": "px",
+      "label": "Card Width",
+      "default": 360
+    },
+    {
+      "type": "range",
+      "id": "card_height",
+      "min": 380,
+      "max": 720,
+      "step": 10,
+      "unit": "px",
+      "label": "Card Height",
+      "default": 520
+    },
+    {
+      "type": "header",
+      "content": "Colors & Spacing"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Overlay Color",
+      "default": "#0d0e10"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 0
+    }
+  ],
+  "blocks": [
+    {
+      "type": "lookbook_card",
+      "name": "Lookbook Card",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Lookbook Card Image",
+          "info": "800 x 1000px (4:5) recommended"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Card Caption Title",
+          "default": "Athletic Club Item"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Card Link URL"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "ASI - Egoiste 3D #1",
+      "category": "Hero",
+      "blocks": [
+        {
+          "type": "lookbook_card",
+          "settings": {
+            "title": "Athletic Club Quarter-Zip"
+          }
+        },
+        {
+          "type": "lookbook_card",
+          "settings": {
+            "title": "Athletic Crest Hoodie"
+          }
+        },
+        {
+          "type": "lookbook_card",
+          "settings": {
+            "title": "Utility Cargo Joggers"
+          }
+        },
+        {
+          "type": "lookbook_card",
+          "settings": {
+            "title": "Heritage Wool Sweater"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
+

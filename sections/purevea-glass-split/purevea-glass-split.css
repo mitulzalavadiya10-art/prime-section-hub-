@@ -1,0 +1,174 @@
+/* Purevea Glass Split CSS */
+.pgs-container {
+  width: 100%;
+  padding: var(--pgs-padding-y, 60px) var(--pgs-padding-x, 40px);
+  box-sizing: border-box;
+  background-color: var(--pgs-section-bg, #ffffff);
+}
+
+.pgs-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--pgs-gap, 15px);
+  width: 100%;
+  max-width: var(--pgs-max-width, 1400px);
+  margin: 0 auto;
+}
+
+.pgs-block {
+  position: relative;
+  width: 100%;
+  border-radius: var(--pgs-radius, 16px);
+  overflow: hidden;
+  /* Hardware acceleration for smooth rounded corners */
+  transform: translateZ(0); 
+}
+
+/* Image */
+.pgs-image-wrapper {
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.pgs-image-wrapper::before {
+  content: "";
+  display: block;
+  /* Default aspect ratio is square */
+  padding-bottom: var(--pgs-aspect-ratio, 100%);
+}
+
+.pgs-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s ease;
+}
+
+.pgs-block:hover .pgs-image {
+  transform: scale(1.05);
+}
+
+/* Glassmorphism Overlay Box */
+.pgs-overlay-box {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: var(--pgs-overlay-bg, rgba(255, 255, 255, 0.15));
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  padding: 40px 30px;
+  text-align: center;
+  width: 70%;
+  max-width: 400px;
+  z-index: 2;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+}
+
+/* Subtitle */
+.pgs-subtitle {
+  font-family: var(--font-body-family, sans-serif);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--pgs-text-color, #ffffff);
+  margin: 0 0 12px 0;
+  line-height: 1.2;
+}
+
+/* Heading */
+.pgs-heading {
+  font-family: var(--font-heading-family, sans-serif);
+  font-size: clamp(24px, 3vw, 36px);
+  font-weight: 500;
+  line-height: 1.1;
+  color: var(--pgs-text-color, #ffffff);
+  margin: 0 0 15px 0;
+}
+
+/* Description */
+.pgs-desc {
+  font-family: var(--font-body-family, sans-serif);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--pgs-text-color, #ffffff);
+  margin: 0 0 25px 0;
+  opacity: 0.9;
+}
+
+/* Pill Button */
+.pgs-btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  padding: 12px 30px;
+  background-color: #ffffff;
+  color: #000000;
+  border-radius: 50px;
+  font-family: var(--font-body-family, sans-serif);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.4s cubic-bezier(0.25, 1, 0.3, 1);
+  min-width: 160px;
+  box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.pgs-btn::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background-color: #000000;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s cubic-bezier(0.25, 1, 0.3, 1);
+  z-index: -1;
+  border-radius: 50px;
+}
+
+.pgs-btn:hover {
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+.pgs-btn:hover::before {
+  transform: scaleX(1);
+}
+
+/* Responsive Styles */
+@media screen and (max-width: 768px) {
+  .pgs-container {
+    padding: 30px 15px;
+  }
+  
+  .pgs-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .pgs-overlay-box {
+    width: 85%;
+    padding: 30px 20px;
+  }
+  
+  .pgs-heading {
+    font-size: 26px;
+  }
+}

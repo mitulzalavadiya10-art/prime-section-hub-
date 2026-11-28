@@ -1,0 +1,806 @@
+{%- comment -%} Section: ASI - Classic Footer #1 | ID: luxury-editorial-footer {%- endcomment -%}
+{%- comment -%}
+  Prime Section Hub - Luxury Editorial Footer
+  A high-end 5-column luxury brand footer section pairing twin left navigation menus, center brand logo & newsletter block, twin right navigation menus, and a support column. Includes copyright sub-footer, language/currency selectors, payment icons, and floating back-to-top button.
+{%- endcomment -%}
+
+{%- style -%}
+.lef-footer-{{ section.id }} {
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+  background-color: {{ section.settings.bg_color }};
+  color: {{ section.settings.text_color }};
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  overflow: hidden;
+  padding-top: {{ section.settings.padding_top }}px;
+  padding-bottom: {{ section.settings.padding_bottom }}px;
+}
+
+.lef-container-{{ section.id }} {
+  width: 100%;
+  max-width: {{ section.settings.container_max_width }}px;
+  margin: 0 auto;
+  padding: 40px 24px;
+  box-sizing: border-box;
+}
+
+/* 5-Column Grid Layout */
+.lef-grid-{{ section.id }} {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.6fr 1fr 1fr;
+  gap: 32px;
+  align-items: start;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.lef-col-{{ section.id }} {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+.lef-col-heading-{{ section.id }} {
+  font-family: var(--font-heading-family, var(--heading-font-family, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif)) !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 2px !important;
+  color: {{ section.settings.heading_color }} !important;
+  margin: 0 0 20px 0 !important;
+  line-height: 1.2 !important;
+}
+
+.lef-menu-{{ section.id }} {
+  list-style: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+}
+
+.lef-menu-item-{{ section.id }} {
+  margin: 0 !important;
+  padding: 0 !important;
+  list-style: none !important;
+}
+
+.lef-menu-item-{{ section.id }}::before {
+  display: none !important;
+}
+
+.lef-menu-link-{{ section.id }} {
+  font-size: 12px !important;
+  color: {{ section.settings.text_color }} !important;
+  text-decoration: none !important;
+  transition: color 0.2s ease, text-decoration 0.2s ease;
+  line-height: 1.5 !important;
+}
+
+.lef-menu-link-{{ section.id }}:hover,
+.lef-menu-link-{{ section.id }}.active-link {
+  color: {{ section.settings.link_hover_color }} !important;
+  text-decoration: underline !important;
+  text-underline-offset: 3px;
+}
+
+.lef-text-line-{{ section.id }} {
+  font-size: 12px;
+  line-height: 1.6;
+  color: {{ section.settings.text_color }};
+  margin: 0 0 6px 0;
+  opacity: 0.85;
+}
+
+/* Center Brand & Newsletter Column */
+.lef-center-col-{{ section.id }} {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0 12px;
+}
+
+.lef-brand-wrap-{{ section.id }} {
+  margin-bottom: 16px;
+}
+
+.lef-logo-img-{{ section.id }} {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.lef-logo-text-{{ section.id }} {
+  font-family: var(--font-heading-family, var(--heading-font-family, serif, -apple-system)) !important;
+  font-size: 26px !important;
+  font-weight: 400 !important;
+  letter-spacing: 5px !important;
+  text-transform: uppercase !important;
+  color: {{ section.settings.heading_color }} !important;
+  margin: 0 !important;
+}
+
+.lef-newsletter-sub-{{ section.id }} {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: {{ section.settings.heading_color }};
+  margin-bottom: 14px;
+}
+
+.lef-newsletter-form-{{ section.id }} {
+  position: relative;
+  width: 100%;
+  max-width: 320px;
+  margin-bottom: 20px;
+}
+
+.lef-newsletter-input-wrap-{{ section.id }} {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.lef-newsletter-input-{{ section.id }} {
+  width: 100%;
+  height: 42px;
+  padding: 0 40px 0 16px;
+  background-color: {{ section.settings.input_bg_color }};
+  border: 1px solid {{ section.settings.input_border_color }};
+  font-size: 12px;
+  color: {{ section.settings.text_color }};
+  box-sizing: border-box;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.lef-newsletter-input-{{ section.id }}:focus {
+  border-color: #111111;
+}
+
+.lef-newsletter-btn-{{ section.id }} {
+  position: absolute;
+  right: 0;
+  top: 0;
+  height: 100%;
+  width: 40px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: {{ section.settings.heading_color }};
+  transition: opacity 0.2s ease;
+}
+
+.lef-newsletter-btn-{{ section.id }}:hover {
+  opacity: 0.7;
+}
+
+.lef-social-row-{{ section.id }} {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 4px;
+}
+
+.lef-social-link-{{ section.id }} {
+  color: {{ section.settings.text_color }};
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+.lef-social-link-{{ section.id }}:hover {
+  opacity: 0.6;
+}
+
+.lef-social-link-{{ section.id }} svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+
+/* Bottom Bar Sub-Footer */
+.lef-bottom-bar-{{ section.id }} {
+  width: 100%;
+  border-top: 1px solid {{ section.settings.border_color }};
+  padding: 20px 24px;
+  box-sizing: border-box;
+}
+
+.lef-bottom-container-{{ section.id }} {
+  max-width: {{ section.settings.container_max_width }}px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  box-sizing: border-box;
+}
+
+.lef-copyright-{{ section.id }} {
+  font-size: 11px;
+  color: {{ section.settings.text_color }};
+  opacity: 0.85;
+}
+
+.lef-selectors-{{ section.id }} {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.lef-select-box-{{ section.id }} {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.lef-select-box-{{ section.id }} select {
+  appearance: none;
+  background: transparent;
+  border: 1px solid {{ section.settings.input_border_color }};
+  padding: 6px 28px 6px 12px;
+  font-size: 11px;
+  color: {{ section.settings.text_color }};
+  cursor: pointer;
+  outline: none;
+}
+
+.lef-select-box-{{ section.id }} svg {
+  position: absolute;
+  right: 8px;
+  pointer-events: none;
+  width: 10px;
+  height: 10px;
+}
+
+.lef-payments-{{ section.id }} {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.lef-payment-icon-{{ section.id }} {
+  height: 20px;
+  width: auto;
+  display: flex;
+  align-items: center;
+}
+
+.lef-payment-icon-{{ section.id }} svg {
+  height: 20px;
+  width: 32px;
+}
+
+/* Back To Top Floating Button */
+.lef-back-to-top-{{ section.id }} {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: {{ section.settings.btt_bg_color }};
+  color: {{ section.settings.btt_text_color }};
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 99;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.lef-back-to-top-{{ section.id }}.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.lef-back-to-top-{{ section.id }}:hover {
+  transform: translateY(-4px);
+}
+
+.lef-back-to-top-{{ section.id }} svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+@media (max-width: 1100px) {
+  .lef-grid-{{ section.id }} {
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 28px;
+  }
+  .lef-center-col-{{ section.id }} {
+    grid-column: span 3;
+    order: -1;
+    margin-bottom: 24px;
+  }
+}
+
+@media (max-width: 768px) {
+  .lef-footer-{{ section.id }} {
+    padding-top: {{ section.settings.padding_top_mobile }}px;
+    padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+  }
+
+  .lef-grid-{{ section.id }} {
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .lef-center-col-{{ section.id }} {
+    grid-column: span 2;
+  }
+
+  .lef-bottom-container-{{ section.id }} {
+    flex-direction: column;
+    text-align: center;
+    gap: 16px;
+  }
+}
+{%- endstyle -%}
+
+<footer class="lef-footer-{{ section.id }}" id="lef-footer-{{ section.id }}">
+  <div class="lef-container-{{ section.id }}">
+    
+    <div class="lef-grid-{{ section.id }}">
+      
+      <!-- 1. Left Menu Column 1: QUICK LINKS -->
+      <div class="lef-col-{{ section.id }}">
+        <h4 class="lef-col-heading-{{ section.id }}">{{ section.settings.col1_heading | default: "QUICK LINKS" }}</h4>
+        {% if section.settings.col1_menu != blank %}
+          <ul class="lef-menu-{{ section.id }}">
+            {% for link in section.settings.col1_menu.links %}
+              <li class="lef-menu-item-{{ section.id }}">
+                <a href="{{ link.url }}" class="lef-menu-link-{{ section.id }} {% if link.active %}active-link{% endif %}">{{ link.title }}</a>
+              </li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <ul class="lef-menu-{{ section.id }}">
+            <li class="lef-menu-item-{{ section.id }}"><a href="#" class="lef-menu-link-{{ section.id }} active-link">Home</a></li>
+            <li class="lef-menu-item-{{ section.id }}"><a href="#" class="lef-menu-link-{{ section.id }}">About Us</a></li>
+            <li class="lef-menu-item-{{ section.id }}"><a href="#" class="lef-menu-link-{{ section.id }}">Contact Us</a></li>
+            <li class="lef-menu-item-{{ section.id }}"><a href="#" class="lef-menu-link-{{ section.id }}">Blog</a></li>
+            <li class="lef-menu-item-{{ section.id }}"><a href="#" class="lef-menu-link-{{ section.id }}">Faq's</a></li>
+          </ul>
+        {% endif %}
+      </div>
+
+      <!-- 2. Left Menu Column 2: SHOP -->
+      <div class="lef-col-{{ section.id }}">
+        <h4 class="lef-col-heading-{{ section.id }}">{{ section.settings.col2_heading | default: "SHOP" }}</h4>
+        {% if section.settings.col2_menu != blank %}
+          <ul class="lef-menu-{{ section.id }}">
+            {% for link in section.settings.col2_menu.links %}
+              <li class="lef-menu-item-{{ section.id }}">
+                <a href="{{ link.url }}" class="lef-menu-link-{{ section.id }}">{{ link.title }}</a>
+              </li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <ul class="lef-menu-{{ section.id }}">
+            <li class="lef-menu-item-{{ section.id }}"><a href="#" class="lef-menu-link-{{ section.id }}">Rings</a></li>
+            <li class="lef-menu-item-{{ section.id }}"><a href="#" class="lef-menu-link-{{ section.id }}">Earrings</a></li>
+            <li class="lef-menu-item-{{ section.id }}"><a href="#" class="lef-menu-link-{{ section.id }}">Necklaces</a></li>
+            <li class="lef-menu-item-{{ section.id }}"><a href="#" class="lef-menu-link-{{ section.id }}">Bracelets</a></li>
+            <li class="lef-menu-item-{{ section.id }}"><a href="#" class="lef-menu-link-{{ section.id }}">Watch's</a></li>
+          </ul>
+        {% endif %}
+      </div>
+
+      <!-- 3. Center Brand Logo & Newsletter Block -->
+      <div class="lef-col-{{ section.id }} lef-center-col-{{ section.id }}">
+        <div class="lef-brand-wrap-{{ section.id }}">
+          {% if section.settings.logo_image != blank %}
+            <img 
+              src="{{ section.settings.logo_image | image_url: width: 400 }}" 
+              alt="{{ shop.name | escape }}" 
+              class="lef-logo-img-{{ section.id }}" 
+              style="width: {{ section.settings.logo_width }}px;"
+              loading="lazy"
+            />
+          {% else %}
+            <h2 class="lef-logo-text-{{ section.id }}">{{ section.settings.logo_text | default: "NOUK" }}</h2>
+          {% endif %}
+        </div>
+
+        {% if section.settings.newsletter_subheading != blank %}
+          <div class="lef-newsletter-sub-{{ section.id }}">{{ section.settings.newsletter_subheading }}</div>
+        {% endif %}
+
+        {% form 'customer', class: 'lef-newsletter-form-{{ section.id }}' %}
+          <input type="hidden" name="contact[tags]" value="newsletter">
+          <div class="lef-newsletter-input-wrap-{{ section.id }}">
+            <input 
+              type="email" 
+              name="contact[email]" 
+              class="lef-newsletter-input-{{ section.id }}" 
+              placeholder="{{ section.settings.newsletter_placeholder | default: 'Email' }}" 
+              required 
+            />
+            <button type="submit" class="lef-newsletter-btn-{{ section.id }}" aria-label="Subscribe">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </button>
+          </div>
+        {% endform %}
+      </div>
+
+      <!-- 4. Right Menu Column 3: INFORMATION -->
+      <div class="lef-col-{{ section.id }}">
+        <h4 class="lef-col-heading-{{ section.id }}">{{ section.settings.col3_heading | default: "INFORMATION" }}</h4>
+        {% if section.settings.col3_menu != blank %}
+          <ul class="lef-menu-{{ section.id }}">
+            {% for link in section.settings.col3_menu.links %}
+              <li class="lef-menu-item-{{ section.id }}">
+                <a href="{{ link.url }}" class="lef-menu-link-{{ section.id }}">{{ link.title }}</a>
+              </li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <ul class="lef-menu-{{ section.id }}">
+            <li class="lef-menu-item-{{ section.id }}"><a href="#" class="lef-menu-link-{{ section.id }}">Terms of Service</a></li>
+            <li class="lef-menu-item-{{ section.id }}"><a href="#" class="lef-menu-link-{{ section.id }}">Return Policy</a></li>
+            <li class="lef-menu-item-{{ section.id }}"><a href="#" class="lef-menu-link-{{ section.id }}">Shipping</a></li>
+            <li class="lef-menu-item-{{ section.id }}"><a href="#" class="lef-menu-link-{{ section.id }}">Privacy Policy</a></li>
+            <li class="lef-menu-item-{{ section.id }}"><a href="#" class="lef-menu-link-{{ section.id }}">Compare</a></li>
+          </ul>
+        {% endif %}
+      </div>
+
+      <!-- 5. Right Menu Column 4: SUPPORT -->
+      <div class="lef-col-{{ section.id }}">
+        <h4 class="lef-col-heading-{{ section.id }}">{{ section.settings.col4_heading | default: "SUPPORT" }}</h4>
+        {% if section.settings.col4_menu != blank %}
+          <ul class="lef-menu-{{ section.id }}">
+            {% for link in section.settings.col4_menu.links %}
+              <li class="lef-menu-item-{{ section.id }}">
+                <a href="{{ link.url }}" class="lef-menu-link-{{ section.id }}">{{ link.title }}</a>
+              </li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <div class="lef-text-line-{{ section.id }}">Help Center</div>
+          <div class="lef-text-line-{{ section.id }}">{{ section.settings.support_phone | default: "0123 456 789" }}</div>
+          <div class="lef-text-line-{{ section.id }}">{{ section.settings.support_email | default: "info@nouk.com" }}</div>
+        {% endif %}
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Bottom Bar / Sub-footer -->
+  <div class="lef-bottom-bar-{{ section.id }}">
+    <div class="lef-bottom-container-{{ section.id }}">
+      
+      <!-- Copyright -->
+      <div class="lef-copyright-{{ section.id }}">
+        {{ section.settings.copyright_text | default: "© 2026, Nouk Powered By Shopify" }}
+      </div>
+
+      <!-- Payment Icons -->
+      {% if section.settings.payment_image != blank %}
+        <div class="lef-payments-{{ section.id }}">
+          <img 
+            src="{{ section.settings.payment_image | image_url: width: 600 }}" 
+            alt="Payment Methods" 
+            style="width: {{ section.settings.payment_image_width }}px; max-width: 100%; height: auto; display: block;" 
+            loading="lazy" 
+          />
+        </div>
+      {% elsif section.settings.show_payment_icons %}
+        <div class="lef-payments-{{ section.id }}">
+          <span class="lef-payment-icon-{{ section.id }}" title="Visa">
+            <svg viewBox="0 0 38 24"><rect width="38" height="24" rx="3" fill="#1434CB"/><path d="M14.7 16.5l1.9-9.1h3l-1.9 9.1h-3zm9.1-8.9c-.6-.2-1.5-.4-2.6-.4-2.9 0-4.9 1.2-4.9 3 0 1.3 1.4 2 2.5 2.4 1.1.4 1.5.7 1.5 1.1 0 .6-.9.9-1.8.9-1.2 0-1.8-.2-2.8-.5l-.4-.2-.4 2.1c.7.3 2 .5 3.3.5 3.1 0 5.1-1.2 5.1-3.1 0-1-.8-1.8-2.5-2.4-1-.4-1.4-.7-1.4-1.1 0-.4.5-.8 1.6-.8.9 0 1.6.2 2.1.4l.2.1.7-2.1zm5.9-.2h-2.3c-.7 0-1.2.2-1.5.8l-4.3 8.4h3.1l.6-1.5h3.8l.4 1.5h2.8l-2.6-9.2zm-3.5 5.5l1.6-3.7.9 3.7h-2.5zM12.3 7.4L9.4 13.7l-.3-1.4c-.5-1.4-2-2.9-3.7-3.6l2.7 7.8h3.1l4.7-9.1h-3.6z" fill="#fff"/></svg>
+          </span>
+          <span class="lef-payment-icon-{{ section.id }}" title="Mastercard">
+            <svg viewBox="0 0 38 24"><rect width="38" height="24" rx="3" fill="#252525"/><circle cx="15" cy="12" r="7" fill="#EB001B"/><circle cx="23" cy="12" r="7" fill="#F79E1B"/><path d="M19 6.8a6.9 6.9 0 0 0-2.6 5.2 6.9 6.9 0 0 0 2.6 5.2 6.9 6.9 0 0 0 2.6-5.2A6.9 6.9 0 0 0 19 6.8z" fill="#FF5F00"/></svg>
+          </span>
+          <span class="lef-payment-icon-{{ section.id }}" title="Amex">
+            <svg viewBox="0 0 38 24"><rect width="38" height="24" rx="3" fill="#0077C5"/><path d="M8 15.5l1.2-2.8h2.6l1.2 2.8h2.2l-3.3-7h-2.4l-3.3 7H8zm2.5-4.5l.8 1.9h-1.6l.8-1.9zm7.3 4.5v-7h2.2l1.6 4.1 1.6-4.1h2.2v7h-1.9v-4.5l-1.4 3.7h-1l-1.4-3.7v4.5h-1.9z" fill="#fff"/></svg>
+          </span>
+          <span class="lef-payment-icon-{{ section.id }}" title="PayPal">
+            <svg viewBox="0 0 38 24"><rect width="38" height="24" rx="3" fill="#003087"/><path d="M12.5 7h4c1.8 0 3 .8 2.8 2.4-.3 2.1-1.9 3.1-3.6 3.1h-1.5l-.8 4.5h-2.4l1.5-10zm2.2 4h1.2c.9 0 1.6-.4 1.7-1.3.1-.7-.3-1.2-1.2-1.2h-1.1l-.6 2.5z" fill="#0079C1"/><path d="M15.5 8h4c1.8 0 3 .8 2.8 2.4-.3 2.1-1.9 3.1-3.6 3.1h-1.5l-.8 4.5h-2.4l1.5-10zm2.2 4h1.2c.9 0 1.6-.4 1.7-1.3.1-.7-.3-1.2-1.2-1.2h-1.1l-.6 2.5z" fill="#00457C" opacity=".4"/></svg>
+          </span>
+        </div>
+      {% endif %}
+
+    </div>
+  </div>
+
+  <!-- Floating Back-To-Top Button -->
+  {% if section.settings.enable_back_to_top %}
+    <button class="lef-back-to-top-{{ section.id }} lef-back-to-top" aria-label="Back to top">
+      <svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"></polyline></svg>
+    </button>
+  {% endif %}
+
+</footer>
+
+{% schema %}
+{
+  "name": "ASI - Classic Footer #1",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Column 1: Quick Links Menu"
+    },
+    {
+      "type": "text",
+      "id": "col1_heading",
+      "label": "Column 1 Title",
+      "default": "QUICK LINKS"
+    },
+    {
+      "type": "link_list",
+      "id": "col1_menu",
+      "label": "Select Column 1 Menu"
+    },
+    {
+      "type": "header",
+      "content": "Column 2: Shop Menu"
+    },
+    {
+      "type": "text",
+      "id": "col2_heading",
+      "label": "Column 2 Title",
+      "default": "SHOP"
+    },
+    {
+      "type": "link_list",
+      "id": "col2_menu",
+      "label": "Select Column 2 Menu"
+    },
+    {
+      "type": "header",
+      "content": "Center Column: Brand & Newsletter"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo_image",
+      "label": "Brand Logo Image (Optional)",
+      "info": "300 x 100px (PNG with transparent background) recommended"
+    },
+    {
+      "type": "text",
+      "id": "logo_text",
+      "label": "Brand Text Title",
+      "default": "NOUK"
+    },
+    {
+      "type": "range",
+      "id": "logo_width",
+      "min": 50,
+      "max": 250,
+      "step": 10,
+      "unit": "px",
+      "default": 140,
+      "label": "Logo Image Width"
+    },
+    {
+      "type": "text",
+      "id": "newsletter_subheading",
+      "label": "Newsletter Subheading",
+      "default": "SIGN UP FOR 15% OFF"
+    },
+    {
+      "type": "text",
+      "id": "newsletter_placeholder",
+      "label": "Newsletter Input Placeholder",
+      "default": "Email"
+    },
+    {
+      "type": "header",
+      "content": "Column 3: Information Menu"
+    },
+    {
+      "type": "text",
+      "id": "col3_heading",
+      "label": "Column 3 Title",
+      "default": "INFORMATION"
+    },
+    {
+      "type": "link_list",
+      "id": "col3_menu",
+      "label": "Select Column 3 Menu"
+    },
+    {
+      "type": "header",
+      "content": "Column 4: Support Column"
+    },
+    {
+      "type": "text",
+      "id": "col4_heading",
+      "label": "Column 4 Title",
+      "default": "SUPPORT"
+    },
+    {
+      "type": "link_list",
+      "id": "col4_menu",
+      "label": "Select Column 4 Menu"
+    },
+    {
+      "type": "text",
+      "id": "support_phone",
+      "label": "Support Phone Number",
+      "default": "0123 456 789"
+    },
+    {
+      "type": "text",
+      "id": "support_email",
+      "label": "Support Email Address",
+      "default": "info@nouk.com"
+    },
+    {
+      "type": "header",
+      "content": "Sub-Footer & Payment Icons"
+    },
+    {
+      "type": "text",
+      "id": "copyright_text",
+      "label": "Copyright Text",
+      "default": "© 2026, Nouk Powered By Shopify"
+    },
+    {
+      "type": "image_picker",
+      "id": "payment_image",
+      "label": "Custom Payment Icons Image Upload",
+      "info": "120 x 120px (SVG or transparent PNG) recommended"
+    },
+    {
+      "type": "range",
+      "id": "payment_image_width",
+      "min": 50,
+      "max": 350,
+      "step": 10,
+      "unit": "px",
+      "default": 180,
+      "label": "Custom Payment Image Width"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_payment_icons",
+      "label": "Show Payment Method Icons",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_back_to_top",
+      "label": "Enable Floating Back-To-Top Button",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Colors & Spacing"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Footer Background Color",
+      "default": "#f4f4f4"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text & Menu Link Color",
+      "default": "#444444"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Column Heading & Brand Color",
+      "default": "#111111"
+    },
+    {
+      "type": "color",
+      "id": "link_hover_color",
+      "label": "Link Hover Color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "border_color",
+      "label": "Sub-footer Border Color",
+      "default": "#e2e2e2"
+    },
+    {
+      "type": "color",
+      "id": "input_bg_color",
+      "label": "Newsletter Input Background",
+      "default": "#f4f4f4"
+    },
+    {
+      "type": "color",
+      "id": "input_border_color",
+      "label": "Newsletter Input Border",
+      "default": "#cccccc"
+    },
+    {
+      "type": "color",
+      "id": "btt_bg_color",
+      "label": "Back-To-Top Button Background",
+      "default": "#333333"
+    },
+    {
+      "type": "color",
+      "id": "btt_text_color",
+      "label": "Back-To-Top Button Arrow Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "container_max_width",
+      "min": 1000,
+      "max": 1800,
+      "step": 50,
+      "unit": "px",
+      "default": 1400,
+      "label": "Container Max Width"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 20,
+      "max": 120,
+      "step": 5,
+      "unit": "px",
+      "default": 60,
+      "label": "Desktop Padding Top"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 10,
+      "max": 80,
+      "step": 5,
+      "unit": "px",
+      "default": 40,
+      "label": "Desktop Padding Bottom"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "min": 10,
+      "max": 80,
+      "step": 5,
+      "unit": "px",
+      "default": 40,
+      "label": "Mobile Padding Top"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "min": 10,
+      "max": 80,
+      "step": 5,
+      "unit": "px",
+      "default": 20,
+      "label": "Mobile Padding Bottom"
+    }
+  ],
+  "presets": [
+    {
+      "name": "ASI - Classic Footer #1",
+      "category": "Footer"
+    }
+  ]
+}
+{% endschema %}

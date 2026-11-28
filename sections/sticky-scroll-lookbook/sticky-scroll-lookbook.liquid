@@ -1,0 +1,652 @@
+{%- comment -%} Section: ASI - Sticky Scroll #1 | ID: sticky-scroll-lookbook {%- endcomment -%}
+{%- comment -%}
+  -----------------------------------------------------------------------------
+  Sticky Scroll Lookbook — Prime Section Hub
+  High-converting luxury editorial sticky-scroll showcase with stacked cards,
+  left-side active counter, and right-side interactive thumbnail preview dock.
+  -----------------------------------------------------------------------------
+{%- endcomment -%}
+
+{%- liquid
+  assign total_cards = section.blocks.size
+  if total_cards == 0
+    assign total_cards = 1
+  endif
+  assign bg_image = section.settings.background_image
+  assign bg_image_mobile = section.settings.mobile_background_image
+  assign bg_color = section.settings.background_color | default: '#1a221b'
+  assign overlay_opacity = section.settings.overlay_opacity | default: 35
+  assign bg_title_1 = section.settings.bg_title_line_1 | default: 'MADE TO MOVE'
+  assign bg_title_2 = section.settings.bg_title_line_2 | default: 'OUTDOORS'
+  assign bg_title_color = section.settings.bg_title_color | default: '#E8DEB5'
+  assign bg_title_size = section.settings.bg_title_size | default: 68
+  assign show_counter = section.settings.show_counter
+  assign show_dock = section.settings.show_thumbnails
+  assign full_width = section.settings.full_width
+  if full_width == nil
+    assign full_width = true
+  endif
+  assign anim_style = section.settings.animation_style | default: 'stack'
+  assign card_bg = section.settings.card_bg_color | default: '#FFFFFF'
+  assign card_text = section.settings.card_text_color | default: '#111111'
+  assign card_radius = section.settings.card_corner_radius | default: 24
+  assign btn_bg = section.settings.button_bg_color | default: '#000000'
+  assign btn_text = section.settings.button_text_color | default: '#FFFFFF'
+  assign btn_radius = section.settings.button_radius | default: 6
+-%}
+
+{%- style -%}
+  #shopify-section-{{ section.id }} {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+  {%- if full_width -%}
+    #shopify-section-{{ section.id }} {
+      grid-column: 1 / -1 !important;
+    }
+    #shopify-section-{{ section.id }} > .ssl-section,
+    #ssl-section-{{ section.id }} {
+      grid-column: 1 / -1 !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+  {%- else -%}
+    #shopify-section-{{ section.id }} > .ssl-section,
+    #ssl-section-{{ section.id }} {
+      grid-column: 2 !important;
+      width: 100% !important;
+      max-width: 1440px !important;
+      margin-left: auto !important;
+      margin-right: auto !important;
+    }
+  {%- endif -%}
+{%- endstyle -%}
+
+<div
+  class="ssl-section ssl-anim--{{ anim_style }} {% if full_width %}ssl-section--full force-full-width{% else %}ssl-section--contained{% endif %}"
+  id="ssl-section-{{ section.id }}"
+  data-section-id="{{ section.id }}"
+  data-ssl-total="{{ total_cards }}"
+  data-ssl-anim="{{ anim_style }}"
+  style="
+    --ssl-bg-color: {{ bg_color }};
+    --ssl-overlay-opacity: {{ overlay_opacity | divided_by: 100.0 }};
+    --ssl-bg-title-color: {{ bg_title_color }};
+    --ssl-bg-title-size: {{ bg_title_size }}px;
+    --ssl-card-bg: {{ card_bg }};
+    --ssl-card-text: {{ card_text }};
+    --ssl-card-radius: {{ card_radius }}px;
+    --ssl-btn-bg: {{ btn_bg }};
+    --ssl-btn-text: {{ btn_text }};
+    --ssl-btn-radius: {{ btn_radius }}px;
+    --ssl-total-cards: {{ total_cards }};
+  "
+>
+  <div class="ssl-sticky-stage" data-ssl-stage>
+    {%- comment -%} Background Scenic Media {%- endcomment -%}
+    <div class="ssl-bg-media">
+      {%- if bg_image != blank or bg_image_mobile != blank -%}
+        <picture class="ssl-bg-picture">
+          {%- if bg_image_mobile != blank -%}
+            <source
+              media="(max-width: 768px)"
+              srcset="{{ bg_image_mobile | image_url: width: 750 }} 750w, {{ bg_image_mobile | image_url: width: 1100 }} 1100w, {{ bg_image_mobile | image_url: width: 1500 }} 1500w"
+              sizes="100vw"
+            >
+          {%- endif -%}
+          {%- if bg_image != blank -%}
+            {{
+              bg_image
+              | image_url: width: 2560
+              | image_tag:
+                loading: 'eager',
+                fetchpriority: 'high',
+                class: 'ssl-bg-img',
+                widths: '750, 1100, 1600, 2000, 2560',
+                sizes: '100vw'
+            }}
+          {%- else -%}
+            {{
+              bg_image_mobile
+              | image_url: width: 1500
+              | image_tag:
+                loading: 'eager',
+                fetchpriority: 'high',
+                class: 'ssl-bg-img',
+                widths: '750, 1100, 1500',
+                sizes: '100vw'
+            }}
+          {%- endif -%}
+        </picture>
+      {%- else -%}
+        <div class="ssl-bg-fallback"></div>
+      {%- endif -%}
+    </div>
+    <div class="ssl-bg-overlay"></div>
+
+    {%- comment -%} Top Centered Editorial Headline {%- endcomment -%}
+    {%- if bg_title_1 != blank or bg_title_2 != blank -%}
+      <div class="ssl-bg-title-wrap" aria-hidden="true">
+        {%- if bg_title_1 != blank -%}
+          <div class="ssl-bg-title-line">{{ bg_title_1 }}</div>
+        {%- endif -%}
+        {%- if bg_title_2 != blank -%}
+          <div class="ssl-bg-title-line">{{ bg_title_2 }}</div>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    {%- comment -%} Left Counter (01 / 04) {%- endcomment -%}
+    {%- if show_counter -%}
+      <div class="ssl-counter" data-ssl-counter aria-label="Current Look">
+        <span class="ssl-counter-num" data-ssl-counter-num>01</span>
+        <span class="ssl-counter-div">/</span>
+        <span class="ssl-counter-tot">{%- if total_cards < 10 -%}0{%- endif -%}{{ total_cards }}</span>
+      </div>
+    {%- endif -%}
+
+    {%- comment -%} Right Miniature Thumbnails Dock {%- endcomment -%}
+    {%- if show_dock and section.blocks.size > 1 -%}
+      <aside class="ssl-dock" data-ssl-dock aria-label="Lookbook navigation">
+        {%- for block in section.blocks -%}
+          {%- liquid
+            assign t_img = block.settings.thumb_image
+            if t_img == blank
+              assign t_img = block.settings.image
+            endif
+            if t_img == blank
+              assign t_img = block.settings.mobile_image
+            endif
+          -%}
+          <button
+            type="button"
+            class="ssl-thumb {% if forloop.first %}ssl-thumb--active{% endif %}"
+            data-ssl-thumb-idx="{{ forloop.index0 }}"
+            aria-label="View {{ block.settings.title | default: 'Look ' | append: forloop.index }}"
+            {{ block.shopify_attributes }}
+          >
+            {%- if t_img != blank -%}
+              {{
+                t_img
+                | image_url: width: 140
+                | image_tag:
+                  loading: 'lazy',
+                  class: 'ssl-thumb-img',
+                  widths: '60, 100, 140',
+                  sizes: '48px'
+              }}
+            {%- else -%}
+              <div class="ssl-thumb-ph">
+                <span>0{{ forloop.index }}</span>
+              </div>
+            {%- endif -%}
+          </button>
+        {%- endfor -%}
+      </aside>
+    {%- endif -%}
+
+    {%- comment -%} Cards Stacking Deck Container {%- endcomment -%}
+    <div class="ssl-cards-deck" data-ssl-deck>
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign card_idx = forloop.index0
+          assign card_num = forloop.index
+          assign c_layout = block.settings.card_layout | default: 'image_left'
+          assign card_img = block.settings.image
+          assign card_img_mobile = block.settings.mobile_image
+          assign c_title = block.settings.title | default: 'The Trail Layer'
+          assign c_desc = block.settings.description
+          assign feat1 = block.settings.feature_1
+          assign feat2 = block.settings.feature_2
+          assign feat3 = block.settings.feature_3
+          assign btn_lbl = block.settings.button_label | default: 'SHOP THE LOOK'
+          assign btn_url = block.settings.button_link
+        -%}
+        <article
+          class="ssl-card-panel ssl-card-layout--{{ c_layout }} {% if forloop.first %}ssl-card-panel--active{% endif %}"
+          data-ssl-card
+          data-ssl-index="{{ card_idx }}"
+          style="--ssl-card-idx: {{ card_idx }}; z-index: {{ 10 | plus: card_idx }};"
+          id="ssl-card-{{ section.id }}-{{ card_idx }}"
+          {{ block.shopify_attributes }}
+        >
+          {%- comment -%} Left Column: Product / Look Image {%- endcomment -%}
+          <div class="ssl-card-media-col">
+            <div class="ssl-card-media-wrap">
+              {%- if card_img != blank or card_img_mobile != blank -%}
+                <picture class="ssl-card-picture">
+                  {%- if card_img_mobile != blank -%}
+                    <source
+                      media="(max-width: 768px)"
+                      srcset="{{ card_img_mobile | image_url: width: 400 }} 400w, {{ card_img_mobile | image_url: width: 600 }} 600w, {{ card_img_mobile | image_url: width: 800 }} 800w, {{ card_img_mobile | image_url: width: 1000 }} 1000w"
+                      sizes="100vw"
+                    >
+                  {%- endif -%}
+                  {%- if card_img != blank -%}
+                    {{
+                      card_img
+                      | image_url: width: 1200
+                      | image_tag:
+                        loading: 'lazy',
+                        class: 'ssl-card-img',
+                        widths: '400, 600, 800, 1000, 1200',
+                        sizes: '(max-width: 768px) 100vw, 440px'
+                    }}
+                  {%- else -%}
+                    {{
+                      card_img_mobile
+                      | image_url: width: 1000
+                      | image_tag:
+                        loading: 'lazy',
+                        class: 'ssl-card-img',
+                        widths: '400, 600, 800, 1000',
+                        sizes: '100vw'
+                    }}
+                  {%- endif -%}
+                </picture>
+              {%- else -%}
+                <div class="ssl-media-placeholder">
+                  <svg class="ssl-ph-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                    <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                    <polyline points="21 15 16 10 5 21"></polyline>
+                  </svg>
+                  <p class="ssl-ph-text">Select Image {{ card_num }}</p>
+                </div>
+              {%- endif -%}
+              <div class="ssl-card-overlay-scrim" aria-hidden="true"></div>
+            </div>
+          </div>
+
+          {%- comment -%} Right Column: Editorial Copy, Bullets & Button {%- endcomment -%}
+          <div class="ssl-card-content-col">
+            <div class="ssl-card-content-inner">
+              {%- if c_title != blank -%}
+                <h3 class="ssl-card-title">{{ c_title }}</h3>
+              {%- endif -%}
+
+              {%- if c_desc != blank -%}
+                <p class="ssl-card-desc">{{ c_desc }}</p>
+              {%- endif -%}
+
+              {%- if feat1 != blank or feat2 != blank or feat3 != blank -%}
+                <ul class="ssl-features-list">
+                  {%- if feat1 != blank -%}
+                    <li class="ssl-feature-item">
+                      <span class="ssl-check-icon" aria-hidden="true">
+                        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
+                          <polyline points="3.5 8.5 6.5 11.5 12.5 5.5"></polyline>
+                        </svg>
+                      </span>
+                      <span class="ssl-feature-text">{{ feat1 }}</span>
+                    </li>
+                  {%- endif -%}
+
+                  {%- if feat2 != blank -%}
+                    <li class="ssl-feature-item">
+                      <span class="ssl-check-icon" aria-hidden="true">
+                        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
+                          <polyline points="3.5 8.5 6.5 11.5 12.5 5.5"></polyline>
+                        </svg>
+                      </span>
+                      <span class="ssl-feature-text">{{ feat2 }}</span>
+                    </li>
+                  {%- endif -%}
+
+                  {%- if feat3 != blank -%}
+                    <li class="ssl-feature-item">
+                      <span class="ssl-check-icon" aria-hidden="true">
+                        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
+                          <polyline points="3.5 8.5 6.5 11.5 12.5 5.5"></polyline>
+                        </svg>
+                      </span>
+                      <span class="ssl-feature-text">{{ feat3 }}</span>
+                    </li>
+                  {%- endif -%}
+                </ul>
+              {%- endif -%}
+
+              {%- if btn_lbl != blank -%}
+                <div class="ssl-card-cta-row">
+                  {%- if btn_url != blank -%}
+                    <a href="{{ btn_url }}" class="ssl-cta-btn">
+                      <span class="ssl-cta-btn-text">{{ btn_lbl }}</span>
+                      <span class="ssl-cta-btn-arrow" aria-hidden="true">→</span>
+                    </a>
+                  {%- else -%}
+                    <button type="button" class="ssl-cta-btn">
+                      <span class="ssl-cta-btn-text">{{ btn_lbl }}</span>
+                      <span class="ssl-cta-btn-arrow" aria-hidden="true">→</span>
+                    </button>
+                  {%- endif -%}
+                </div>
+              {%- endif -%}
+            </div>
+          </div>
+        </article>
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "ASI - Sticky Scroll #1",
+  "tag": "section",
+  "class": "section section--full-width force-full-width",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Full Width (Edge-to-Edge)",
+      "default": true,
+      "info": "Enable to make this section expand full screen width. Disable to contain inside a max-width layout container."
+    },
+    {
+      "type": "select",
+      "id": "animation_style",
+      "label": "Scroll Animation Style",
+      "options": [
+        {
+          "value": "stack",
+          "label": "Style 1: Stacked Deck (Overlapping 3D Cards)"
+        },
+        {
+          "value": "scroll",
+          "label": "Style 2: 3D Focal Zoom (Continuous Vertical Flow)"
+        },
+        {
+          "value": "horizontal",
+          "label": "Style 3: Horizontal Runway (Kinetic Slide)"
+        },
+        {
+          "value": "flip",
+          "label": "Style 4: 3D Flip & Turn (Editorial Page Reveal)"
+        }
+      ],
+      "default": "stack",
+      "info": "Choose from 4 distinct high-converting editorial animation styles."
+    },
+    {
+      "type": "header",
+      "content": "Backdrop & Atmosphere"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "Scenic Background Image (Desktop)",
+      "info": "1920 x 1080px (16:9) recommended"
+    },
+    {
+      "type": "image_picker",
+      "id": "mobile_background_image",
+      "label": "Scenic Background Image (Mobile - Optional)",
+      "info": "800 x 1200px (2:3) recommended. Vertical backdrop image for mobile screens (max 768px). Leave empty to use desktop image."
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Fallback Color",
+      "default": "#1a221b"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "min": 0,
+      "max": 90,
+      "step": 5,
+      "unit": "%",
+      "label": "Backdrop Darkness Tint",
+      "default": 35
+    },
+    {
+      "type": "header",
+      "content": "Background Big Headline"
+    },
+    {
+      "type": "text",
+      "id": "bg_title_line_1",
+      "label": "Headline Line 1",
+      "default": "MADE TO MOVE"
+    },
+    {
+      "type": "text",
+      "id": "bg_title_line_2",
+      "label": "Headline Line 2",
+      "default": "OUTDOORS"
+    },
+    {
+      "type": "color",
+      "id": "bg_title_color",
+      "label": "Headline Text Color",
+      "default": "#E8DEB5"
+    },
+    {
+      "type": "range",
+      "id": "bg_title_size",
+      "min": 36,
+      "max": 120,
+      "step": 2,
+      "unit": "px",
+      "label": "Headline Font Size",
+      "default": 68
+    },
+    {
+      "type": "header",
+      "content": "Lookbook Navigation"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_counter",
+      "label": "Show Left Dynamic Counter",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_thumbnails",
+      "label": "Show Right Thumbnail Dock",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Look Card Styling"
+    },
+    {
+      "type": "color",
+      "id": "card_bg_color",
+      "label": "Card Background Fill",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "card_text_color",
+      "label": "Card Text Color",
+      "default": "#111111"
+    },
+    {
+      "type": "range",
+      "id": "card_corner_radius",
+      "min": 12,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "label": "Card Corner Roundness",
+      "default": 24
+    },
+    {
+      "type": "header",
+      "content": "Call To Action Button"
+    },
+    {
+      "type": "color",
+      "id": "button_bg_color",
+      "label": "Button Background Color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Button Text Color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "range",
+      "id": "button_radius",
+      "min": 0,
+      "max": 30,
+      "step": 2,
+      "unit": "px",
+      "label": "Button Corner Roundness",
+      "default": 6
+    }
+  ],
+  "blocks": [
+    {
+      "type": "look_card",
+      "name": "Look Card",
+      "settings": [
+        {
+          "type": "select",
+          "id": "card_layout",
+          "label": "Card Layout Style",
+          "options": [
+            {
+              "value": "image_left",
+              "label": "Image Left, Content Right (Default)"
+            },
+            {
+              "value": "image_right",
+              "label": "Image Right, Content Left"
+            },
+            {
+              "value": "image_overlay",
+              "label": "Full Image with Text Overlay"
+            }
+          ],
+          "default": "image_left",
+          "info": "Choose layout for this card: Image Left, Image Right, or Full Image with overlaid text."
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Card Desktop Image",
+          "info": "800 x 1000px (4:5) recommended"
+        },
+        {
+          "type": "image_picker",
+          "id": "mobile_image",
+          "label": "Card Mobile Image (Optional)",
+          "info": "800 x 1200px (2:3) recommended. Custom cropped or vertical image for mobile screens (max 768px). Leave empty to use desktop image."
+        },
+        {
+          "type": "image_picker",
+          "id": "thumb_image",
+          "label": "Thumbnail Image (Optional)",
+          "info": "800 x 1000px (4:5) recommended"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Look Title",
+          "default": "The Trail Layer"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Story Description",
+          "default": "Made for days that start on the trail and go wherever you do — easy, comfortable, and ready to move."
+        },
+        {
+          "type": "text",
+          "id": "feature_1",
+          "label": "Bullet Point 1",
+          "default": "Made to move with you"
+        },
+        {
+          "type": "text",
+          "id": "feature_2",
+          "label": "Bullet Point 2",
+          "default": "Easy comfort from trail to town"
+        },
+        {
+          "type": "text",
+          "id": "feature_3",
+          "label": "Bullet Point 3",
+          "default": "Layer-ready for changing days"
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Button Label",
+          "default": "SHOP THE LOOK"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "Button Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "ASI - Sticky Scroll #1",
+      "settings": {
+        "full_width": true
+      },
+      "blocks": [
+        {
+          "type": "look_card",
+          "settings": {
+            "title": "The Trail Layer",
+            "description": "Made for days that start on the trail and go wherever you do — easy, comfortable, and ready to move.",
+            "feature_1": "Made to move with you",
+            "feature_2": "Easy comfort from trail to town",
+            "feature_3": "Layer-ready for changing days",
+            "button_label": "SHOP THE LOOK"
+          }
+        },
+        {
+          "type": "look_card",
+          "settings": {
+            "title": "Into the Wild",
+            "description": "Built for steeper trails and cooler shade — lightweight layers that keep up when the path gets tougher.",
+            "feature_1": "Light protection on the move",
+            "feature_2": "Easy comfort from trail to town",
+            "feature_3": "Layer-ready for changing days",
+            "button_label": "SHOP THE LOOK"
+          }
+        },
+        {
+          "type": "look_card",
+          "settings": {
+            "title": "Coastal Running",
+            "description": "Designed for comfort, light, breathable layers made for breezy runs, open trails, and miles beside the sea.",
+            "feature_1": "Lightweight wind protection",
+            "feature_2": "Breathable for active days",
+            "feature_3": "Easy freedom of movement",
+            "button_label": "SHOP THE LOOK"
+          }
+        },
+        {
+          "type": "look_card",
+          "settings": {
+            "title": "Alpine Peak",
+            "description": "Engineered for high altitude shifts and brisk mornings — wind-resistant outer shell with thermal balance.",
+            "feature_1": "Wind & mist shield coating",
+            "feature_2": "Ultralight packable structure",
+            "feature_3": "Active 4-way stretch flex",
+            "button_label": "SHOP THE LOOK"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

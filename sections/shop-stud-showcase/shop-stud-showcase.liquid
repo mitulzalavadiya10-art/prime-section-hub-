@@ -1,0 +1,958 @@
+{%- comment -%} Section: ASI - Shop Stud #1 | ID: shop-stud-showcase {%- endcomment -%}
+{%- comment -%}
+  Prime Section Hub - Shop Stud Showcase
+  Clean minimal luxury jewelry product showcase with merchant image uploads, secondary hover image swap, custom badges, and direct Shopify product selection.
+{%- endcomment -%}
+
+{%- style -%}
+.sss-section-{{ section.id }} {
+  padding-top: {{ section.settings.padding_top }}px;
+  padding-bottom: {{ section.settings.padding_bottom }}px;
+  background-color: {{ section.settings.bg_color }};
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.sss-container-{{ section.id }} {
+  max-width: {{ section.settings.container_max_width }}px;
+  margin: 0 auto;
+  padding: 0 24px;
+  box-sizing: border-box;
+}
+
+.sss-header-{{ section.id }} {
+  text-align: {{ section.settings.heading_alignment }};
+  margin-bottom: {{ section.settings.heading_margin_bottom }}px;
+}
+
+.sss-eyebrow-{{ section.id }} {
+  display: inline-block;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  font-size: {{ section.settings.eyebrow_font_size }}px !important;
+  font-weight: 600 !important;
+  text-transform: uppercase !important;
+  letter-spacing: {{ section.settings.eyebrow_letter_spacing }}px !important;
+  color: {{ section.settings.eyebrow_color }} !important;
+  margin-bottom: 8px !important;
+  line-height: 1.2 !important;
+}
+
+.sss-heading-{{ section.id }} {
+  font-family: var(--font-heading-family, var(--heading-font-family, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif)) !important;
+  font-size: clamp(20px, 3vw, {{ section.settings.heading_font_size }}px) !important;
+  font-weight: {{ section.settings.heading_font_weight }} !important;
+  text-transform: {{ section.settings.heading_text_transform }} !important;
+  letter-spacing: {{ section.settings.heading_letter_spacing }}px !important;
+  color: {{ section.settings.heading_color }} !important;
+  margin: 0 0 10px 0 !important;
+  line-height: 1.2 !important;
+}
+
+.sss-subheading-{{ section.id }} {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  font-size: {{ section.settings.subheading_font_size }}px !important;
+  color: {{ section.settings.subheading_color }} !important;
+  margin: 0 !important;
+  line-height: 1.5 !important;
+  opacity: 0.85;
+}
+
+/* Grid Layout */
+.sss-grid-{{ section.id }} {
+  display: grid;
+  grid-template-columns: repeat({{ section.settings.columns_desktop }}, 1fr);
+  gap: {{ section.settings.grid_gap }}px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Product Card */
+.sss-card-{{ section.id }} {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  box-sizing: border-box;
+  background: transparent;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sss-image-wrap-{{ section.id }} {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  box-sizing: border-box;
+  background-color: {{ section.settings.card_bg_color }};
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: {{ section.settings.card_border_radius }}px;
+  {% if section.settings.aspect_ratio == 'square' %}
+    aspect-ratio: 1 / 1;
+  {% elsif section.settings.aspect_ratio == 'portrait' %}
+    aspect-ratio: 4 / 5;
+  {% elsif section.settings.aspect_ratio == 'landscape' %}
+    aspect-ratio: 16 / 10;
+  {% else %}
+    min-height: 280px;
+  {% endif %}
+}
+
+.sss-img-primary-{{ section.id }},
+.sss-img-secondary-{{ section.id }} {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: {{ section.settings.image_fit }};
+  object-position: center;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease;
+  display: block;
+}
+
+.sss-img-secondary-{{ section.id }} {
+  opacity: 0;
+  z-index: 2;
+}
+
+.sss-card-{{ section.id }}:hover .sss-img-primary-{{ section.id }} {
+  transform: scale(1.05);
+}
+
+.sss-card-{{ section.id }}:hover .sss-img-secondary-{{ section.id }} {
+  opacity: 1;
+  transform: scale(1.05);
+}
+
+.sss-placeholder-{{ section.id }} {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: {{ section.settings.card_bg_color }};
+}
+
+.sss-placeholder-{{ section.id }} svg {
+  width: 65%;
+  height: 65%;
+  opacity: 0.25;
+}
+
+/* Badge Pill */
+.sss-badge-{{ section.id }} {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 3;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  text-transform: capitalize !important;
+  letter-spacing: 0.5px !important;
+  line-height: 1.2 !important;
+}
+
+/* Info Details */
+.sss-info-{{ section.id }} {
+  padding-top: 14px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+}
+
+.sss-title-{{ section.id }} {
+  font-family: var(--font-heading-family, var(--heading-font-family, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif)) !important;
+  font-size: {{ section.settings.product_title_font_size }}px !important;
+  font-weight: {{ section.settings.product_title_font_weight }} !important;
+  text-transform: {{ section.settings.product_title_text_transform }} !important;
+  letter-spacing: {{ section.settings.product_title_letter_spacing }}px !important;
+  color: {{ section.settings.product_title_color }} !important;
+  margin: 0 0 6px 0 !important;
+  line-height: 1.35 !important;
+  transition: color 0.2s ease;
+}
+
+.sss-card-{{ section.id }}:hover .sss-title-{{ section.id }} {
+  color: {{ section.settings.product_title_hover_color }} !important;
+}
+
+.sss-price-wrap-{{ section.id }} {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  font-size: {{ section.settings.price_font_size }}px !important;
+  font-weight: 500 !important;
+  line-height: 1.2 !important;
+  color: {{ section.settings.price_color }} !important;
+}
+
+.sss-compare-price-{{ section.id }} {
+  font-size: 0.9em !important;
+  text-decoration: line-through !important;
+  color: {{ section.settings.compare_price_color }} !important;
+  opacity: 0.65;
+}
+
+@media (max-width: 1024px) {
+  .sss-grid-{{ section.id }} {
+    grid-template-columns: repeat({{ section.settings.columns_tablet }}, 1fr);
+    gap: {{ section.settings.grid_gap_mobile }}px;
+  }
+}
+
+@media (max-width: 768px) {
+  .sss-section-{{ section.id }} {
+    padding-top: {{ section.settings.padding_top_mobile }}px;
+    padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+  }
+
+  .sss-container-{{ section.id }} {
+    padding: 0 16px;
+  }
+
+  .sss-grid-{{ section.id }} {
+    grid-template-columns: repeat({{ section.settings.columns_mobile }}, 1fr);
+    gap: {{ section.settings.grid_gap_mobile }}px;
+  }
+
+  .sss-title-{{ section.id }} {
+    font-size: {{ section.settings.product_title_font_size_mobile }}px !important;
+  }
+
+  .sss-price-wrap-{{ section.id }} {
+    font-size: {{ section.settings.price_font_size_mobile }}px !important;
+  }
+}
+{%- endstyle -%}
+
+<div class="sss-section-{{ section.id }}" id="sss-section-{{ section.id }}">
+  <div class="sss-container-{{ section.id }}">
+    
+    <!-- Section Header -->
+    {% if section.settings.heading != blank or section.settings.eyebrow != blank or section.settings.subheading != blank %}
+      <div class="sss-header-{{ section.id }}">
+        {% if section.settings.eyebrow != blank %}
+          <div class="sss-eyebrow-{{ section.id }}">{{ section.settings.eyebrow }}</div>
+        {% endif %}
+
+        {% if section.settings.heading != blank %}
+          <h2 class="sss-heading-{{ section.id }}">{{ section.settings.heading }}</h2>
+        {% endif %}
+
+        {% if section.settings.subheading != blank %}
+          <p class="sss-subheading-{{ section.id }}">{{ section.settings.subheading }}</p>
+        {% endif %}
+      </div>
+    {% endif %}
+
+    <!-- Product Grid Cards -->
+    <div class="sss-grid-{{ section.id }}">
+      {% if section.blocks.size > 0 %}
+        {% for block in section.blocks %}
+          {% assign card_product = block.settings.product %}
+          {% assign card_title = block.settings.custom_title | default: card_product.title %}
+          {% assign card_price = block.settings.custom_price %}
+          {% assign card_compare = block.settings.custom_compare_price %}
+          {% assign card_badge = block.settings.badge_text %}
+          {% assign card_link = block.settings.custom_link | default: card_product.url | default: '#' %}
+
+          <a href="{{ card_link }}" class="sss-card-{{ section.id }}" {{ block.shopify_attributes }}>
+            <div class="sss-image-wrap-{{ section.id }}">
+              
+              <!-- Badge -->
+              {% if card_badge != blank %}
+                <span 
+                  class="sss-badge-{{ section.id }}" 
+                  style="background-color: {{ block.settings.badge_bg_color }}; color: {{ block.settings.badge_text_color }};"
+                >
+                  {{ card_badge }}
+                </span>
+              {% endif %}
+
+              <!-- Images: Merchant Uploaded Image OR Shopify Product Image -->
+              {% if block.settings.custom_image != blank %}
+                <img 
+                  src="{{ block.settings.custom_image | image_url: width: 800 }}" 
+                  alt="{{ card_title | default: 'Product' | escape }}" 
+                  class="sss-img-primary-{{ section.id }}" 
+                  loading="lazy" 
+                />
+                {% if block.settings.custom_hover_image != blank %}
+                  <img 
+                    src="{{ block.settings.custom_hover_image | image_url: width: 800 }}" 
+                    alt="{{ card_title | default: 'Product Secondary' | escape }}" 
+                    class="sss-img-secondary-{{ section.id }}" 
+                    loading="lazy" 
+                  />
+                {% endif %}
+              {% elsif card_product != blank and card_product.featured_image != blank %}
+                <img 
+                  src="{{ card_product.featured_image | image_url: width: 800 }}" 
+                  alt="{{ card_title | escape }}" 
+                  class="sss-img-primary-{{ section.id }}" 
+                  loading="lazy" 
+                />
+                {% if card_product.images.size > 1 %}
+                  <img 
+                    src="{{ card_product.images[1] | image_url: width: 800 }}" 
+                    alt="{{ card_title | escape }}" 
+                    class="sss-img-secondary-{{ section.id }}" 
+                    loading="lazy" 
+                  />
+                {% endif %}
+              {% else %}
+                <div class="sss-placeholder-{{ section.id }}">
+                  {% capture placeholder_svg_name %}{% cycle 'product-1', 'product-2', 'product-3', 'product-4' %}{% endcapture %}
+                  {{ placeholder_svg_name | placeholder_svg_tag }}
+                </div>
+              {% endif %}
+            </div>
+
+            <div class="sss-info-{{ section.id }}">
+              <h3 class="sss-title-{{ section.id }}">
+                {{ card_title | default: 'LUXURY JEWELRY PRODUCT' }}
+              </h3>
+
+              <div class="sss-price-wrap-{{ section.id }}">
+                {% if card_price != blank %}
+                  <span class="sss-price-{{ section.id }}">{{ card_price }}</span>
+                {% elsif card_product != blank %}
+                  <span class="sss-price-{{ section.id }}">{{ card_product.price | money }}</span>
+                {% else %}
+                  <span class="sss-price-{{ section.id }}">$75.00</span>
+                {% endif %}
+
+                {% if card_compare != blank %}
+                  <span class="sss-compare-price-{{ section.id }}">{{ card_compare }}</span>
+                {% elsif card_product != blank and card_product.compare_at_price > card_product.price %}
+                  <span class="sss-compare-price-{{ section.id }}">{{ card_product.compare_at_price | money }}</span>
+                {% endif %}
+              </div>
+            </div>
+          </a>
+        {% endfor %}
+      {% else %}
+        <!-- Default Fallback Cards -->
+        {% assign default_products = "New:PRINCESS DIAMOND EARRINGS STUD EARRINGS:$40.00:$50.00,Sale:DIAMOND ROUND STUD EARRINGS:$150.00:$170.00,:WEDDING BRIDAL BRACELET FOR BRIDES BRIDESMAIDS:From $58.00:,:ROUND CUT MOISSANITE DIAMOND BOLD STUD:$75.00:" | split: "," %}
+        {% for def in default_products %}
+          {% assign def_parts = def | split: ":" %}
+          {% assign def_badge = def_parts[0] %}
+          {% assign def_title = def_parts[1] %}
+          {% assign def_price = def_parts[2] %}
+          {% assign def_compare = def_parts[3] %}
+          <div class="sss-card-{{ section.id }}">
+            <div class="sss-image-wrap-{{ section.id }}">
+              {% if def_badge != blank %}
+                <span class="sss-badge-{{ section.id }}" style="background-color: #000000; color: #ffffff;">{{ def_badge }}</span>
+              {% endif %}
+              <div class="sss-placeholder-{{ section.id }}">
+                {% capture placeholder_svg_name %}{% cycle 'product-1', 'product-2', 'product-3', 'product-4' %}{% endcapture %}
+                {{ placeholder_svg_name | placeholder_svg_tag }}
+              </div>
+            </div>
+            <div class="sss-info-{{ section.id }}">
+              <h3 class="sss-title-{{ section.id }}">{{ def_title }}</h3>
+              <div class="sss-price-wrap-{{ section.id }}">
+                <span class="sss-price-{{ section.id }}">{{ def_price }}</span>
+                {% if def_compare != blank %}
+                  <span class="sss-compare-price-{{ section.id }}">{{ def_compare }}</span>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      {% endif %}
+    </div>
+
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "ASI - Shop Stud #1",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section Header"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading Text",
+      "default": "SHOP STUD"
+    },
+    {
+      "type": "select",
+      "id": "heading_alignment",
+      "label": "Heading Alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "range",
+      "id": "heading_font_size",
+      "min": 18,
+      "max": 54,
+      "step": 2,
+      "unit": "px",
+      "default": 28,
+      "label": "Heading Font Size"
+    },
+    {
+      "type": "select",
+      "id": "heading_font_weight",
+      "label": "Heading Font Weight",
+      "options": [
+        {
+          "value": "400",
+          "label": "Regular"
+        },
+        {
+          "value": "500",
+          "label": "Medium"
+        },
+        {
+          "value": "600",
+          "label": "Semi Bold"
+        },
+        {
+          "value": "700",
+          "label": "Bold"
+        }
+      ],
+      "default": "400"
+    },
+    {
+      "type": "select",
+      "id": "heading_text_transform",
+      "label": "Heading Text Transform",
+      "options": [
+        {
+          "value": "none",
+          "label": "Normal"
+        },
+        {
+          "value": "uppercase",
+          "label": "UPPERCASE"
+        },
+        {
+          "value": "capitalize",
+          "label": "Title Case"
+        }
+      ],
+      "default": "uppercase"
+    },
+    {
+      "type": "range",
+      "id": "heading_letter_spacing",
+      "min": 0,
+      "max": 6,
+      "step": 0.5,
+      "unit": "px",
+      "default": 2,
+      "label": "Heading Letter Spacing"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Color",
+      "default": "#111111"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow Text"
+    },
+    {
+      "type": "range",
+      "id": "eyebrow_font_size",
+      "min": 9,
+      "max": 16,
+      "step": 1,
+      "unit": "px",
+      "default": 11,
+      "label": "Eyebrow Font Size"
+    },
+    {
+      "type": "range",
+      "id": "eyebrow_letter_spacing",
+      "min": 0,
+      "max": 6,
+      "step": 0.5,
+      "unit": "px",
+      "default": 2,
+      "label": "Eyebrow Letter Spacing"
+    },
+    {
+      "type": "color",
+      "id": "eyebrow_color",
+      "label": "Eyebrow Color",
+      "default": "#666666"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading Text"
+    },
+    {
+      "type": "range",
+      "id": "subheading_font_size",
+      "min": 12,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "default": 14,
+      "label": "Subheading Font Size"
+    },
+    {
+      "type": "color",
+      "id": "subheading_color",
+      "label": "Subheading Color",
+      "default": "#666666"
+    },
+    {
+      "type": "range",
+      "id": "heading_margin_bottom",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "unit": "px",
+      "default": 35,
+      "label": "Header Margin Bottom"
+    },
+    {
+      "type": "header",
+      "content": "Grid Layout & Cards"
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "default": 4,
+      "label": "Columns on Desktop"
+    },
+    {
+      "type": "range",
+      "id": "columns_tablet",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "default": 3,
+      "label": "Columns on Tablet"
+    },
+    {
+      "type": "range",
+      "id": "columns_mobile",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "default": 2,
+      "label": "Columns on Mobile"
+    },
+    {
+      "type": "range",
+      "id": "grid_gap",
+      "min": 8,
+      "max": 48,
+      "step": 4,
+      "unit": "px",
+      "default": 24,
+      "label": "Grid Gap (Desktop)"
+    },
+    {
+      "type": "range",
+      "id": "grid_gap_mobile",
+      "min": 8,
+      "max": 32,
+      "step": 2,
+      "unit": "px",
+      "default": 16,
+      "label": "Grid Gap (Mobile)"
+    },
+    {
+      "type": "select",
+      "id": "aspect_ratio",
+      "label": "Product Image Aspect Ratio",
+      "options": [
+        {
+          "value": "square",
+          "label": "Square (1:1)"
+        },
+        {
+          "value": "portrait",
+          "label": "Portrait (4:5)"
+        },
+        {
+          "value": "landscape",
+          "label": "Landscape (16:10)"
+        },
+        {
+          "value": "natural",
+          "label": "Natural"
+        }
+      ],
+      "default": "square"
+    },
+    {
+      "type": "select",
+      "id": "image_fit",
+      "label": "Image Fit Style",
+      "options": [
+        {
+          "value": "cover",
+          "label": "Cover"
+        },
+        {
+          "value": "contain",
+          "label": "Contain"
+        }
+      ],
+      "default": "cover"
+    },
+    {
+      "type": "color",
+      "id": "card_bg_color",
+      "label": "Card Image Background Color",
+      "default": "#f4f4f4"
+    },
+    {
+      "type": "range",
+      "id": "card_border_radius",
+      "min": 0,
+      "max": 20,
+      "step": 2,
+      "unit": "px",
+      "default": 0,
+      "label": "Card Border Radius"
+    },
+    {
+      "type": "header",
+      "content": "Product Card Typography & Colors"
+    },
+    {
+      "type": "range",
+      "id": "product_title_font_size",
+      "min": 10,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "default": 12,
+      "label": "Product Title Font Size (Desktop)"
+    },
+    {
+      "type": "range",
+      "id": "product_title_font_size_mobile",
+      "min": 9,
+      "max": 16,
+      "step": 1,
+      "unit": "px",
+      "default": 11,
+      "label": "Product Title Font Size (Mobile)"
+    },
+    {
+      "type": "select",
+      "id": "product_title_font_weight",
+      "label": "Product Title Font Weight",
+      "options": [
+        {
+          "value": "400",
+          "label": "Regular"
+        },
+        {
+          "value": "500",
+          "label": "Medium"
+        },
+        {
+          "value": "600",
+          "label": "Semi Bold"
+        },
+        {
+          "value": "700",
+          "label": "Bold"
+        }
+      ],
+      "default": "400"
+    },
+    {
+      "type": "select",
+      "id": "product_title_text_transform",
+      "label": "Product Title Text Transform",
+      "options": [
+        {
+          "value": "none",
+          "label": "Normal"
+        },
+        {
+          "value": "uppercase",
+          "label": "UPPERCASE"
+        },
+        {
+          "value": "capitalize",
+          "label": "Title Case"
+        }
+      ],
+      "default": "uppercase"
+    },
+    {
+      "type": "range",
+      "id": "product_title_letter_spacing",
+      "min": 0,
+      "max": 4,
+      "step": 0.5,
+      "unit": "px",
+      "default": 1,
+      "label": "Product Title Letter Spacing"
+    },
+    {
+      "type": "color",
+      "id": "product_title_color",
+      "label": "Product Title Color",
+      "default": "#222222"
+    },
+    {
+      "type": "color",
+      "id": "product_title_hover_color",
+      "label": "Product Title Hover Color",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "price_font_size",
+      "min": 11,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "default": 13,
+      "label": "Price Font Size (Desktop)"
+    },
+    {
+      "type": "range",
+      "id": "price_font_size_mobile",
+      "min": 10,
+      "max": 16,
+      "step": 1,
+      "unit": "px",
+      "default": 12,
+      "label": "Price Font Size (Mobile)"
+    },
+    {
+      "type": "color",
+      "id": "price_color",
+      "label": "Price Color",
+      "default": "#222222"
+    },
+    {
+      "type": "color",
+      "id": "compare_price_color",
+      "label": "Strikethrough Compare Price Color",
+      "default": "#777777"
+    },
+    {
+      "type": "header",
+      "content": "Section Container & Spacing"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Section Background Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "container_max_width",
+      "min": 1000,
+      "max": 1800,
+      "step": 50,
+      "unit": "px",
+      "default": 1400,
+      "label": "Container Max Width"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 10,
+      "max": 120,
+      "step": 5,
+      "unit": "px",
+      "default": 40,
+      "label": "Desktop Padding Top"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 10,
+      "max": 120,
+      "step": 5,
+      "unit": "px",
+      "default": 50,
+      "label": "Desktop Padding Bottom"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "min": 10,
+      "max": 80,
+      "step": 5,
+      "unit": "px",
+      "default": 30,
+      "label": "Mobile Padding Top"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "min": 10,
+      "max": 80,
+      "step": 5,
+      "unit": "px",
+      "default": 35,
+      "label": "Mobile Padding Bottom"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "product_card",
+      "name": "Product Card",
+      "settings": [
+        {
+          "type": "header",
+          "content": "Shopify Product (Optional)"
+        },
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Select Shopify Product"
+        },
+        {
+          "type": "header",
+          "content": "Custom Product Image Upload (Recommended)"
+        },
+        {
+          "type": "image_picker",
+          "id": "custom_image",
+          "label": "Primary Product Image",
+          "info": "1000 x 1000px (1:1) recommended"
+        },
+        {
+          "type": "image_picker",
+          "id": "custom_hover_image",
+          "label": "Secondary Hover Image (Optional)",
+          "info": "1000 x 1000px (1:1) recommended"
+        },
+        {
+          "type": "header",
+          "content": "Custom Product Details"
+        },
+        {
+          "type": "text",
+          "id": "custom_title",
+          "label": "Product Title",
+          "default": "PRINCESS DIAMOND EARRINGS STUD EARRINGS"
+        },
+        {
+          "type": "text",
+          "id": "custom_price",
+          "label": "Price (e.g. $40.00 or From $58.00)",
+          "default": "$40.00"
+        },
+        {
+          "type": "text",
+          "id": "custom_compare_price",
+          "label": "Compare / Strikethrough Price (e.g. $50.00)",
+          "default": "$50.00"
+        },
+        {
+          "type": "url",
+          "id": "custom_link",
+          "label": "Product URL Link"
+        },
+        {
+          "type": "header",
+          "content": "Badge"
+        },
+        {
+          "type": "text",
+          "id": "badge_text",
+          "label": "Badge Text (e.g. New, Sale, Hot)"
+        },
+        {
+          "type": "color",
+          "id": "badge_bg_color",
+          "label": "Badge Background Color",
+          "default": "#000000"
+        },
+        {
+          "type": "color",
+          "id": "badge_text_color",
+          "label": "Badge Text Color",
+          "default": "#ffffff"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "ASI - Shop Stud #1",
+      "category": "Products",
+      "blocks": [
+        {
+          "type": "product_card",
+          "settings": {
+            "custom_title": "PRINCESS DIAMOND EARRINGS STUD EARRINGS",
+            "custom_price": "$40.00",
+            "custom_compare_price": "$50.00",
+            "badge_text": "New",
+            "badge_bg_color": "#000000",
+            "badge_text_color": "#ffffff"
+          }
+        },
+        {
+          "type": "product_card",
+          "settings": {
+            "custom_title": "DIAMOND ROUND STUD EARRINGS",
+            "custom_price": "$150.00",
+            "custom_compare_price": "$170.00",
+            "badge_text": "Sale",
+            "badge_bg_color": "#000000",
+            "badge_text_color": "#ffffff"
+          }
+        },
+        {
+          "type": "product_card",
+          "settings": {
+            "custom_title": "WEDDING BRIDAL BRACELET FOR BRIDES BRIDESMAIDS",
+            "custom_price": "From $58.00"
+          }
+        },
+        {
+          "type": "product_card",
+          "settings": {
+            "custom_title": "ROUND CUT MOISSANITE DIAMOND BOLD STUD",
+            "custom_price": "$75.00"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

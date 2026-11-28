@@ -1,0 +1,425 @@
+{%- comment -%} Section: ASI - Top Selling #1 | ID: luxury-tabbed-product-showcase {%- endcomment -%}
+{% comment %}
+  Top Selling Products Tabbed Showcase
+  Prime Section Hub
+  Luxury collection showcase with spotlight card, secondary image left slide-in hover, and hover Add To Cart.
+{% endcomment %}
+
+<div
+  class="tsp-section tsp-section-{{ section.id }}"
+  id="tsp-section-{{ section.id }}"
+  style="
+    --tsp-bg: {{ section.settings.bg_color }};
+    --tsp-pad-top: {{ section.settings.padding_top }}px;
+    --tsp-pad-bottom: {{ section.settings.padding_bottom }}px;
+    --tsp-max-w: {{ section.settings.max_width }}px;
+    --tsp-title-color: {{ section.settings.title_color }};
+    --tsp-accent-color: {{ section.settings.accent_color }};
+    --tsp-radius: {{ section.settings.card_border_radius }}px;
+    --tsp-btn-bg: {{ section.settings.atc_btn_bg }};
+    --tsp-btn-text: {{ section.settings.atc_btn_text }};
+    --tsp-btn-hover-bg: {{ section.settings.atc_btn_hover_bg }};
+    --tsp-btn-hover-text: {{ section.settings.atc_btn_hover_text }};
+  "
+>
+  <div class="tsp-container">
+    {% comment %} Header & Tabs {% endcomment %}
+    <div class="tsp-header">
+      <div class="tsp-header__left">
+        {% if section.settings.heading != blank %}
+          <h2 class="tsp-heading">{{ section.settings.heading }}</h2>
+        {% endif %}
+        {% if section.settings.subheading != blank %}
+          <p class="tsp-subheading">{{ section.settings.subheading }}</p>
+        {% endif %}
+      </div>
+
+      {% if section.blocks.size > 0 %}
+        <div class="tsp-tabs-nav" role="tablist">
+          {% for block in section.blocks %}
+            {% if block.type == 'collection_tab' %}
+              <button
+                type="button"
+                class="tsp-tab-btn {% if forloop.first %}tsp-tab-btn--active{% endif %}"
+                role="tab"
+                aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+                data-tab-target="tsp-pane-{{ block.id }}"
+                {{ block.shopify_attributes }}
+              >
+                <span>{{ block.settings.tab_title | default: block.settings.collection.title | default: 'Collection' }}</span>
+              </button>
+            {% endif %}
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+
+    {% comment %} Tab Content Panes {% endcomment %}
+    <div class="tsp-tab-content">
+      {% for block in section.blocks %}
+        {% if block.type == 'collection_tab' %}
+          {%- assign coll = block.settings.collection -%}
+          {%- assign prod_limit = block.settings.products_to_show | default: 4 -%}
+
+          <div
+            class="tsp-tab-pane {% if forloop.first %}tsp-tab-pane--active{% endif %}"
+            id="tsp-pane-{{ block.id }}"
+            role="tabpanel"
+          >
+            <div class="tsp-showcase-grid">
+              {% comment %} Left Spotlight Banner Card {% endcomment %}
+              <div class="tsp-spotlight-card">
+                <a href="{{ block.settings.banner_link | default: coll.url | default: '#' }}" class="tsp-spotlight-inner">
+                  <div class="tsp-spotlight-media">
+                    {% if block.settings.banner_image != blank %}
+                      <img
+                        src="{{ block.settings.banner_image | image_url: width: 800 }}"
+                        alt="{{ block.settings.banner_button_text | default: 'Collection Showcase' }}"
+                        loading="lazy"
+                        class="tsp-spotlight-img"
+                      >
+                    {% else %}
+                      {{ 'collection-1' | placeholder_svg_tag: 'tsp-spotlight-img tsp-placeholder-svg' }}
+                    {% endif %}
+                  </div>
+                  {% if block.settings.banner_button_text != blank %}
+                    <div class="tsp-spotlight-pill">
+                      <span class="tsp-pill-btn">{{ block.settings.banner_button_text }}</span>
+                    </div>
+                  {% endif %}
+                </a>
+              </div>
+
+              {% comment %} Product Cards Slider / Grid {% endcomment %}
+              <div class="tsp-products-slider tsp-products-slider--{{ section.settings.mobile_layout | default: 'scroll' }}">
+                {% if coll != blank and coll.products_count > 0 %}
+                  {% for product in coll.products limit: prod_limit %}
+                    <div class="tsp-product-card" data-product-id="{{ product.id }}">
+                      <div class="tsp-card-media-wrap">
+                        <a href="{{ product.url }}" class="tsp-product-link">
+                          {% if product.featured_image != blank %}
+                            <img
+                              src="{{ product.featured_image | image_url: width: 700 }}"
+                              alt="{{ product.title | escape }}"
+                              loading="lazy"
+                              class="tsp-img tsp-img--primary"
+                            >
+                          {% else %}
+                            {{ 'product-1' | placeholder_svg_tag: 'tsp-img tsp-img--primary tsp-placeholder-svg' }}
+                          {% endif %}
+
+                          {% if product.images.size > 1 %}
+                            <img
+                              src="{{ product.images[1] | image_url: width: 700 }}"
+                              alt="{{ product.title | escape }}"
+                              loading="lazy"
+                              class="tsp-img tsp-img--hover"
+                            >
+                          {% elsif product.featured_image != blank %}
+                            <img
+                              src="{{ product.featured_image | image_url: width: 700 }}"
+                              alt="{{ product.title | escape }}"
+                              loading="lazy"
+                              class="tsp-img tsp-img--hover"
+                            >
+                          {% endif %}
+                        </a>
+
+                        {% comment %} Mobile Quick Touch Image Indicator {% endcomment %}
+                        {% if product.images.size > 1 %}
+                          <button type="button" class="tsp-mobile-flip-btn" aria-label="Toggle Image Preview">
+                            <span>⇄</span>
+                          </button>
+                        {% endif %}
+
+                        {% comment %} Add To Cart Button {% endcomment %}
+                        <div class="tsp-atc-wrapper">
+                          <button
+                            type="button"
+                            class="tsp-atc-btn"
+                            data-variant-id="{{ product.first_available_variant.id }}"
+                            {% unless product.available %}disabled{% endunless %}
+                          >
+                            <span class="tsp-atc-text">
+                              {% if product.available %}Add To Cart{% else %}Sold Out{% endif %}
+                            </span>
+                          </button>
+                        </div>
+                      </div>
+
+                      <div class="tsp-product-info">
+                        <a href="{{ product.url }}" class="tsp-product-title">
+                          {{ product.title }}
+                        </a>
+                        <div class="tsp-product-price">
+                          <span class="tsp-price-regular {% if product.compare_at_price > product.price %}tsp-price--sale{% endif %}">
+                            {{ product.price | money }}
+                          </span>
+                          {% if product.compare_at_price > product.price %}
+                            <span class="tsp-price-compare">
+                              {{ product.compare_at_price | money }}
+                            </span>
+                          {% endif %}
+                        </div>
+                      </div>
+                    </div>
+                  {% endfor %}
+                {% else %}
+                  {% comment %} High quality fallback mock products with standard Shopify placeholder SVGs {% endcomment %}
+                  {% assign ph_titles = "Designs Woolrich Klettersack Backpack,M initial pendant necklace,Spiral Ring,Drop Pendant" | split: "," %}
+                  {% assign ph_prices = "$172,$99,$190,$109" | split: "," %}
+                  {% assign ph_old_prices = ",$120,,$130" | split: "," %}
+
+                  {% for idx in (0..3) %}
+                    {% assign svg_num = idx | plus: 1 %}
+                    <div class="tsp-product-card">
+                      <div class="tsp-card-media-wrap">
+                        <a href="#" class="tsp-product-link">
+                          {{ 'product-' | append: svg_num | placeholder_svg_tag: 'tsp-img tsp-img--primary tsp-placeholder-svg' }}
+                          {{ 'collection-' | append: svg_num | placeholder_svg_tag: 'tsp-img tsp-img--hover tsp-placeholder-svg' }}
+                        </a>
+
+                        <button type="button" class="tsp-mobile-flip-btn" aria-label="Toggle Image Preview">
+                          <span>⇄</span>
+                        </button>
+
+                        <div class="tsp-atc-wrapper">
+                          <button type="button" class="tsp-atc-btn">
+                            <span class="tsp-atc-text">Add To Cart</span>
+                          </button>
+                        </div>
+                      </div>
+
+                      <div class="tsp-product-info">
+                        <a href="#" class="tsp-product-title">
+                          {{ ph_titles[idx] }}
+                        </a>
+                        <div class="tsp-product-price">
+                          <span class="tsp-price-regular {% if ph_old_prices[idx] != blank %}tsp-price--sale{% endif %}">
+                            {{ ph_prices[idx] }}
+                          </span>
+                          {% if ph_old_prices[idx] != blank %}
+                            <span class="tsp-price-compare">
+                              {{ ph_old_prices[idx] }}
+                            </span>
+                          {% endif %}
+                        </div>
+                      </div>
+                    </div>
+                  {% endfor %}
+                {% endif %}
+              </div>
+            </div>
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "ASI - Top Selling #1",
+  "tag": "section",
+  "class": "section-top-selling-showcase",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Header Typography"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Top Selling Products"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Commodo sociosqu venenatis cras dolor sagittis integer luctus sem primis eget maecenas."
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "Heading Color",
+      "default": "#98651e"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Active Tab & Sale Accent",
+      "default": "#d32f2f"
+    },
+    {
+      "type": "header",
+      "content": "Layout & Spacing"
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "label": "Container Max Width",
+      "min": 1000,
+      "max": 1600,
+      "step": 50,
+      "unit": "px",
+      "default": 1400
+    },
+    {
+      "type": "range",
+      "id": "card_border_radius",
+      "label": "Card Border Radius",
+      "min": 0,
+      "max": 24,
+      "step": 2,
+      "unit": "px",
+      "default": 4
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Section Background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding Top",
+      "min": 0,
+      "max": 120,
+      "step": 5,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding Bottom",
+      "min": 0,
+      "max": 120,
+      "step": 5,
+      "unit": "px",
+      "default": 60
+    },
+    {
+      "type": "header",
+      "content": "Mobile Settings"
+    },
+    {
+      "type": "select",
+      "id": "mobile_layout",
+      "label": "Mobile Products Layout",
+      "options": [
+        {
+          "value": "scroll",
+          "label": "Horizontal Swipe Slider (User-Friendly)"
+        },
+        {
+          "value": "grid",
+          "label": "2-Column Grid"
+        }
+      ],
+      "default": "scroll"
+    },
+    {
+      "type": "header",
+      "content": "Add to Cart Button Styling"
+    },
+    {
+      "type": "color",
+      "id": "atc_btn_bg",
+      "label": "Button Background",
+      "default": "#121212"
+    },
+    {
+      "type": "color",
+      "id": "atc_btn_text",
+      "label": "Button Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "atc_btn_hover_bg",
+      "label": "Button Hover Background",
+      "default": "#98651e"
+    },
+    {
+      "type": "color",
+      "id": "atc_btn_hover_text",
+      "label": "Button Hover Text Color",
+      "default": "#ffffff"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "collection_tab",
+      "name": "Collection Tab",
+      "settings": [
+        {
+          "type": "text",
+          "id": "tab_title",
+          "label": "Tab Label",
+          "default": "Rings"
+        },
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        },
+        {
+          "type": "range",
+          "id": "products_to_show",
+          "label": "Products to Show",
+          "min": 2,
+          "max": 8,
+          "step": 1,
+          "default": 4
+        },
+        {
+          "type": "header",
+          "content": "Spotlight Banner (Left Card)"
+        },
+        {
+          "type": "image_picker",
+          "id": "banner_image",
+          "label": "Spotlight Banner Image",
+          "info": "900 x 1200px (3:4) recommended"
+        },
+        {
+          "type": "text",
+          "id": "banner_button_text",
+          "label": "Spotlight Button Text",
+          "default": "Accessories"
+        },
+        {
+          "type": "url",
+          "id": "banner_link",
+          "label": "Spotlight Button Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "ASI - Top Selling #1",
+      "category": "Collections",
+      "blocks": [
+        {
+          "type": "collection_tab",
+          "settings": {
+            "tab_title": "Rings",
+            "banner_button_text": "Accessories"
+          }
+        },
+        {
+          "type": "collection_tab",
+          "settings": {
+            "tab_title": "Necklaces",
+            "banner_button_text": "Accessories"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

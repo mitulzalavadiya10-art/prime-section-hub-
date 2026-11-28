@@ -1,0 +1,278 @@
+{%- comment -%} Section: ASI - Luxury Split #1 | ID: luxury-split-countdown-banner {%- endcomment -%}
+{% comment %}
+  Luxury Split Countdown Banner
+  Prime Section Hub
+  High-end 3-column promo banner with live countdown timer, dual portrait media cards (with desktop & optional mobile image overrides), and luxury typography.
+{% endcomment %}
+
+<div
+  class="lsc-section lsc-section-{{ section.id }} color-{{ section.settings.color_scheme | default: 'scheme-1' }} gradient"
+  id="lsc-section-{{ section.id }}"
+  style="
+    --lsc-bg: {{ section.settings.section_bg }};
+    --lsc-card-bg: {{ section.settings.card_bg }};
+    --lsc-text-color: {{ section.settings.text_color }};
+    --lsc-btn-bg: {{ section.settings.btn_bg }};
+    --lsc-btn-text: {{ section.settings.btn_text }};
+    --lsc-pad-top: {{ section.settings.padding_top }}px;
+    --lsc-pad-bottom: {{ section.settings.padding_bottom }}px;
+    --lsc-max-w: {{ section.settings.max_width }}px;
+  "
+>
+  <div class="lsc-container {% if section.settings.enable_full_width %}lsc-container--full-width{% endif %}">
+    <div class="lsc-grid">
+      {% comment %} Left Media Card {% endcomment %}
+      <div class="lsc-media-card lsc-media-left">
+        {% if section.settings.image_left != blank %}
+          <img
+            src="{{ section.settings.image_left | image_url: width: 800 }}"
+            alt="{{ section.settings.heading | escape }} left desktop image"
+            loading="lazy"
+            class="lsc-img lsc-img--desktop {% if section.settings.image_left_mobile != blank %}lsc-has-mobile-img{% endif %}"
+            width="800"
+            height="1100"
+          >
+        {% else %}
+          {{ 'lifestyle-1' | placeholder_svg_tag: 'lsc-img lsc-img--desktop lsc-placeholder' }}
+        {% endif %}
+
+        {% if section.settings.image_left_mobile != blank %}
+          <img
+            src="{{ section.settings.image_left_mobile | image_url: width: 800 }}"
+            alt="{{ section.settings.heading | escape }} left mobile image"
+            loading="lazy"
+            class="lsc-img lsc-img--mobile"
+            width="800"
+            height="1100"
+          >
+        {% endif %}
+      </div>
+
+      {% comment %} Center Content Card {% endcomment %}
+      <div class="lsc-content-card">
+        {% if section.settings.subtitle != blank %}
+          <span class="lsc-subtitle">{{ section.settings.subtitle }}</span>
+        {% endif %}
+
+        {% comment %} Live Real-Time Countdown Timer {% endcomment %}
+        <div class="lsc-timer-wrap" data-end-date="{{ section.settings.end_date | default: '2026-12-31 23:59:59' }}">
+          <div class="lsc-timer-grid">
+            <div class="lsc-timer-unit lsc-unit-days">
+              <span class="lsc-num lsc-days">00</span>
+              <span class="lsc-lbl">DAYS</span>
+            </div>
+            <span class="lsc-dot">:</span>
+
+            <div class="lsc-timer-unit lsc-unit-hours">
+              <span class="lsc-num lsc-hours">00</span>
+              <span class="lsc-lbl">HRS</span>
+            </div>
+            <span class="lsc-dot">:</span>
+
+            <div class="lsc-timer-unit lsc-unit-minutes">
+              <span class="lsc-num lsc-mins">00</span>
+              <span class="lsc-lbl">MIN</span>
+            </div>
+            <span class="lsc-dot">:</span>
+
+            <div class="lsc-timer-unit lsc-unit-seconds">
+              <span class="lsc-num lsc-secs">00</span>
+              <span class="lsc-lbl">SEC</span>
+            </div>
+          </div>
+        </div>
+
+        {% if section.settings.description != blank %}
+          <p class="lsc-description">{{ section.settings.description }}</p>
+        {% endif %}
+
+        {% if section.settings.cta_text != blank %}
+          <a href="{{ section.settings.cta_link | default: '#' }}" class="lsc-btn">
+            <span>{{ section.settings.cta_text }}</span>
+          </a>
+        {% endif %}
+      </div>
+
+      {% comment %} Right Media Card {% endcomment %}
+      <div class="lsc-media-card lsc-media-right">
+        {% if section.settings.image_right != blank %}
+          <img
+            src="{{ section.settings.image_right | image_url: width: 800 }}"
+            alt="{{ section.settings.heading | escape }} right desktop image"
+            loading="lazy"
+            class="lsc-img lsc-img--desktop {% if section.settings.image_right_mobile != blank %}lsc-has-mobile-img{% endif %}"
+            width="800"
+            height="1100"
+          >
+        {% else %}
+          {{ 'lifestyle-2' | placeholder_svg_tag: 'lsc-img lsc-img--desktop lsc-placeholder' }}
+        {% endif %}
+
+        {% if section.settings.image_right_mobile != blank %}
+          <img
+            src="{{ section.settings.image_right_mobile | image_url: width: 800 }}"
+            alt="{{ section.settings.heading | escape }} right mobile image"
+            loading="lazy"
+            class="lsc-img lsc-img--mobile"
+            width="800"
+            height="1100"
+          >
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "ASI - Luxury Split #1",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content Settings"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle Badge",
+      "default": "LIMITED OFFER"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description Text",
+      "default": "Save up to 25% on everyday skincare essentials. Build a routine that works for your skin—before the offer ends"
+    },
+    {
+      "type": "text",
+      "id": "cta_text",
+      "label": "Button Label",
+      "default": "SHOP THE SALE"
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "Button Link"
+    },
+    {
+      "type": "text",
+      "id": "end_date",
+      "label": "Countdown End Date",
+      "default": "2026-12-31 23:59:59",
+      "info": "Format: YYYY-MM-DD HH:MM:SS"
+    },
+    {
+      "type": "header",
+      "content": "Media Settings"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_left",
+      "label": "Left Desktop Image",
+      "info": "800 x 1000px (4:5) recommended"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_left_mobile",
+      "label": "Left Mobile Image (Optional)",
+      "info": "800 x 1200px (2:3) recommended"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_right",
+      "label": "Right Desktop Image",
+      "info": "800 x 1000px (4:5) recommended"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_right_mobile",
+      "label": "Right Mobile Image (Optional)",
+      "info": "800 x 1200px (2:3) recommended"
+    },
+    {
+      "type": "header",
+      "content": "Layout Settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_full_width",
+      "label": "Enable Full Width Layout",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "min": 1000,
+      "max": 1600,
+      "step": 50,
+      "unit": "px",
+      "label": "Maximum Width",
+      "default": 1350
+    },
+    {
+      "type": "header",
+      "content": "Color Settings"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color Scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "color",
+      "id": "section_bg",
+      "label": "Section Background",
+      "default": "#f5f3ee"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "btn_bg",
+      "label": "Button Background",
+      "default": "#18181b"
+    },
+    {
+      "type": "color",
+      "id": "btn_text",
+      "label": "Button Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Section Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Top Padding",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom Padding",
+      "default": 60
+    }
+  ],
+  "presets": [
+    {
+      "name": "ASI - Luxury Split #1",
+      "category": "Promo"
+    }
+  ]
+}
+{% endschema %}

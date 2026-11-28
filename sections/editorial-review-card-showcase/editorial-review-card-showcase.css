@@ -1,0 +1,386 @@
+/* Editorial Review Card Showcase - Stylesheet */
+
+.erc-section {
+  width: 100%;
+  background-color: var(--erc-bg-color, #ffffff);
+  padding-top: var(--erc-padding-top, 60px);
+  padding-bottom: var(--erc-padding-bottom, 60px);
+  box-sizing: border-box;
+}
+
+.erc-container {
+  max-width: var(--erc-max-width, 1320px);
+  margin: 0 auto;
+  padding-left: 24px;
+  padding-right: 24px;
+  box-sizing: border-box;
+}
+
+/* Edge-To-Edge Full Width Mode */
+.erc-section.erc-full-width .erc-container {
+  max-width: 100% !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+.erc-section.erc-full-width .erc-header,
+.erc-section.erc-full-width .erc-header-divider {
+  padding-left: 24px;
+  padding-right: 24px;
+  box-sizing: border-box;
+}
+
+/* Header Area */
+.erc-header {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.erc-header-subtitle {
+  font-size: 13px;
+  font-weight: 500;
+  color: #71717a;
+  letter-spacing: 0.02em;
+}
+
+.erc-header-title {
+  font-family: var(--heading-font-family, "Playfair Display", "Cormorant Garamond", Georgia, serif);
+  font-size: clamp(28px, 3.5vw, 40px);
+  font-weight: 400;
+  color: #18181b;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.erc-header-divider {
+  width: 100%;
+  height: 1px;
+  background-color: #e4e4e7;
+  margin-bottom: 48px;
+}
+
+/* Slider Track & Slide */
+.erc-slider-outer {
+  position: relative;
+  width: 100%;
+}
+
+.erc-slides-track {
+  position: relative;
+  width: 100%;
+}
+
+.erc-slide {
+  display: none;
+  width: 100%;
+  opacity: 0;
+  transition: opacity 0.5s ease-in-out;
+}
+
+.erc-slide.active {
+  display: block;
+  opacity: 1;
+}
+
+/* 2-Column Split Grid */
+.erc-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+@media screen and (min-width: 990px) {
+  .erc-grid {
+    grid-template-columns: 1.05fr 1fr;
+    gap: 64px;
+  }
+}
+
+/* Left Column Media & Overlapping Card */
+.erc-left-col {
+  width: 100%;
+}
+
+.erc-lifestyle-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background-color: #f4f4f5;
+  overflow: visible;
+}
+
+.erc-lifestyle-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.erc-placeholder-svg {
+  background-color: #e4e4e7;
+}
+
+/* Floating Overlapping Product Card */
+.erc-product-card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 250px;
+  background-color: #f6f6f4;
+  padding: 16px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+  box-sizing: border-box;
+  z-index: 5;
+}
+
+@media screen and (min-width: 750px) {
+  .erc-product-card {
+    width: 280px;
+    padding: 20px;
+    top: 50%;
+    left: 45%;
+  }
+}
+
+.erc-product-media-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background-color: #f0f0ee;
+  margin-bottom: 14px;
+  overflow: hidden;
+}
+
+.erc-product-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 12px;
+  box-sizing: border-box;
+  display: block;
+}
+
+/* Quick Add Button on Card */
+.erc-card-quick-add {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 36px;
+  height: 36px;
+  background: #000000;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.erc-card-quick-add:hover {
+  background-color: #27272a;
+  transform: scale(1.05);
+}
+
+.erc-product-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.erc-product-title {
+  font-size: 13px;
+  font-weight: 500;
+  color: #18181b;
+  text-decoration: none;
+  line-height: 1.3;
+}
+.erc-product-title:hover {
+  text-decoration: underline;
+}
+
+.erc-product-price {
+  font-size: 13px;
+  font-weight: 600;
+  color: #18181b;
+}
+
+/* Right Column Content */
+.erc-right-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.erc-review-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 580px;
+  margin: 0 auto;
+}
+
+/* Rating Row */
+.erc-rating-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.erc-rating-score {
+  font-size: 13px;
+  font-weight: 600;
+  color: #18181b;
+}
+
+.erc-rating-stars {
+  display: flex;
+  gap: 4px;
+}
+
+.erc-star {
+  font-size: 14px;
+}
+.erc-star.filled {
+  color: #18181b;
+}
+.erc-star.empty {
+  color: #d4d4d8;
+}
+
+/* Quote Typography */
+.erc-quote {
+  font-family: var(--heading-font-family, "Playfair Display", "Cormorant Garamond", Georgia, serif);
+  font-size: clamp(20px, 2.6vw, 30px);
+  font-weight: 400;
+  line-height: 1.35;
+  color: var(--heading-color, #18181b);
+  margin: 0 0 32px 0;
+  padding: 0;
+  quotes: none;
+}
+
+/* Author Meta */
+.erc-author-block {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.erc-author-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.erc-author-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.erc-author-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: #18181b;
+  margin: 0;
+  line-height: 1.3;
+}
+
+.erc-author-role {
+  font-size: 12px;
+  color: #71717a;
+  line-height: 1.3;
+}
+
+/* Carousel Dots Navigation */
+.erc-dots-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 36px;
+}
+
+.erc-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #d4d4d8;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.erc-dot:hover {
+  background-color: #a1a1aa;
+}
+
+.erc-dot.active {
+  background-color: #18181b;
+  transform: scale(1.3);
+}
+
+/* Mobile Adjustments */
+@media screen and (max-width: 749px) {
+  .erc-section {
+    padding-top: max(24px, calc(var(--erc-padding-top, 60px) * 0.55));
+    padding-bottom: max(24px, calc(var(--erc-padding-bottom, 60px) * 0.55));
+  }
+
+  .erc-container {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+
+  .erc-header-divider {
+    margin-bottom: 28px;
+  }
+
+  .erc-grid {
+    gap: 24px;
+  }
+
+  .erc-lifestyle-media {
+    aspect-ratio: 4 / 3;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .erc-product-card {
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
+    width: 100%;
+    margin: 16px 0 0 0;
+    border-radius: 4px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+  }
+
+  .erc-quote {
+    font-size: clamp(18px, 5vw, 24px);
+    line-height: 1.4;
+    margin-bottom: 20px;
+  }
+
+  .erc-rating-wrap {
+    margin-bottom: 16px;
+  }
+
+  .erc-author-block {
+    justify-content: center;
+  }
+
+  .erc-dots-nav {
+    margin-top: 24px;
+  }
+}

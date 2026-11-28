@@ -1,0 +1,141 @@
+/*
+  Prime Section Hub - Loved By Customers Stylesheet
+*/
+
+.lbc-wrap {
+  padding-top: var(--padding-mobile-top);
+  padding-bottom: var(--padding-mobile-bottom);
+  box-sizing: border-box;
+}
+
+@media screen and (min-width: 750px) {
+  .lbc-wrap {
+    padding-top: var(--padding-desktop-top);
+    padding-bottom: var(--padding-desktop-bottom);
+  }
+}
+
+.lbc-wrap .lbc-container {
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding-left: 2rem;
+  padding-right: 2rem;
+  box-sizing: border-box;
+}
+
+.lbc-wrap * {
+  box-sizing: border-box;
+}
+
+.lbc-wrap .lbc-header {
+  border-top: 1px solid #E5E5E5;
+  border-bottom: 1px solid #E5E5E5;
+  padding: 24px 0;
+  margin-bottom: 40px;
+}
+
+.lbc-wrap .lbc-title {
+  font-family: var(--font-heading-family), serif;
+  font-size: 26px;
+  font-weight: 400;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin: 0;
+  color: #121212;
+}
+
+.lbc-wrap .lbc-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 40px;
+}
+
+.lbc-wrap .lbc-image-wrapper {
+  width: 100%;
+  position: relative;
+}
+
+.lbc-wrap .lbc-image-wrapper img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  max-height: 550px;
+}
+
+.lbc-wrap .lbc-reviews-wrapper {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 48px;
+  align-content: center;
+}
+
+.lbc-wrap .lbc-review-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.lbc-wrap .lbc-review-heading {
+  font-family: var(--font-heading-family), serif;
+  font-size: 22px;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-top: 0;
+  margin-bottom: 20px;
+  color: #121212;
+}
+
+.lbc-wrap .lbc-review-text {
+  font-family: var(--font-body-family), sans-serif;
+  font-size: 15px;
+  line-height: 1.7;
+  color: #4A4A4A;
+  margin-top: 0;
+  margin-bottom: 40px;
+}
+
+.lbc-wrap .lbc-author-meta {
+  margin-top: auto;
+}
+
+.lbc-wrap .lbc-author-name {
+  display: block;
+  font-family: var(--font-body-family), sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: #121212;
+  margin-bottom: 4px;
+}
+
+.lbc-wrap .lbc-author-role {
+  display: block;
+  font-family: var(--font-body-family), sans-serif;
+  font-size: 13px;
+  color: #707070;
+}
+
+@media screen and (min-width: 990px) {
+  .lbc-wrap .lbc-grid {
+    grid-template-columns: 42% 58%;
+    gap: 60px;
+  }
+  .lbc-wrap .lbc-image-wrapper img {
+    max-height: 650px;
+  }
+  .lbc-wrap .lbc-reviews-wrapper {
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+  .lbc-wrap .lbc-review-item:nth-child(1) {
+    padding-right: 50px;
+  }
+  .lbc-wrap .lbc-review-item:nth-child(2) {
+    border-left: 1px solid #E5E5E5;
+    padding-left: 50px;
+  }
+  .lbc-wrap .lbc-header {
+    margin-bottom: 60px;
+  }
+}

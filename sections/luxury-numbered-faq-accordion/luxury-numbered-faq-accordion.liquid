@@ -1,0 +1,290 @@
+{%- comment -%} Section: ASI - Numbered FAQ #1 | ID: luxury-numbered-faq-accordion {%- endcomment -%}
+{% comment %}
+  Luxury Numbered FAQ Accordion
+  Prime Section Hub
+  Ultra-luxurious 2-column FAQ layout with side media banner that dynamically cross-fades per active FAQ item, circular numbered badges, and smooth expandable accordions.
+{% endcomment %}
+
+<div
+  class="lnf-section lnf-section-{{ section.id }} color-{{ section.settings.color_scheme | default: 'scheme-1' }} gradient"
+  id="lnf-section-{{ section.id }}"
+  style="
+    --lnf-bg: {{ section.settings.section_bg }};
+    --lnf-text-color: {{ section.settings.text_color }};
+    --lnf-badge-color: {{ section.settings.badge_color }};
+    --lnf-pad-top: {{ section.settings.padding_top }}px;
+    --lnf-pad-bottom: {{ section.settings.padding_bottom }}px;
+    --lnf-max-w: {{ section.settings.max_width }}px;
+  "
+>
+  <div class="lnf-container {% if section.settings.enable_full_width %}lnf-container--full-width{% endif %}">
+    <div class="lnf-grid lnf-grid--img-{{ section.settings.image_position | default: 'left' }}">
+      {% comment %} Side Media Banner Column (Dynamic Per FAQ Item) {% endcomment %}
+      <div class="lnf-media-col">
+        <div class="lnf-media-wrap">
+          {% if section.blocks.size > 0 %}
+            {% for block in section.blocks %}
+              {% if block.type == 'faq_item' %}
+                {%- assign is_first = false -%}
+                {%- if forloop.first -%}{%- assign is_first = true -%}{%- endif -%}
+
+                <div
+                  class="lnf-img-layer {% if is_first %}lnf-img-layer--active{% endif %}"
+                  data-faq-index="{{ forloop.index0 }}"
+                >
+                  {% if block.settings.image_desktop != blank %}
+                    <img
+                      src="{{ block.settings.image_desktop | image_url: width: 1200 }}"
+                      alt="{{ block.settings.question | escape }}"
+                      loading="lazy"
+                      class="lnf-img lnf-img--desktop {% if block.settings.image_mobile != blank %}lnf-has-mobile-img{% endif %}"
+                      width="1200"
+                      height="1400"
+                    >
+                  {% else %}
+                    {%- assign dummy_idx = forloop.index | modulo: 2 | plus: 1 -%}
+                    {%- assign dummy_name = 'lifestyle-' | append: dummy_idx -%}
+                    {{ dummy_name | placeholder_svg_tag: 'lnf-img lnf-img--desktop lnf-placeholder' }}
+                  {% endif %}
+
+                  {% if block.settings.image_mobile != blank %}
+                    <img
+                      src="{{ block.settings.image_mobile | image_url: width: 800 }}"
+                      alt="{{ block.settings.question | escape }} mobile"
+                      loading="lazy"
+                      class="lnf-img lnf-img--mobile"
+                      width="800"
+                      height="1000"
+                    >
+                  {% endif %}
+                </div>
+              {% endif %}
+            {% endfor %}
+          {% else %}
+            {{ 'lifestyle-1' | placeholder_svg_tag: 'lnf-img lnf-img--desktop lnf-placeholder' }}
+          {% endif %}
+        </div>
+      </div>
+
+      {% comment %} FAQ Content Column {% endcomment %}
+      <div class="lnf-content-col">
+        {% if section.settings.heading != blank %}
+          <h2 class="lnf-heading">{{ section.settings.heading }}</h2>
+        {% endif %}
+
+        {% if section.blocks.size > 0 %}
+          <div class="lnf-faq-list">
+            {% for block in section.blocks %}
+              {% if block.type == 'faq_item' %}
+                <div
+                  class="lnf-faq-item {% if forloop.first %}lnf-faq-item--active{% endif %}"
+                  data-faq-index="{{ forloop.index0 }}"
+                  {{ block.shopify_attributes }}
+                >
+                  <button
+                    type="button"
+                    class="lnf-faq-header"
+                    aria-expanded="{% if forloop.first %}true{% else %}false{% endif %}"
+                  >
+                    <span class="lnf-badge">
+                      <span>{{ forloop.index }}</span>
+                    </span>
+                    <span class="lnf-question">{{ block.settings.question }}</span>
+                    <span class="lnf-icon" aria-hidden="true">
+                      <span class="lnf-icon-plus">+</span>
+                      <span class="lnf-icon-minus">&mdash;</span>
+                    </span>
+                  </button>
+
+                  <div class="lnf-faq-body">
+                    <div class="lnf-answer">
+                      {{ block.settings.answer }}
+                    </div>
+                  </div>
+                </div>
+              {% endif %}
+            {% endfor %}
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "ASI - Numbered FAQ #1",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Header Settings"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Frequently Asked Questions"
+    },
+    {
+      "type": "select",
+      "id": "image_position",
+      "label": "Image Desktop Position",
+      "options": [
+        {
+          "value": "left",
+          "label": "Image Left / Content Right"
+        },
+        {
+          "value": "right",
+          "label": "Image Right / Content Left"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "header",
+      "content": "Layout Settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_full_width",
+      "label": "Enable Full Width Layout",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "min": 1000,
+      "max": 1600,
+      "step": 50,
+      "unit": "px",
+      "label": "Maximum Width",
+      "default": 1350
+    },
+    {
+      "type": "header",
+      "content": "Color Settings"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color Scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "color",
+      "id": "section_bg",
+      "label": "Section Background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "badge_color",
+      "label": "Active Badge Color",
+      "default": "#18181b"
+    },
+    {
+      "type": "header",
+      "content": "Section Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Top Padding",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom Padding",
+      "default": 60
+    }
+  ],
+  "blocks": [
+    {
+      "type": "faq_item",
+      "name": "FAQ Item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question",
+          "default": "Where does this fit in my routine?"
+        },
+        {
+          "type": "textarea",
+          "id": "answer",
+          "label": "Answer",
+          "default": "Follow the routine order: Cleanse → Prep → Treat → Moisturise. Each product is labeled by step to make layering simple."
+        },
+        {
+          "type": "header",
+          "content": "FAQ Custom Media"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_desktop",
+          "label": "Desktop Image for this FAQ",
+          "info": "1200 x 800px (3:2) recommended"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_mobile",
+          "label": "Mobile Image for this FAQ (Optional)",
+          "info": "800 x 1200px (2:3) recommended"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "ASI - Numbered FAQ #1",
+      "category": "FAQ",
+      "blocks": [
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "Where does this fit in my routine?",
+            "answer": "Follow the routine order: Cleanse → Prep → Treat → Moisturise. Each product is labeled by step to make layering simple."
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "Can I use it every day?",
+            "answer": "Most products are designed for daily use, but stronger treatments and exfoliants may be better used a few times a week depending on your skin."
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "Can I layer it with other skincare?",
+            "answer": "Yes, our formulas are designed to work seamlessly together. Apply thinnest to thickest consistency for optimal skin absorption."
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "How long before I see results?",
+            "answer": "Most users notice improved skin hydration and clarity within 7 to 14 days of consistent morning and night routine application."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

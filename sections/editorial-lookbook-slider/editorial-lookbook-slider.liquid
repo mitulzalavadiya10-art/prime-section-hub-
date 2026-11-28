@@ -1,0 +1,606 @@
+{%- comment -%} Section: ASI - Look Slider #1 | ID: editorial-lookbook-slider {%- endcomment -%}
+{%- comment -%}
+  Editorial Lookbook Slider Section
+  - Header: Left serif heading line 1 & line 2, Right circular navigation arrow buttons
+  - Slider: Edge-to-edge full-bleed continuous slider track with swipe/arrow controls
+  - Card: Tall portrait image with hover zoom, bottom caption bar with Title (left) & Price (right)
+{%- endcomment -%}
+
+{%- style -%}
+.els-section-{{ section.id }} {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background-color: {{ section.settings.bg_color }};
+  padding-top: {{ section.settings.padding_top }}px;
+  padding-bottom: {{ section.settings.padding_bottom }}px;
+}
+
+/* Header Area */
+.els-header-{{ section.id }} {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  max-width: {{ section.settings.container_max_width }}px;
+  margin: 0 auto 36px auto;
+  padding-left: {{ section.settings.side_padding }}px;
+  padding-right: {{ section.settings.side_padding }}px;
+  box-sizing: border-box;
+}
+
+.els-heading-{{ section.id }} {
+  font-family: var(--font-heading-family, var(--heading-font-family, "Playfair Display", "Cormorant Garamond", Georgia, serif));
+  font-size: clamp(26px, 3.4vw, {{ section.settings.heading_font_size }}px);
+  font-weight: 400;
+  line-height: 1.2;
+  color: {{ section.settings.heading_color }};
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.els-heading-{{ section.id }} span {
+  display: block;
+}
+
+/* Navigation Arrow Controls */
+.els-nav-buttons-{{ section.id }} {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.els-arrow-btn-{{ section.id }} {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid {{ section.settings.arrow_border_color }};
+  background-color: {{ section.settings.arrow_bg_color }};
+  color: {{ section.settings.arrow_icon_color }};
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  outline: none;
+  padding: 0;
+}
+
+.els-arrow-btn-{{ section.id }}:hover {
+  background-color: {{ section.settings.arrow_hover_bg }};
+  color: {{ section.settings.arrow_hover_color }};
+  border-color: {{ section.settings.arrow_hover_bg }};
+  transform: scale(1.05);
+}
+
+.els-arrow-btn-{{ section.id }} svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+
+/* Slider Outer & Track */
+.els-slider-wrapper-{{ section.id }} {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.els-slider-track-{{ section.id }} {
+  display: flex;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  gap: {{ section.settings.card_gap }}px;
+  padding-left: {% if section.settings.full_bleed %}0{% else %}{{ section.settings.side_padding }}px{% endif %};
+  padding-right: {% if section.settings.full_bleed %}0{% else %}{{ section.settings.side_padding }}px{% endif %};
+  padding-bottom: 8px;
+  scrollbar-width: none;
+  cursor: grab;
+}
+
+.els-slider-track-{{ section.id }}::-webkit-scrollbar {
+  display: none;
+}
+
+.els-slider-track-{{ section.id }}:active {
+  cursor: grabbing;
+}
+
+/* Slide Card */
+.els-card-{{ section.id }} {
+  flex: 0 0 calc((100% - ({{ section.settings.cards_per_view | minus: 1 }} * {{ section.settings.card_gap }}px)) / {{ section.settings.cards_per_view }});
+  min-width: 280px;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+  box-sizing: border-box;
+}
+
+/* Image Container */
+.els-image-wrapper-{{ section.id }} {
+  position: relative;
+  width: 100%;
+  aspect-ratio: {{ section.settings.image_aspect_ratio | default: "3 / 4" }};
+  overflow: hidden;
+  background-color: #e8e3da;
+}
+
+.els-image-{{ section.id }} {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.els-card-{{ section.id }}:hover .els-image-{{ section.id }} {
+  transform: scale(1.04);
+}
+
+.els-image-wrapper-{{ section.id }} svg,
+.els-placeholder-{{ section.id }} {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  background-color: #f4f4f4;
+  fill: #808080;
+  display: block;
+}
+
+/* Bottom Caption Bar */
+.els-caption-bar-{{ section.id }} {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  background-color: {{ section.settings.caption_bg_color }};
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+  box-sizing: border-box;
+}
+
+.els-caption-title-{{ section.id }} {
+  font-family: var(--font-heading-family, var(--heading-font-family, "Playfair Display", "Cormorant Garamond", Georgia, serif));
+  font-size: {{ section.settings.card_title_size }}px;
+  font-weight: 400;
+  color: {{ section.settings.caption_text_color }};
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.els-caption-price-{{ section.id }} {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  color: {{ section.settings.caption_price_color }};
+  margin: 0;
+  white-space: nowrap;
+  padding-left: 8px;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1024px) {
+  .els-card-{{ section.id }} {
+    flex: 0 0 calc(45% - 8px);
+    min-width: 250px;
+  }
+  .els-header-{{ section.id }} {
+    margin-bottom: 24px;
+  }
+}
+
+@media (max-width: 640px) {
+  .els-card-{{ section.id }} {
+    flex: 0 0 78%;
+    min-width: 220px;
+  }
+  .els-nav-buttons-{{ section.id }} {
+    display: none;
+  }
+  .els-header-{{ section.id }} {
+    padding-left: 20px;
+    padding-right: 20px;
+    margin-bottom: 20px;
+  }
+  .els-slider-track-{{ section.id }} {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+}
+{%- endstyle -%}
+
+<div class="els-section-{{ section.id }}" id="els-section-{{ section.id }}">
+  
+  <!-- Header Area -->
+  <div class="els-header-{{ section.id }}">
+    <h2 class="els-heading-{{ section.id }}">
+      {% if section.settings.heading_line_1 != blank %}
+        <span>{{ section.settings.heading_line_1 }}</span>
+      {% endif %}
+      {% if section.settings.heading_line_2 != blank %}
+        <span>{{ section.settings.heading_line_2 }}</span>
+      {% endif %}
+    </h2>
+
+    <!-- Arrow Controls -->
+    <div class="els-nav-buttons-{{ section.id }}">
+      <button type="button" class="els-arrow-btn-{{ section.id }} els-prev-btn-{{ section.id }}" aria-label="Previous Slide">
+        <svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button type="button" class="els-arrow-btn-{{ section.id }} els-next-btn-{{ section.id }}" aria-label="Next Slide">
+        <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Continuous Slider -->
+  <div class="els-slider-wrapper-{{ section.id }}">
+    <div class="els-slider-track-{{ section.id }}" id="els-track-{{ section.id }}">
+      {% for block in section.blocks %}
+        {% assign product_item = block.settings.product %}
+
+        {% assign slide_url = block.settings.custom_url %}
+        {% if slide_url == blank and product_item != blank %}
+          {% assign slide_url = product_item.url %}
+        {% endif %}
+        {% if slide_url == blank %}
+          {% assign slide_url = routes.all_products_collection_url %}
+        {% endif %}
+
+        {% assign slide_title = block.settings.title %}
+        {% if slide_title == blank and product_item != blank %}
+          {% assign slide_title = product_item.title %}
+        {% endif %}
+        {% if slide_title == blank %}
+          {% cycle 'Half Moon Bag', 'Cross Body Bags', 'Phone Pouch', 'Shoulder Hobo', 'Mini Saddle Bag' %}
+        {% endif %}
+
+        {% assign slide_price = block.settings.price_or_subtext %}
+        {% if slide_price == blank and product_item != blank %}
+          {% assign slide_price = product_item.price | money %}
+        {% endif %}
+        {% if slide_price == blank %}
+          {% cycle '$95 USD', '$120 USD', '$65 USD', '$140 USD', '$85 USD' %}
+        {% endif %}
+
+        <a href="{{ slide_url }}" class="els-card-{{ section.id }}" {{ block.shopify_attributes }}>
+          <div class="els-image-wrapper-{{ section.id }}">
+            {% if block.settings.custom_image != blank %}
+              <img src="{{ block.settings.custom_image | image_url: width: 900 }}" alt="{{ slide_title | escape }}" class="els-image-{{ section.id }}" loading="lazy" />
+            {% elsif product_item != blank and product_item.featured_image != blank %}
+              <img src="{{ product_item.featured_image | image_url: width: 900 }}" alt="{{ slide_title | escape }}" class="els-image-{{ section.id }}" loading="lazy" />
+            {% else %}
+              {% capture els_placeholder_name %}{% cycle 'collection-1', 'collection-2', 'collection-3', 'collection-4', 'collection-5', 'collection-6' %}{% endcapture %}
+              {% capture els_placeholder_class %}els-placeholder-{{ section.id }}{% endcapture %}
+              {{ els_placeholder_name | placeholder_svg_tag: els_placeholder_class }}
+            {% endif %}
+          </div>
+          
+          <div class="els-caption-bar-{{ section.id }}">
+            <h3 class="els-caption-title-{{ section.id }}">{{ slide_title }}</h3>
+            <span class="els-caption-price-{{ section.id }}">{{ slide_price }}</span>
+          </div>
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+
+</div>
+
+<script>
+(function() {
+  function initSlider() {
+    var section = document.getElementById('els-section-{{ section.id }}');
+    if (!section) return;
+    var track = section.querySelector('#els-track-{{ section.id }}');
+    var prevBtn = section.querySelector('.els-prev-btn-{{ section.id }}');
+    var nextBtn = section.querySelector('.els-next-btn-{{ section.id }}');
+    if (!track) return;
+
+    if (prevBtn) {
+      prevBtn.addEventListener('click', function() {
+        var cardWidth = track.querySelector('.els-card-{{ section.id }}') ? track.querySelector('.els-card-{{ section.id }}').offsetWidth : 300;
+        track.scrollBy({ left: -(cardWidth + 16), behavior: 'smooth' });
+      });
+    }
+
+    if (nextBtn) {
+      nextBtn.addEventListener('click', function() {
+        var cardWidth = track.querySelector('.els-card-{{ section.id }}') ? track.querySelector('.els-card-{{ section.id }}').offsetWidth : 300;
+        track.scrollBy({ left: (cardWidth + 16), behavior: 'smooth' });
+      });
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initSlider);
+  } else {
+    initSlider();
+  }
+  document.addEventListener('shopify:section:load', initSlider);
+})();
+</script>
+
+{% schema %}
+{
+  "name": "ASI - Look Slider #1",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section Header"
+    },
+    {
+      "type": "text",
+      "id": "heading_line_1",
+      "label": "Heading Line 1",
+      "default": "Simple leather goods"
+    },
+    {
+      "type": "text",
+      "id": "heading_line_2",
+      "label": "Heading Line 2",
+      "default": "made to last"
+    },
+    {
+      "type": "range",
+      "id": "heading_font_size",
+      "min": 24,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 36,
+      "label": "Heading Font Size"
+    },
+    {
+      "type": "header",
+      "content": "Slider Layout"
+    },
+    {
+      "type": "range",
+      "id": "cards_per_view",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "default": 4,
+      "label": "Cards Visible (Desktop)"
+    },
+    {
+      "type": "range",
+      "id": "card_gap",
+      "min": 0,
+      "max": 32,
+      "step": 2,
+      "unit": "px",
+      "default": 2,
+      "label": "Gap Between Cards"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_bleed",
+      "label": "Full Bleed Continuous Edge Track",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "image_aspect_ratio",
+      "label": "Card Aspect Ratio",
+      "options": [
+        {
+          "value": "3 / 4",
+          "label": "Portrait (3:4)"
+        },
+        {
+          "value": "4 / 5",
+          "label": "Portrait (4:5)"
+        },
+        {
+          "value": "2 / 3",
+          "label": "Tall (2:3)"
+        },
+        {
+          "value": "1 / 1",
+          "label": "Square (1:1)"
+        }
+      ],
+      "default": "3 / 4"
+    },
+    {
+      "type": "range",
+      "id": "card_title_size",
+      "min": 12,
+      "max": 22,
+      "step": 1,
+      "unit": "px",
+      "default": 14,
+      "label": "Card Title Size"
+    },
+    {
+      "type": "header",
+      "content": "Colors & Style"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Section Background",
+      "default": "#f6f4ee"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Color",
+      "default": "#1a1a1a"
+    },
+    {
+      "type": "color",
+      "id": "caption_bg_color",
+      "label": "Caption Bar Background",
+      "default": "#f6f4ee"
+    },
+    {
+      "type": "color",
+      "id": "caption_text_color",
+      "label": "Caption Title Color",
+      "default": "#1a1a1a"
+    },
+    {
+      "type": "color",
+      "id": "caption_price_color",
+      "label": "Caption Price Color",
+      "default": "#555555"
+    },
+    {
+      "type": "color",
+      "id": "arrow_bg_color",
+      "label": "Arrow Button Background",
+      "default": "transparent"
+    },
+    {
+      "type": "color",
+      "id": "arrow_border_color",
+      "label": "Arrow Button Border",
+      "default": "#cccccc"
+    },
+    {
+      "type": "color",
+      "id": "arrow_icon_color",
+      "label": "Arrow Icon Color",
+      "default": "#1a1a1a"
+    },
+    {
+      "type": "color",
+      "id": "arrow_hover_bg",
+      "label": "Arrow Hover Background",
+      "default": "#1a1a1a"
+    },
+    {
+      "type": "color",
+      "id": "arrow_hover_color",
+      "label": "Arrow Hover Icon Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Section Spacing"
+    },
+    {
+      "type": "range",
+      "id": "container_max_width",
+      "min": 1000,
+      "max": 1800,
+      "step": 50,
+      "unit": "px",
+      "default": 1500,
+      "label": "Header Max Width"
+    },
+    {
+      "type": "range",
+      "id": "side_padding",
+      "min": 16,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "default": 40,
+      "label": "Header Side Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 160,
+      "step": 8,
+      "unit": "px",
+      "default": 64,
+      "label": "Padding Top"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 8,
+      "unit": "px",
+      "default": 64,
+      "label": "Padding Bottom"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Lookbook Slide",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Select Product (Auto fills info)"
+        },
+        {
+          "type": "image_picker",
+          "id": "custom_image",
+          "label": "Custom Image (Overrides Product)",
+          "info": "900 x 1200px (3:4) recommended"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title Override"
+        },
+        {
+          "type": "text",
+          "id": "price_or_subtext",
+          "label": "Price or Subtext Override",
+          "placeholder": "e.g. $95 USD"
+        },
+        {
+          "type": "url",
+          "id": "custom_url",
+          "label": "Custom Link URL"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "ASI - Look Slider #1",
+      "category": "Story",
+      "blocks": [
+        {
+          "type": "slide",
+          "settings": {
+            "title": "Half Moon Bag",
+            "price_or_subtext": "$95 USD"
+          }
+        },
+        {
+          "type": "slide",
+          "settings": {
+            "title": "Cross Body Bags",
+            "price_or_subtext": "$120 USD"
+          }
+        },
+        {
+          "type": "slide",
+          "settings": {
+            "title": "Phone Pouch",
+            "price_or_subtext": "$65 USD"
+          }
+        },
+        {
+          "type": "slide",
+          "settings": {
+            "title": "Shoulder Hobo",
+            "price_or_subtext": "$140 USD"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

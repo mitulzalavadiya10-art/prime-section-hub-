@@ -1,0 +1,395 @@
+{%- comment -%} Section: ASI - Iconic Story #1 | ID: celebshine-about-iconic {%- endcomment -%}
+{%- comment -%}
+  Celebshine About Iconic Story Section
+  Features:
+  - 100% Fluid Responsive CSS Grid & Flex Architecture
+  - Adapts seamlessly to Mobile, Tablet, Laptop, Desktop & 4K Ultra-Wide Screens
+  - Overlapping Serif Title with Typewriter Animation
+  - Layered Image with Beige Accent Card & Cursive "About us" Subtitle
+  - 360-degree Rotating Stamp Badge (Custom Image or SVG)
+{%- endcomment -%}
+
+{%- style -%}
+  #celebshine-about-{{ section.id }} .celebshine-about-container {
+    max-width: {{ section.settings.container_max_width | default: 1400 }}px;
+  }
+  
+  {%- if section.settings.full_width -%}
+    #celebshine-about-{{ section.id }} .celebshine-about-container {
+      max-width: 100% !important;
+      padding-left: 4vw;
+      padding-right: 4vw;
+    }
+  {%- endif -%}
+
+  #celebshine-about-{{ section.id }} .celebshine-about-title {
+    font-size: clamp(28px, {{ section.settings.title_font_size_desktop | default: 54 }}px * 0.05vw + 1rem, {{ section.settings.title_font_size_desktop | default: 54 }}px);
+    color: {{ section.settings.title_color | default: '#8e6e35' }};
+  }
+
+  #celebshine-about-{{ section.id }} .celebshine-subtitle {
+    font-size: clamp(32px, {{ section.settings.subtitle_font_size | default: 52 }}px * 0.04vw + 1rem, {{ section.settings.subtitle_font_size | default: 52 }}px);
+    color: {{ section.settings.subtitle_color | default: '#222222' }};
+  }
+
+  #celebshine-about-{{ section.id }} .celebshine-stamp-badge {
+    width: {{ section.settings.badge_size | default: 130 }}px;
+    height: {{ section.settings.badge_size | default: 130 }}px;
+  }
+
+  #celebshine-about-{{ section.id }} .celebshine-stamp-custom-img,
+  #celebshine-about-{{ section.id }} .celebshine-stamp-svg-wrapper,
+  #celebshine-about-{{ section.id }} .celebshine-stamp-svg {
+    width: {{ section.settings.badge_size | default: 130 }}px;
+    height: {{ section.settings.badge_size | default: 130 }}px;
+  }
+
+  @media (min-width: 992px) {
+    #celebshine-about-{{ section.id }} .celebshine-about-title {
+      margin-left: {{ section.settings.title_overlap_desktop | default: -15 }}%;
+      margin-top: {{ section.settings.title_top_offset | default: -20 }}px;
+    }
+  }
+
+  @media (max-width: 768px) {
+    #celebshine-about-{{ section.id }} .celebshine-about-title {
+      font-size: clamp(24px, 6vw, {{ section.settings.title_font_size_mobile | default: 36 }}px);
+      margin-left: 0 !important;
+      margin-top: 20px !important;
+    }
+  }
+{%- endstyle -%}
+
+<div class="celebshine-about-section" id="celebshine-about-{{ section.id }}" style="background-color: {{ section.settings.bg_color | default: '#f7f3ec' }}; padding-top: {{ section.settings.padding_top | default: 80 }}px; padding-bottom: {{ section.settings.padding_bottom | default: 80 }}px;">
+  <div class="celebshine-about-container">
+    
+    <div class="celebshine-about-grid">
+      
+      {%- comment -%} LEFT COLUMN: Main Image + Beige Accent Card + Cursive Subtitle + Rotating Stamp Badge {%- endcomment -%}
+      <div class="celebshine-about-left">
+        <div class="celebshine-img-compound">
+          
+          {%- comment -%} Beige Accent Background Box {%- endcomment -%}
+          <div class="celebshine-bg-accent" style="background-color: {{ section.settings.accent_bg_color | default: '#ecdabc' }};">
+            <span class="celebshine-subtitle">
+              {{ section.settings.subtitle | default: 'About us' }}
+            </span>
+          </div>
+
+          {%- comment -%} Main Photo Container {%- endcomment -%}
+          <div class="celebshine-main-img-box">
+            {%- if section.settings.image != blank -%}
+              <img src="{{ section.settings.image | image_url: width: 900 }}" alt="{{ section.settings.image.alt | escape }}" loading="lazy" class="celebshine-main-img" width="555" height="780">
+            {%- else -%}
+              <div class="celebshine-main-img celebshine-placeholder-wrapper">
+                {{ 'lifestyle-1' | placeholder_svg_tag: 'celebshine-placeholder-svg' }}
+              </div>
+            {%- endif -%}
+          </div>
+
+          {%- comment -%} 360 Rotating Stamp Badge {%- endcomment -%}
+          <div class="celebshine-stamp-badge">
+            {%- if section.settings.stamp_image != blank -%}
+              <img src="{{ section.settings.stamp_image | image_url: width: 300 }}" alt="Badge Stamp" loading="lazy" class="celebshine-stamp-custom-img celebshine-spin-anim" width="140" height="140">
+            {%- else -%}
+              <div class="celebshine-stamp-svg-wrapper celebshine-spin-anim">
+                <svg class="celebshine-stamp-svg" viewBox="0 0 200 200" width="140" height="140">
+                  <path id="stamp-circle-path-{{ section.id }}" d="M 100, 100 m -75, 0 a 75,75 0 1,1 150,0 a 75,75 0 1,1 -150,0" fill="none"/>
+                  <text font-size="12" font-weight="600" letter-spacing="3" fill="{{ section.settings.title_color | default: '#8e6e35' }}">
+                    <textPath href="#stamp-circle-path-{{ section.id }}" startOffset="0%">
+                      {{ section.settings.stamp_text | default: 'BEAUTY • SPA • COSMETICS • WILLOW HANNAH •' }}
+                    </textPath>
+                  </text>
+                </svg>
+                <div class="celebshine-stamp-center" style="color: {{ section.settings.title_color | default: '#8e6e35' }}; border-color: {{ section.settings.title_color | default: '#8e6e35' }};">
+                  <span class="celebshine-stamp-logo">{{ section.settings.stamp_initial | default: 'B' }}</span>
+                </div>
+              </div>
+            {%- endif -%}
+          </div>
+
+        </div>
+      </div>
+
+      {%- comment -%} RIGHT COLUMN: Overlapping Animated Title + Description + Highlights List {%- endcomment -%}
+      <div class="celebshine-about-right">
+        
+        {%- comment -%} Main Overlapping Title {%- endcomment -%}
+        <h2 class="celebshine-about-title">
+          <span class="celebshine-title-static">{{ section.settings.title_static | default: 'About Our' }}</span>
+          <br>
+          <span class="celebshine-typewriter-target" 
+                data-period="{{ section.settings.typewriter_speed | default: 2000 }}" 
+                data-type="{{ section.settings.typewriter_words | default: 'Iconic Products, Natural Glow, Beauty Care' }}">
+            <span class="wrap">Iconic Products</span>
+          </span>
+        </h2>
+
+        {%- comment -%} Description Paragraph {%- endcomment -%}
+        <div class="celebshine-about-desc" style="color: {{ section.settings.text_color | default: '#222222' }};">
+          {{ section.settings.description | default: 'We have skincare, body, wellbeing products and amazing fragrance range. All made with love in France. Our formulations have proven efficacy, contain organic ingredients only and are 100% cruelty free. All products we produce have proven efficacy. We test all product ranges and guarantee their quality.' }}
+        </div>
+
+        {%- comment -%} Key Highlights Table Rows {%- endcomment -%}
+        <div class="celebshine-about-details">
+          {%- if section.blocks.size > 0 -%}
+            {%- for block in section.blocks -%}
+              <div class="celebshine-detail-row" {{ block.shopify_attributes }}>
+                <div class="celebshine-detail-heading" style="color: {{ section.settings.text_color | default: '#222222' }};">
+                  {{ block.settings.heading }}
+                </div>
+                <div class="celebshine-detail-content" style="color: {{ section.settings.text_color | default: '#555555' }};">
+                  {{ block.settings.content }}
+                </div>
+              </div>
+            {%- endfor -%}
+          {%- else -%}
+            <div class="celebshine-detail-row">
+              <div class="celebshine-detail-heading" style="color: {{ section.settings.text_color | default: '#222222' }};">THAT'S WHY:</div>
+              <div class="celebshine-detail-content" style="color: {{ section.settings.text_color | default: '#555555' }};">We create special products.</div>
+            </div>
+            <div class="celebshine-detail-row">
+              <div class="celebshine-detail-heading" style="color: {{ section.settings.text_color | default: '#222222' }};">WE ALWAYS:</div>
+              <div class="celebshine-detail-content" style="color: {{ section.settings.text_color | default: '#555555' }};">Take care about every details.</div>
+            </div>
+            <div class="celebshine-detail-row">
+              <div class="celebshine-detail-heading" style="color: {{ section.settings.text_color | default: '#222222' }};">FOR WHO:</div>
+              <div class="celebshine-detail-content" style="color: {{ section.settings.text_color | default: '#555555' }};">Who always desire be beautiful.</div>
+            </div>
+          {%- endif -%}
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "ASI - Iconic Story #1",
+  "tag": "section",
+  "class": "celebshine-about-iconic-section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Full Screen Width Mode",
+      "default": false
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#f7f3ec"
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "Title & Badge Color",
+      "default": "#8e6e35"
+    },
+    {
+      "type": "color",
+      "id": "accent_bg_color",
+      "label": "Accent Card Background",
+      "default": "#ecdabc"
+    },
+    {
+      "type": "color",
+      "id": "subtitle_color",
+      "label": "Script Cursive Color",
+      "default": "#222222"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Body Text Color",
+      "default": "#222222"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Main Photo",
+      "info": "1200 x 800px (3:2) recommended"
+    },
+    {
+      "type": "image_picker",
+      "id": "stamp_image",
+      "label": "Rotating Badge Custom Image (Optional)",
+      "info": "120 x 120px (SVG or transparent PNG) recommended"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Script Subtitle Text",
+      "default": "About us"
+    },
+    {
+      "type": "text",
+      "id": "stamp_text",
+      "label": "Rotating Badge Circular Text",
+      "default": "BEAUTY • SPA • COSMETICS • WILLOW HANNAH •"
+    },
+    {
+      "type": "text",
+      "id": "stamp_initial",
+      "label": "Badge Center Initial Logo",
+      "default": "B"
+    },
+    {
+      "type": "text",
+      "id": "title_static",
+      "label": "Static Title Line",
+      "default": "About Our"
+    },
+    {
+      "type": "text",
+      "id": "typewriter_words",
+      "label": "Typewriter Words (Comma separated)",
+      "default": "Iconic Products, Natural Glow, Beauty Care"
+    },
+    {
+      "type": "range",
+      "id": "typewriter_speed",
+      "label": "Typewriter Delay (ms)",
+      "min": 500,
+      "max": 5000,
+      "step": 100,
+      "unit": "ms",
+      "default": 2000
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description Text",
+      "default": "We have skincare, body, wellbeing products and amazing fragrance range. All made with love in France. Our formulations have proven efficacy, contain organic ingredients only and are 100% cruelty free. All products we produce have proven efficacy. We test all product ranges and guarantee their quality."
+    },
+    {
+      "type": "header",
+      "content": "Responsive Layout & Overlap Controls"
+    },
+    {
+      "type": "range",
+      "id": "container_max_width",
+      "min": 1100,
+      "max": 1800,
+      "step": 20,
+      "unit": "px",
+      "label": "Container Max Width",
+      "default": 1400
+    },
+    {
+      "type": "range",
+      "id": "title_overlap_desktop",
+      "min": -40,
+      "max": 10,
+      "step": 1,
+      "unit": "%",
+      "label": "Title Overlap on Image (%)",
+      "default": -15
+    },
+    {
+      "type": "range",
+      "id": "title_top_offset",
+      "min": -80,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "label": "Title Vertical Shift (px)",
+      "default": -20
+    },
+    {
+      "type": "range",
+      "id": "title_font_size_desktop",
+      "min": 36,
+      "max": 84,
+      "step": 2,
+      "unit": "px",
+      "label": "Title Font Size (Desktop)",
+      "default": 54
+    },
+    {
+      "type": "range",
+      "id": "title_font_size_mobile",
+      "min": 24,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "label": "Title Font Size (Mobile)",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "subtitle_font_size",
+      "min": 32,
+      "max": 76,
+      "step": 2,
+      "unit": "px",
+      "label": "Subtitle Cursive Font Size",
+      "default": 52
+    },
+    {
+      "type": "range",
+      "id": "badge_size",
+      "min": 80,
+      "max": 180,
+      "step": 5,
+      "unit": "px",
+      "label": "Rotating Badge Size",
+      "default": 130
+    },
+    {
+      "type": "header",
+      "content": "Section Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "label": "Top Padding",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom Padding",
+      "default": 80
+    }
+  ],
+  "blocks": [
+    {
+      "type": "detail",
+      "name": "Highlight Row",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Label (Uppercase)",
+          "default": "THAT'S WHY:"
+        },
+        {
+          "type": "text",
+          "id": "content",
+          "label": "Description / Value",
+          "default": "We create special products."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "ASI - Iconic Story #1",
+      "category": "Hero & Story"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,391 @@
+/* Editorial Beauty Trio CSS */
+.ebt-section {
+  width: 100%;
+  background-color: var(--ebt-bg, #ffffff);
+  padding-top: var(--ebt-padding-top, 80px);
+  padding-bottom: var(--ebt-padding-bottom, 80px);
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.ebt-container {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 24px;
+  box-sizing: border-box;
+}
+
+/* Full Width Option */
+.ebt-full-width .ebt-container {
+  max-width: 100%;
+  padding-left: clamp(20px, 4vw, 60px);
+  padding-right: clamp(20px, 4vw, 60px);
+}
+
+.ebt-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  align-items: stretch;
+}
+
+/* Base Card Styling */
+.ebt-card {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  background-color: #ffffff;
+}
+
+/* --- Card 1: Story Card --- */
+.ebt-card-story {
+  background-color: var(--ebt-card1-bg, #fbf8f3);
+  padding: 40px 32px;
+  justify-content: space-between;
+}
+
+.ebt-card-story-inner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.ebt-story-icon {
+  margin-bottom: 24px;
+  color: #3a322b;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.ebt-story-icon img,
+.ebt-story-icon svg {
+  max-width: var(--ebt-icon-width, 90px);
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.ebt-story-heading {
+  font-family: "Playfair Display", "Didot", "Bodoni MT", "Georgia", serif;
+  font-size: clamp(26px, 2.5vw, 36px);
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--ebt-card1-text, #1a1a1a);
+  margin: 0 0 20px 0;
+  letter-spacing: -0.01em;
+}
+
+.ebt-story-desc {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ebt-card1-desc, #666666);
+  margin: 0 0 32px 0;
+}
+
+.ebt-story-btn-wrapper {
+  margin-top: auto;
+}
+
+.ebt-btn-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: var(--ebt-card1-btn-bg, #1e1e1e);
+  color: var(--ebt-card1-btn-text, #ffffff);
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+}
+
+.ebt-btn-pill:hover {
+  background-color: #333333;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+}
+
+.ebt-btn-pill svg {
+  transition: transform 0.3s ease;
+}
+
+.ebt-btn-pill:hover svg {
+  transform: translate(2px, -2px);
+}
+
+/* --- Card 2: Full Hero Media Card --- */
+.ebt-card-hero {
+  min-height: 520px;
+  background-color: #f2f0eb;
+}
+
+.ebt-hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.7s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.ebt-card-hero:hover .ebt-hero-img {
+  transform: scale(1.04);
+}
+
+.ebt-card-link-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+}
+
+/* --- Card 3: Video & Editorial Details Card --- */
+.ebt-card-video-details {
+  background-color: #ffffff;
+  border: 1px solid #f0ede8;
+}
+
+.ebt-video-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  background-color: #eae5dc;
+}
+
+.ebt-video-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.ebt-video-frame:hover .ebt-video-thumb {
+  transform: scale(1.05);
+}
+
+/* Rotating Badge Play Button */
+.ebt-play-badge {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.15);
+  transition: background 0.3s ease;
+}
+
+.ebt-video-frame:hover .ebt-play-badge {
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.ebt-badge-circle {
+  position: relative;
+  width: 90px;
+  height: 90px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ebt-rotating-text-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  animation: ebtRotate 12s linear infinite;
+  transform-origin: center center;
+}
+
+@keyframes ebtRotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.ebt-play-icon {
+  width: 38px;
+  height: 38px;
+  background-color: rgba(255, 255, 255, 0.95);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #111111;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.15);
+  transition: transform 0.3s ease, background-color 0.3s ease;
+  z-index: 2;
+}
+
+.ebt-video-frame:hover .ebt-play-icon {
+  transform: scale(1.1);
+  background-color: #ffffff;
+}
+
+.ebt-video-details-body {
+  padding: 28px 24px 32px 24px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.ebt-details-heading {
+  font-family: "Playfair Display", "Didot", "Bodoni MT", "Georgia", serif;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--ebt-card3-title-color, #111111);
+  margin: 0 0 14px 0;
+}
+
+.ebt-details-desc {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--ebt-card3-desc-color, #666666);
+  margin: 0 0 24px 0;
+}
+
+.ebt-details-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ebt-card3-link-color, #1e1e1e);
+  text-decoration: none;
+  margin-top: auto;
+  transition: opacity 0.2s ease;
+}
+
+.ebt-details-link:hover {
+  opacity: 0.75;
+}
+
+.ebt-details-link svg {
+  transition: transform 0.3s ease;
+}
+
+.ebt-details-link:hover svg {
+  transform: translate(2px, -2px);
+}
+
+/* Placeholder Styling */
+.ebt-placeholder-wrapper {
+  width: 100%;
+  height: 100%;
+  min-height: 240px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f2f0eb;
+}
+
+.ebt-placeholder-svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  fill: #8c8275;
+  background-color: #f2f0eb;
+}
+
+/* --- Modal Overlay --- */
+.ebt-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(4px);
+}
+
+.ebt-modal-overlay.is-active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.ebt-modal-container {
+  position: relative;
+  width: 100%;
+  max-width: 900px;
+  background: #000;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+.ebt-modal-close {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  color: #fff;
+  font-size: 28px;
+  line-height: 1;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 10;
+  transition: background 0.2s ease;
+}
+
+.ebt-modal-close:hover {
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.ebt-modal-iframe-wrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+}
+
+.ebt-modal-iframe-wrapper iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+/* --- Responsive Media Queries --- */
+@media (max-width: 991px) {
+  .ebt-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .ebt-card-hero {
+    min-height: 420px;
+  }
+}
+
+@media (max-width: 575px) {
+  .ebt-section {
+    padding-top: 50px;
+    padding-bottom: 50px;
+  }
+
+  .ebt-card-story {
+    padding: 32px 24px;
+  }
+
+  .ebt-card-hero {
+    min-height: 340px;
+  }
+}

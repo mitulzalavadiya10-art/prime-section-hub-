@@ -1,0 +1,427 @@
+{%- comment -%} Section: ASI - Luxury Story #1 | ID: luxury-story-parallax {%- endcomment -%}
+<div class="lsp-wrap lsp-entrance-anim {% if section.settings.full_width %}lsp-full-width{% endif %}" id="lsp-{{ section.id }}" style="
+  --bg-color: {{ section.settings.bg_color | default: '#ffffff' }};
+  --heading-color: {{ section.settings.heading_color | default: '#0f263c' }};
+  --text-color: {{ section.settings.text_color | default: '#1a1a1a' }};
+  --accent-color: {{ section.settings.accent_color | default: '#b7945d' }};
+  --border-radius: {{ section.settings.border_radius | default: 24 }}px;
+  --container-width: {{ section.settings.container_width | default: 1400 }}px;
+  --desktop-height: {{ section.settings.desktop_height | default: 550 }}px;
+  --mobile-height: {{ section.settings.mobile_height | default: 380 }}px;
+  --padding-desktop-top: {{ section.settings.padding_desktop_top | default: 80 }}px;
+  --padding-desktop-bottom: {{ section.settings.padding_desktop_bottom | default: 80 }}px;
+  --padding-mobile-top: {{ section.settings.padding_mobile_top | default: 40 }}px;
+  --padding-mobile-bottom: {{ section.settings.padding_mobile_bottom | default: 40 }}px;
+">
+  <div class="lsp-container lsp-pos-{{ section.settings.image_position | default: 'left' }}">
+    
+    <!-- IMAGE PARALLAX COLUMN -->
+    <div class="lsp-image-col">
+      <div class="lsp-image-box" data-parallax-intensity="{{ section.settings.parallax_intensity | default: 6 }}">
+        
+        <!-- Back Image -->
+        <div class="lsp-img-wrapper lsp-img-back-wrapper">
+          {%- if section.settings.image_2 != blank -%}
+            {{ section.settings.image_2 | image_url: width: 1000 | image_tag: loading: 'lazy', class: 'lsp-img lsp-img-back', sizes: '(min-width: 769px) 40vw, 80vw', widths: '375, 550, 750, 900, 1100' }}
+          {%- else -%}
+            <div class="lsp-placeholder">
+              {{ 'lifestyle-1' | placeholder_svg_tag: 'lsp-placeholder-svg' }}
+            </div>
+          {%- endif -%}
+        </div>
+
+        <!-- Front Image -->
+        <div class="lsp-img-wrapper lsp-img-front-wrapper">
+          {%- if section.settings.image_1 != blank -%}
+            {{ section.settings.image_1 | image_url: width: 1000 | image_tag: loading: 'lazy', class: 'lsp-img lsp-img-front', sizes: '(min-width: 769px) 40vw, 80vw', widths: '375, 550, 750, 900, 1100' }}
+          {%- else -%}
+            <div class="lsp-placeholder">
+              {{ 'collection-1' | placeholder_svg_tag: 'lsp-placeholder-svg' }}
+            </div>
+          {%- endif -%}
+        </div>
+
+      </div>
+    </div>
+
+    <!-- CONTENT COLUMN -->
+    <div class="lsp-content-col">
+      
+      {%- if section.settings.subheading != blank -%}
+        <div class="lsp-subheading">{{ section.settings.subheading | escape }}</div>
+      {%- endif -%}
+
+      {%- if section.settings.heading != blank -%}
+        <h2 class="lsp-heading">
+          {{ section.settings.heading }}
+        </h2>
+      {%- endif -%}
+
+      <div class="lsp-points-list">
+        {%- if section.blocks.size > 0 -%}
+          {%- for block in section.blocks -%}
+            {%- if block.settings.text != blank -%}
+              <div class="lsp-point-item" {{ block.shopify_attributes }}>
+                <span class="lsp-point-icon">
+                  {%- if section.settings.bullet_style == 'diamond' -%}✦
+                  {%- elsif section.settings.bullet_style == 'check' -%}✓
+                  {%- elsif section.settings.bullet_style == 'star' -%}★
+                  {%- endif -%}
+                </span>
+                <p class="lsp-point-text">{{ block.settings.text | escape }}</p>
+              </div>
+            {%- endif -%}
+          {%- endfor -%}
+        {%- else -%}
+          {%- if section.settings.point_1 != blank -%}
+            <div class="lsp-point-item">
+              <span class="lsp-point-icon">✦</span>
+              <p class="lsp-point-text">{{ section.settings.point_1 | escape }}</p>
+            </div>
+          {%- endif -%}
+          {%- if section.settings.point_2 != blank -%}
+            <div class="lsp-point-item">
+              <span class="lsp-point-icon">✦</span>
+              <p class="lsp-point-text">{{ section.settings.point_2 | escape }}</p>
+            </div>
+          {%- endif -%}
+          {%- if section.settings.point_3 != blank -%}
+            <div class="lsp-point-item">
+              <span class="lsp-point-icon">✦</span>
+              <p class="lsp-point-text">{{ section.settings.point_3 | escape }}</p>
+            </div>
+          {%- endif -%}
+        {%- endif -%}
+      </div>
+
+      {%- if section.settings.btn_label != blank -%}
+        <div class="lsp-btn-wrap">
+          <a href="{{ section.settings.btn_link | default: '#' }}" class="lsp-btn lsp-btn-{{ section.settings.btn_style | default: 'underline' }}">
+            {{ section.settings.btn_label | escape }}
+          </a>
+        </div>
+      {%- endif -%}
+
+    </div>
+
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "ASI - Luxury Story #1",
+  "tag": "section",
+  "class": "section-luxury-story-parallax",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Images Setup"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_1",
+      "label": "Front/Lower Image (Overlap)",
+      "info": "1200 x 800px (3:2) recommended"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_2",
+      "label": "Back/Higher Image (Background)",
+      "info": "1200 x 800px (3:2) recommended"
+    },
+    {
+      "type": "range",
+      "id": "parallax_intensity",
+      "min": 0,
+      "max": 15,
+      "step": 1,
+      "label": "Scroll Parallax Strength",
+      "default": 6
+    },
+    {
+      "type": "range",
+      "id": "desktop_height",
+      "min": 400,
+      "max": 900,
+      "step": 10,
+      "unit": "px",
+      "label": "Desktop Image Area Height",
+      "default": 550
+    },
+    {
+      "type": "range",
+      "id": "mobile_height",
+      "min": 250,
+      "max": 600,
+      "step": 10,
+      "unit": "px",
+      "label": "Mobile Image Area Height",
+      "default": 380
+    },
+    {
+      "type": "range",
+      "id": "border_radius",
+      "min": 0,
+      "max": 50,
+      "step": 2,
+      "unit": "px",
+      "label": "Image Rounded Corners",
+      "default": 24
+    },
+    {
+      "type": "header",
+      "content": "Content Setup"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "FINE JEWELRY"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Crafted with passion, designed for <span class='lsp-underline'>generations.</span>"
+    },
+    {
+      "type": "select",
+      "id": "bullet_style",
+      "label": "Bullet Point Icon",
+      "options": [
+        {
+          "value": "diamond",
+          "label": "Diamond (✦)"
+        },
+        {
+          "value": "check",
+          "label": "Check (✓)"
+        },
+        {
+          "value": "star",
+          "label": "Star (★)"
+        },
+        {
+          "value": "none",
+          "label": "None"
+        }
+      ],
+      "default": "diamond"
+    },
+    {
+      "type": "header",
+      "content": "Default Bullet Points (Fallback)"
+    },
+    {
+      "type": "text",
+      "id": "point_1",
+      "label": "Bullet Point 1",
+      "default": "Handcrafted from ethically sourced, 100% recycled 18k solid gold."
+    },
+    {
+      "type": "text",
+      "id": "point_2",
+      "label": "Bullet Point 2",
+      "default": "Every diamond is individually selected for its exceptional brilliance and cut."
+    },
+    {
+      "type": "text",
+      "id": "point_3",
+      "label": "Bullet Point 3",
+      "default": "Designed for daily elegance, built to be passed down through generations."
+    },
+    {
+      "type": "header",
+      "content": "Action Link"
+    },
+    {
+      "type": "text",
+      "id": "btn_label",
+      "label": "Button/Link Label",
+      "default": "OUR STORY"
+    },
+    {
+      "type": "url",
+      "id": "btn_link",
+      "label": "Button/Link URL"
+    },
+    {
+      "type": "select",
+      "id": "btn_style",
+      "label": "Button Link Design",
+      "options": [
+        {
+          "value": "underline",
+          "label": "Elegant Underline"
+        },
+        {
+          "value": "outline",
+          "label": "Outline Button"
+        },
+        {
+          "value": "filled",
+          "label": "Solid Button"
+        }
+      ],
+      "default": "underline"
+    },
+    {
+      "type": "header",
+      "content": "Layout Settings"
+    },
+    {
+      "type": "select",
+      "id": "image_position",
+      "label": "Image Column Placement",
+      "options": [
+        {
+          "value": "left",
+          "label": "Images Left / Content Right"
+        },
+        {
+          "value": "right",
+          "label": "Content Left / Images Right"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Make Section Full Width",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "container_width",
+      "min": 1000,
+      "max": 1800,
+      "step": 50,
+      "unit": "px",
+      "label": "Container Maximum Width",
+      "default": 1400
+    },
+    {
+      "type": "header",
+      "content": "Color Palette"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Color",
+      "default": "#0f263c"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#1a1a1a"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent Color (Underline & Icons)",
+      "default": "#b7945d"
+    },
+    {
+      "type": "header",
+      "content": "Desktop Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_desktop_top",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "label": "Top Spacing",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_desktop_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom Spacing",
+      "default": 80
+    },
+    {
+      "type": "header",
+      "content": "Mobile Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_mobile_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Top Spacing",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_mobile_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom Spacing",
+      "default": 40
+    }
+  ],
+  "blocks": [
+    {
+      "type": "feature_point",
+      "name": "Feature Bullet Point",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Bullet Point Text",
+          "default": "Handcrafted from ethically sourced, 100% recycled 18k solid gold."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "ASI - Luxury Story #1",
+      "blocks": [
+        {
+          "type": "feature_point",
+          "settings": {
+            "text": "Handcrafted from ethically sourced, 100% recycled 18k solid gold."
+          }
+        },
+        {
+          "type": "feature_point",
+          "settings": {
+            "text": "Every diamond is individually selected for exceptional brilliance and clarity."
+          }
+        },
+        {
+          "type": "feature_point",
+          "settings": {
+            "text": "Designed for daily elegance, built to be passed down through generations."
+          }
+        },
+        {
+          "type": "feature_point",
+          "settings": {
+            "text": "Free lifetime warranty and complimentary luxury packaging."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

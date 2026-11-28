@@ -1,0 +1,935 @@
+/* ==========================================================================
+   Sticky Scroll Lookbook — Prime Section Hub
+   High-converting luxury editorial sticky-scroll showcase with stacked cards,
+   left dynamic counter, right interactive miniature thumbnail preview dock,
+   and zero horizontal overflow / full-width edge-to-edge layout.
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+/* --------------------------------------------------------------------------
+   Root Section Container (100% width, zero horizontal overflow)
+   -------------------------------------------------------------------------- */
+.ssl-section {
+  position: relative;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0;
+  box-sizing: border-box;
+  background-color: var(--ssl-bg-color, #1a221b);
+  min-height: calc(100vh * var(--ssl-total-cards, 4));
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: #FFFFFF;
+  overflow: visible;
+}
+
+.ssl-section * {
+  box-sizing: border-box;
+}
+
+/* --------------------------------------------------------------------------
+   Sticky Stage (Stays pinned for the entire duration of the section)
+   -------------------------------------------------------------------------- */
+.ssl-sticky-stage {
+  position: -webkit-sticky;
+  position: sticky;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  min-height: 100vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  isolation: isolate;
+  background-color: var(--ssl-bg-color, #1a221b);
+}
+
+/* --------------------------------------------------------------------------
+   Scenic Background Media & Overlay
+   -------------------------------------------------------------------------- */
+.ssl-bg-media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.ssl-bg-picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.ssl-bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  display: block;
+}
+
+.ssl-bg-fallback {
+  width: 100%;
+  height: 100%;
+  background:
+    radial-gradient(ellipse at 50% 25%, rgba(68, 98, 74, 0.85) 0%, rgba(26, 34, 27, 0.95) 60%, #0d130e 100%),
+    linear-gradient(180deg, #1d261e 0%, #101611 100%);
+}
+
+.ssl-bg-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, var(--ssl-overlay-opacity, 0.35));
+  z-index: 2;
+}
+
+/* --------------------------------------------------------------------------
+   Top Centered Editorial Headline ("MADE TO MOVE OUTDOORS")
+   -------------------------------------------------------------------------- */
+.ssl-bg-title-wrap {
+  position: absolute;
+  top: clamp(24px, 4.5vh, 48px);
+  left: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+  text-align: center;
+  padding: 0 20px;
+  pointer-events: none;
+}
+
+.ssl-bg-title-line {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(34px, 5vw, var(--ssl-bg-title-size, 68px));
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ssl-bg-title-color, #E8DEB5);
+  text-shadow: 0 4px 28px rgba(0, 0, 0, 0.65);
+}
+
+/* --------------------------------------------------------------------------
+   Left Dynamic Card Counter (01 / 04)
+   -------------------------------------------------------------------------- */
+.ssl-counter {
+  position: absolute;
+  top: 50%;
+  left: clamp(24px, 5.5vw, 95px);
+  transform: translateY(-50%);
+  z-index: 20;
+  pointer-events: none;
+  display: flex;
+  align-items: baseline;
+  gap: 3px;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  color: #FFFFFF;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.8);
+  user-select: none;
+}
+
+.ssl-counter-num {
+  font-size: clamp(52px, 5vw, 76px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  display: inline-block;
+  transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.2s ease;
+}
+
+.ssl-counter-div {
+  font-size: clamp(24px, 2.4vw, 34px);
+  font-weight: 300;
+  opacity: 0.8;
+  padding: 0 2px;
+}
+
+.ssl-counter-tot {
+  font-size: clamp(24px, 2.4vw, 34px);
+  font-weight: 400;
+  opacity: 0.85;
+}
+
+/* --------------------------------------------------------------------------
+   Right Miniature Thumbnails Dock
+   -------------------------------------------------------------------------- */
+.ssl-dock {
+  position: absolute;
+  top: 50%;
+  right: clamp(20px, 5vw, 85px);
+  transform: translateY(-50%);
+  z-index: 25;
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px 7px;
+  background: rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  border-radius: 16px;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.32);
+}
+
+.ssl-thumb {
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  outline: none;
+}
+
+.ssl-thumb:hover {
+  transform: scale(1.08);
+  border-color: rgba(255, 255, 255, 0.85);
+}
+
+.ssl-thumb--active {
+  border-color: #3b82f6 !important;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.45);
+  transform: scale(1.05);
+}
+
+.ssl-thumb-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ssl-thumb-ph {
+  width: 100%;
+  height: 100%;
+  background: #233025;
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+/* --------------------------------------------------------------------------
+   Cards Deck Container & Stacking Panels
+   -------------------------------------------------------------------------- */
+.ssl-cards-deck {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 1060px;
+  height: 540px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ssl-section--full {
+  grid-column: 1 / -1 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.ssl-section--full .ssl-sticky-stage {
+  border-radius: 0;
+  height: 100vh;
+  top: 0;
+}
+
+.ssl-section--contained {
+  grid-column: 2;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 clamp(16px, 3vw, 40px);
+  overflow: visible;
+  box-sizing: border-box;
+}
+
+.ssl-section--contained .ssl-sticky-stage {
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45);
+  height: calc(100vh - clamp(24px, 4vh, 48px));
+  top: clamp(12px, 2vh, 24px);
+}
+
+.ssl-card-panel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--ssl-card-bg, #FFFFFF);
+  color: var(--ssl-card-text, #111111);
+  border-radius: var(--ssl-card-radius, 22px);
+  box-shadow: 0 28px 65px -12px rgba(0, 0, 0, 0.48), 0 0 0 1px rgba(255, 255, 255, 0.25);
+  display: flex;
+  flex-direction: row;
+  padding: 14px;
+  gap: 24px;
+  overflow: hidden;
+  will-change: transform, filter, opacity;
+  transform: translate3d(0, 120vh, 0); /* Non-active cards parked 120vh below viewport */
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: filter 0.2s ease, opacity 0.2s ease;
+}
+
+/* Card 0 is initially in center */
+.ssl-card-panel:first-child {
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* --------------------------------------------------------------------------
+   Style 2: Continuous 3D Vertical Focal-Zoom Stream
+   -------------------------------------------------------------------------- */
+.ssl-anim--scroll .ssl-cards-deck {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate3d(-50%, 0, 0);
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+  align-items: center;
+  justify-content: flex-start;
+  will-change: transform;
+  pointer-events: auto;
+  perspective: 1200px;
+  perspective-origin: center center;
+}
+
+.ssl-anim--scroll .ssl-card-panel {
+  position: relative;
+  top: auto;
+  left: auto;
+  width: 100%;
+  height: 540px;
+  flex-shrink: 0;
+  transform-origin: center center;
+  will-change: transform, filter, opacity, box-shadow;
+  transition: box-shadow 0.25s ease;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* --------------------------------------------------------------------------
+   Style 3: Horizontal Runway (Kinetic Slide)
+   -------------------------------------------------------------------------- */
+.ssl-anim--horizontal .ssl-cards-deck {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 1060px;
+  height: 540px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ssl-anim--horizontal .ssl-card-panel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  transform-origin: center center;
+  will-change: transform, opacity, filter;
+  transition: box-shadow 0.25s ease;
+  visibility: visible;
+}
+
+/* --------------------------------------------------------------------------
+   Style 4: 3D Flip & Turn (Editorial Page Reveal)
+   -------------------------------------------------------------------------- */
+.ssl-anim--flip .ssl-cards-deck {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 1060px;
+  height: 540px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1600px;
+  perspective-origin: center center;
+}
+
+.ssl-anim--flip .ssl-card-panel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  will-change: transform, opacity, filter;
+  transition: box-shadow 0.25s ease;
+  visibility: visible;
+}
+
+/* Left Column: Product / Look Image */
+.ssl-card-media-col {
+  flex: 0 0 48%;
+  width: 48%;
+  height: 100%;
+  display: flex;
+}
+
+.ssl-card-media-wrap {
+  width: 100%;
+  height: 100%;
+  border-radius: calc(var(--ssl-card-radius, 24px) - 6px);
+  overflow: hidden;
+  background: #f0f2f0;
+  position: relative;
+}
+
+.ssl-card-picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.ssl-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  display: block;
+}
+
+.ssl-media-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #eef2ee;
+  color: #556b59;
+  padding: 24px;
+  text-align: center;
+}
+
+.ssl-ph-icon {
+  width: 48px;
+  height: 48px;
+  margin-bottom: 8px;
+  opacity: 0.55;
+}
+
+.ssl-ph-text {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* Right Column: Editorial Copy, Bullets & Button */
+.ssl-card-content-col {
+  flex: 1 1 52%;
+  height: 100%;
+  padding: 20px 24px 14px 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.ssl-card-content-inner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  justify-content: space-between;
+}
+
+.ssl-card-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(34px, 3.4vw, 44px);
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--ssl-card-text, #111111);
+  margin: 0 0 12px 0;
+  text-transform: none;
+  letter-spacing: -0.01em;
+}
+
+.ssl-card-desc {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #555555;
+  margin: 0 0 20px 0;
+}
+
+/* Feature Bullet List */
+.ssl-features-list {
+  list-style: none;
+  margin: 0 0 24px 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ssl-feature-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 14px;
+  color: #333333;
+  line-height: 1.4;
+}
+
+.ssl-check-icon {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #333333;
+}
+
+.ssl-check-icon svg {
+  width: 13px;
+  height: 13px;
+}
+
+.ssl-feature-text {
+  font-weight: 400;
+}
+
+/* CTA Button */
+.ssl-card-cta-row {
+  margin-top: auto;
+}
+
+.ssl-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  width: fit-content;
+  min-width: 210px;
+  gap: 16px;
+  padding: 15px 28px;
+  background-color: var(--ssl-btn-bg, #000000);
+  color: var(--ssl-btn-text, #FFFFFF);
+  text-decoration: none;
+  border: none;
+  border-radius: var(--ssl-btn-radius, 6px);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.ssl-cta-btn:hover {
+  background-color: #222222;
+  transform: translateY(-1px);
+}
+
+.ssl-cta-btn-arrow {
+  font-size: 16px;
+  transition: transform 0.2s ease;
+}
+
+.ssl-cta-btn:hover .ssl-cta-btn-arrow {
+  transform: translateX(4px);
+}
+
+/* --------------------------------------------------------------------------
+   Dynamic Card Layout Styles (image_left, image_right, image_overlay)
+   -------------------------------------------------------------------------- */
+.ssl-card-overlay-scrim {
+  display: none;
+}
+
+/* Layout 1: Image Left (Default) */
+.ssl-card-layout--image_left {
+  flex-direction: row;
+}
+
+/* Layout 2: Image Right, Content Left */
+.ssl-card-layout--image_right {
+  flex-direction: row-reverse;
+}
+
+.ssl-card-layout--image_right .ssl-card-content-col {
+  padding: 20px 14px 14px 24px;
+}
+
+/* Layout 3: Full Card Image with Overlaid Text */
+.ssl-card-layout--image_overlay {
+  padding: 0;
+}
+
+.ssl-card-layout--image_overlay .ssl-card-media-col {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  flex: none;
+  z-index: 1;
+}
+
+.ssl-card-layout--image_overlay .ssl-card-media-wrap {
+  width: 100%;
+  height: 100%;
+  border-radius: var(--ssl-card-radius, 22px);
+}
+
+.ssl-card-layout--image_overlay .ssl-card-overlay-scrim {
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(14, 20, 16, 0.94) 0%, rgba(14, 20, 16, 0.8) 40%, rgba(14, 20, 16, 0.3) 70%, transparent 100%);
+}
+
+.ssl-card-layout--image_overlay .ssl-card-content-col {
+  position: relative;
+  z-index: 3;
+  flex: none;
+  width: 55%;
+  max-width: 520px;
+  height: 100%;
+  padding: clamp(28px, 4vw, 44px);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.ssl-card-layout--image_overlay .ssl-card-title {
+  color: #FFFFFF;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.75);
+}
+
+.ssl-card-layout--image_overlay .ssl-card-desc {
+  color: rgba(255, 255, 255, 0.88);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6);
+}
+
+.ssl-card-layout--image_overlay .ssl-feature-item {
+  color: rgba(255, 255, 255, 0.95);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
+}
+
+.ssl-card-layout--image_overlay .ssl-check-icon {
+  color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+}
+
+.ssl-card-layout--image_overlay .ssl-cta-btn {
+  background: #FFFFFF;
+  color: #111111;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+.ssl-card-layout--image_overlay .ssl-cta-btn:hover {
+  background: #f0f0f0;
+  transform: translateY(-2px);
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Behavior (Tablets & Mobile Viewports)
+   -------------------------------------------------------------------------- */
+@media (max-width: 990px) {
+  .ssl-cards-deck {
+    max-width: 800px;
+    height: 480px;
+  }
+
+  .ssl-anim--scroll .ssl-cards-deck {
+    max-width: 800px;
+    gap: 28px;
+    height: auto;
+  }
+
+  .ssl-anim--scroll .ssl-card-panel {
+    height: 480px;
+  }
+
+  .ssl-counter {
+    left: 20px;
+  }
+
+  .ssl-dock {
+    right: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .ssl-section--contained {
+    padding: 0 10px;
+  }
+
+  .ssl-section--contained .ssl-sticky-stage {
+    border-radius: 16px;
+    height: 100vh;
+    min-height: 100vh;
+    top: 0;
+  }
+
+  .ssl-bg-title-wrap {
+    top: 20px;
+  }
+
+  .ssl-bg-title-line {
+    font-size: 26px;
+    letter-spacing: 0.1em;
+  }
+
+  .ssl-counter {
+    top: auto;
+    bottom: 16px;
+    left: 16px;
+    transform: none;
+    z-index: 35;
+  }
+
+  .ssl-counter-num {
+    font-size: 30px;
+  }
+
+  .ssl-counter-div,
+  .ssl-counter-tot {
+    font-size: 16px;
+  }
+
+  .ssl-dock {
+    top: auto;
+    bottom: 14px;
+    right: 14px;
+    transform: none;
+    flex-direction: row;
+    gap: 6px;
+    padding: 4px;
+    z-index: 35;
+  }
+
+  .ssl-thumb {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+  }
+
+  .ssl-cards-deck {
+    max-width: calc(100% - 24px);
+    width: calc(100% - 24px);
+    height: 480px;
+    min-height: 480px;
+    margin: 0 auto;
+  }
+
+  .ssl-card-panel {
+    flex-direction: column;
+    padding: 12px;
+    gap: 0;
+    height: 480px;
+    min-height: 480px;
+    border-radius: 18px;
+    box-sizing: border-box;
+  }
+
+  /* Style 1: Stack Mobile */
+  .ssl-anim--stack .ssl-cards-deck {
+    height: 480px;
+    min-height: 480px;
+    margin: 0 auto;
+  }
+
+  .ssl-anim--stack .ssl-card-panel {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    min-height: 480px;
+  }
+
+  /* Style 2: Scroll Stream Mobile */
+  .ssl-anim--scroll .ssl-cards-deck {
+    max-width: calc(100% - 24px);
+    width: calc(100% - 24px);
+    gap: 18px;
+    height: auto;
+    margin-top: 0;
+  }
+
+  .ssl-anim--scroll .ssl-card-panel {
+    height: auto;
+    min-height: 480px;
+  }
+
+  /* Style 3: Horizontal Runway Mobile */
+  .ssl-anim--horizontal .ssl-cards-deck {
+    position: relative;
+    width: calc(100% - 24px);
+    max-width: calc(100% - 24px);
+    height: 480px;
+    min-height: 480px;
+    margin: 0 auto;
+    overflow: visible;
+  }
+
+  .ssl-anim--horizontal .ssl-card-panel {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    min-height: 480px;
+    box-sizing: border-box;
+    overflow: hidden;
+  }
+
+  /* Style 4: 3D Flip & Turn Mobile */
+  .ssl-anim--flip .ssl-cards-deck {
+    position: relative;
+    width: calc(100% - 24px);
+    max-width: calc(100% - 24px);
+    height: 480px;
+    min-height: 480px;
+    margin: 0 auto;
+    perspective: 1100px;
+    perspective-origin: center center;
+  }
+
+  .ssl-anim--flip .ssl-card-panel {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    min-height: 480px;
+    box-sizing: border-box;
+    transform-origin: left center;
+    transform-style: preserve-3d;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    overflow: hidden;
+  }
+
+  .ssl-card-media-col {
+    flex: none;
+    width: 100%;
+    height: 195px;
+  }
+
+  .ssl-card-media-wrap {
+    height: 100%;
+    border-radius: 12px;
+  }
+
+  .ssl-card-content-col {
+    flex: 1 1 auto;
+    width: 100%;
+    padding: 12px 12px 10px 12px;
+  }
+
+  .ssl-card-title {
+    font-size: 22px;
+    margin-bottom: 4px;
+    line-height: 1.15;
+  }
+
+  .ssl-card-desc {
+    font-size: 12.5px;
+    line-height: 1.45;
+    margin-bottom: 10px;
+  }
+
+  .ssl-features-list {
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+
+  .ssl-feature-item {
+    font-size: 12px;
+  }
+
+  .ssl-cta-btn {
+    padding: 10px 16px;
+    font-size: 11px;
+  }
+
+  /* Mobile Layout Overrides */
+  .ssl-card-layout--image_right {
+    flex-direction: column;
+  }
+
+  .ssl-card-layout--image_overlay {
+    padding: 0;
+    min-height: 520px;
+  }
+
+  .ssl-card-layout--image_overlay .ssl-card-media-col {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .ssl-card-layout--image_overlay .ssl-card-overlay-scrim {
+    background: linear-gradient(180deg, rgba(14, 20, 16, 0.1) 0%, rgba(14, 20, 16, 0.68) 40%, rgba(14, 20, 16, 0.96) 100%);
+  }
+
+  .ssl-card-layout--image_overlay .ssl-card-content-col {
+    width: 100%;
+    max-width: 100%;
+    height: 100%;
+    padding: 22px 18px 20px 18px;
+    justify-content: flex-end;
+  }
+
+  .ssl-card-layout--image_overlay .ssl-card-content-inner {
+    justify-content: flex-end;
+    gap: 8px;
+  }
+
+  .ssl-card-layout--image_overlay .ssl-card-title {
+    font-size: 24px;
+    margin-bottom: 4px;
+  }
+
+  .ssl-card-layout--image_overlay .ssl-card-desc {
+    font-size: 13px;
+    margin-bottom: 10px;
+  }
+
+  .ssl-card-layout--image_overlay .ssl-features-list {
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+}

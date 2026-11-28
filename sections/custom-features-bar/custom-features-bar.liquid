@@ -1,0 +1,168 @@
+{%- comment -%} Section: ASI - Luxury Icons #1 | ID: custom-features-bar {%- endcomment -%}
+<div id="shopify-section-{{ block.id }}">
+  <section class="ff-features-wrapper {% if block.settings.btn_border_image != blank %}has-btn-image{% endif %}" style="
+    --bg-color: {{ block.settings.bg_color }};
+    --text-color: {{ block.settings.text_color }};
+    --btn-border-image: {% if block.settings.btn_border_image != blank %}url('{{ block.settings.btn_border_image | image_url: width: 800 }}'){% else %}none{% endif %};
+  ">
+    <div class="ff-features-container" id="ff-slider-{{ block.id }}">
+      {% for i in (1..3) %}
+        {% assign icon_key = 'icon_' | append: i %}
+        {% assign title_key = 'title_' | append: i %}
+        {% assign btn_label_key = 'btn_label_' | append: i %}
+        {% assign btn_link_key = 'btn_link_' | append: i %}
+
+        {% if block.settings[title_key] != blank or block.settings[icon_key] != blank %}
+          <div class="ff-feature-block">
+            {% if block.settings[icon_key] != blank %}
+              <img src="{{ block.settings[icon_key] | image_url: width: 200 }}" alt="Feature Icon" class="ff-feature-icon" loading="lazy" width="200" height="200">
+            {% endif %}
+            
+            {% if block.settings[title_key] != blank %}
+              <h3 class="ff-feature-title">{{ block.settings[title_key] | newline_to_br }}</h3>
+            {% endif %}
+            
+            {% if block.settings[btn_label_key] != blank %}
+              <a href="{{ block.settings[btn_link_key] }}" class="ff-feature-btn">{{ block.settings[btn_label_key] }}</a>
+            {% endif %}
+          </div>
+          
+          {% comment %} Separator - check if there is a next item {% endcomment %}
+          {% assign next_i = i | plus: 1 %}
+          {% assign next_icon_key = 'icon_' | append: next_i %}
+          {% assign next_title_key = 'title_' | append: next_i %}
+          {% assign has_next = false %}
+          
+          {% if next_i <= 3 %}
+            {% if block.settings[next_title_key] != blank or block.settings[next_icon_key] != blank %}
+              {% assign has_next = true %}
+            {% endif %}
+          {% endif %}
+
+          {% if has_next %}
+            {% if block.settings.separator_image != blank %}
+              <div class="ff-separator">
+                <img src="{{ block.settings.separator_image | image_url: width: 200 }}" alt="Separator" loading="lazy" width="200" height="200">
+              </div>
+            {% endif %}
+          {% endif %}
+        {% endif %}
+      {% endfor %}
+    </div>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "ASI - Luxury Icons #1",
+  "target": "section",
+  "stylesheet": "custom-features-bar.css",
+  "javascript": "custom-features-bar.js",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Global Settings"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#1B5E3C"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text & Button Color",
+      "default": "#FAF5EF"
+    },
+    {
+      "type": "image_picker",
+      "id": "separator_image",
+      "label": "Flower Separator Image",
+      "info": "120 x 120px (SVG or transparent PNG) recommended"
+    },
+    {
+      "type": "image_picker",
+      "id": "btn_border_image",
+      "label": "Button Border Frame",
+      "info": "300 x 100px (PNG with transparent background) recommended"
+    },
+    {
+      "type": "header",
+      "content": "Feature 1"
+    },
+    {
+      "type": "image_picker",
+      "id": "icon_1",
+      "label": "Icon Image",
+      "info": "120 x 120px (SVG or transparent PNG) recommended"
+    },
+    {
+      "type": "textarea",
+      "id": "title_1",
+      "label": "Heading Text",
+      "default": "WE BRING THE STORE TO YOU"
+    },
+    {
+      "type": "text",
+      "id": "btn_label_1",
+      "label": "Button Label",
+      "default": "Shop Virtual Shopping"
+    },
+    {
+      "type": "url",
+      "id": "btn_link_1",
+      "label": "Button Link"
+    },
+    {
+      "type": "header",
+      "content": "Feature 2"
+    },
+    {
+      "type": "image_picker",
+      "id": "icon_2",
+      "label": "Icon Image",
+      "info": "120 x 120px (SVG or transparent PNG) recommended"
+    },
+    {
+      "type": "textarea",
+      "id": "title_2",
+      "label": "Heading Text",
+      "default": "30 YEARS OF TRUST & LEGACY"
+    },
+    {
+      "type": "text",
+      "id": "btn_label_2",
+      "label": "Button Label",
+      "default": "Learn More"
+    },
+    {
+      "type": "url",
+      "id": "btn_link_2",
+      "label": "Button Link"
+    },
+    {
+      "type": "header",
+      "content": "Feature 3"
+    },
+    {
+      "type": "image_picker",
+      "id": "icon_3",
+      "label": "Icon Image",
+      "info": "120 x 120px (SVG or transparent PNG) recommended"
+    },
+    {
+      "type": "textarea",
+      "id": "title_3",
+      "label": "Heading Text"
+    }
+  ],
+  "available_if": "{{ app.metafields.purchases.custom_features_bar }}",
+  "presets": [
+    {
+      "name": "ASI - Luxury Icons #1",
+      "category": "Custom Sections"
+    }
+  ]
+}
+{% endschema %}

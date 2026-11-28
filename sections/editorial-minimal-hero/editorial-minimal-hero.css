@@ -1,0 +1,134 @@
+.emh-section {
+  position: relative;
+  width: 100%;
+  min-height: 650px;
+  display: flex;
+  box-sizing: border-box;
+  overflow: hidden;
+  padding-left: 5vw;
+  padding-right: 5vw;
+  align-items: center;
+  justify-content: center;
+}
+
+.emh-bg-wrap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.emh-bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.emh-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.emh-content-card {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  max-width: 620px;
+  box-sizing: border-box;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.emh-eyebrow {
+  display: inline-block;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.24em !important;
+  margin: 0 0 16px 0 !important;
+  opacity: 0.95;
+  line-height: 1.2 !important;
+}
+
+.emh-heading {
+  font-family: var(--font-heading-family, var(--heading-font-family, "Playfair Display", "Cormorant Garamond", Georgia, serif)) !important;
+  font-size: clamp(28px, 4.5vw, 42px) !important;
+  font-weight: 400 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 3px !important;
+  line-height: 1.15 !important;
+  margin: 0 0 18px 0 !important;
+}
+
+.emh-heading i,
+.emh-heading em {
+  font-style: italic !important;
+  font-family: inherit !important;
+  font-weight: inherit !important;
+}
+
+.emh-subheading {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  font-size: 16px !important;
+  font-weight: 400 !important;
+  line-height: 1.6 !important;
+  margin: 0 0 32px 0 !important;
+  max-width: 540px;
+  opacity: 0.88;
+}
+
+.emh-btn-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.emh-btn-primary {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 14px 34px !important;
+  background-color: #ffffff !important;
+  color: #1a1a1a !important;
+  border: 1px solid rgba(0, 0, 0, 0.08) !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.22em !important;
+  text-decoration: none !important;
+  cursor: pointer !important;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.emh-btn-primary:hover {
+  background-color: #1a1a1a !important;
+  color: #ffffff !important;
+  transform: translateY(-2px) !important;
+}
+
+.emh-anim-item {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.emh-section.emh-loaded .emh-anim-item {
+  opacity: 1;
+  transform: translateY(0);
+}

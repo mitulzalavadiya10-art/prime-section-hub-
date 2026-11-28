@@ -1,0 +1,7 @@
+extends: theme-check:theme-app-extension
+
+BlockIdUsage:
+  enabled: false
+
+ValidSchema:
+  enabled: true

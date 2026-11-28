@@ -1,0 +1,196 @@
+/* Theory Dual Image Hero Banner CSS */
+.thb-container {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  box-sizing: border-box;
+}
+
+/* Background Image */
+.thb-bg-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+}
+
+/* Inner Layout */
+.thb-inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: var(--thb-max-width, 1600px);
+  margin: 0 auto;
+  padding: 60px 40px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: var(--thb-gap-desktop, 40px);
+  box-sizing: border-box;
+}
+
+.thb-left-col, .thb-right-col {
+  display: flex;
+  flex-direction: column;
+  width: 50%;
+  max-width: var(--thb-img-max-width, 600px);
+}
+
+/* Portrait Images */
+.thb-portrait-img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  display: block;
+}
+
+/* Text Content Area (Below Left Image) */
+.thb-content {
+  width: 100%;
+  margin-top: 25px;
+  color: var(--thb-text-color, #ffffff);
+}
+
+.thb-heading {
+  font-family: var(--font-heading-family, inherit);
+  font-size: clamp(28px, 4vw, 42px);
+  font-weight: 400;
+  line-height: 1.1;
+  margin: 0 0 10px 0;
+  text-transform: var(--thb-heading-transform, none);
+}
+
+.thb-subheading {
+  font-family: var(--font-body-family, inherit);
+  font-size: clamp(14px, 1.5vw, 16px);
+  line-height: 1.4;
+  margin: 0 0 25px 0;
+  font-weight: 300;
+}
+
+/* CTA Buttons */
+.thb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  width: 100%;
+}
+
+.thb-btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  padding: 12px 24px;
+  font-family: var(--font-body-family, inherit);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  text-decoration: none;
+  text-transform: uppercase;
+  color: var(--thb-btn-text-color, #ffffff);
+  
+  /* Glassmorphism Effect */
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  
+  transition: all 0.4s cubic-bezier(0.25, 1, 0.3, 1);
+  cursor: pointer;
+  box-sizing: border-box;
+  flex: 1; 
+  min-width: 150px;
+  position: relative;
+  overflow: hidden;
+}
+
+.thb-btn::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 50%; height: 100%;
+  background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.3) 50%, rgba(255,255,255,0) 100%);
+  transform: skewX(-25deg);
+  animation: none;
+}
+
+.thb-btn:hover {
+  background: rgba(255, 255, 255, 0.25);
+  border-color: rgba(255, 255, 255, 0.8);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.thb-btn:hover::before {
+  animation: thb-shine 1.5s infinite;
+}
+
+@keyframes thb-shine {
+  0% { left: -100%; }
+  50% { left: 200%; }
+  100% { left: 200%; }
+}
+
+/* Mobile Overrides */
+@media screen and (max-width: 768px) {
+  .thb-inner {
+    flex-direction: column;
+    padding: 40px 20px;
+    gap: 30px;
+    align-items: center;
+  }
+  
+  .thb-left-col, .thb-right-col {
+    width: 100%;
+    max-width: 500px;
+  }
+
+  /* Change order so both images are together, text below left image on desktop becomes text below BOTH on mobile */
+  /* Or keep the natural order: Left Image -> Text -> Right Image */
+  /* If we want Text to be below everything on mobile, we can use flex order */
+  .thb-inner {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .thb-left-col {
+    display: contents; /* Allows children to flow into parent flex context */
+  }
+  
+  .thb-portrait-img {
+    width: 100%;
+  }
+
+  /* Target the left image directly */
+  .thb-left-col > .thb-portrait-img {
+    order: 1;
+  }
+  
+  .thb-right-col {
+    order: 2;
+    width: 100%;
+    max-width: 500px;
+  }
+
+  .thb-content {
+    order: 3;
+    margin-top: 15px;
+    text-align: center; /* Often centered on mobile */
+  }
+
+  .thb-actions {
+    justify-content: center;
+    gap: 10px;
+  }
+  
+  .thb-btn {
+    flex: 1 1 100%; /* Stack on very small screens, or keep side-by-side */
+    min-width: 48%; /* Force side-by-side */
+  }
+}

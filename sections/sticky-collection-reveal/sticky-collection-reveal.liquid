@@ -1,0 +1,351 @@
+{%- comment -%} Section: ASI - Sticky Grid #1 | ID: sticky-collection-reveal {%- endcomment -%}
+{%- assign block = section -%}
+
+{%- style -%}
+  #shopify-section-{{ section.id }} {
+    --scr-bg-color: {{ section.settings.bg_color | default: '#ffffff' }};
+    --scr-heading-color: {{ section.settings.heading_color | default: '#2b2b2b' }};
+    --scr-subheading-color: {{ section.settings.subheading_color | default: '#71717a' }};
+    --scr-card-heading-color: {{ section.settings.card_heading_color | default: '#ffffff' }};
+    --scr-overlay-opacity: {{ section.settings.overlay_opacity | default: 35 | divided_by: 100.0 }};
+    --scr-btn-bg: {{ section.settings.btn_bg_color | default: '#ffffff' }};
+    --scr-btn-text: {{ section.settings.btn_text_color | default: '#18181b' }};
+    --scr-card-height: {{ section.settings.card_height | default: 540 }}px;
+    --scr-card-height-mobile: {{ section.settings.card_height_mobile | default: 380 }}px;
+  }
+{%- endstyle -%}
+
+<div
+  class="sticky-collection-reveal-track {% if section.settings.full_width %}sticky-collection-reveal-full{% endif %}"
+  id="StickyCollectionReveal-{{ section.id }}"
+  data-section-id="{{ section.id }}"
+  data-cards-count="{{ section.blocks.size | default: 3 }}"
+  data-pacing="{{ section.settings.scroll_pacing | default: 'slow' }}"
+>
+  <div class="sticky-collection-reveal-sticky-screen">
+    <div class="sticky-collection-reveal-container">
+      
+      {%- if section.settings.heading != blank or section.settings.subheading != blank -%}
+        <div class="sticky-collection-reveal-header text-{{ section.settings.heading_alignment | default: 'center' }}">
+          {%- if section.settings.subheading != blank -%}
+            <span class="sticky-collection-reveal-subheading">{{ section.settings.subheading | escape }}</span>
+          {%- endif -%}
+          {%- if section.settings.heading != blank -%}
+            <h2 class="sticky-collection-reveal-title {{ section.settings.heading_size | default: 'h2' }}">
+              {{ section.settings.heading | escape }}
+            </h2>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+
+      <div class="sticky-collection-reveal-viewport">
+        <div class="sticky-collection-reveal-grid" style="--grid-cols: {{ section.blocks.size | default: 3 }};">
+          {%- for block in section.blocks -%}
+            <div
+              class="sticky-collection-reveal-card"
+              {{ block.shopify_attributes }}
+              data-card-index="{{ forloop.index0 }}"
+            >
+              <div class="sticky-collection-reveal-card-inner">
+                <div class="sticky-collection-reveal-media">
+                  {%- if block.settings.video != blank -%}
+                    {{ block.settings.video | video_tag: autoplay: true, loop: true, muted: true, controls: false, playsinline: true, class: 'sticky-collection-reveal-img' }}
+                  {%- elsif block.settings.mp4_video_url != blank -%}
+                    <video
+                      src="{{ block.settings.mp4_video_url }}"
+                      autoplay
+                      muted
+                      loop
+                      playsinline
+                      class="sticky-collection-reveal-img"
+                    ></video>
+                  {%- elsif block.settings.image != blank -%}
+                    <img
+                      src="{{ block.settings.image | image_url: width: 1000 }}"
+                      alt="{{ block.settings.title | escape | default: 'Collection media' }}"
+                      loading="lazy"
+                      width="1000"
+                      height="1200"
+                      class="sticky-collection-reveal-img"
+                    >
+                  {%- else -%}
+                    <div class="sticky-collection-reveal-placeholder">
+                      {{ 'collection-' | append: forloop.index | placeholder_svg_tag: 'placeholder-svg' }}
+                    </div>
+                  {%- endif -%}
+                  <div class="sticky-collection-reveal-overlay"></div>
+                </div>
+
+                <div class="sticky-collection-reveal-content text-{{ block.settings.text_alignment | default: 'center' }}">
+                  {%- if block.settings.title != blank -%}
+                    <h3 class="sticky-collection-reveal-card-title">
+                      {{ block.settings.title | escape }}
+                    </h3>
+                  {%- endif -%}
+
+                  {%- if block.settings.button_label != blank -%}
+                    <a
+                      href="{{ block.settings.button_link | default: '#' }}"
+                      class="sticky-collection-reveal-btn"
+                    >
+                      {{ block.settings.button_label | escape }}
+                    </a>
+                  {%- endif -%}
+                </div>
+              </div>
+            </div>
+          {%- endfor -%}
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "ASI - Sticky Grid #1",
+  "tag": "section",
+  "class": "section-sticky-collection-reveal",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Full width layout",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "scroll_pacing",
+      "label": "Scroll Animation Pacing",
+      "options": [
+        {
+          "value": "slow",
+          "label": "Slow & Cinematic (Max Deliberate Delay)"
+        },
+        {
+          "value": "normal",
+          "label": "Normal Pacing"
+        },
+        {
+          "value": "fast",
+          "label": "Fast Pacing"
+        }
+      ],
+      "default": "slow"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Spaces That Define Your Home"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "Heading size",
+      "options": [
+        {
+          "value": "h3",
+          "label": "Small"
+        },
+        {
+          "value": "h2",
+          "label": "Medium"
+        },
+        {
+          "value": "h1",
+          "label": "Large"
+        }
+      ],
+      "default": "h2"
+    },
+    {
+      "type": "select",
+      "id": "heading_alignment",
+      "label": "Heading alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "header",
+      "content": "Card Heights & Styling"
+    },
+    {
+      "type": "range",
+      "id": "card_height",
+      "min": 350,
+      "max": 750,
+      "step": 10,
+      "unit": "px",
+      "label": "Desktop card height",
+      "default": 540
+    },
+    {
+      "type": "range",
+      "id": "card_height_mobile",
+      "min": 280,
+      "max": 500,
+      "step": 10,
+      "unit": "px",
+      "label": "Mobile card height",
+      "default": 380
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading text color",
+      "default": "#2b2b2b"
+    },
+    {
+      "type": "color",
+      "id": "subheading_color",
+      "label": "Subheading color",
+      "default": "#71717a"
+    },
+    {
+      "type": "color",
+      "id": "card_heading_color",
+      "label": "Card title color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "unit": "%",
+      "label": "Image dark overlay",
+      "default": 30
+    },
+    {
+      "type": "color",
+      "id": "btn_bg_color",
+      "label": "Button background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "btn_text_color",
+      "label": "Button text color",
+      "default": "#18181b"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "collection_card",
+      "name": "Collection Card",
+      "limit": 6,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Collection Image",
+          "info": "800 x 1000px (4:5) recommended"
+        },
+        {
+          "type": "video",
+          "id": "video",
+          "label": "Shopify Hosted Video (Optional)"
+        },
+        {
+          "type": "text",
+          "id": "mp4_video_url",
+          "label": "MP4 Video URL (Optional)"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Card Title",
+          "default": "Dining Room"
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Button Label",
+          "default": "VIEW COLLECTION"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "Button Link"
+        },
+        {
+          "type": "select",
+          "id": "text_alignment",
+          "label": "Content alignment",
+          "options": [
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "center",
+              "label": "Center"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            }
+          ],
+          "default": "center"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "ASI - Sticky Grid #1",
+      "blocks": [
+        {
+          "type": "collection_card",
+          "settings": {
+            "title": "Dining Room",
+            "button_label": "VIEW COLLECTION"
+          }
+        },
+        {
+          "type": "collection_card",
+          "settings": {
+            "title": "Bedroom",
+            "button_label": "VIEW COLLECTION"
+          }
+        },
+        {
+          "type": "collection_card",
+          "settings": {
+            "title": "Living Room",
+            "button_label": "VIEW COLLECTION"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

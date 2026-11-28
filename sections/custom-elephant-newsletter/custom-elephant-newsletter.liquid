@@ -1,0 +1,155 @@
+{%- comment -%} Section: ASI - Brand Signup #1 | ID: custom-elephant-newsletter {%- endcomment -%}
+<div class="custom-elephant-newsletter" style="
+  --bg-color: {{ block.settings.bg_color }};
+  --border-height: {{ block.settings.border_height }};
+  --heading-color: {{ block.settings.heading_color }};
+  --text-color: {{ block.settings.text_color }};
+  --button-bg-color: {{ block.settings.button_bg_color }};
+  --button-text-color: {{ block.settings.button_text_color }};
+" {{ block.shopify_attributes }}>
+  {% if block.settings.border_image %}
+    <div class="cen-border top-border" style="background-image: url('{{ block.settings.border_image | image_url: width: 1200 }}');"></div>
+  {% endif %}
+
+  <div class="cen-wrapper">
+    <div class="cen-image left-elephant">
+      {% if block.settings.left_image %}
+        <img src="{{ block.settings.left_image | image_url: width: 400 }}" alt="Left Elephant Decoration" width="400" height="400">
+      {% endif %}
+    </div>
+
+    <div class="cen-content">
+      <h2>{{ block.settings.heading }}</h2>
+      <p>{{ block.settings.subheading }}</p>
+      
+      {% form 'customer', class: 'cen-form' %}
+        <input type="hidden" name="contact[tags]" value="newsletter">
+        <div class="cen-form-group">
+          <input type="email" name="contact[email]" placeholder="{{ block.settings.placeholder_text }}" required>
+          <button type="submit">{{ block.settings.button_text }}</button>
+        </div>
+      {% endform %}
+    </div>
+
+    <div class="cen-image right-elephant">
+      {% if block.settings.right_image %}
+        <img src="{{ block.settings.right_image | image_url: width: 400 }}" alt="Right Elephant Decoration" width="400" height="400">
+      {% endif %}
+    </div>
+  </div>
+
+  {% if block.settings.border_image %}
+    <div class="cen-border bottom-border" style="background-image: url('{{ block.settings.border_image | image_url: width: 1200 }}');"></div>
+  {% endif %}
+</div>
+
+{% schema %}
+{
+  "name": "ASI - Brand Signup #1",
+  "target": "section",
+  "stylesheet": "custom-elephant-newsletter.css",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Images"
+    },
+    {
+      "type": "image_picker",
+      "id": "border_image",
+      "label": "Border Pattern Image",
+      "info": "1200 x 800px (3:2) recommended"
+    },
+    {
+      "type": "range",
+      "id": "border_height",
+      "min": 10,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "label": "Border Height",
+      "default": 18
+    },
+    {
+      "type": "image_picker",
+      "id": "left_image",
+      "label": "Left Elephant Image",
+      "info": "1200 x 800px (3:2) recommended"
+    },
+    {
+      "type": "image_picker",
+      "id": "right_image",
+      "label": "Right Elephant Image",
+      "info": "1200 x 800px (3:2) recommended"
+    },
+    {
+      "type": "header",
+      "content": "Text Content"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "GET ON THE LIST"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Perks include 5% off your first online order. Be the first to know about new collections, store launches, sales and much more!"
+    },
+    {
+      "type": "text",
+      "id": "placeholder_text",
+      "label": "Input Placeholder",
+      "default": "Enter your email"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "Submit"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#FCFAF2"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Color",
+      "default": "#1B365D"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#333333"
+    },
+    {
+      "type": "color",
+      "id": "button_bg_color",
+      "label": "Button Background Color",
+      "default": "#1B5E3C"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Button Text Color",
+      "default": "#FFFFFF"
+    }
+  ],
+  "available_if": "{{ app.metafields.purchases.custom_elephant_newsletter }}",
+  "presets": [
+    {
+      "name": "ASI - Brand Signup #1",
+      "category": "Custom Sections"
+    }
+  ]
+}
+{% endschema %}

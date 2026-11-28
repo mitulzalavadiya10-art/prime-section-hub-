@@ -1,0 +1,223 @@
+/* Fernando Jorge Inspired Split Jewelry Showcase CSS */
+
+.fjs-section {
+  width: 100%;
+  position: relative;
+  box-sizing: border-box;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--fjs-bg-color, #fafaf7);
+  padding-top: var(--fjs-padding-top, 0px);
+  padding-bottom: var(--fjs-padding-bottom, 0px);
+  overflow: hidden;
+}
+
+.fjs-container {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.fjs-header {
+  text-align: center;
+  padding: 32px 24px 24px 24px;
+}
+
+.fjs-subtitle {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: #61615f;
+  margin-bottom: 8px;
+}
+
+.fjs-title {
+  font-family: "Cardo", "Petrona", "Georgia", "Times New Roman", serif;
+  font-size: 36px;
+  font-weight: 400;
+  color: var(--fjs-text-color, #1d1d1b);
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.fjs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0px; /* Zero gap - images touch seamlessly in middle */
+  align-items: stretch;
+  width: 100%;
+}
+
+.fjs-grid--reverse {
+  direction: rtl;
+}
+.fjs-grid--reverse > * {
+  direction: ltr;
+}
+
+.fjs-card {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: #ffffff;
+  border-radius: 0px; /* Seamless full width edge */
+}
+
+.fjs-card-link {
+  display: block;
+  width: 100%;
+  height: 100%;
+  text-decoration: none;
+  color: inherit;
+  position: relative;
+}
+
+.fjs-img-wrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: #f4f3ee;
+}
+
+.fjs-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.fjs-placeholder {
+  fill: #888888;
+  background: #eae8e1;
+}
+
+/* Dynamic Overlays */
+.fjs-overlay {
+  position: absolute;
+  inset: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.fjs-overlay--gradient-bottom {
+  background: linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(0,0,0,0.55) 100%);
+  opacity: 0.7;
+}
+
+.fjs-overlay--gradient-top {
+  background: linear-gradient(0deg, rgba(0,0,0,0) 45%, rgba(0,0,0,0.55) 100%);
+  opacity: 0.7;
+}
+
+.fjs-overlay--gradient-full {
+  background: radial-gradient(circle, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.6) 100%);
+  opacity: 0.7;
+}
+
+.fjs-overlay--dark-dim {
+  background: rgba(0, 0, 0, 0.35);
+  opacity: 0.8;
+}
+
+.fjs-overlay--none {
+  display: none;
+}
+
+/* Card Content Overlay & 9 Positions */
+.fjs-card-content {
+  position: absolute;
+  inset: 0;
+  padding: 36px;
+  color: var(--fjs-card-text, #ffffff);
+  z-index: 5;
+  display: flex;
+  box-sizing: border-box;
+  pointer-events: none;
+}
+
+.fjs-content-inner {
+  display: flex;
+  flex-direction: column;
+  max-width: 90%;
+  pointer-events: auto;
+}
+
+/* 9-Point Alignment System */
+.fjs-pos--top-left { justify-content: flex-start; align-items: flex-start; }
+.fjs-pos--top-center { justify-content: center; align-items: flex-start; }
+.fjs-pos--top-right { justify-content: flex-end; align-items: flex-start; }
+
+.fjs-pos--middle-left { justify-content: flex-start; align-items: center; }
+.fjs-pos--middle-center { justify-content: center; align-items: center; }
+.fjs-pos--middle-right { justify-content: flex-end; align-items: center; }
+
+.fjs-pos--bottom-left { justify-content: flex-start; align-items: flex-end; }
+.fjs-pos--bottom-center { justify-content: center; align-items: flex-end; }
+.fjs-pos--bottom-right { justify-content: flex-end; align-items: flex-end; }
+
+/* Text Alignment Rules */
+.fjs-text--left .fjs-content-inner { text-align: left; align-items: flex-start; }
+.fjs-text--center .fjs-content-inner { text-align: center; align-items: center; }
+.fjs-text--right .fjs-content-inner { text-align: right; align-items: flex-end; }
+
+.fjs-card-tag {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  opacity: 0.9;
+  margin-bottom: 6px;
+}
+
+.fjs-card-title {
+  font-family: "Cardo", "Petrona", "Georgia", serif;
+  font-size: 24px;
+  font-weight: 400;
+  margin: 0 0 12px 0;
+  line-height: 1.25;
+}
+
+.fjs-card-cta {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 2px;
+  transition: opacity 0.3s ease, gap 0.3s ease;
+}
+
+.fjs-card:hover .fjs-img {
+  transform: scale(1.04);
+}
+
+.fjs-card:hover .fjs-overlay {
+  opacity: 0.85;
+}
+
+.fjs-card:hover .fjs-card-cta {
+  gap: 10px;
+}
+
+@media (max-width: 900px) {
+  .fjs-grid {
+    grid-template-columns: 1fr;
+    gap: 0px;
+  }
+  .fjs-title {
+    font-size: 28px;
+  }
+  .fjs-card-title {
+    font-size: 20px;
+  }
+  .fjs-card-content {
+    padding: 24px;
+  }
+}

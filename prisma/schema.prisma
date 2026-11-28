@@ -1,0 +1,175 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "debian-openssl-3.0.x", "debian-openssl-1.1.x", "rhel-openssl-3.0.x"]
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model Session {
+  id          String    @id
+  shop        String
+  state       String
+  isOnline    Boolean   @default(false)
+  scope       String?
+  expires     DateTime?
+  accessToken String
+  userId      BigInt?
+  firstName   String?
+  lastName    String?
+  email       String?
+  accountOwner Boolean  @default(false)
+  locale      String?
+  collaborator Boolean? @default(false)
+  emailVerified Boolean? @default(false)
+  refreshToken        String?
+refreshTokenExpires DateTime?
+}
+
+model InstalledSection {
+  id          String   @id @default(cuid())
+  shop        String
+  sectionId   String
+  sectionName String
+  category    String
+  installedAt DateTime @default(now())
+  isActive    Boolean  @default(true)
+
+  @@unique([shop, sectionId])
+  @@index([shop])
+}
+
+model SavedSection {
+  id          String   @id @default(cuid())
+  shop        String
+  sectionId   String
+  sectionName String
+  category    String
+  savedAt     DateTime @default(now())
+
+  @@unique([shop, sectionId])
+  @@index([shop])
+}
+
+model SectionPurchase {
+  id          String   @id @default(cuid())
+  shop        String
+  sectionId   String
+  chargeId    String
+  status      String   @default("pending")
+  purchasedAt DateTime @default(now())
+
+  @@unique([shop, sectionId])
+  @@index([shop])
+}
+
+model ShopSubscription {
+  id            String   @id @default(cuid())
+  shop          String   @unique
+  plan          String   @default("free")   // "free" | "pro"
+  chargeId      String?
+  status        String   @default("active") // "active" | "cancelled" | "expired"
+  updatedAt     DateTime @updatedAt
+  merchantEmail String?
+  merchantName  String?
+  shopName      String?
+  appEnabled    Boolean  @default(false)
+  createdAt     DateTime @default(now())
+  welcomeEmailSent Boolean @default(false)
+
+  @@index([shop])
+}
+
+
+model SectionIdea {
+  id          String   @id @default(cuid())
+  title       String
+  description String?
+  votes       Int      @default(0)
+  status      String   @default("open") // "open", "building", "completed"
+  createdAt   DateTime @default(now())
+  SectionVote SectionVote[]
+}
+
+model SectionVote {
+  id        String      @id @default(cuid())
+  shop      String
+  ideaId    String
+  idea      SectionIdea @relation(fields: [ideaId], references: [id])
+  createdAt DateTime    @default(now())
+
+  @@unique([shop, ideaId])
+}
+
+model StoreShowcase {
+  id          String   @id @default(cuid())
+  shop        String
+  storeUrl    String
+  description String?
+  stat        String?
+  isApproved  Boolean  @default(false)
+  createdAt   DateTime @default(now())
+}
+
+model CustomSectionRequest {
+  id          String   @id @default(cuid())
+  shop        String
+  description String
+  budget      String?
+  status      String   @default("pending") // "pending", "reviewing", "completed"
+  createdAt   DateTime @default(now())
+}
+
+model CustomStoreEnquiry {
+  id          String   @id @default(cuid())
+  shop        String
+  email       String
+  budget      String
+  description String
+  status      String   @default("pending") // "pending", "reviewing", "completed"
+  createdAt   DateTime @default(now())
+  imageUrl    String?
+}
+
+model GeneratedCopy {
+  id        String   @id @default(cuid())
+  shop      String
+  context   String
+  copyType  String
+  tone      String
+  text      String
+  createdAt DateTime @default(now())
+
+  @@index([shop])
+}
+
+model PushSubscription {
+  id        String   @id @default(uuid())
+  shop      String
+  playerId  String   @unique
+  createdAt DateTime @default(now())
+
+  @@index([shop])
+}
+
+model LatestBroadcast {
+  id        String   @id @default(uuid())
+  title     String
+  body      String
+  url       String?
+  createdAt DateTime @default(now())
+}
+
+model SystemSetting {
+  key       String   @id
+  value     String
+  updatedAt DateTime @default(now()) @updatedAt
+}
+
+

@@ -1,0 +1,322 @@
+/* Sticky Collection Reveal Section Styling — Ultra Clean Luxury Editorial */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap');
+
+.sticky-collection-reveal-track {
+  background-color: var(--scr-bg-color);
+  width: 100%;
+  position: relative;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  color: var(--scr-heading-color);
+  box-sizing: border-box;
+  min-height: 320vh; /* Slow & Cinematic default track distance */
+}
+
+.sticky-collection-reveal-track[data-pacing="normal"] {
+  min-height: 240vh;
+}
+
+.sticky-collection-reveal-track[data-pacing="fast"] {
+  min-height: 180vh;
+}
+
+.sticky-collection-reveal-track * {
+  box-sizing: border-box;
+}
+
+/* Pinned Viewport Screen */
+.sticky-collection-reveal-sticky-screen {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  z-index: 2;
+}
+
+.sticky-collection-reveal-container {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 24px;
+  width: 100%;
+}
+
+.sticky-collection-reveal-full .sticky-collection-reveal-container {
+  max-width: 100%;
+  padding: 0 32px;
+}
+
+/* Header Styling — Matching Reference Screenshot */
+.sticky-collection-reveal-header {
+  margin-bottom: 44px;
+  transition: opacity 0.4s ease;
+}
+
+.sticky-collection-reveal-header.text-left { text-align: left; }
+.sticky-collection-reveal-header.text-center { text-align: center; }
+.sticky-collection-reveal-header.text-right { text-align: right; }
+
+.sticky-collection-reveal-subheading {
+  display: block;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-weight: 500;
+  color: var(--scr-subheading-color);
+  margin-bottom: 12px;
+}
+
+.sticky-collection-reveal-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--scr-heading-color);
+  margin: 0;
+  line-height: 1.2;
+}
+
+.sticky-collection-reveal-title.h1 { font-size: clamp(38px, 5.5vw, 62px); }
+.sticky-collection-reveal-title.h2 { font-size: clamp(30px, 4.2vw, 48px); }
+.sticky-collection-reveal-title.h3 { font-size: clamp(24px, 3.2vw, 36px); }
+
+/* Grid Layout */
+.sticky-collection-reveal-viewport {
+  position: relative;
+  width: 100%;
+}
+
+.sticky-collection-reveal-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-cols, 3), 1fr);
+  gap: 28px;
+  width: 100%;
+  align-items: stretch;
+}
+
+/* Direct Scroll-Tied Motion Card Engine */
+.sticky-collection-reveal-card {
+  position: relative;
+  will-change: transform, opacity;
+  transform: translate3d(0, 0, 0);
+}
+
+.sticky-collection-reveal-card-inner {
+  position: relative;
+  width: 100%;
+  height: var(--scr-card-height);
+  border-radius: 2px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background-color: #f4f4f6;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
+}
+
+.sticky-collection-reveal-card-inner:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.1);
+}
+
+/* Media (Images & Videos) */
+.sticky-collection-reveal-media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.sticky-collection-reveal-img,
+video.sticky-collection-reveal-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  pointer-events: none;
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sticky-collection-reveal-card-inner:hover .sticky-collection-reveal-img,
+.sticky-collection-reveal-card-inner:hover video.sticky-collection-reveal-img {
+  transform: scale(1.05);
+}
+
+.sticky-collection-reveal-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f4f4f5;
+  color: #a1a1aa;
+}
+
+.sticky-collection-reveal-placeholder svg {
+  width: 45%;
+  height: 45%;
+  opacity: 0.4;
+}
+
+/* Bottom Dark Gradient for Text Contrast */
+.sticky-collection-reveal-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0) 40%, rgba(0,0,0,0.65) 100%);
+  opacity: var(--scr-overlay-opacity);
+  transition: opacity 0.4s ease;
+  z-index: 2;
+}
+
+.sticky-collection-reveal-card-inner:hover .sticky-collection-reveal-overlay {
+  opacity: calc(var(--scr-overlay-opacity) + 0.12);
+}
+
+/* Content & Pill Button — Matching Reference Screenshots */
+.sticky-collection-reveal-content {
+  position: relative;
+  z-index: 3;
+  padding: 32px 24px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.sticky-collection-reveal-content.text-left { align-items: flex-start; text-align: left; }
+.sticky-collection-reveal-content.text-center { align-items: center; text-align: center; }
+.sticky-collection-reveal-content.text-right { align-items: flex-end; text-align: right; }
+
+.sticky-collection-reveal-card-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-size: clamp(28px, 2.8vw, 36px);
+  color: var(--scr-card-heading-color);
+  margin: 0 0 18px 0;
+  font-weight: 400;
+  line-height: 1.15;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+.sticky-collection-reveal-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 24px;
+  background-color: var(--scr-btn-bg);
+  color: var(--scr-btn-text);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 2px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  transition: all 0.3s ease;
+  border: 1px solid transparent;
+}
+
+.sticky-collection-reveal-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.18);
+  background-color: #ffffff;
+  color: #000000;
+}
+
+/* Hide Mobile Scrollbar Completely Across All Browsers */
+.sticky-collection-reveal-grid {
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none !important; /* Firefox */
+  -ms-overflow-style: none !important; /* IE & Edge */
+}
+
+.sticky-collection-reveal-grid::-webkit-scrollbar {
+  display: none !important; /* Chrome, Safari, Opera */
+  width: 0 !important;
+  height: 0 !important;
+}
+
+/* Mobile & Small Screen Responsive Styling */
+@media screen and (max-width: 990px) {
+  .sticky-collection-reveal-track {
+    min-height: auto !important;
+  }
+
+  .sticky-collection-reveal-sticky-screen {
+    position: relative;
+    height: auto;
+    padding: 50px 0;
+  }
+
+  .sticky-collection-reveal-grid {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+  }
+
+  .sticky-collection-reveal-card {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  
+  .sticky-collection-reveal-card-inner {
+    height: var(--scr-card-height-mobile);
+  }
+}
+
+@media screen and (max-width: 640px) {
+  .sticky-collection-reveal-container {
+    padding: 0 16px;
+  }
+
+  .sticky-collection-reveal-full .sticky-collection-reveal-container {
+    padding: 0 16px;
+  }
+
+  .sticky-collection-reveal-header {
+    margin-bottom: 24px;
+  }
+
+  .sticky-collection-reveal-grid {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 16px;
+    padding-bottom: 12px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none !important;
+    -ms-overflow-style: none !important;
+  }
+
+  .sticky-collection-reveal-grid::-webkit-scrollbar {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+  }
+
+  .sticky-collection-reveal-card {
+    flex: 0 0 85%;
+    scroll-snap-align: center;
+  }
+
+  .sticky-collection-reveal-card-inner {
+    height: var(--scr-card-height-mobile);
+  }
+
+  .sticky-collection-reveal-content {
+    padding: 24px 18px;
+  }
+
+  .sticky-collection-reveal-card-title {
+    font-size: 26px;
+    margin-bottom: 14px;
+  }
+
+  .sticky-collection-reveal-btn {
+    padding: 9px 20px;
+    font-size: 10px;
+  }
+}

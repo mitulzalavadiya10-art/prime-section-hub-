@@ -1,0 +1,516 @@
+{%- comment -%} Section: ASI - Routine Grid #1 | ID: botanical-routine-showcase {%- endcomment -%}
+{%- style -%}
+  .brs-section-{{ section.id }} {
+    --brs-bg: {{ section.settings.bg_color | default: '#ffffff' }};
+    --brs-heading-color: {{ section.settings.heading_color | default: '#111111' }};
+    --brs-desc-color: {{ section.settings.desc_color | default: '#666666' }};
+    --brs-btn-bg: {{ section.settings.btn_bg | default: '#1c1c1c' }};
+    --brs-btn-text: {{ section.settings.btn_text | default: '#ffffff' }};
+    --brs-list-active: {{ section.settings.list_active_color | default: '#111111' }};
+    --brs-list-inactive: {{ section.settings.list_inactive_color | default: '#cccccc' }};
+    --brs-card-radius: {{ section.settings.card_radius | default: 20 }}px;
+    --brs-aspect-ratio: {{ section.settings.image_aspect_ratio | default: '4 / 3' }};
+    --brs-padding-top: {{ section.settings.padding_top | default: 80 }}px;
+    --brs-padding-bottom: {{ section.settings.padding_bottom | default: 80 }}px;
+  }
+{%- endstyle -%}
+
+<div class="brs-section brs-section-{{ section.id }} {% if section.settings.enable_full_width %}brs-full-width{% endif %}" data-section-id="{{ section.id }}">
+  <div class="brs-container">
+    <div class="brs-layout">
+      
+      <!-- Left Column: Heading, Description, CTA -->
+      <div class="brs-left-col">
+        <div class="brs-left-inner">
+          
+          {%- if section.settings.eyebrow_text != blank -%}
+            <span class="brs-eyebrow">{{ section.settings.eyebrow_text | escape }}</span>
+          {%- endif -%}
+
+          {%- if section.settings.heading != blank -%}
+            <h2 class="brs-heading">{{ section.settings.heading }}</h2>
+          {%- endif -%}
+
+          {%- assign default_desc = section.settings.description | default: 'A refined treatment designed to instantly smooth, soften, and enhance natural shine. This lightweight formula helps protect hair from heat, pollution, and daily styling stress while leaving strands feeling silky and polished.' -%}
+          <div class="brs-desc-wrapper">
+            <p class="brs-desc js-brs-desc">{{ default_desc }}</p>
+          </div>
+
+          {%- assign default_btn_label = section.settings.button_label | default: 'Explore Now' -%}
+          {%- if default_btn_label != blank -%}
+            <div class="brs-btn-wrapper">
+              <a href="{{ section.settings.button_link | default: '#' }}" class="brs-btn js-brs-btn">
+                <span class="js-brs-btn-text">{{ default_btn_label | escape }}</span>
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="7" y1="17" x2="17" y2="7"></line>
+                  <polyline points="7 7 17 7 17 17"></polyline>
+                </svg>
+              </a>
+            </div>
+          {%- endif -%}
+
+        </div>
+      </div>
+
+      <!-- Center Column: Hero Image Showcase (Landscape Optimized) -->
+      <div class="brs-center-col">
+        <div class="brs-image-frame">
+          
+          {%- if section.blocks.size > 0 -%}
+            {%- for block in section.blocks -%}
+              <div class="brs-image-item {% if forloop.first %}is-active{% endif %}" data-index="{{ forloop.index0 }}" {{ block.shopify_attributes }}>
+                {%- if block.settings.image != blank -%}
+                  <img
+                    src="{{ block.settings.image | image_url: width: 1200 }}"
+                    alt="{{ block.settings.title | strip_html | escape }}"
+                    loading="lazy"
+                    width="800"
+                    height="600"
+                    class="brs-hero-img"
+                  >
+                {%- else -%}
+                  <div class="brs-placeholder-wrapper">
+                    {%- capture pattern -%}{% cycle 'p1', 'p2', 'p3', 'p4', 'p5' %}{%- endcapture -%}
+                    {%- if pattern == 'p1' -%}
+                      <svg class="brs-placeholder-svg" viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg" fill="none">
+                        <rect width="800" height="600" fill="#f4f4f4"/>
+                        <rect x="320" y="200" width="160" height="290" rx="36" stroke="#b0b0b0" stroke-width="3" fill="#ebebeb"/>
+                        <path d="M 320 240 Q 320 200 400 200 Q 480 200 480 240" stroke="#b0b0b0" stroke-width="3" fill="none"/>
+                        <rect x="368" y="145" width="64" height="60" rx="8" stroke="#b0b0b0" stroke-width="3" fill="#e0e0e0"/>
+                        <rect x="345" y="120" width="110" height="35" rx="17" stroke="#b0b0b0" stroke-width="3" fill="#d4d4d4"/>
+                        <path d="M 455 138 L 515 138 L 515 155" stroke="#b0b0b0" stroke-width="3" stroke-linecap="round"/>
+                        <rect x="335" y="270" width="130" height="140" rx="10" stroke="#c8c8c8" stroke-width="2" fill="#e5e5e5"/>
+                        <line x1="350" y1="305" x2="450" y2="305" stroke="#c0c0c0" stroke-width="2"/>
+                        <line x1="350" y1="330" x2="435" y2="330" stroke="#c0c0c0" stroke-width="2"/>
+                        <line x1="350" y1="355" x2="440" y2="355" stroke="#c0c0c0" stroke-width="2"/>
+                        <ellipse cx="400" cy="500" rx="70" ry="12" fill="#e0e0e0"/>
+                      </svg>
+                    {%- elsif pattern == 'p2' -%}
+                      <svg class="brs-placeholder-svg" viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg" fill="none">
+                        <rect width="800" height="600" fill="#f4f4f4"/>
+                        <rect x="340" y="220" width="120" height="260" rx="30" stroke="#b0b0b0" stroke-width="3" fill="#ebebeb"/>
+                        <path d="M 340 258 Q 340 220 400 220 Q 460 220 460 258" stroke="#b0b0b0" stroke-width="3" fill="none"/>
+                        <rect x="376" y="160" width="48" height="68" rx="7" stroke="#b0b0b0" stroke-width="3" fill="#e0e0e0"/>
+                        <ellipse cx="400" cy="128" rx="36" ry="38" stroke="#b0b0b0" stroke-width="3" fill="#d8d8d8"/>
+                        <rect x="382" y="140" width="36" height="22" rx="4" fill="#d0d0d0" stroke="#b8b8b8" stroke-width="2"/>
+                        <rect x="352" y="285" width="96" height="135" rx="8" stroke="#c8c8c8" stroke-width="2" fill="#e5e5e5"/>
+                        <line x1="362" y1="315" x2="438" y2="315" stroke="#c0c0c0" stroke-width="2"/>
+                        <line x1="362" y1="340" x2="430" y2="340" stroke="#c0c0c0" stroke-width="2"/>
+                      </svg>
+                    {%- elsif pattern == 'p3' -%}
+                      <svg class="brs-placeholder-svg" viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg" fill="none">
+                        <rect width="800" height="600" fill="#f4f4f4"/>
+                        <path d="M 260 320 L 260 440 Q 260 480 400 480 Q 540 480 540 440 L 540 320 Z" stroke="#b0b0b0" stroke-width="3" fill="#ebebeb"/>
+                        <ellipse cx="400" cy="320" rx="140" ry="32" stroke="#b0b0b0" stroke-width="3" fill="#e2e2e2"/>
+                        <path d="M 272 280 L 272 320 Q 272 320 400 320 Q 528 320 528 320 L 528 280 Z" stroke="#b0b0b0" stroke-width="3" fill="#d8d8d8"/>
+                        <ellipse cx="400" cy="280" rx="128" ry="30" stroke="#b0b0b0" stroke-width="3" fill="#d4d4d4"/>
+                        <rect x="290" y="345" width="220" height="95" rx="8" stroke="#c8c8c8" stroke-width="2" fill="#e5e5e5"/>
+                        <line x1="310" y1="375" x2="490" y2="375" stroke="#c0c0c0" stroke-width="2"/>
+                        <line x1="310" y1="398" x2="475" y2="398" stroke="#c0c0c0" stroke-width="2"/>
+                      </svg>
+                    {%- elsif pattern == 'p4' -%}
+                      <svg class="brs-placeholder-svg" viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg" fill="none">
+                        <rect width="800" height="600" fill="#f4f4f4"/>
+                        <rect x="335" y="180" width="130" height="290" rx="18" stroke="#b0b0b0" stroke-width="3" fill="#ebebeb"/>
+                        <path d="M 335 210 L 335 150 Q 345 108 400 105 Q 455 108 465 150 L 465 210" stroke="#b0b0b0" stroke-width="3" fill="#e2e2e2"/>
+                        <rect x="372" y="75" width="56" height="36" rx="10" stroke="#b0b0b0" stroke-width="3" fill="#d4d4d4"/>
+                        <rect x="345" y="230" width="110" height="160" rx="8" stroke="#c8c8c8" stroke-width="2" fill="#e5e5e5"/>
+                        <line x1="358" y1="265" x2="442" y2="265" stroke="#c0c0c0" stroke-width="2"/>
+                        <line x1="358" y1="290" x2="435" y2="290" stroke="#c0c0c0" stroke-width="2"/>
+                      </svg>
+                    {%- else -%}
+                      <svg class="brs-placeholder-svg" viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg" fill="none">
+                        <rect width="800" height="600" fill="#f4f4f4"/>
+                        <path d="M 320 270 Q 308 240 320 200 Q 332 160 400 158 Q 468 160 480 200 Q 492 240 480 270 L 488 480 Q 488 515 400 515 Q 312 515 312 480 Z" stroke="#b0b0b0" stroke-width="3" fill="#ebebeb"/>
+                        <rect x="373" y="115" width="54" height="48" rx="7" stroke="#b0b0b0" stroke-width="3" fill="#e0e0e0"/>
+                        <ellipse cx="400" cy="102" rx="33" ry="18" stroke="#b0b0b0" stroke-width="3" fill="#d8d8d8"/>
+                        <rect x="328" y="330" width="144" height="120" rx="8" stroke="#c8c8c8" stroke-width="2" fill="#e5e5e5"/>
+                        <line x1="342" y1="360" x2="458" y2="360" stroke="#c0c0c0" stroke-width="2"/>
+                        <line x1="342" y1="385" x2="448" y2="385" stroke="#c0c0c0" stroke-width="2"/>
+                      </svg>
+                    {%- endif -%}
+                  </div>
+                {%- endif -%}
+              </div>
+            {%- endfor -%}
+          {%- else -%}
+            <!-- Preset Default 5 Hero Images -->
+            {%- assign default_patterns = "p1,p2,p3,p4,p5" | split: "," -%}
+            {%- for p in default_patterns -%}
+              <div class="brs-image-item {% if forloop.first %}is-active{% endif %}" data-index="{{ forloop.index0 }}">
+                <div class="brs-placeholder-wrapper">
+                  {%- if p == 'p1' -%}
+                    <svg class="brs-placeholder-svg" viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg" fill="none">
+                      <rect width="800" height="600" fill="#f4f4f4"/>
+                      <rect x="320" y="200" width="160" height="290" rx="36" stroke="#b0b0b0" stroke-width="3" fill="#ebebeb"/>
+                      <path d="M 320 240 Q 320 200 400 200 Q 480 200 480 240" stroke="#b0b0b0" stroke-width="3" fill="none"/>
+                      <rect x="368" y="145" width="64" height="60" rx="8" stroke="#b0b0b0" stroke-width="3" fill="#e0e0e0"/>
+                      <rect x="345" y="120" width="110" height="35" rx="17" stroke="#b0b0b0" stroke-width="3" fill="#d4d4d4"/>
+                      <path d="M 455 138 L 515 138 L 515 155" stroke="#b0b0b0" stroke-width="3" stroke-linecap="round"/>
+                      <rect x="335" y="270" width="130" height="140" rx="10" stroke="#c8c8c8" stroke-width="2" fill="#e5e5e5"/>
+                      <line x1="350" y1="305" x2="450" y2="305" stroke="#c0c0c0" stroke-width="2"/>
+                      <line x1="350" y1="330" x2="435" y2="330" stroke="#c0c0c0" stroke-width="2"/>
+                      <line x1="350" y1="355" x2="440" y2="355" stroke="#c0c0c0" stroke-width="2"/>
+                      <ellipse cx="400" cy="500" rx="70" ry="12" fill="#e0e0e0"/>
+                    </svg>
+                  {%- elsif p == 'p2' -%}
+                    <svg class="brs-placeholder-svg" viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg" fill="none">
+                      <rect width="800" height="600" fill="#f4f4f4"/>
+                      <rect x="340" y="220" width="120" height="260" rx="30" stroke="#b0b0b0" stroke-width="3" fill="#ebebeb"/>
+                      <path d="M 340 258 Q 340 220 400 220 Q 460 220 460 258" stroke="#b0b0b0" stroke-width="3" fill="none"/>
+                      <rect x="376" y="160" width="48" height="68" rx="7" stroke="#b0b0b0" stroke-width="3" fill="#e0e0e0"/>
+                      <ellipse cx="400" cy="128" rx="36" ry="38" stroke="#b0b0b0" stroke-width="3" fill="#d8d8d8"/>
+                      <rect x="382" y="140" width="36" height="22" rx="4" fill="#d0d0d0" stroke="#b8b8b8" stroke-width="2"/>
+                      <rect x="352" y="285" width="96" height="135" rx="8" stroke="#c8c8c8" stroke-width="2" fill="#e5e5e5"/>
+                      <line x1="362" y1="315" x2="438" y2="315" stroke="#c0c0c0" stroke-width="2"/>
+                      <line x1="362" y1="340" x2="430" y2="340" stroke="#c0c0c0" stroke-width="2"/>
+                    </svg>
+                  {%- elsif p == 'p3' -%}
+                    <svg class="brs-placeholder-svg" viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg" fill="none">
+                      <rect width="800" height="600" fill="#f4f4f4"/>
+                      <path d="M 260 320 L 260 440 Q 260 480 400 480 Q 540 480 540 440 L 540 320 Z" stroke="#b0b0b0" stroke-width="3" fill="#ebebeb"/>
+                      <ellipse cx="400" cy="320" rx="140" ry="32" stroke="#b0b0b0" stroke-width="3" fill="#e2e2e2"/>
+                      <path d="M 272 280 L 272 320 Q 272 320 400 320 Q 528 320 528 320 L 528 280 Z" stroke="#b0b0b0" stroke-width="3" fill="#d8d8d8"/>
+                      <ellipse cx="400" cy="280" rx="128" ry="30" stroke="#b0b0b0" stroke-width="3" fill="#d4d4d4"/>
+                      <rect x="290" y="345" width="220" height="95" rx="8" stroke="#c8c8c8" stroke-width="2" fill="#e5e5e5"/>
+                      <line x1="310" y1="375" x2="490" y2="375" stroke="#c0c0c0" stroke-width="2"/>
+                      <line x1="310" y1="398" x2="475" y2="398" stroke="#c0c0c0" stroke-width="2"/>
+                    </svg>
+                  {%- elsif p == 'p4' -%}
+                    <svg class="brs-placeholder-svg" viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg" fill="none">
+                      <rect width="800" height="600" fill="#f4f4f4"/>
+                      <rect x="335" y="180" width="130" height="290" rx="18" stroke="#b0b0b0" stroke-width="3" fill="#ebebeb"/>
+                      <path d="M 335 210 L 335 150 Q 345 108 400 105 Q 455 108 465 150 L 465 210" stroke="#b0b0b0" stroke-width="3" fill="#e2e2e2"/>
+                      <rect x="372" y="75" width="56" height="36" rx="10" stroke="#b0b0b0" stroke-width="3" fill="#d4d4d4"/>
+                      <rect x="345" y="230" width="110" height="160" rx="8" stroke="#c8c8c8" stroke-width="2" fill="#e5e5e5"/>
+                      <line x1="358" y1="265" x2="442" y2="265" stroke="#c0c0c0" stroke-width="2"/>
+                      <line x1="358" y1="290" x2="435" y2="290" stroke="#c0c0c0" stroke-width="2"/>
+                    </svg>
+                  {%- else -%}
+                    <svg class="brs-placeholder-svg" viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg" fill="none">
+                      <rect width="800" height="600" fill="#f4f4f4"/>
+                      <path d="M 320 270 Q 308 240 320 200 Q 332 160 400 158 Q 468 160 480 200 Q 492 240 480 270 L 488 480 Q 488 515 400 515 Q 312 515 312 480 Z" stroke="#b0b0b0" stroke-width="3" fill="#ebebeb"/>
+                      <rect x="373" y="115" width="54" height="48" rx="7" stroke="#b0b0b0" stroke-width="3" fill="#e0e0e0"/>
+                      <ellipse cx="400" cy="102" rx="33" ry="18" stroke="#b0b0b0" stroke-width="3" fill="#d8d8d8"/>
+                      <rect x="328" y="330" width="144" height="120" rx="8" stroke="#c8c8c8" stroke-width="2" fill="#e5e5e5"/>
+                      <line x1="342" y1="360" x2="458" y2="360" stroke="#c0c0c0" stroke-width="2"/>
+                      <line x1="342" y1="385" x2="448" y2="385" stroke="#c0c0c0" stroke-width="2"/>
+                    </svg>
+                  {%- endif -%}
+                </div>
+              </div>
+            {%- endfor -%}
+          {%- endif -%}
+
+        </div>
+      </div>
+
+      <!-- Right Column: Botanical Emblem + Interactive Vertical List -->
+      <div class="brs-right-col">
+        
+        <!-- Top Botanical Floral Badge -->
+        {%- if section.settings.show_badge -%}
+          <div class="brs-badge-container">
+            {%- if section.settings.badge_image != blank -%}
+              <img src="{{ section.settings.badge_image | image_url: width: 160 }}" alt="Botanical Badge" width="80" height="80" class="brs-badge-img">
+            {%- else -%}
+              <!-- Elegant Botanical Line-Art SVG Artwork -->
+              <svg class="brs-badge-svg" viewBox="0 0 100 100" width="80" height="80" fill="none" stroke="#222222" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M 50 82 C 42 62, 22 55, 12 40 C 2 25, 15 10, 32 18 C 42 24, 48 34, 50 42 C 52 34, 58 24, 68 18 C 85 10, 98 25, 88 40 C 78 55, 58 62, 50 82 Z"/>
+                <path d="M 50 82 L 50 42"/>
+                <path d="M 50 64 C 40 56, 32 54, 26 50"/>
+                <path d="M 50 56 C 60 48, 68 46, 74 42"/>
+                <circle cx="50" cy="22" r="4" fill="#222222"/>
+              </svg>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+
+        <!-- Interactive Vertical Routine List -->
+        <ul class="brs-routine-list">
+          {%- if section.blocks.size > 0 -%}
+            {%- for block in section.blocks -%}
+              <li class="brs-routine-item {% if forloop.first %}is-active{% endif %}" data-index="{{ forloop.index0 }}" {{ block.shopify_attributes }}>
+                <button
+                  type="button"
+                  class="brs-routine-btn"
+                  data-desc="{{ block.settings.description | strip_html | escape }}"
+                  data-btn-label="{{ block.settings.button_label | default: default_btn_label | escape }}"
+                  data-btn-link="{{ block.settings.button_link | default: section.settings.button_link | default: '#' }}"
+                >
+                  <span class="brs-arrow">→</span>
+                  <span class="brs-title">{{ block.settings.title | escape }}</span>
+                </button>
+              </li>
+            {%- endfor -%}
+          {%- else -%}
+            <!-- Preset Default 5 Routine List Items -->
+            {%- assign default_items = "Silk Infused Treatment,Pure Argan Care,Botanical Scalp Support,Daily Hair Cleanse,Intensive Moisture Elixir" | split: "," -%}
+            {%- for item in default_items -%}
+              <li class="brs-routine-item {% if forloop.first %}is-active{% endif %}" data-index="{{ forloop.index0 }}">
+                <button
+                  type="button"
+                  class="brs-routine-btn"
+                  data-desc="A refined treatment designed to instantly smooth, soften, and enhance natural shine. This lightweight formula helps protect hair from heat, pollution, and daily styling stress while leaving strands feeling silky and polished."
+                  data-btn-label="Explore Now"
+                  data-btn-link="#"
+                >
+                  <span class="brs-arrow">→</span>
+                  <span class="brs-title">{{ item }}</span>
+                </button>
+              </li>
+            {%- endfor -%}
+          {%- endif -%}
+        </ul>
+
+      </div>
+
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "ASI - Routine Grid #1",
+  "target": "section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enable_full_width",
+      "label": "Enable Full Width Layout",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Left Column Content"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow_text",
+      "label": "Eyebrow Tag",
+      "default": "All-In-One"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Section Heading",
+      "default": "Everything Your Skin Needs In One Routine"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Default Description Text",
+      "default": "A refined treatment designed to instantly smooth, soften, and enhance natural shine. This lightweight formula helps protect hair from heat, pollution, and daily styling stress while leaving strands feeling silky and polished."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "CTA Button Label",
+      "default": "Explore Now"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "CTA Button Link"
+    },
+    {
+      "type": "header",
+      "content": "Right Column Emblem Settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_badge",
+      "label": "Show Emblem / Logo Image",
+      "default": true
+    },
+    {
+      "type": "image_picker",
+      "id": "badge_image",
+      "label": "Custom Emblem / Logo Image",
+      "info": "300 x 100px (PNG with transparent background) recommended"
+    },
+    {
+      "type": "header",
+      "content": "Card Styling & Image Ratio"
+    },
+    {
+      "type": "select",
+      "id": "image_aspect_ratio",
+      "label": "Hero Image Aspect Ratio",
+      "options": [
+        {
+          "value": "4 / 3",
+          "label": "Landscape Standard (4:3)"
+        },
+        {
+          "value": "16 / 10",
+          "label": "Landscape Wide (16:10)"
+        },
+        {
+          "value": "16 / 9",
+          "label": "Widescreen (16:9)"
+        },
+        {
+          "value": "1 / 1",
+          "label": "Square (1:1)"
+        },
+        {
+          "value": "4 / 5",
+          "label": "Portrait (4:5)"
+        }
+      ],
+      "default": "4 / 3"
+    },
+    {
+      "type": "range",
+      "id": "card_radius",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "label": "Hero Image Corner Radius",
+      "default": 20
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Section Background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Text Color",
+      "default": "#111111"
+    },
+    {
+      "type": "color",
+      "id": "desc_color",
+      "label": "Description Text Color",
+      "default": "#666666"
+    },
+    {
+      "type": "color",
+      "id": "btn_bg",
+      "label": "CTA Button Background",
+      "default": "#1c1c1c"
+    },
+    {
+      "type": "color",
+      "id": "btn_text",
+      "label": "CTA Button Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "list_active_color",
+      "label": "Active Routine Item Color",
+      "default": "#111111"
+    },
+    {
+      "type": "color",
+      "id": "list_inactive_color",
+      "label": "Inactive Routine Item Color",
+      "default": "#cccccc"
+    },
+    {
+      "type": "header",
+      "content": "Section Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 20,
+      "max": 140,
+      "step": 5,
+      "unit": "px",
+      "label": "Top Padding",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 20,
+      "max": 140,
+      "step": 5,
+      "unit": "px",
+      "label": "Bottom Padding",
+      "default": 80
+    }
+  ],
+  "blocks": [
+    {
+      "type": "routine_item",
+      "name": "Routine Step",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Routine Step Title",
+          "default": "Silk Infused Treatment"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Custom Step Description (Optional)",
+          "info": "Leave blank to use main section description"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Step Hero Image",
+          "info": "1200 x 900px (4:3) recommended"
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Step Button Label (Optional)"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "Step Button Link (Optional)"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "ASI - Routine Grid #1",
+      "category": "Features",
+      "blocks": [
+        {
+          "type": "routine_item",
+          "settings": {
+            "title": "Silk Infused Treatment"
+          }
+        },
+        {
+          "type": "routine_item",
+          "settings": {
+            "title": "Pure Argan Care"
+          }
+        },
+        {
+          "type": "routine_item",
+          "settings": {
+            "title": "Botanical Scalp Support"
+          }
+        },
+        {
+          "type": "routine_item",
+          "settings": {
+            "title": "Daily Hair Cleanse"
+          }
+        },
+        {
+          "type": "routine_item",
+          "settings": {
+            "title": "Intensive Moisture Elixir"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

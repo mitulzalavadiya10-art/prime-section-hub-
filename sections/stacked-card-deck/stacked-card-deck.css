@@ -1,0 +1,330 @@
+/* Stacked Card Deck Section Styles */
+.scd-section {
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+  background-color: var(--scd-bg-color, #ffffff);
+  color: var(--scd-text-color, #1a1a1a);
+  padding-top: var(--scd-pt, 80px);
+  padding-bottom: var(--scd-pb, 140px);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  overflow: visible !important; /* CRITICAL FOR POSITION STICKY TO WORK IN THEME EDITOR */
+}
+
+.scd-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+  padding: 0 24px;
+  position: relative;
+  box-sizing: border-box;
+  overflow: visible !important; /* CRITICAL FOR POSITION STICKY TO WORK IN THEME EDITOR */
+}
+
+.scd-container.scd-full-width {
+  max-width: 100%;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+/* Floating Decorative Stickers */
+.scd-sticker {
+  position: absolute;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 22px;
+  font-size: 14px;
+  font-weight: 800;
+  color: #1a1a1a;
+  border-radius: 50px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+  pointer-events: none;
+  animation: scdFloat 4s ease-in-out infinite alternate;
+}
+
+.scd-sticker-star {
+  clip-path: polygon(50% 0%, 63% 28%, 93% 18%, 78% 46%, 100% 70%, 69% 75%, 63% 100%, 41% 81%, 15% 93%, 22% 64%, 0% 43%, 31% 36%);
+  border-radius: 0;
+  padding: 24px 18px;
+}
+
+.scd-sticker--1 {
+  top: 60px;
+  left: 6%;
+  background: #ffd3db;
+  transform: rotate(-12deg);
+}
+
+.scd-sticker--2 {
+  top: 30px;
+  right: 10%;
+  background: #f1f677;
+  transform: rotate(15deg);
+  animation-delay: -1.5s;
+}
+
+.scd-sticker--3 {
+  top: 280px;
+  right: 14%;
+  background: #bee9f2;
+  transform: rotate(-8deg);
+  animation-delay: -2.5s;
+}
+
+@keyframes scdFloat {
+  0% { transform: translateY(0px) rotate(var(--rot, 0deg)); }
+  100% { transform: translateY(-12px) rotate(calc(var(--rot, 0deg) + 4deg)); }
+}
+
+/* Header Styles */
+.scd-header {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto 60px auto;
+  position: relative;
+  z-index: 3;
+}
+
+.scd-subheading {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #1a1a1a;
+  margin-bottom: 16px;
+}
+
+.scd-heading {
+  font-size: 52px;
+  font-weight: 800;
+  line-height: 1.15;
+  margin: 0 0 16px 0;
+  color: #1a1a1a;
+  letter-spacing: -1px;
+}
+
+.scd-description {
+  font-size: 16px;
+  color: #666666;
+  line-height: 1.6;
+}
+
+/* Sticky Stacking Cards Track */
+.scd-cards-deck {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 160px;
+  padding-bottom: 160px;
+  overflow: visible !important;
+}
+
+/* Sticky Card Wrapper */
+.scd-card-wrapper {
+  position: -webkit-sticky !important;
+  position: sticky !important;
+  top: calc(90px + (var(--scd-index, 0) * 20px));
+  z-index: calc(10 + var(--scd-index, 0));
+  width: 100%;
+  overflow: visible !important;
+}
+
+/* Inner Card Container for scale transform & stack effect */
+.scd-card-inner {
+  position: relative;
+  width: 100%;
+  height: 540px;
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25), 0 4px 20px rgba(0, 0, 0, 0.1);
+  background-color: var(--scd-card-bg, #849b89);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), filter 0.4s ease, opacity 0.4s ease;
+  transform-origin: center top;
+  will-change: transform, filter, opacity;
+  box-sizing: border-box;
+}
+
+/* Full-Card Background Media Layer */
+.scd-card-bg-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.scd-card-bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.scd-card-bg-placeholder {
+  width: 100%;
+  height: 100%;
+  background: var(--scd-card-bg, #849b89);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.scd-card-placeholder-svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.55;
+}
+
+/* Background Overlay Gradient */
+.scd-card-bg-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.15) 0%, rgba(0, 0, 0, 0.65) 100%);
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Card Content Overlay */
+.scd-card-content {
+  position: relative;
+  z-index: 3;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 36px 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #ffffff;
+}
+
+/* Top Pill Badge */
+.scd-card-badge {
+  align-self: flex-start;
+  display: inline-block;
+  padding: 8px 18px;
+  background: rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 800;
+  border-radius: 30px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+/* Card Text Footer */
+.scd-card-footer {
+  margin-top: auto;
+}
+
+.scd-card-subtitle {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 8px;
+}
+
+.scd-card-title {
+  font-size: 34px;
+  font-weight: 800;
+  line-height: 1.2;
+  margin: 0 0 24px 0;
+  color: #ffffff;
+  letter-spacing: -0.5px;
+}
+
+/* CTA Pill Button with Arrow */
+.scd-card-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 24px;
+  background: #ffffff;
+  color: #1a1a1a;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 700;
+  border-radius: 50px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+  transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease;
+}
+
+.scd-card-btn:hover {
+  transform: translateY(-2px);
+  background: #1a1a1a;
+  color: #ffffff;
+}
+
+.scd-card-btn:hover .scd-btn-arrow {
+  background: #ffffff;
+  color: #1a1a1a;
+  transform: translateX(3px);
+}
+
+.scd-btn-arrow {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #1a1a1a;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease;
+}
+
+/* Responsive Adjustments */
+@media screen and (max-width: 768px) {
+  .scd-section {
+    padding-top: 50px;
+    padding-bottom: 80px;
+  }
+
+  .scd-heading {
+    font-size: 32px;
+  }
+
+  .scd-cards-deck {
+    max-width: 100%;
+    gap: 100px;
+  }
+
+  .scd-card-inner {
+    height: 480px;
+  }
+
+  .scd-card-title {
+    font-size: 26px;
+  }
+
+  .scd-sticker--1 {
+    left: 2%;
+    top: 20px;
+    padding: 8px 14px;
+    font-size: 12px;
+  }
+
+  .scd-sticker--2 {
+    right: 4%;
+    top: 10px;
+    padding: 8px 14px;
+    font-size: 12px;
+  }
+
+  .scd-sticker--3 {
+    right: 4%;
+    top: 200px;
+    padding: 8px 14px;
+    font-size: 12px;
+  }
+}
+

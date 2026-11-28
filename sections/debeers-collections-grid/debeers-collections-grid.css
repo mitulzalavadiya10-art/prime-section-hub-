@@ -1,0 +1,223 @@
+/* De Beers Inspired Jewellery Collections Grid CSS */
+
+.dbg-section {
+  width: 100%;
+  position: relative;
+  box-sizing: border-box;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--dbg-bg-color, #ffffff);
+  padding-top: var(--dbg-padding-top, 48px);
+  padding-bottom: var(--dbg-padding-bottom, 56px);
+}
+
+.dbg-container {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 40px;
+  box-sizing: border-box;
+}
+
+.dbg-header {
+  margin-bottom: 28px;
+}
+
+.dbg-header--left {
+  text-align: left;
+}
+
+.dbg-header--center {
+  text-align: center;
+}
+
+.dbg-header--right {
+  text-align: right;
+}
+
+.dbg-title {
+  font-family: "Georgia", "Times New Roman", serif;
+  font-size: 26px;
+  font-weight: 400;
+  color: var(--dbg-text-color, #111111);
+  margin: 0;
+  letter-spacing: 0.04em;
+}
+
+.dbg-grid {
+  display: grid;
+  gap: 28px;
+  width: 100%;
+}
+
+.dbg-grid--cols-2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.dbg-grid--cols-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.dbg-grid--cols-4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.dbg-card {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.dbg-card-link {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+  width: 100%;
+}
+
+.dbg-media-wrap {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background-color: #f7f6f2;
+}
+
+.dbg-media-wrap--square {
+  aspect-ratio: 1 / 1;
+}
+
+.dbg-media-wrap--portrait {
+  aspect-ratio: 4 / 5;
+}
+
+.dbg-media-wrap--landscape {
+  aspect-ratio: 16 / 9;
+}
+
+.dbg-media {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dbg-card-link:hover .dbg-media {
+  transform: scale(1.05);
+}
+
+.dbg-placeholder {
+  fill: #aaaaaa;
+  background-color: #f0eee8;
+}
+
+.dbg-media-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0);
+  transition: background 0.4s ease;
+  pointer-events: none;
+}
+
+.dbg-card-link:hover .dbg-media-overlay {
+  background: rgba(0, 0, 0, 0.03);
+}
+
+.dbg-card-info {
+  margin-top: 14px;
+  text-align: center;
+}
+
+.dbg-card-title {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  color: var(--dbg-text-color, #111111);
+  margin: 0;
+  transition: color 0.3s ease;
+}
+
+.dbg-card-link:hover .dbg-card-title {
+  color: #555555;
+}
+
+.dbg-card-subtitle {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #777777;
+  margin-top: 4px;
+}
+
+/* Responsive Media Queries */
+@media (max-width: 1024px) {
+  .dbg-container {
+    padding: 0 24px;
+  }
+  .dbg-grid {
+    gap: 20px;
+  }
+  .dbg-grid--cols-4,
+  .dbg-grid--cols-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .dbg-title {
+    font-size: 22px;
+  }
+}
+
+@media (max-width: 768px) {
+  .dbg-container {
+    padding: 0 20px;
+  }
+  .dbg-grid--cols-4,
+  .dbg-grid--cols-3,
+  .dbg-grid--cols-2 {
+    grid-template-columns: repeat(1, 1fr);
+    gap: 24px;
+  }
+  .dbg-title {
+    font-size: 20px;
+  }
+
+  /* Mobile Horizontal Scroll when enabled */
+  .dbg-grid.dbg-grid--mobile-scroll {
+    display: flex !important;
+    overflow-x: auto !important;
+    scroll-snap-type: x mandatory !important;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 16px;
+    gap: 16px !important;
+    margin-left: -20px;
+    margin-right: -20px;
+    padding-left: 20px;
+    padding-right: 20px;
+    scrollbar-width: none !important;
+    -ms-overflow-style: none !important;
+  }
+
+  .dbg-grid.dbg-grid--mobile-scroll::-webkit-scrollbar {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+    background: transparent !important;
+  }
+
+  .dbg-grid.dbg-grid--mobile-scroll::-webkit-scrollbar-thumb {
+    display: none !important;
+    background: transparent !important;
+  }
+
+  .dbg-grid.dbg-grid--mobile-scroll::-webkit-scrollbar-track {
+    display: none !important;
+    background: transparent !important;
+  }
+
+  .dbg-grid.dbg-grid--mobile-scroll .dbg-card {
+    flex: 0 0 80% !important;
+    max-width: 80% !important;
+    min-width: 80% !important;
+    scroll-snap-align: center;
+  }
+}

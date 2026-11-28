@@ -1,0 +1,691 @@
+{%- comment -%} Section: ASI - Hero Slider #3 | ID: dynamic-hero-slider {%- endcomment -%}
+{%- assign height_d = '' -%}
+{%- assign height_m = '' -%}
+
+{%- if section.settings.full_height -%}
+  {%- assign height_d = '100vh' -%}
+  {%- assign height_m = '100vh' -%}
+{%- elsif section.settings.slider_height == 'adapt' -%}
+  {%- assign first_block = section.blocks | first -%}
+  {%- if first_block and first_block.settings.bg_image != blank -%}
+    {%- assign height_d = 'calc(100vw / ' | append: first_block.settings.bg_image.aspect_ratio | append: ')' -%}
+  {%- else -%}
+    {%- assign height_d = 'calc(100vw / 1.778)' -%}
+  {%- endif -%}
+  {%- if first_block and first_block.settings.bg_image_mobile != blank -%}
+    {%- assign height_m = 'calc(100vw / ' | append: first_block.settings.bg_image_mobile.aspect_ratio | append: ')' -%}
+  {%- elsif first_block and first_block.settings.bg_image != blank -%}
+    {%- assign height_m = 'calc(100vw / ' | append: first_block.settings.bg_image.aspect_ratio | append: ')' -%}
+  {%- else -%}
+    {%- assign height_m = 'calc(100vw / 1.778)' -%}
+  {%- endif -%}
+{%- elsif section.settings.slider_height == 'small' -%}
+  {%- assign height_d = '500px' -%}
+  {%- assign height_m = '350px' -%}
+{%- elsif section.settings.slider_height == 'medium' -%}
+  {%- assign height_d = '650px' -%}
+  {%- assign height_m = '450px' -%}
+{%- elsif section.settings.slider_height == 'large' -%}
+  {%- assign height_d = '800px' -%}
+  {%- assign height_m = '550px' -%}
+{%- elsif section.settings.slider_height == 'custom' -%}
+  {%- assign height_d = section.settings.slider_height_desktop | default: 650 | append: 'px' -%}
+  {%- assign height_m = section.settings.slider_height_mobile | default: 450 | append: 'px' -%}
+{%- endif -%}
+
+<div class="hs-slider-outer-wrap">
+  <div class="hs-slider-instance hs-layout-{{ section.settings.section_layout | default: 'full_width' }}" 
+       id="hs-{{ section.id }}"
+       data-autoplay="{{ section.settings.autoplay | json }}"
+       data-autoplay-speed="{{ section.settings.autoplay_speed | default: 5 }}"
+       data-pause-on-hover="{{ section.settings.pause_on_hover | json }}"
+       style="
+         --padding-mobile-top: {{ section.settings.padding_mobile_top | default: 0 }}px;
+         --padding-mobile-bottom: {{ section.settings.padding_mobile_bottom | default: 0 }}px;
+         --padding-desktop-top: {{ section.settings.padding_desktop_top | default: 0 }}px;
+         --padding-desktop-bottom: {{ section.settings.padding_desktop_bottom | default: 0 }}px;
+       ">
+    <div class="hs-slides-wrap hs-transition-{{ section.settings.transition_type | default: 'slide' }}">
+      
+      {%- if section.blocks.size > 0 -%}
+        {%- for block in section.blocks -%}
+          {%- assign bg_image = block.settings.bg_image -%}
+          {%- assign bg_image_mobile = block.settings.bg_image_mobile -%}
+          {%- assign bg_pos_desktop = block.settings.bg_image_position_desktop | default: 'center' -%}
+          {%- assign bg_pos_mobile = block.settings.bg_image_position_mobile | default: 'same' -%}
+          {%- if bg_pos_mobile == 'same' -%}
+            {%- assign bg_pos_mobile = bg_pos_desktop -%}
+          {%- endif -%}
+
+          {%- assign content_pos = block.settings.content_position | default: 'center-center' -%}
+          {%- assign content_pos_mobile = block.settings.content_position_mobile | default: 'same' -%}
+
+          {%- assign justify_m = '' -%}
+          {%- assign align_m = '' -%}
+          {%- assign text_align_m = '' -%}
+          {%- if content_pos_mobile != 'same' -%}
+            {%- if content_pos_mobile contains 'top' -%}{%- assign justify_m = 'flex-start' -%}
+            {%- elsif content_pos_mobile contains 'center' -%}{%- assign justify_m = 'center' -%}
+            {%- elsif content_pos_mobile contains 'bottom' -%}{%- assign justify_m = 'flex-end' -%}{%- endif -%}
+            
+            {%- if content_pos_mobile contains 'left' -%}{%- assign align_m = 'flex-start' -%}{%- assign text_align_m = 'left' -%}
+            {%- elsif content_pos_mobile contains 'center' -%}{%- assign align_m = 'center' -%}{%- assign text_align_m = 'center' -%}
+            {%- elsif content_pos_mobile contains 'right' -%}{%- assign align_m = 'flex-end' -%}{%- assign text_align_m = 'right' -%}{%- endif -%}
+          {%- endif -%}
+
+          {%- assign badge_text = block.settings.badge_text -%}
+          {%- assign heading = block.settings.heading -%}
+          {%- assign btn_label_1 = block.settings.btn_label_1 -%}
+          {%- assign btn_link_1 = block.settings.btn_link_1 -%}
+          {%- assign btn_label_2 = block.settings.btn_label_2 -%}
+          {%- assign btn_link_2 = block.settings.btn_link_2 -%}
+
+          {%- assign overlay_color = block.settings.overlay_color | default: '#000000' -%}
+          {%- assign overlay_opacity = block.settings.overlay_opacity | default: 30 -%}
+          {%- assign heading_color = block.settings.heading_color | default: '#FFFFFF' -%}
+          {%- assign badge_bg = block.settings.badge_bg_color | default: '#FFFFFF' -%}
+          {%- assign badge_color = block.settings.badge_text_color | default: '#000000' -%}
+          {%- assign btn_bg_color = block.settings.btn_bg_color | default: '#FFFFFF' -%}
+          {%- assign btn_text_color = block.settings.btn_text_color | default: '#000000' -%}
+          {%- assign btn2_border_color = block.settings.btn2_border_color | default: '#FFFFFF' -%}
+          {%- assign btn2_text_color = block.settings.btn2_text_color | default: '#FFFFFF' -%}
+
+          <div class="hs-slide hs-slide-{{ block.id }} pos-{{ content_pos }} {% if content_pos_mobile != 'same' %}has-mobile-pos{% endif %} {% if forloop.first %}active{% endif %}" 
+               data-index="{{ forloop.index0 }}"
+               {{ block.shopify_attributes }}
+               style="
+                 --bg-image-desktop: {% if bg_image != blank %}url('{{ bg_image | image_url: width: 2000 }}'){% else %}none{% endif %};
+                 --bg-image-mobile: {% if bg_image_mobile != blank %}url('{{ bg_image_mobile | image_url: width: 1000 }}'){% elsif bg_image != blank %}url('{{ bg_image | image_url: width: 1200 }}'){% else %}none{% endif %};
+                 --bg-image-position-desktop: {{ bg_pos_desktop }};
+                 --bg-image-position-mobile: {{ bg_pos_mobile }};
+                 --overlay-color: {{ overlay_color }};
+                 --overlay-opacity: {{ overlay_opacity | divided_by: 100.0 }};
+                 --heading-color: {{ heading_color }};
+                 --badge-bg: {{ badge_bg }};
+                 --badge-color: {{ badge_color }};
+                 --btn-bg-color: {{ btn_bg_color }};
+                 --btn-text-color: {{ btn_text_color }};
+                 --btn2-border-color: {{ btn2_border_color }};
+                 --btn2-text-color: {{ btn2_text_color }};
+                 --heading-size-desktop: {{ section.settings.heading_size_desktop | default: 48 }}px;
+                 --btn-size-desktop: {{ section.settings.btn_size_desktop | default: 14 }}px;
+                 --slider-height-desktop: {{ height_d }};
+                 --slider-height-mobile: {{ height_m }};
+                 {%- if content_pos_mobile != 'same' -%}
+                   --pos-mobile-justify: {{ justify_m }};
+                   --pos-mobile-align: {{ align_m }};
+                   --pos-mobile-text-align: {{ text_align_m }};
+                 {%- endif -%}
+               ">
+            <div class="hs-slide-bg {% if bg_image == blank %}has-placeholder{% endif %}">
+              {%- if bg_image == blank -%}
+                {{ 'lifestyle-1' | placeholder_svg_tag: 'hs-placeholder-svg' }}
+              {%- endif -%}
+            </div>
+            <div class="hs-slide-overlay"></div>
+            <div class="hs-slide-content">
+              {%- if badge_text != blank -%}
+                <span class="hs-badge">{{ badge_text | escape }}</span>
+              {%- endif -%}
+              {%- if heading != blank -%}
+                <h2 class="hs-heading">{{ heading | escape }}</h2>
+              {%- endif -%}
+              {%- if btn_label_1 != blank or btn_label_2 != blank -%}
+                <div class="hs-buttons-wrap">
+                  {%- if btn_label_1 != blank -%}
+                    <a href="{{ btn_link_1 | default: '#' }}" class="hs-btn hs-btn-primary">
+                      {{ btn_label_1 | escape }}
+                    </a>
+                  {%- endif -%}
+                  {%- if btn_label_2 != blank -%}
+                    <a href="{{ btn_link_2 | default: '#' }}" class="hs-btn hs-btn-secondary">
+                      {{ btn_label_2 | escape }}
+                    </a>
+                  {%- endif -%}
+                </div>
+              {%- endif -%}
+            </div>
+          </div>
+        {%- endfor -%}
+      {%- else -%}
+        {%- comment -%} Default fallback slide if no blocks exist {%- endcomment -%}
+        <div class="hs-slide active pos-center-center" data-index="0"
+             style="
+               --overlay-color: #000000;
+               --overlay-opacity: 0.3;
+               --heading-color: #ffffff;
+               --badge-bg: #ffffff;
+               --badge-color: #000000;
+               --btn-bg-color: #ffffff;
+               --btn-text-color: #000000;
+               --btn2-border-color: #ffffff;
+               --btn2-text-color: #ffffff;
+               --heading-size-desktop: {{ section.settings.heading_size_desktop | default: 48 }}px;
+               --btn-size-desktop: {{ section.settings.btn_size_desktop | default: 14 }}px;
+               --slider-height-desktop: {{ height_d }};
+               --slider-height-mobile: {{ height_m }};
+             ">
+          <div class="hs-slide-bg has-placeholder">
+            {{ 'lifestyle-1' | placeholder_svg_tag: 'hs-placeholder-svg' }}
+          </div>
+          <div class="hs-slide-overlay"></div>
+          <div class="hs-slide-content">
+            <span class="hs-badge">NEW COLLECTION</span>
+            <h2 class="hs-heading">Discover Timeless Luxury</h2>
+            <div class="hs-buttons-wrap">
+              <a href="#" class="hs-btn hs-btn-primary">Shop Now</a>
+              <a href="#" class="hs-btn hs-btn-secondary">View Catalog</a>
+            </div>
+          </div>
+        </div>
+      {%- endif -%}
+
+    </div>
+
+    {%- assign total_slides = section.blocks.size -%}
+    {%- if total_slides == 0 -%}{%- assign total_slides = 1 -%}{%- endif -%}
+
+    {%- if section.settings.nav_style == 'arrows' or section.settings.nav_style == 'both' -%}
+      {%- if total_slides > 1 -%}
+        <div class="hs-arrows">
+          <button class="hs-arrow hs-prev-{{ section.id }}" aria-label="Previous Slide">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          </button>
+          <button class="hs-arrow hs-next-{{ section.id }}" aria-label="Next Slide">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </button>
+        </div>
+      {%- endif -%}
+    {%- endif -%}
+
+    {%- if section.settings.nav_style == 'dots' or section.settings.nav_style == 'both' -%}
+      {%- if total_slides > 1 -%}
+        <div class="hs-dots">
+          {%- for block in section.blocks -%}
+            <button class="hs-dot {% if forloop.first %}active{% endif %}" data-slide="{{ forloop.index0 }}" aria-label="Go to slide {{ forloop.index }}"></button>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    {%- endif -%}
+
+    {%- if section.settings.nav_style == 'numbers' -%}
+      {%- if total_slides > 1 -%}
+        <div class="hs-numbers">
+          <span class="hs-num-current">01</span>
+          <span class="hs-num-divider">/</span>
+          <span class="hs-num-total">{% if total_slides < 10 %}0{% endif %}{{ total_slides }}</span>
+        </div>
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "ASI - Hero Slider #3",
+  "target": "section",
+  "stylesheet": "dynamic-hero-slider.css",
+  "javascript": "dynamic-hero-slider.js",
+  "available_if": "{{ app.metafields.purchases.dynamic_hero_slider }}",
+  "settings": [
+    {
+      "type": "select",
+      "id": "nav_style",
+      "label": "Navigation Style",
+      "options": [
+        {
+          "value": "both",
+          "label": "Arrows & Pill Dots"
+        },
+        {
+          "value": "arrows",
+          "label": "Arrows Only"
+        },
+        {
+          "value": "dots",
+          "label": "Pill Dots Only"
+        },
+        {
+          "value": "numbers",
+          "label": "Slide Numbers (01 / 04)"
+        },
+        {
+          "value": "none",
+          "label": "None"
+        }
+      ],
+      "default": "both"
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "Enable Autoplay",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "autoplay_speed",
+      "min": 3,
+      "max": 15,
+      "step": 1,
+      "unit": "s",
+      "label": "Autoplay Speed",
+      "default": 5
+    },
+    {
+      "type": "checkbox",
+      "id": "pause_on_hover",
+      "label": "Pause Autoplay on Hover",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "transition_type",
+      "label": "Transition Animation",
+      "options": [
+        {
+          "value": "slide",
+          "label": "Slide"
+        },
+        {
+          "value": "fade",
+          "label": "Fade"
+        }
+      ],
+      "default": "slide"
+    },
+    {
+      "type": "select",
+      "id": "section_layout",
+      "label": "Section Layout",
+      "options": [
+        {
+          "value": "full_width",
+          "label": "Full Width"
+        },
+        {
+          "value": "boxed",
+          "label": "Boxed Container"
+        }
+      ],
+      "default": "full_width"
+    },
+    {
+      "type": "header",
+      "content": "Slider Height Settings"
+    },
+    {
+      "type": "select",
+      "id": "slider_height",
+      "label": "Slider Height Mode",
+      "options": [
+        {
+          "value": "adapt",
+          "label": "Adapt to First Image (Auto)"
+        },
+        {
+          "value": "small",
+          "label": "Small (500px)"
+        },
+        {
+          "value": "medium",
+          "label": "Medium (650px)"
+        },
+        {
+          "value": "large",
+          "label": "Large (800px)"
+        },
+        {
+          "value": "custom",
+          "label": "Custom (Use ranges below)"
+        }
+      ],
+      "default": "medium"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_height",
+      "label": "Force Full Screen Height (100vh)",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "slider_height_desktop",
+      "min": 400,
+      "max": 1000,
+      "step": 50,
+      "unit": "px",
+      "label": "Custom Desktop Height",
+      "default": 650
+    },
+    {
+      "type": "range",
+      "id": "slider_height_mobile",
+      "min": 250,
+      "max": 800,
+      "step": 50,
+      "unit": "px",
+      "label": "Custom Mobile Height",
+      "default": 450
+    },
+    {
+      "type": "header",
+      "content": "Global Typography & Spacing"
+    },
+    {
+      "type": "range",
+      "id": "heading_size_desktop",
+      "min": 24,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "label": "Heading Font Size",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "btn_size_desktop",
+      "min": 10,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Button Font Size",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "padding_desktop_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Desktop Top Spacing",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_desktop_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Desktop Bottom Spacing",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_mobile_top",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "label": "Mobile Top Spacing",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_mobile_bottom",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "label": "Mobile Bottom Spacing",
+      "default": 0
+    }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Slide",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "bg_image",
+          "label": "Desktop Background Image",
+          "info": "1920 x 1080px (16:9) recommended"
+        },
+        {
+          "type": "image_picker",
+          "id": "bg_image_mobile",
+          "label": "Mobile Background Image",
+          "info": "800 x 1200px (2:3) recommended"
+        },
+        {
+          "type": "select",
+          "id": "bg_image_position_desktop",
+          "label": "Image Focal Position (Desktop)",
+          "options": [
+            {
+              "value": "top",
+              "label": "Top"
+            },
+            {
+              "value": "center",
+              "label": "Center"
+            },
+            {
+              "value": "bottom",
+              "label": "Bottom"
+            }
+          ],
+          "default": "center"
+        },
+        {
+          "type": "select",
+          "id": "bg_image_position_mobile",
+          "label": "Image Focal Position (Mobile)",
+          "options": [
+            {
+              "value": "same",
+              "label": "Same as Desktop"
+            },
+            {
+              "value": "top",
+              "label": "Top"
+            },
+            {
+              "value": "center",
+              "label": "Center"
+            },
+            {
+              "value": "bottom",
+              "label": "Bottom"
+            }
+          ],
+          "default": "same"
+        },
+        {
+          "type": "select",
+          "id": "content_position",
+          "label": "Content Position (Desktop)",
+          "options": [
+            {
+              "value": "top-left",
+              "label": "Top Left"
+            },
+            {
+              "value": "top-center",
+              "label": "Top Center"
+            },
+            {
+              "value": "top-right",
+              "label": "Top Right"
+            },
+            {
+              "value": "center-left",
+              "label": "Center Left"
+            },
+            {
+              "value": "center-center",
+              "label": "Center Center"
+            },
+            {
+              "value": "center-right",
+              "label": "Center Right"
+            },
+            {
+              "value": "bottom-left",
+              "label": "Bottom Left"
+            },
+            {
+              "value": "bottom-center",
+              "label": "Bottom Center"
+            },
+            {
+              "value": "bottom-right",
+              "label": "Bottom Right"
+            }
+          ],
+          "default": "center-center"
+        },
+        {
+          "type": "select",
+          "id": "content_position_mobile",
+          "label": "Content Position (Mobile)",
+          "options": [
+            {
+              "value": "same",
+              "label": "Same as Desktop"
+            },
+            {
+              "value": "top-center",
+              "label": "Top Center"
+            },
+            {
+              "value": "center-center",
+              "label": "Center Center"
+            },
+            {
+              "value": "bottom-center",
+              "label": "Bottom Center"
+            }
+          ],
+          "default": "same"
+        },
+        {
+          "type": "text",
+          "id": "badge_text",
+          "label": "Badge / Tag Text",
+          "default": "NEW COLLECTION"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Discover Timeless Luxury"
+        },
+        {
+          "type": "text",
+          "id": "btn_label_1",
+          "label": "Primary Button Label",
+          "default": "Shop Collection"
+        },
+        {
+          "type": "url",
+          "id": "btn_link_1",
+          "label": "Primary Button Link"
+        },
+        {
+          "type": "text",
+          "id": "btn_label_2",
+          "label": "Secondary Button Label",
+          "default": "View Catalog"
+        },
+        {
+          "type": "url",
+          "id": "btn_link_2",
+          "label": "Secondary Button Link"
+        },
+        {
+          "type": "header",
+          "content": "Slide Overlay & Colors"
+        },
+        {
+          "type": "color",
+          "id": "overlay_color",
+          "label": "Overlay Color",
+          "default": "#000000"
+        },
+        {
+          "type": "range",
+          "id": "overlay_opacity",
+          "min": 0,
+          "max": 90,
+          "step": 5,
+          "unit": "%",
+          "label": "Overlay Opacity",
+          "default": 30
+        },
+        {
+          "type": "color",
+          "id": "heading_color",
+          "label": "Heading Color",
+          "default": "#FFFFFF"
+        },
+        {
+          "type": "color",
+          "id": "badge_bg_color",
+          "label": "Badge Background Color",
+          "default": "#FFFFFF"
+        },
+        {
+          "type": "color",
+          "id": "badge_text_color",
+          "label": "Badge Text Color",
+          "default": "#000000"
+        },
+        {
+          "type": "color",
+          "id": "btn_bg_color",
+          "label": "Primary Button Background",
+          "default": "#FFFFFF"
+        },
+        {
+          "type": "color",
+          "id": "btn_text_color",
+          "label": "Primary Button Text",
+          "default": "#000000"
+        },
+        {
+          "type": "color",
+          "id": "btn2_border_color",
+          "label": "Secondary Button Border",
+          "default": "#FFFFFF"
+        },
+        {
+          "type": "color",
+          "id": "btn2_text_color",
+          "label": "Secondary Button Text",
+          "default": "#FFFFFF"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "ASI - Hero Slider #3",
+      "category": "Custom Sections",
+      "blocks": [
+        {
+          "type": "slide",
+          "settings": {
+            "badge_text": "AUTUMN COLLECTION",
+            "heading": "Discover Timeless Elegance",
+            "btn_label_1": "Explore Collection",
+            "btn_label_2": "Watch Story"
+          }
+        },
+        {
+          "type": "slide",
+          "settings": {
+            "badge_text": "LIMITED EDITION",
+            "heading": "Modern Craftsmanship",
+            "btn_label_1": "Shop New Arrivals",
+            "btn_label_2": "Learn More"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

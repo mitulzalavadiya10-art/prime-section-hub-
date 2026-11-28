@@ -1,0 +1,115 @@
+/*
+  Prime Section Hub - Jewelry Reveal Text Stylesheet
+*/
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap');
+
+.tc-smooth-reveal {
+  background-color: var(--bg-color);
+  padding: calc(80px + 5vh) 20px;
+  text-align: center;
+  overflow: hidden;
+  position: relative;
+  box-sizing: border-box;
+  width: 100vw;
+  margin-left: 50%;
+  transform: translateX(-50%);
+  display: block;
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.tc-smooth-container {
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(20px + 2vh);
+  box-sizing: border-box;
+}
+
+.tc-smooth-icon {
+  opacity: 0;
+  transform: translateY(30px) scale(0.9);
+  transition: all 1s cubic-bezier(0.25,0.46,0.45,0.94);
+}
+
+.tc-smooth-reveal.is-visible .tc-smooth-icon {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.tc-smooth-icon img {
+  width: 60px;
+  height: auto;
+  object-fit: contain;
+}
+
+.tc-smooth-text {
+  font-family: 'Cormorant Garamond', serif !important;
+  font-size: var(--font-size-desktop);
+  line-height: 1.35;
+  color: var(--text-color);
+  font-style: italic;
+  font-weight: 400;
+  word-wrap: break-word;
+  text-shadow: 0px 10px 20px rgba(0,0,0,0.08);
+}
+
+.tc-smooth-text .word {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(30px) rotateX(-15deg);
+  filter: blur(4px);
+  transition: all 0.8s cubic-bezier(0.25,0.46,0.45,0.94);
+  transition-delay: calc(var(--word-index) * 0.05s);
+  margin-right: 0.22em;
+  will-change: transform,opacity,filter;
+}
+
+.tc-smooth-reveal.is-visible .tc-smooth-text .word {
+  opacity: 1;
+  transform: translateY(0) rotateX(0);
+  filter: blur(0);
+}
+
+.tc-smooth-btn-wrap {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.8s ease;
+  transition-delay: 0.5s;
+}
+
+.tc-smooth-reveal.is-visible .tc-smooth-btn-wrap {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.tc-smooth-btn {
+  display: inline-block;
+  padding: 14px 40px;
+  border: 1px solid var(--text-color);
+  color: var(--text-color);
+  text-decoration: none;
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-family: sans-serif;
+  position: relative;
+  overflow: hidden;
+  background-color: transparent;
+  transition: all 0.4s cubic-bezier(0.25,0.46,0.45,0.94);
+}
+
+.tc-smooth-btn:hover {
+  background-color: var(--text-color);
+  color: var(--bg-color);
+  transform: translateY(-4px);
+  box-shadow: 0 15px 25px rgba(0,0,0,0.15);
+}
+
+@media (max-width: 749px) {
+  .tc-smooth-text {
+    font-size: var(--font-size-mobile);
+  }
+}

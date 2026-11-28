@@ -1,0 +1,351 @@
+{%- comment -%} Section: ASI - Curated Catego #1 | ID: curated-category-mosaic {%- endcomment -%}
+{%- style -%}
+  #ccm-{{ section.id }} {
+    --ccm-bg: {{ section.settings.bg_color }};
+    --ccm-max-w: {{ section.settings.container_width }}px;
+    --ccm-gap: {{ section.settings.grid_gap }}px;
+    --ccm-radius: {{ section.settings.card_border_radius }}px;
+    --ccm-pad-top: {{ section.settings.padding_top }}px;
+    --ccm-pad-bottom: {{ section.settings.padding_bottom }}px;
+    --ccm-pill-bg: {{ section.settings.pill_bg_color }};
+    --ccm-pill-text: {{ section.settings.pill_text_color }};
+  }
+{%- endstyle -%}
+
+<div class="ccm-section" id="ccm-{{ section.id }}">
+  <div class="ccm-container">
+
+    {%- if section.settings.eyebrow != blank or section.settings.heading != blank or section.settings.subtitle != blank -%}
+      <div class="ccm-header ccm-header--{{ section.settings.header_alignment }}">
+        {%- if section.settings.eyebrow != blank -%}
+          <span class="ccm-eyebrow">{{ section.settings.eyebrow | escape }}</span>
+        {%- endif -%}
+        {%- if section.settings.heading != blank -%}
+          <h2 class="ccm-heading">{{ section.settings.heading | escape }}</h2>
+        {%- endif -%}
+        {%- if section.settings.subtitle != blank -%}
+          <p class="ccm-subtitle">{{ section.settings.subtitle | escape }}</p>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    <div class="ccm-grid">
+      
+      <!-- Card 1: Left Tall Hero -->
+      <a href="{{ section.settings.hero_link | default: '#' }}" class="ccm-card ccm-card--left">
+        <div class="ccm-img-wrap">
+          {%- if section.settings.hero_image != blank -%}
+            <img
+              src="{{ section.settings.hero_image | image_url: width: 1200 }}"
+              alt="{{ section.settings.hero_title | default: 'New Arrivals' | escape }}"
+              class="ccm-img"
+              loading="lazy"
+              width="600"
+              height="800"
+            >
+          {%- else -%}
+            <div class="ccm-placeholder-wrap">
+              {{ 'collection-1' | placeholder_svg_tag: 'ccm-placeholder-svg' }}
+            </div>
+          {%- endif -%}
+        </div>
+        {%- if section.settings.hero_title != blank -%}
+          <div class="ccm-pill">
+            <span class="ccm-pill-text">{{ section.settings.hero_title | escape }}</span>
+          </div>
+        {%- endif -%}
+      </a>
+
+      <!-- Column 2: Middle Stacked Duo -->
+      <div class="ccm-mid-col">
+        <!-- Card 2: Top Middle -->
+        <a href="{{ section.settings.top_middle_link | default: '#' }}" class="ccm-card ccm-card--mid">
+          <div class="ccm-img-wrap">
+            {%- if section.settings.top_middle_image != blank -%}
+              <img
+                src="{{ section.settings.top_middle_image | image_url: width: 800 }}"
+                alt="{{ section.settings.top_middle_title | default: 'Best Sellers' | escape }}"
+                class="ccm-img"
+                loading="lazy"
+                width="400"
+                height="400"
+              >
+            {%- else -%}
+              <div class="ccm-placeholder-wrap">
+                {{ 'collection-2' | placeholder_svg_tag: 'ccm-placeholder-svg' }}
+              </div>
+            {%- endif -%}
+          </div>
+          {%- if section.settings.top_middle_title != blank -%}
+            <div class="ccm-pill">
+              <span class="ccm-pill-text">{{ section.settings.top_middle_title | escape }}</span>
+            </div>
+          {%- endif -%}
+        </a>
+
+        <!-- Card 3: Bottom Middle -->
+        <a href="{{ section.settings.bottom_middle_link | default: '#' }}" class="ccm-card ccm-card--mid">
+          <div class="ccm-img-wrap">
+            {%- if section.settings.bottom_middle_image != blank -%}
+              <img
+                src="{{ section.settings.bottom_middle_image | image_url: width: 800 }}"
+                alt="{{ section.settings.bottom_middle_title | default: 'Summer Collection' | escape }}"
+                class="ccm-img"
+                loading="lazy"
+                width="400"
+                height="400"
+              >
+            {%- else -%}
+              <div class="ccm-placeholder-wrap">
+                {{ 'collection-3' | placeholder_svg_tag: 'ccm-placeholder-svg' }}
+              </div>
+            {%- endif -%}
+          </div>
+          {%- if section.settings.bottom_middle_title != blank -%}
+            <div class="ccm-pill">
+              <span class="ccm-pill-text">{{ section.settings.bottom_middle_title | escape }}</span>
+            </div>
+          {%- endif -%}
+        </a>
+      </div>
+
+      <!-- Card 4: Right Tall Portrait -->
+      <a href="{{ section.settings.right_hero_link | default: '#' }}" class="ccm-card ccm-card--right">
+        <div class="ccm-img-wrap">
+          {%- if section.settings.right_hero_image != blank -%}
+            <img
+              src="{{ section.settings.right_hero_image | image_url: width: 1000 }}"
+              alt="{{ section.settings.right_hero_title | default: 'Accessories' | escape }}"
+              class="ccm-img"
+              loading="lazy"
+              width="500"
+              height="800"
+            >
+          {%- else -%}
+            <div class="ccm-placeholder-wrap">
+              {{ 'collection-4' | placeholder_svg_tag: 'ccm-placeholder-svg' }}
+            </div>
+          {%- endif -%}
+        </div>
+        {%- if section.settings.right_hero_title != blank -%}
+          <div class="ccm-pill">
+            <span class="ccm-pill-text">{{ section.settings.right_hero_title | escape }}</span>
+          </div>
+        {%- endif -%}
+      </a>
+
+    </div>
+
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "ASI - Curated Catego #1",
+  "tag": "section",
+  "class": "section-curated-mosaic",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section Header (Optional)"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow / Subheading"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Main Heading"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Description"
+    },
+    {
+      "type": "select",
+      "id": "header_alignment",
+      "label": "Header Alignment",
+      "options": [
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "header",
+      "content": "Card 1 - Left Hero"
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_image",
+      "label": "Left Hero Image",
+      "info": "1000 x 1000px (1:1) recommended"
+    },
+    {
+      "type": "text",
+      "id": "hero_title",
+      "label": "Pill Button Label",
+      "default": "New Arrivals"
+    },
+    {
+      "type": "url",
+      "id": "hero_link",
+      "label": "Collection Link"
+    },
+    {
+      "type": "header",
+      "content": "Card 2 - Top Middle"
+    },
+    {
+      "type": "image_picker",
+      "id": "top_middle_image",
+      "label": "Top Middle Image",
+      "info": "1000 x 1000px (1:1) recommended"
+    },
+    {
+      "type": "text",
+      "id": "top_middle_title",
+      "label": "Pill Button Label",
+      "default": "Best Sellers"
+    },
+    {
+      "type": "url",
+      "id": "top_middle_link",
+      "label": "Collection Link"
+    },
+    {
+      "type": "header",
+      "content": "Card 3 - Bottom Middle"
+    },
+    {
+      "type": "image_picker",
+      "id": "bottom_middle_image",
+      "label": "Bottom Middle Image",
+      "info": "1000 x 1000px (1:1) recommended"
+    },
+    {
+      "type": "text",
+      "id": "bottom_middle_title",
+      "label": "Pill Button Label",
+      "default": "Summer Collection"
+    },
+    {
+      "type": "url",
+      "id": "bottom_middle_link",
+      "label": "Collection Link"
+    },
+    {
+      "type": "header",
+      "content": "Card 4 - Right Hero"
+    },
+    {
+      "type": "image_picker",
+      "id": "right_hero_image",
+      "label": "Right Hero Image",
+      "info": "1000 x 1000px (1:1) recommended"
+    },
+    {
+      "type": "text",
+      "id": "right_hero_title",
+      "label": "Pill Button Label",
+      "default": "Accessories"
+    },
+    {
+      "type": "url",
+      "id": "right_hero_link",
+      "label": "Collection Link"
+    },
+    {
+      "type": "header",
+      "content": "Colors & Layout Controls"
+    },
+    {
+      "type": "color",
+      "id": "pill_bg_color",
+      "label": "Pill Button Background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "pill_text_color",
+      "label": "Pill Button Text Color",
+      "default": "#111111"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Section Background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "container_width",
+      "min": 1000,
+      "max": 1600,
+      "step": 40,
+      "unit": "px",
+      "label": "Container Max Width",
+      "default": 1320
+    },
+    {
+      "type": "range",
+      "id": "grid_gap",
+      "min": 8,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "label": "Grid Gap Width",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "card_border_radius",
+      "min": 0,
+      "max": 32,
+      "step": 2,
+      "unit": "px",
+      "label": "Card Corner Radius",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Top Padding",
+      "default": 56
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom Padding",
+      "default": 64
+    }
+  ],
+  "presets": [
+    {
+      "name": "ASI - Curated Catego #1",
+      "category": "Collections"
+    }
+  ]
+}
+{% endschema %}

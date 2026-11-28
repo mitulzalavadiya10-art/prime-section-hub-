@@ -1,0 +1,200 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap');
+
+.bbs-section-wrapper {
+  width: 100%;
+  background-color: var(--bbs-bg-color, #FAF8F5);
+  color: var(--bbs-text-color, #2C3E35);
+  padding-top: var(--bbs-padding-top, 64px);
+  padding-bottom: var(--bbs-padding-bottom, 64px);
+  position: relative;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.bbs-full-width {
+  width: 100%;
+  max-width: 100%;
+}
+
+.bbs-container {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding-left: 24px;
+  padding-right: 24px;
+  border-radius: 24px;
+}
+
+.bbs-container-inner {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 24px;
+  box-sizing: border-box;
+}
+
+/* Header Styles */
+.bbs-header {
+  margin-bottom: 44px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bbs-header--left {
+  text-align: left;
+  align-items: flex-start;
+}
+
+.bbs-header--center {
+  text-align: center;
+  align-items: center;
+}
+
+.bbs-header--right {
+  text-align: right;
+  align-items: flex-end;
+}
+
+.bbs-subheading {
+  font-family: sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--bbs-text-color, #2C3E35);
+  opacity: 0.7;
+}
+
+.bbs-heading {
+  font-family: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(24px, 4vw, 36px);
+  font-weight: 400;
+  line-height: 1.25;
+  color: var(--bbs-text-color, #2C3E35);
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+/* Always-Centered Logo Grid */
+.bbs-logo-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center; /* ALWAYS CENTERED REGARDLESS OF ITEM COUNT */
+  align-items: center;
+  gap: var(--bbs-gap, 48px);
+  width: 100%;
+  margin: 0 auto;
+}
+
+.bbs-logo-item {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  max-width: var(--bbs-max-width, 180px);
+  max-height: var(--bbs-max-height, 100px);
+  transition: all 0.35s cubic-bezier(0.25, 1, 0.3, 1);
+  position: relative;
+  text-decoration: none;
+}
+
+.bbs-logo-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  color: inherit;
+  width: 100%;
+  height: 100%;
+}
+
+.bbs-logo-img {
+  max-width: var(--bbs-max-width, 180px);
+  max-height: var(--bbs-max-height, 100px);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  transition: transform 0.35s ease, filter 0.35s ease, opacity 0.35s ease;
+}
+
+/* Official Shopify Theme Standard Placeholder SVG Styling */
+.bbs-logo-placeholder {
+  width: var(--bbs-max-width, 180px);
+  height: var(--bbs-max-height, 100px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f3f3f3;
+  border-radius: 8px;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.bbs-logo-placeholder svg, 
+.bbs-logo-placeholder .placeholder-svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #f3f3f3;
+}
+
+.bbs-logo-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-top: 8px;
+  opacity: 0.8;
+  transition: opacity 0.25s ease;
+  text-align: center;
+}
+
+/* Hover Effects */
+.bbs-hover-zoom .bbs-logo-item:hover {
+  transform: scale(1.08);
+}
+
+.bbs-hover-lift .bbs-logo-item:hover {
+  transform: translateY(-6px);
+}
+
+.bbs-hover-opacity .bbs-logo-item {
+  opacity: 0.65;
+}
+.bbs-hover-opacity .bbs-logo-item:hover {
+  opacity: 1;
+}
+
+.bbs-hover-grayscale .bbs-logo-item {
+  filter: grayscale(100%);
+  opacity: 0.7;
+}
+.bbs-hover-grayscale .bbs-logo-item:hover {
+  filter: grayscale(0%);
+  opacity: 1;
+  transform: scale(1.05);
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .bbs-section-wrapper {
+    padding-top: calc(var(--bbs-padding-top, 64px) * 0.75);
+    padding-bottom: calc(var(--bbs-padding-bottom, 64px) * 0.75);
+  }
+  .bbs-logo-grid {
+    gap: calc(var(--bbs-gap, 48px) * 0.6);
+  }
+  .bbs-logo-item {
+    max-width: calc(var(--bbs-max-width, 180px) * 0.85);
+    max-height: calc(var(--bbs-max-height, 100px) * 0.85);
+  }
+}
+
+@media (max-width: 480px) {
+  .bbs-logo-grid {
+    gap: 24px;
+  }
+}

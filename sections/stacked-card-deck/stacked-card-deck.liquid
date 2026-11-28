@@ -1,0 +1,369 @@
+{%- comment -%} Section: ASI - Stacked Card #1 | ID: stacked-card-deck {%- endcomment -%}
+{% comment %}
+  Stacked Card Deck Section
+  Created for Shopify Theme Storefronts
+  Sticky overlapping vertical card deck with smooth scroll stacking physics & floating decorative stickers.
+{% endcomment %}
+
+<div class="scd-section" id="scd-{{ section.id }}" style="--scd-bg-color: {{ section.settings.bg_color | default: '#ffffff' }}; --scd-text-color: {{ section.settings.heading_color | default: '#1a1a1a' }}; --scd-pt: {{ section.settings.padding_top | default: 80 }}px; --scd-pb: {{ section.settings.padding_bottom | default: 120 }}px;">
+  
+  {%- if section.settings.show_stickers -%}
+    {%- if section.settings.sticker_1 != blank -%}
+      <div class="scd-sticker scd-sticker-star scd-sticker--1">{{ section.settings.sticker_1 }}</div>
+    {%- endif -%}
+    {%- if section.settings.sticker_2 != blank -%}
+      <div class="scd-sticker scd-sticker--2">{{ section.settings.sticker_2 }}</div>
+    {%- endif -%}
+    {%- if section.settings.sticker_3 != blank -%}
+      <div class="scd-sticker scd-sticker--3">{{ section.settings.sticker_3 }}</div>
+    {%- endif -%}
+  {%- endif -%}
+
+  <div class="scd-container {% if section.settings.full_width %}scd-full-width{% endif %}">
+    
+    {%- if section.settings.heading != blank or section.settings.subheading != blank or section.settings.description != blank -%}
+      <div class="scd-header">
+        {%- if section.settings.subheading != blank -%}
+          <div class="scd-subheading" style="color: {{ section.settings.subheading_color | default: '#1a1a1a' }}">{{ section.settings.subheading }}</div>
+        {%- endif -%}
+
+        {%- if section.settings.heading != blank -%}
+          <h2 class="scd-heading" style="color: {{ section.settings.heading_color | default: '#1a1a1a' }}">{{ section.settings.heading }}</h2>
+        {%- endif -%}
+
+        {%- if section.settings.description != blank -%}
+          <div class="scd-description">{{ section.settings.description }}</div>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    <!-- Sticky Stacking Cards Track -->
+    <div class="scd-cards-deck" data-scd-deck>
+      {%- if section.blocks.size > 0 -%}
+        {%- for block in section.blocks -%}
+          {%- assign card_idx = forloop.index0 -%}
+          {%- assign p_idx = forloop.index | modulo: 2 | plus: 1 -%}
+          <div class="scd-card-wrapper" data-scd-card style="--scd-index: {{ card_idx }};" {{ block.shopify_attributes }}>
+            <div class="scd-card-inner" style="--scd-card-bg: {{ block.settings.bg_color | default: '#849b89' }};">
+              
+              <!-- Ambient Background Layer -->
+              <div class="scd-card-bg-layer">
+                {%- if block.settings.image != blank -%}
+                  <img src="{{ block.settings.image | image_url: width: 1400 }}" alt="{{ block.settings.title | default: 'Card background' | escape }}" class="scd-card-bg-img" loading="lazy" width="700" height="700" />
+                {%- else -%}
+                  <div class="scd-card-bg-placeholder">
+                    {% assign placeholder_name = 'lifestyle-' | append: p_idx %}
+                    {{ placeholder_name | placeholder_svg_tag: 'scd-card-placeholder-svg' }}
+                  </div>
+                {%- endif -%}
+              </div>
+              
+              <!-- Gradient Blur Overlay -->
+              <div class="scd-card-bg-overlay"></div>
+
+              <!-- Card Content Overlay -->
+              <div class="scd-card-content">
+                {%- if block.settings.badge_text != blank -%}
+                  <span class="scd-card-badge">{{ block.settings.badge_text }}</span>
+                {%- else -%}
+                  <div></div>
+                {%- endif -%}
+
+                <div class="scd-card-footer">
+                  {%- if block.settings.subtitle != blank -%}
+                    <div class="scd-card-subtitle">{{ block.settings.subtitle }}</div>
+                  {%- endif -%}
+
+                  {%- if block.settings.title != blank -%}
+                    <h3 class="scd-card-title">{{ block.settings.title }}</h3>
+                  {%- endif -%}
+
+                  {%- if block.settings.button_label != blank -%}
+                    <a href="{{ block.settings.button_link | default: '#' }}" class="scd-card-btn">
+                      <span>{{ block.settings.button_label }}</span>
+                      <span class="scd-btn-arrow">➔</span>
+                    </a>
+                  {%- endif -%}
+                </div>
+              </div>
+            </div>
+          </div>
+        {%- endfor -%}
+      {%- else -%}
+        <!-- Default Placeholder Blocks -->
+
+        <!-- Card 1 -->
+        <div class="scd-card-wrapper" data-scd-card style="--scd-index: 0;">
+          <div class="scd-card-inner" style="--scd-card-bg: #8ba28f;">
+            <div class="scd-card-bg-layer">
+              <div class="scd-card-bg-placeholder">
+                {{ 'lifestyle-1' | placeholder_svg_tag: 'scd-card-placeholder-svg' }}
+              </div>
+            </div>
+            <div class="scd-card-bg-overlay"></div>
+            <div class="scd-card-content">
+              <span class="scd-card-badge">Trendy Picks</span>
+              <div class="scd-card-footer">
+                <div class="scd-card-subtitle">FUN & COMFY STYLE</div>
+                <h3 class="scd-card-title">Explore Kids Collection</h3>
+                <a href="#" class="scd-card-btn">
+                  <span>Shop Collection</span>
+                  <span class="scd-btn-arrow">➔</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="scd-card-wrapper" data-scd-card style="--scd-index: 1;">
+          <div class="scd-card-inner" style="--scd-card-bg: #6e8499;">
+            <div class="scd-card-bg-layer">
+              <div class="scd-card-bg-placeholder">
+                {{ 'lifestyle-2' | placeholder_svg_tag: 'scd-card-placeholder-svg' }}
+              </div>
+            </div>
+            <div class="scd-card-bg-overlay"></div>
+            <div class="scd-card-content">
+              <span class="scd-card-badge">New Arrival</span>
+              <div class="scd-card-footer">
+                <div class="scd-card-subtitle">DAILY ESSENTIALS</div>
+                <h3 class="scd-card-title">Active Play Wear</h3>
+                <a href="#" class="scd-card-btn">
+                  <span>Discover Now</span>
+                  <span class="scd-btn-arrow">➔</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="scd-card-wrapper" data-scd-card style="--scd-index: 2;">
+          <div class="scd-card-inner" style="--scd-card-bg: #9c8471;">
+            <div class="scd-card-bg-layer">
+              <div class="scd-card-bg-placeholder">
+                {{ 'lifestyle-1' | placeholder_svg_tag: 'scd-card-placeholder-svg' }}
+              </div>
+            </div>
+            <div class="scd-card-bg-overlay"></div>
+            <div class="scd-card-content">
+              <span class="scd-card-badge">Bestsellers</span>
+              <div class="scd-card-footer">
+                <div class="scd-card-subtitle">ULTIMATE COMFORT</div>
+                <h3 class="scd-card-title">Cozy Weekend Fits</h3>
+                <a href="#" class="scd-card-btn">
+                  <span>Explore All</span>
+                  <span class="scd-btn-arrow">➔</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      {%- endif -%}
+    </div>
+
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "ASI - Stacked Card #1",
+  "tag": "section",
+  "class": "section-stacked-card-deck",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Enable Full Width Layout",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Section Header"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "MIX YOUR STYLE"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "default": "FEEL GOOD & ENJOY EVERY DAY"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": ""
+    },
+    {
+      "type": "header",
+      "content": "Floating Background Stickers"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_stickers",
+      "label": "Show Floating Stickers",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "sticker_1",
+      "label": "Left Sticker Text",
+      "default": "Kids"
+    },
+    {
+      "type": "text",
+      "id": "sticker_2",
+      "label": "Top Right Sticker Text",
+      "default": "Playful"
+    },
+    {
+      "type": "text",
+      "id": "sticker_3",
+      "label": "Bottom Right Sticker Text",
+      "default": "Wow"
+    },
+    {
+      "type": "header",
+      "content": "Colors & Styling"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Color",
+      "default": "#1a1a1a"
+    },
+    {
+      "type": "color",
+      "id": "subheading_color",
+      "label": "Subheading Color",
+      "default": "#1a1a1a"
+    },
+    {
+      "type": "header",
+      "content": "Section Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 20,
+      "max": 120,
+      "step": 5,
+      "unit": "px",
+      "label": "Top Padding",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 20,
+      "max": 140,
+      "step": 5,
+      "unit": "px",
+      "label": "Bottom Padding",
+      "default": 120
+    }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Stackable Card",
+      "limit": 6,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Card Background Image",
+          "info": "800 x 1000px (4:5) recommended"
+        },
+        {
+          "type": "color",
+          "id": "bg_color",
+          "label": "Card Background Color (if no image)",
+          "default": "#849b89"
+        },
+        {
+          "type": "text",
+          "id": "badge_text",
+          "label": "Top Badge Text",
+          "default": "Trendy Picks"
+        },
+        {
+          "type": "text",
+          "id": "subtitle",
+          "label": "Subtitle",
+          "default": "FUN & COMFY STYLE"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Explore Kids Collection"
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Button Label",
+          "default": "Shop Collection"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "Button Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "ASI - Stacked Card #1",
+      "category": "Features",
+      "blocks": [
+        {
+          "type": "card",
+          "settings": {
+            "badge_text": "Trendy Picks",
+            "subtitle": "FUN & COMFY STYLE",
+            "title": "Explore Kids Collection",
+            "bg_color": "#8ba28f",
+            "button_label": "Shop Collection"
+          }
+        },
+        {
+          "type": "card",
+          "settings": {
+            "badge_text": "New Arrival",
+            "subtitle": "DAILY ESSENTIALS",
+            "title": "Active Play Wear",
+            "bg_color": "#6e8499",
+            "button_label": "Discover Now"
+          }
+        },
+        {
+          "type": "card",
+          "settings": {
+            "badge_text": "Bestsellers",
+            "subtitle": "ULTIMATE COMFORT",
+            "title": "Cozy Weekend Fits",
+            "bg_color": "#9c8471",
+            "button_label": "Explore All"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
+

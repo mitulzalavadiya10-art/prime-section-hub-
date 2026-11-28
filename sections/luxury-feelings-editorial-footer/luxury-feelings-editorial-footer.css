@@ -1,0 +1,359 @@
+/* Luxury Feelings Editorial Footer - Stylesheet */
+
+.lff-footer {
+  width: 100%;
+  background-color: var(--lff-bg-color, #f4f4f6);
+  color: var(--lff-text-color, #18181b);
+  padding-top: var(--lff-padding-top, 60px);
+  padding-bottom: var(--lff-padding-bottom, 40px);
+  box-sizing: border-box;
+}
+
+.lff-container {
+  max-width: var(--lff-max-width, 1400px);
+  margin: 0 auto;
+  padding-left: 24px;
+  padding-right: 24px;
+  box-sizing: border-box;
+}
+
+/* Edge-To-Edge Full Width Mode */
+.lff-footer.lff-full-width .lff-container {
+  max-width: 100% !important;
+  padding-left: 32px !important;
+  padding-right: 32px !important;
+}
+
+/* Top Hero Banner Row */
+.lff-hero-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 40px;
+  align-items: center;
+  margin-bottom: 64px;
+}
+
+@media screen and (min-width: 990px) {
+  .lff-hero-row {
+    grid-template-columns: 1.6fr 1fr;
+    gap: 60px;
+  }
+}
+
+.lff-brand-col {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.lff-brand-title {
+  font-family: var(--heading-font-family, "Playfair Display", "Cormorant Garamond", Georgia, serif);
+  font-size: clamp(48px, 9vw, 130px);
+  font-weight: 400;
+  color: #18181b;
+  margin: 0;
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+
+.lff-brand-logo-img {
+  max-width: 280px;
+  height: auto;
+  display: block;
+}
+
+.lff-brand-tagline {
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #52525b;
+  margin: 0;
+  max-width: 480px;
+}
+
+.lff-media-col {
+  width: 100%;
+}
+
+.lff-media-wrap {
+  width: 100%;
+  aspect-ratio: 4 / 2.8;
+  background-color: #e4e4e7;
+  overflow: hidden;
+  border-radius: 2px;
+}
+
+.lff-media-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.lff-placeholder-svg {
+  background-color: #e4e4e7;
+}
+
+/* Middle Grid Row */
+.lff-grid-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 36px;
+  margin-bottom: 60px;
+}
+
+@media screen and (min-width: 600px) {
+  .lff-grid-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media screen and (min-width: 990px) {
+  .lff-grid-row {
+    grid-template-columns: repeat(3, 1fr) 1.2fr 1.8fr;
+    gap: 40px;
+  }
+}
+
+.lff-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.lff-col-title {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #18181b;
+  margin: 0 0 20px 0;
+}
+
+/* Navigation List */
+.lff-menu-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.lff-menu-link {
+  font-size: 13px;
+  color: #3f3f46;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.lff-menu-link:hover {
+  color: #18181b;
+  text-decoration: underline;
+}
+
+/* Social Icons */
+.lff-social-icons {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.lff-social-link {
+  color: #18181b;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.lff-social-link:hover {
+  transform: translateY(-2px);
+  opacity: 0.75;
+}
+
+/* Newsletter Column */
+.lff-newsletter-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.lff-newsletter-title {
+  font-family: var(--heading-font-family, "Playfair Display", "Cormorant Garamond", Georgia, serif);
+  font-size: 24px;
+  font-weight: 400;
+  color: #18181b;
+  margin: 0 0 20px 0;
+}
+
+.lff-newsletter-form {
+  width: 100%;
+  margin-bottom: 12px;
+}
+
+.lff-input-wrap {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid #18181b;
+  padding-bottom: 8px;
+}
+
+.lff-email-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-family: inherit;
+  font-size: 13px;
+  color: #18181b;
+  padding: 4px 0;
+}
+
+.lff-email-input::placeholder {
+  color: #71717a;
+}
+
+.lff-submit-btn {
+  background: transparent;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  font-size: 18px;
+  color: #18181b;
+  padding: 0 4px;
+  transition: transform 0.2s ease;
+}
+
+.lff-submit-btn:hover {
+  transform: translateX(4px);
+}
+
+.lff-newsletter-subtext {
+  font-size: 11px;
+  line-height: 1.5;
+  color: #71717a;
+  margin: 0;
+}
+
+/* Bottom Sub-Footer Bar */
+.lff-bottom-divider {
+  width: 100%;
+  height: 1px;
+  background-color: #d4d4d8;
+  margin-bottom: 24px;
+}
+
+.lff-bottom-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@media screen and (min-width: 750px) {
+  .lff-bottom-bar {
+    flex-direction: row;
+  }
+}
+
+.lff-copyright p {
+  font-size: 12px;
+  color: #71717a;
+  margin: 0;
+}
+
+.lff-payment-icons {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.lff-payment-svg {
+  height: 24px;
+  width: auto;
+}
+
+.lff-pay-badge {
+  display: inline-block;
+  padding: 4px 8px;
+  font-size: 10px;
+  font-weight: 700;
+  border-radius: 2px;
+  background: #ffffff;
+  color: #18181b;
+  border: 1px solid #e4e4e7;
+  letter-spacing: 0.04em;
+}
+
+/* Desktop Accordion Defaults */
+.lff-accordion-chevron {
+  display: none;
+}
+
+/* Mobile Overrides */
+@media screen and (max-width: 749px) {
+  .lff-footer {
+    padding-top: max(24px, calc(var(--lff-padding-top, 60px) * 0.55));
+    padding-bottom: max(24px, calc(var(--lff-padding-bottom, 40px) * 0.55));
+  }
+
+  .lff-container {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+
+  .lff-hero-row {
+    margin-bottom: 32px;
+    gap: 24px;
+  }
+
+  .lff-brand-title {
+    font-size: clamp(36px, 12vw, 48px);
+  }
+
+  .lff-grid-row {
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+
+  /* Mobile Accordion Styles */
+  .lff-accordion-chevron {
+    display: inline-block;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1;
+  }
+
+  .lff-col-title.lff-accordion-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    margin-bottom: 0;
+    user-select: none;
+  }
+
+  .lff-menu-col .lff-menu-list {
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: max-height 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease, margin 0.3s ease;
+    margin-top: 0;
+  }
+
+  .lff-menu-col.is-open .lff-menu-list {
+    max-height: 350px;
+    opacity: 1;
+    margin-top: 12px;
+    margin-bottom: 16px;
+  }
+
+  .lff-bottom-bar {
+    text-align: center;
+  }
+}

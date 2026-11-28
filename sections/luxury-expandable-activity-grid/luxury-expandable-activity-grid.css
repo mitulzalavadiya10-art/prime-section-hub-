@@ -1,0 +1,295 @@
+/* ══════════════════════════════════════════════════════════════
+   Luxury Expandable Activity Grid – World-Class CSS
+   Clean, Glitch-Free Horizontal Accordion with Mobile Carousel
+   ══════════════════════════════════════════════════════════════ */
+
+.eag-section {
+  width: 100%;
+  background-color: var(--eag-bg, #ffffff);
+  padding-top: var(--eag-pad-top, 60px);
+  padding-bottom: var(--eag-pad-bottom, 60px);
+  box-sizing: border-box;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.eag-container {
+  width: 100%;
+  max-width: var(--eag-max-w, 1350px);
+  margin: 0 auto;
+  padding: 0 24px;
+  box-sizing: border-box;
+  transition: max-width 0.4s ease, padding 0.4s ease;
+}
+
+.eag-container.eag-container--full-width {
+  max-width: 100% !important;
+  padding-left: clamp(16px, 3vw, 40px);
+  padding-right: clamp(16px, 3vw, 40px);
+}
+
+.eag-header {
+  text-align: center;
+  margin-bottom: 36px;
+}
+
+.eag-heading {
+  font-family: inherit;
+  font-size: clamp(28px, 3.8vw, 44px);
+  font-weight: 500;
+  color: var(--eag-text-color, #503c3c);
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+/* ── Desktop Flexbox Accordion Deck ── */
+.eag-deck {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+  height: clamp(420px, 50vh, 560px);
+  position: relative;
+  border-radius: 28px;
+  overflow: hidden;
+}
+
+/* ── Activity Card Item ── */
+.eag-card {
+  flex: 1 1 0px;
+  min-width: 0;
+  position: relative;
+  border-radius: 24px;
+  overflow: hidden;
+  transition: flex 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.4s ease,
+              box-shadow 0.4s ease;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+  cursor: pointer;
+  background-color: #ede9e3;
+}
+
+/* Non-hovered cards contract slightly when deck is hovered (Desktop) */
+@media screen and (min-width: 769px) {
+  .eag-deck:hover .eag-card {
+    flex: 0.75 1 0px;
+  }
+
+  .eag-card:hover,
+  .eag-card.eag-card--active {
+    flex: 2.5 1 0px !important;
+    z-index: 10;
+    box-shadow: 0 20px 48px rgba(0, 0, 0, 0.18);
+  }
+}
+
+.eag-card-inner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  border-radius: 24px;
+}
+
+/* ── Media Image Wrapper (Zero Distortion) ── */
+.eag-media-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: 24px;
+  overflow: hidden;
+}
+
+.eag-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: transform 0.8s ease;
+}
+
+.eag-card:hover .eag-img,
+.eag-card.eag-card--active .eag-img {
+  transform: scale(1.03);
+}
+
+.eag-placeholder {
+  background-color: #dcd6cd;
+}
+
+/* Vignette Dark Gradient Scrim */
+.eag-card-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0.05) 50%, rgba(0, 0, 0, 0.68) 100%);
+  pointer-events: none;
+}
+
+/* ── Content & Text Group ── */
+.eag-content {
+  position: absolute;
+  inset: 0;
+  padding: 28px 24px;
+  z-index: 5;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-sizing: border-box;
+  pointer-events: none;
+}
+
+.eag-text-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: left;
+}
+
+.eag-title {
+  font-family: inherit;
+  font-size: clamp(22px, 2.4vw, 32px);
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0;
+  line-height: 1.2;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+}
+
+.eag-subtitle {
+  font-family: inherit;
+  font-size: clamp(12px, 1.1vw, 14px);
+  font-weight: 400;
+  color: #ffffff;
+  opacity: 0.92;
+  margin: 0;
+  line-height: 1.4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+/* ── White Rounded Pill CTA Button ── */
+.eag-btn-wrap {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.35s ease 0.08s, transform 0.35s ease 0.08s;
+  align-self: flex-start;
+  pointer-events: auto;
+}
+
+/* Reveal CTA button on hovered or active card */
+.eag-card:hover .eag-btn-wrap,
+.eag-card.eag-card--active .eag-btn-wrap {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.eag-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px;
+  background-color: #ffffff;
+  color: #1c1c1c;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  text-shadow: none;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
+  transition: transform 0.25s ease, background-color 0.25s ease;
+}
+
+.eag-btn:hover {
+  transform: scale(1.05);
+}
+
+.eag-btn-icon {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: #1c1c1c;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.eag-card-link {
+  position: absolute;
+  inset: 0;
+  z-index: 12;
+}
+
+/* ── Mobile Responsive Layout (Bulletproof Touch Carousel) ── */
+@media screen and (max-width: 768px) {
+  .eag-section {
+    padding-top: calc(var(--eag-pad-top, 60px) * 0.75);
+    padding-bottom: calc(var(--eag-pad-bottom, 60px) * 0.75);
+  }
+
+  .eag-container {
+    padding: 0 16px;
+  }
+
+  .eag-header {
+    margin-bottom: 24px;
+  }
+
+  .eag-deck {
+    display: flex;
+    flex-direction: row;
+    gap: 14px;
+    height: 380px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    padding: 10px 4px 14px 4px;
+    border-radius: 20px;
+    scrollbar-width: none;
+  }
+
+  .eag-deck::-webkit-scrollbar {
+    display: none;
+  }
+
+  .eag-card {
+    flex: 0 0 78vw !important;
+    min-width: 250px;
+    max-width: 320px;
+    height: 100%;
+    border-radius: 20px;
+    scroll-snap-align: center;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
+  }
+
+  .eag-card-inner {
+    border-radius: 20px;
+  }
+
+  .eag-media-wrap {
+    border-radius: 20px;
+  }
+
+  .eag-btn-wrap {
+    opacity: 1 !important;
+    transform: translateY(0) !important;
+  }
+
+  .eag-content {
+    padding: 22px 20px;
+  }
+
+  .eag-title {
+    font-size: 24px;
+  }
+
+  .eag-subtitle {
+    font-size: 13px;
+  }
+}

@@ -1,0 +1,370 @@
+{%- comment -%} Section: ASI - Split Footer #1 | ID: bulletproof-footer {%- endcomment -%}
+{% comment %}
+  Prime Section Hub — Bulletproof Footer
+  Split-screen luxury footer with mission text, tabbed menus, circular video/logo,
+  newsletter signup form, payment icons, and mobile accordion navigation.
+{% endcomment %}
+
+<div
+  class="bp-footer-section"
+  id="bp-footer-{{ section.id }}"
+  style="
+    --bp-mission-size: {{ section.settings.mission_font_size }}px;
+    --bp-mission-mb: {{ section.settings.mission_margin_bottom }}px;
+    --bp-menu-size: {{ section.settings.menu_font_size }}px;
+    --bp-tab-spacing: {{ section.settings.tab_spacing }}px;
+    --bp-logo-size: {{ section.settings.logo_size }}px;
+    --bp-logo-mt: {{ section.settings.logo_margin_top }}px;
+    --bp-logo-nudge: {{ section.settings.logo_nudge_left }}px;
+    --bp-logo-align: {{ section.settings.logo_alignment }};
+    --bp-image-fit: {{ section.settings.image_fit }};
+  "
+  {{ section.shopify_attributes }}
+>
+  
+  {%- comment -%} LEFT SIDE (55%) {%- endcomment -%}
+  <div class="bp-left">
+    
+    {%- if section.settings.mission_text != blank -%}
+      <div class="bp-mission">
+        {{ section.settings.mission_text }}
+      </div>
+    {%- endif -%}
+
+    {%- comment -%} DESKTOP NAVIGATION LAYOUT {%- endcomment -%}
+    <div class="bp-nav-layout bp-desktop-only">
+      <div class="bp-nav-left">
+        <div class="bp-tabs-container">
+          {%- for block in section.blocks -%}
+            <button
+              type="button"
+              class="bp-tab-button{% if forloop.first %} active{% endif %}"
+              data-target="bp-menu-{{ section.id }}-{{ forloop.index }}"
+              {{ block.shopify_attributes }}
+            >
+              {{ block.settings.title | escape }}
+            </button>
+          {%- endfor -%}
+        </div>
+
+        <div class="bp-logo-wrap">
+          {%- if section.settings.circular_video != blank -%}
+            <video class="bp-logo-element footer-logo-video" autoplay loop muted playsinline>
+              {%- for source in section.settings.circular_video.sources -%}
+                <source src="{{ source.url }}" type="{{ source.mime_type }}">
+              {%- endfor -%}
+            </video>
+          {%- elsif section.settings.circular_logo != blank -%}
+            <img class="bp-logo-element" src="{{ section.settings.circular_logo | image_url: width: 400 }}" alt="Logo" loading="lazy">
+          {%- endif -%}
+        </div>
+      </div>
+
+      <div class="bp-nav-right">
+        <div class="bp-links-wrapper">
+          {%- for block in section.blocks -%}
+            <div class="bp-links-group{% if forloop.first %} active{% endif %}" id="bp-menu-{{ section.id }}-{{ forloop.index }}">
+              {%- for link in linklists[block.settings.menu].links -%}
+                <a href="{{ link.url }}">{{ link.title | escape }}</a>
+              {%- endfor -%}
+            </div>
+          {%- endfor -%}
+        </div>
+
+        <div class="bp-contact-wrap">
+          {%- if section.settings.contact_email != blank -%}
+            <a href="mailto:{{ section.settings.contact_email | escape }}" class="bp-contact-email">{{ section.settings.contact_email | escape }}</a>
+          {%- endif -%}
+          <div class="bp-payments">
+            {%- unless shop.enabled_payment_types == empty -%}
+              {%- for type in shop.enabled_payment_types -%}
+                {{ type | payment_type_svg_tag }}
+              {%- endfor -%}
+            {%- else -%}
+              {{ 'visa' | payment_type_svg_tag }}{{ 'master' | payment_type_svg_tag }}{{ 'american_express' | payment_type_svg_tag }}{{ 'paypal' | payment_type_svg_tag }}
+            {%- endunless -%}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    {%- comment -%} MOBILE NAVIGATION LAYOUT (ACCORDION) {%- endcomment -%}
+    <div class="bp-mobile-only">
+      
+      <div class="bp-logo-wrap-mobile">
+        {%- if section.settings.circular_video != blank -%}
+          <video class="bp-logo-element footer-logo-video" autoplay loop muted playsinline>
+            {%- for source in section.settings.circular_video.sources -%}
+              <source src="{{ source.url }}" type="{{ source.mime_type }}">
+            {%- endfor -%}
+          </video>
+        {%- elsif section.settings.circular_logo != blank -%}
+          <img class="bp-logo-element" src="{{ section.settings.circular_logo | image_url: width: 400 }}" alt="Logo" loading="lazy">
+        {%- endif -%}
+      </div>
+
+      {%- if section.settings.contact_email != blank -%}
+        <a href="mailto:{{ section.settings.contact_email | escape }}" class="bp-email-mobile">{{ section.settings.contact_email | escape }}</a>
+      {%- endif -%}
+
+      <div class="bp-accordion-container">
+        {%- for block in section.blocks -%}
+          <div class="bp-acc-item" {{ block.shopify_attributes }}>
+            <button type="button" class="bp-acc-btn">
+              <span>{{ block.settings.title | escape }}</span>
+              <span class="bp-acc-icon" aria-hidden="true">▼</span>
+            </button>
+            <div class="bp-acc-content">
+              {%- for link in linklists[block.settings.menu].links -%}
+                <a href="{{ link.url }}">{{ link.title | escape }}</a>
+              {%- endfor -%}
+            </div>
+          </div>
+        {%- endfor -%}
+      </div>
+
+      <div class="bp-payments-mobile">
+        {%- unless shop.enabled_payment_types == empty -%}
+          {%- for type in shop.enabled_payment_types -%}
+            {{ type | payment_type_svg_tag }}
+          {%- endfor -%}
+        {%- else -%}
+          {{ 'visa' | payment_type_svg_tag }}{{ 'master' | payment_type_svg_tag }}{{ 'american_express' | payment_type_svg_tag }}{{ 'paypal' | payment_type_svg_tag }}
+        {%- endunless -%}
+      </div>
+
+    </div>
+
+    <div class="bp-bottom-bar">
+      <div>GBP / United Kingdom ▼</div>
+      <div>&copy; {{ shop.name }} {{ 'now' | date: "%Y" }}</div>
+    </div>
+  </div>
+
+  {%- comment -%} RIGHT SIDE (45%) {%- endcomment -%}
+  <div class="bp-right">
+    {%- if section.settings.side_image != blank -%}
+      <img src="{{ section.settings.side_image | image_url: width: 1200 }}" class="bp-right-bg" alt="Footer Image" loading="lazy">
+    {%- endif -%}
+    
+    <div class="bp-newsletter-area">
+      <h3>Sign up to our newsletter for 10% off your first order</h3>
+      {%- form 'customer' -%}
+        <div class="bp-input-row">
+          <input type="email" name="contact[email]" placeholder="Enter Email Address" required aria-label="Enter Email Address">
+          <button type="submit" aria-label="Submit Email">›</button>
+        </div>
+      {%- endform -%}
+      
+      <div class="bp-socials">
+        <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M22.675 0H1.325C.593 0 .593 0 1.325v21.351C0 23.407.593 24 1.325 24H12.82v-9.294H9.692v-3.622h3.128V8.413c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12V24h6.116c.73 0 1.323-.593 1.323-1.325V1.325C24 .593 23.407 0 22.675 0z"/></svg></a>
+        <a href="#" aria-label="Pinterest"><svg viewBox="0 0 24 24"><path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.951-7.252 4.168 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.354-.629-2.758-1.379l-.749 2.848c-.269 1.045-1.004 2.352-1.498 3.146 1.123.345 2.306.535 3.55.535 6.607 0 11.985-5.365 11.985-11.987C23.97 5.367 18.592 0 12.017 0z"/></svg></a>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+{% schema %}
+{
+  "name": "ASI - Split Footer #1",
+  "target": "section",
+  "stylesheet": "bulletproof-footer.css",
+  "javascript": "bulletproof-footer.js",
+  "available_if": "{{ app.metafields.purchases.bulletproof_footer }}",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Mission Statement"
+    },
+    {
+      "type": "richtext",
+      "id": "mission_text",
+      "label": "Mission Text",
+      "default": "<p>“More than just a jewellery brand, we are a movement on a mission to revolutionise the jewellery experience.”</p>"
+    },
+    {
+      "type": "range",
+      "id": "mission_font_size",
+      "min": 16,
+      "max": 60,
+      "step": 1,
+      "unit": "px",
+      "label": "Font Size",
+      "default": 28
+    },
+    {
+      "type": "range",
+      "id": "mission_margin_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Bottom Spacing",
+      "default": 40
+    },
+    {
+      "type": "header",
+      "content": "Navigation Menus"
+    },
+    {
+      "type": "range",
+      "id": "menu_font_size",
+      "min": 10,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Link Font Size",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "tab_spacing",
+      "min": 10,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "label": "Space Between Tabs (Desktop)",
+      "default": 20
+    },
+    {
+      "type": "header",
+      "content": "Video / Image Logo"
+    },
+    {
+      "type": "video",
+      "id": "circular_video",
+      "label": "Circular Video Logo"
+    },
+    {
+      "type": "image_picker",
+      "id": "circular_logo",
+      "label": "Fallback Image Logo (If no video)",
+      "info": "300 x 100px (PNG with transparent background) recommended"
+    },
+    {
+      "type": "range",
+      "id": "logo_size",
+      "min": 50,
+      "max": 300,
+      "step": 10,
+      "unit": "px",
+      "label": "Logo Size (Width & Height)",
+      "default": 120
+    },
+    {
+      "type": "range",
+      "id": "logo_margin_top",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "unit": "px",
+      "label": "Push Logo Down (Margin Top)",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "logo_nudge_left",
+      "min": -50,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "label": "Nudge Logo Left/Right (Desktop Fix)",
+      "default": -20
+    },
+    {
+      "type": "select",
+      "id": "logo_alignment",
+      "label": "Logo Alignment (Desktop)",
+      "options": [
+        {
+          "value": "flex-start",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        }
+      ],
+      "default": "flex-start"
+    },
+    {
+      "type": "header",
+      "content": "Contact & Right Side"
+    },
+    {
+      "type": "text",
+      "id": "contact_email",
+      "label": "Contact Email",
+      "default": "customerconnection@astridandmiyu.com"
+    },
+    {
+      "type": "image_picker",
+      "id": "side_image",
+      "label": "Right Side Model Image",
+      "info": "800 x 1000px (4:5) recommended"
+    },
+    {
+      "type": "select",
+      "id": "image_fit",
+      "label": "Image Fit Style",
+      "options": [
+        {
+          "value": "cover",
+          "label": "Cover (Fills Space)"
+        },
+        {
+          "value": "contain",
+          "label": "Contain (Shows full image)"
+        }
+      ],
+      "default": "cover"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "menu_item",
+      "name": "Navigation Tab",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Heading",
+          "default": "HELP"
+        },
+        {
+          "type": "link_list",
+          "id": "menu",
+          "label": "Select Menu"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "ASI - Split Footer #1",
+      "category": "Custom Sections",
+      "blocks": [
+        {
+          "type": "menu_item",
+          "settings": {
+            "title": "TERMS & SERVICES"
+          }
+        },
+        {
+          "type": "menu_item",
+          "settings": {
+            "title": "SUPPORT"
+          }
+        },
+        {
+          "type": "menu_item",
+          "settings": {
+            "title": "CONTACT"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,216 @@
+{%- comment -%} Section: ASI - Jewel Grid #1 | ID: debeers-collections-grid {%- endcomment -%}
+<div class="dbg-section" id="dbg-{{ section.id }}" style="--dbg-bg-color: {{ section.settings.bg_color }}; --dbg-text-color: {{ section.settings.text_color }}; --dbg-padding-top: {{ section.settings.padding_top }}px; --dbg-padding-bottom: {{ section.settings.padding_bottom }}px;">
+  <div class="dbg-container">
+    {% if section.settings.title != blank %}
+      <div class="dbg-header dbg-header--{{ section.settings.heading_alignment }}">
+        <h2 class="dbg-title">{{ section.settings.title }}</h2>
+      </div>
+    {% endif %}
+
+    <div class="dbg-grid dbg-grid--cols-{{ section.settings.columns_desktop }}{% if section.settings.enable_mobile_scroll %} dbg-grid--mobile-scroll{% endif %}">
+      {% for block in section.blocks %}
+        {% assign video_src = block.settings.video_url %}
+
+        <div class="dbg-card" {{ block.shopify_attributes }}>
+          <a href="{{ block.settings.link | default: '#' }}" class="dbg-card-link">
+            <div class="dbg-media-wrap dbg-media-wrap--{{ section.settings.aspect_ratio }}">
+              {% if video_src != blank %}
+                <video
+                  src="{{ video_src }}"
+                  autoplay
+                  loop
+                  muted
+                  playsinline
+                  class="dbg-media dbg-video"
+                ></video>
+              {% elsif block.settings.image != blank %}
+                <img
+                  src="{{ block.settings.image | image_url: width: 1000 }}"
+                  alt="{{ block.settings.title | escape }}"
+                  class="dbg-media dbg-img"
+                  loading="lazy"
+                  width="600"
+                  height="600"
+                />
+              {% else %}
+                {{ 'collection-' | append: forloop.index | placeholder_svg_tag: 'dbg-media dbg-placeholder' }}
+              {% endif %}
+              <div class="dbg-media-overlay"></div>
+            </div>
+
+            <div class="dbg-card-info">
+              <h3 class="dbg-card-title">{{ block.settings.title }}</h3>
+              {% if block.settings.subtitle != blank %}
+                <span class="dbg-card-subtitle">{{ block.settings.subtitle }}</span>
+              {% endif %}
+            </div>
+          </a>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "ASI - Jewel Grid #1",
+  "tag": "section",
+  "class": "section-debeers-collections",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section Heading",
+      "default": "Our Jewellery Collections"
+    },
+    {
+      "type": "select",
+      "id": "heading_alignment",
+      "label": "Heading Alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "label": "Desktop Columns",
+      "default": 3
+    },
+    {
+      "type": "select",
+      "id": "aspect_ratio",
+      "label": "Media Aspect Ratio",
+      "options": [
+        {
+          "value": "square",
+          "label": "Square (1:1)"
+        },
+        {
+          "value": "portrait",
+          "label": "Portrait (4:5)"
+        },
+        {
+          "value": "landscape",
+          "label": "Landscape (16:9)"
+        }
+      ],
+      "default": "square"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_mobile_scroll",
+      "label": "Enable Mobile Horizontal Scroll",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#111111"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 16,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Top Padding",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 16,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom Padding",
+      "default": 56
+    }
+  ],
+  "blocks": [
+    {
+      "type": "collection",
+      "name": "Collection Card",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Collection Title",
+          "default": "Talisman"
+        },
+        {
+          "type": "text",
+          "id": "subtitle",
+          "label": "Optional Subtitle / CTA"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Collection Image",
+          "info": "1000 x 1000px (1:1) recommended"
+        },
+        {
+          "type": "text",
+          "id": "video_url",
+          "label": "Video MP4 URL (Autoplay Video)"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Collection Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "ASI - Jewel Grid #1",
+      "category": "Collections",
+      "blocks": [
+        {
+          "type": "collection",
+          "settings": {
+            "title": "Talisman"
+          }
+        },
+        {
+          "type": "collection",
+          "settings": {
+            "title": "Classics"
+          }
+        },
+        {
+          "type": "collection",
+          "settings": {
+            "title": "De Beers RVL"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

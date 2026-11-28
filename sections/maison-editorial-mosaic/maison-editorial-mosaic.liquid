@@ -1,0 +1,568 @@
+{%- comment -%} Section: ASI - Maison Editor #1 | ID: maison-editorial-mosaic {%- endcomment -%}
+{%- style -%}
+.mem-section-{{ section.id }} {
+  padding-top: {{ section.settings.padding_top }}px;
+  padding-bottom: {{ section.settings.padding_bottom }}px;
+  background-color: {{ section.settings.bg_color }};
+  font-family: inherit;
+  overflow: hidden;
+}
+
+.mem-container-{{ section.id }} {
+  max-width: {{ section.settings.container_width }}px;
+  margin: 0 auto;
+  padding: 0 24px;
+  box-sizing: border-box;
+}
+
+/* Header */
+.mem-header-{{ section.id }} {
+  text-align: center;
+  margin-bottom: 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.mem-icon-{{ section.id }} {
+  width: {{ section.settings.icon_size }}px;
+  height: {{ section.settings.icon_size }}px;
+  margin-bottom: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mem-icon-{{ section.id }} svg, .mem-icon-{{ section.id }} img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.mem-headline-{{ section.id }} {
+  font-size: {{ section.settings.heading_size }}px;
+  font-weight: {{ section.settings.heading_weight }};
+  line-height: 1.35;
+  letter-spacing: {{ section.settings.heading_letter_spacing }}px;
+  text-transform: uppercase;
+  color: {{ section.settings.heading_color }};
+  max-width: 760px;
+  margin: 0 auto 16px;
+}
+
+.mem-sublinks-{{ section.id }} {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  margin-top: 8px;
+}
+
+.mem-link-{{ section.id }} {
+  font-size: 13px;
+  font-weight: 500;
+  color: {{ section.settings.link_color }};
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  transition: opacity 0.25s ease;
+  letter-spacing: 0.3px;
+}
+
+.mem-link-{{ section.id }}:hover {
+  opacity: 0.7;
+}
+
+/* Asymmetric Mosaic Grid */
+.mem-grid-{{ section.id }} {
+  display: grid;
+  grid-template-columns: 1.42fr 1fr;
+  gap: {{ section.settings.grid_gap }}px;
+  align-items: stretch;
+}
+
+@media (max-width: 840px) {
+  .mem-grid-{{ section.id }} {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Cards */
+.mem-card-{{ section.id }} {
+  position: relative;
+  overflow: hidden;
+  border-radius: {{ section.settings.card_border_radius }}px;
+  display: block;
+  text-decoration: none;
+  background-color: #e5e7eb;
+  cursor: pointer;
+}
+
+.mem-card-hero-{{ section.id }} {
+  height: 100%;
+  min-height: 520px;
+}
+
+.mem-right-col-{{ section.id }} {
+  display: flex;
+  flex-direction: column;
+  gap: {{ section.settings.grid_gap }}px;
+}
+
+.mem-card-secondary-{{ section.id }} {
+  height: 250px;
+}
+
+@media (max-width: 840px) {
+  .mem-card-hero-{{ section.id }} {
+    min-height: 380px;
+  }
+  .mem-card-secondary-{{ section.id }} {
+    height: 280px;
+  }
+}
+
+.mem-img-wrap-{{ section.id }} {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+}
+
+.mem-img-{{ section.id }} {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  display: block;
+}
+
+.mem-card-{{ section.id }}:hover .mem-img-{{ section.id }} {
+  transform: scale(1.05);
+}
+
+.mem-overlay-{{ section.id }} {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,{{ section.settings.overlay_opacity | divided_by: 100.0 }}) 0%, rgba(0,0,0,0.08) 45%, transparent 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  transition: background 0.3s ease;
+}
+
+.mem-card-{{ section.id }}:hover .mem-overlay-{{ section.id }} {
+  background: linear-gradient(to top, rgba(0,0,0,{{ section.settings.overlay_opacity | plus: 10 | divided_by: 100.0 }}) 0%, rgba(0,0,0,0.18) 50%, transparent 100%);
+}
+
+.mem-title-{{ section.id }} {
+  color: {{ section.settings.card_title_color }};
+  font-size: {{ section.settings.card_title_size }}px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  text-shadow: 0 2px 12px rgba(0,0,0,0.45);
+  position: relative;
+  z-index: 2;
+  transition: transform 0.3s ease, letter-spacing 0.3s ease;
+}
+
+.mem-card-{{ section.id }}:hover .mem-title-{{ section.id }} {
+  transform: translateY(-2px);
+  letter-spacing: 5px;
+}
+.mem-placeholder-wrap-{{ section.id }} {
+  width: 100%;
+  height: 100%;
+  background-color: #EFECE6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  inset: 0;
+}
+
+.mem-placeholder-svg {
+  width: 65%;
+  height: 65%;
+  max-width: 100%;
+  max-height: 100%;
+  fill: #8E8B82;
+  opacity: 0.7;
+}
+{%- endstyle -%}
+
+<div class="mem-section-{{ section.id }}">
+  <div class="mem-container-{{ section.id }}">
+    
+    <!-- Top Editorial Header -->
+    <div class="mem-header-{{ section.id }}">
+      {%- if section.settings.show_icon -%}
+        <div class="mem-icon-{{ section.id }}">
+          {%- if section.settings.custom_icon != blank -%}
+            <img src="{{ section.settings.custom_icon | image_url: width: 120 }}" alt="" loading="lazy" />
+          {%- else -%}
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color: {{ section.settings.heading_color }};">
+              <path d="M20 22V14C20 9.58 23.58 6 28 6H36C40.42 6 44 9.58 44 14V22" />
+              <rect x="8" y="22" width="48" height="36" rx="4" />
+              <line x1="8" y1="36" x2="56" y2="36" />
+              <rect x="28" y="32" width="8" height="8" rx="1.5" />
+            </svg>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+
+      {%- if section.settings.headline != blank -%}
+        <h2 class="mem-headline-{{ section.id }}">
+          {{ section.settings.headline }}
+        </h2>
+      {%- endif -%}
+
+      <div class="mem-sublinks-{{ section.id }}">
+        {%- if section.settings.link1_text != blank -%}
+          <a href="{{ section.settings.link1_url | default: '#' }}" class="mem-link-{{ section.id }}">{{ section.settings.link1_text }}</a>
+        {%- endif -%}
+        {%- if section.settings.link2_text != blank -%}
+          <a href="{{ section.settings.link2_url | default: '#' }}" class="mem-link-{{ section.id }}">{{ section.settings.link2_text }}</a>
+        {%- endif -%}
+      </div>
+    </div>
+
+    <!-- Asymmetric Category Mosaic Grid -->
+    <div class="mem-grid-{{ section.id }}">
+      
+      <!-- Card 1: Featured Left Hero -->
+      <a href="{{ section.settings.hero_link | default: '#' }}" class="mem-card-{{ section.id }} mem-card-hero-{{ section.id }}">
+        <div class="mem-img-wrap-{{ section.id }}">
+          {%- if section.settings.hero_image != blank -%}
+            <img src="{{ section.settings.hero_image | image_url: width: 1200 }}" alt="{{ section.settings.hero_title | default: 'Women' }}" class="mem-img-{{ section.id }}" loading="lazy" />
+          {%- else -%}
+            <div class="mem-placeholder-wrap-{{ section.id }}">
+              {{ 'collection-1' | placeholder_svg_tag: 'mem-placeholder-svg' }}
+            </div>
+          {%- endif -%}
+        </div>
+        <div class="mem-overlay-{{ section.id }}">
+          <span class="mem-title-{{ section.id }}">{{ section.settings.hero_title | default: 'WOMEN' }}</span>
+        </div>
+      </a>
+
+      <!-- Right Column: 2 Stacked Cards -->
+      <div class="mem-right-col-{{ section.id }}">
+        
+        <!-- Card 2: Top Right -->
+        <a href="{{ section.settings.top_link | default: '#' }}" class="mem-card-{{ section.id }} mem-card-secondary-{{ section.id }}">
+          <div class="mem-img-wrap-{{ section.id }}">
+            {%- if section.settings.top_image != blank -%}
+              <img src="{{ section.settings.top_image | image_url: width: 800 }}" alt="{{ section.settings.top_title | default: 'Men' }}" class="mem-img-{{ section.id }}" loading="lazy" />
+            {%- else -%}
+              <div class="mem-placeholder-wrap-{{ section.id }}">
+                {{ 'collection-2' | placeholder_svg_tag: 'mem-placeholder-svg' }}
+              </div>
+            {%- endif -%}
+          </div>
+          <div class="mem-overlay-{{ section.id }}">
+            <span class="mem-title-{{ section.id }}">{{ section.settings.top_title | default: 'MEN' }}</span>
+          </div>
+        </a>
+
+        <!-- Card 3: Bottom Right -->
+        <a href="{{ section.settings.bottom_link | default: '#' }}" class="mem-card-{{ section.id }} mem-card-secondary-{{ section.id }}">
+          <div class="mem-img-wrap-{{ section.id }}">
+            {%- if section.settings.bottom_image != blank -%}
+              <img src="{{ section.settings.bottom_image | image_url: width: 800 }}" alt="{{ section.settings.bottom_title | default: 'Accessories' }}" class="mem-img-{{ section.id }}" loading="lazy" />
+            {%- else -%}
+              <div class="mem-placeholder-wrap-{{ section.id }}">
+                {{ 'collection-3' | placeholder_svg_tag: 'mem-placeholder-svg' }}
+              </div>
+            {%- endif -%}
+          </div>
+          <div class="mem-overlay-{{ section.id }}">
+            <span class="mem-title-{{ section.id }}">{{ section.settings.bottom_title | default: 'ACCESSORIES' }}</span>
+          </div>
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "ASI - Maison Editor #1",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Header Settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_icon",
+      "label": "Show Top Icon",
+      "default": true
+    },
+    {
+      "type": "image_picker",
+      "id": "custom_icon",
+      "label": "Custom Icon (Optional)",
+      "info": "120 x 120px (SVG or transparent PNG) recommended"
+    },
+    {
+      "type": "range",
+      "id": "icon_size",
+      "min": 24,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "label": "Icon Size",
+      "default": 48
+    },
+    {
+      "type": "text",
+      "id": "headline",
+      "label": "Headline Text",
+      "default": "OUR AIM: OFFER ELEGANT, TIMELESS & FUNCTIONAL PRODUCTS"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "min": 18,
+      "max": 48,
+      "step": 1,
+      "unit": "px",
+      "label": "Heading Font Size",
+      "default": 24
+    },
+    {
+      "type": "select",
+      "id": "heading_weight",
+      "label": "Heading Weight",
+      "options": [
+        {
+          "value": "400",
+          "label": "Regular"
+        },
+        {
+          "value": "500",
+          "label": "Medium"
+        },
+        {
+          "value": "600",
+          "label": "Semi-Bold"
+        },
+        {
+          "value": "700",
+          "label": "Bold"
+        }
+      ],
+      "default": "500"
+    },
+    {
+      "type": "range",
+      "id": "heading_letter_spacing",
+      "min": 0,
+      "max": 6,
+      "step": 0.5,
+      "unit": "px",
+      "label": "Heading Letter Spacing",
+      "default": 2.5
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Color",
+      "default": "#111827"
+    },
+    {
+      "type": "text",
+      "id": "link1_text",
+      "label": "Link 1 Text",
+      "default": "Our story"
+    },
+    {
+      "type": "url",
+      "id": "link1_url",
+      "label": "Link 1 URL"
+    },
+    {
+      "type": "text",
+      "id": "link2_text",
+      "label": "Link 2 Text",
+      "default": "Commitments"
+    },
+    {
+      "type": "url",
+      "id": "link2_url",
+      "label": "Link 2 URL"
+    },
+    {
+      "type": "color",
+      "id": "link_color",
+      "label": "Link Color",
+      "default": "#374151"
+    },
+    {
+      "type": "header",
+      "content": "Card 1 - Featured Left Hero"
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_image",
+      "label": "Featured Hero Image",
+      "info": "1200 x 900px (4:3) recommended"
+    },
+    {
+      "type": "text",
+      "id": "hero_title",
+      "label": "Hero Title",
+      "default": "WOMEN"
+    },
+    {
+      "type": "url",
+      "id": "hero_link",
+      "label": "Hero Link"
+    },
+    {
+      "type": "header",
+      "content": "Card 2 - Top Right"
+    },
+    {
+      "type": "image_picker",
+      "id": "top_image",
+      "label": "Top Right Image",
+      "info": "1200 x 600px (2:1) recommended"
+    },
+    {
+      "type": "text",
+      "id": "top_title",
+      "label": "Top Right Title",
+      "default": "MEN"
+    },
+    {
+      "type": "url",
+      "id": "top_link",
+      "label": "Top Right Link"
+    },
+    {
+      "type": "header",
+      "content": "Card 3 - Bottom Right"
+    },
+    {
+      "type": "image_picker",
+      "id": "bottom_image",
+      "label": "Bottom Right Image",
+      "info": "1200 x 600px (2:1) recommended"
+    },
+    {
+      "type": "text",
+      "id": "bottom_title",
+      "label": "Bottom Right Title",
+      "default": "ACCESSORIES"
+    },
+    {
+      "type": "url",
+      "id": "bottom_link",
+      "label": "Bottom Right Link"
+    },
+    {
+      "type": "header",
+      "content": "Styling & Layout"
+    },
+    {
+      "type": "color",
+      "id": "card_title_color",
+      "label": "Card Titles Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "card_title_size",
+      "min": 14,
+      "max": 36,
+      "step": 1,
+      "unit": "px",
+      "label": "Card Titles Font Size",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "unit": "%",
+      "label": "Dark Overlay Opacity",
+      "default": 35
+    },
+    {
+      "type": "range",
+      "id": "card_border_radius",
+      "min": 0,
+      "max": 32,
+      "step": 2,
+      "unit": "px",
+      "label": "Card Corner Radius",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "grid_gap",
+      "min": 8,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "label": "Grid Gap",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "container_width",
+      "min": 1000,
+      "max": 1600,
+      "step": 50,
+      "unit": "px",
+      "label": "Container Width",
+      "default": 1300
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Section Background Color",
+      "default": "#f9f9f9"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 20,
+      "max": 120,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 20,
+      "max": 120,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 60
+    }
+  ],
+  "presets": [
+    {
+      "name": "ASI - Maison Editor #1",
+      "category": "Custom Sections"
+    }
+  ]
+}
+{% endschema %}

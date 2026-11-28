@@ -1,0 +1,523 @@
+/* Luxury Deals Countdown CSS */
+.ldc-section {
+  width: 100%;
+  background-color: var(--ldc-bg, #fdf9f3);
+  padding-top: var(--ldc-padding-top, 80px);
+  padding-bottom: var(--ldc-padding-bottom, 80px);
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.ldc-container {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 24px;
+  box-sizing: border-box;
+}
+
+/* Full Width Option */
+.ldc-full-width .ldc-container {
+  max-width: 100%;
+  padding-left: clamp(20px, 4vw, 60px);
+  padding-right: clamp(20px, 4vw, 60px);
+}
+
+.ldc-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 56px;
+  align-items: center;
+}
+
+/* --- Left Visual Media: 2-Layer Composition + Stamp --- */
+.ldc-visual-col {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  position: relative;
+  box-sizing: border-box;
+}
+
+.ldc-visual-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Layer 1: Background Brush Stroke Shade with Gentle Pulse */
+.ldc-layer-brush {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: ldcPulseShade 7s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes ldcPulseShade {
+  0% {
+    transform: scale(calc(var(--ldc-brush-scale, 1) * 0.95)) rotate(-1deg);
+  }
+  100% {
+    transform: scale(calc(var(--ldc-brush-scale, 1) * 1.03)) rotate(1.5deg);
+  }
+}
+
+.ldc-img-brush {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  mix-blend-mode: multiply;
+}
+
+.ldc-svg-brush {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.03));
+}
+
+/* Layer 2: Product / Bottle Image with Floating Up-Down Animation */
+.ldc-layer-product {
+  position: relative;
+  z-index: 2;
+  width: 78%;
+  height: 82%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: ldcFloatBottle 4.5s ease-in-out infinite alternate;
+}
+
+@keyframes ldcFloatBottle {
+  0% {
+    transform: scale(var(--ldc-product-scale, 1)) translateY(0px);
+  }
+  100% {
+    transform: scale(var(--ldc-product-scale, 1)) translateY(-14px);
+  }
+}
+
+.ldc-img-product {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 14px 28px rgba(0, 0, 0, 0.12));
+}
+
+/* Layer 3: Circular Stamp Badge with Continuous Spin */
+.ldc-layer-stamp {
+  position: absolute;
+  top: 10%;
+  right: 5%;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.ldc-stamp-circle {
+  position: relative;
+  width: 105px;
+  height: 105px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(255, 255, 255, 0.85);
+  border-radius: 50%;
+  backdrop-filter: blur(4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+.ldc-stamp-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  animation: ldcSpinStamp 14s linear infinite;
+  transform-origin: center center;
+}
+
+@keyframes ldcSpinStamp {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.ldc-stamp-center {
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ldc-stamp-hashtag {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 18px;
+  font-weight: 800;
+  color: #2b251e;
+}
+
+/* Ambient Radial Product Spotlight Glow */
+.ldc-product-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 90%;
+  height: 90%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(235, 220, 200, 0.45) 0%, rgba(253, 249, 243, 0) 70%);
+  filter: blur(40px);
+  z-index: 0;
+  pointer-events: none;
+  animation: ldcGlowPulse 5s ease-in-out infinite alternate;
+}
+
+@keyframes ldcGlowPulse {
+  0% { opacity: 0.5; transform: translate(-50%, -50%) scale(0.95); }
+  100% { opacity: 0.95; transform: translate(-50%, -50%) scale(1.08); }
+}
+
+/* Floating Botanical Parallax Particles */
+.ldc-particle {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.ldc-particle-left {
+  top: 18%;
+  left: 4%;
+  animation: ldcFloatLeafLeft 6s ease-in-out infinite alternate;
+}
+
+@keyframes ldcFloatLeafLeft {
+  0% { transform: translateY(0px) rotate(0deg); }
+  100% { transform: translateY(-18px) rotate(15deg); }
+}
+
+.ldc-particle-right {
+  bottom: 12%;
+  right: 14%;
+  animation: ldcFloatParticleRight 5s ease-in-out infinite alternate;
+}
+
+@keyframes ldcFloatParticleRight {
+  0% { transform: translateY(0px) scale(0.9); }
+  100% { transform: translateY(-12px) scale(1.1); }
+}
+
+/* --- Right Content & Live Countdown --- */
+.ldc-content-col {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.ldc-content-inner {
+  max-width: 540px;
+}
+
+/* Offer Eyebrow Badge */
+.ldc-offer-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: rgba(166, 124, 82, 0.08);
+  border: 1px solid rgba(166, 124, 82, 0.25);
+  color: #a67c52;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.ldc-badge-dot {
+  width: 7px;
+  height: 7px;
+  background-color: #a67c52;
+  border-radius: 50%;
+  box-shadow: 0 0 8px #a67c52;
+  animation: ldcDotPulse 1.8s ease-in-out infinite alternate;
+}
+
+@keyframes ldcDotPulse {
+  0% { opacity: 0.4; transform: scale(0.8); }
+  100% { opacity: 1; transform: scale(1.3); }
+}
+
+.ldc-heading {
+  font-family: "Playfair Display", "Didot", "Bodoni MT", "Georgia", serif;
+  font-size: clamp(30px, 3.5vw, 44px);
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--ldc-heading-color, #111111);
+  margin: 0 0 16px 0;
+  letter-spacing: -0.01em;
+}
+
+.ldc-description {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ldc-desc-color, #666666);
+  margin: 0 0 32px 0;
+}
+
+/* Glassmorphism Countdown Cards Grid (4 Cards) */
+.ldc-countdown-wrapper {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 28px;
+}
+
+.ldc-timer-card {
+  position: relative;
+  background: var(--ldc-card-bg, rgba(255, 255, 255, 0.95));
+  border-radius: 14px;
+  padding: 18px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  transition: all 0.35 cubic-bezier(0.25, 1, 0.5, 1);
+  backdrop-filter: blur(6px);
+  overflow: hidden;
+}
+
+.ldc-timer-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, rgba(166, 124, 82, 0.5), transparent);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.ldc-timer-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.09);
+  border-color: rgba(166, 124, 82, 0.3);
+}
+
+.ldc-timer-card:hover::before {
+  opacity: 1;
+}
+
+.ldc-timer-num {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: clamp(22px, 2.2vw, 30px);
+  font-weight: 800;
+  color: var(--ldc-card-num-color, #111111);
+  line-height: 1.1;
+  margin-bottom: 4px;
+  letter-spacing: -0.02em;
+}
+
+.ldc-timer-label {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--ldc-card-label-color, #777777);
+  text-transform: uppercase;
+}
+
+/* Urgency Inventory Progress Bar */
+.ldc-urgency-container {
+  margin-bottom: 32px;
+  background-color: rgba(255, 255, 255, 0.6);
+  padding: 14px 16px;
+  border-radius: 10px;
+  border: 1px stroke rgba(0, 0, 0, 0.04);
+}
+
+.ldc-urgency-header {
+  margin-bottom: 8px;
+}
+
+.ldc-urgency-text {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: #2b251e;
+}
+
+.ldc-progress-track {
+  width: 100%;
+  height: 8px;
+  background-color: #eae3d8;
+  border-radius: 10px;
+  overflow: hidden;
+  position: relative;
+}
+
+.ldc-progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #d97706, #dc2626);
+  border-radius: 10px;
+  position: relative;
+  transition: width 1s ease-out;
+}
+
+.ldc-progress-shimmer {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  animation: ldcShimmerBar 2s linear infinite;
+}
+
+@keyframes ldcShimmerBar {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* Pill CTA Button with Metallic Shimmer Sweep */
+.ldc-btn-wrapper {
+  display: inline-block;
+}
+
+.ldc-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background-color: var(--ldc-btn-bg, #1e1e1e);
+  color: var(--ldc-btn-text, #ffffff);
+  padding: 15px 34px;
+  border-radius: 8px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+}
+
+.ldc-btn::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.6s ease;
+}
+
+.ldc-btn:hover {
+  background-color: #333333;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+
+.ldc-btn:hover::after {
+  left: 140%;
+}
+
+.ldc-btn:hover {
+  background-color: #333333;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.14);
+}
+
+.ldc-btn svg {
+  transition: transform 0.3s ease;
+}
+
+.ldc-btn:hover svg {
+  transform: translate(2px, -2px);
+}
+
+/* Placeholder Styling */
+.ldc-placeholder-wrapper {
+  width: 100%;
+  height: 100%;
+  min-height: 280px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f2f0eb;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.ldc-placeholder-svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  fill: #8c8275;
+  background-color: #f2f0eb;
+}
+
+/* --- Responsive Media Queries --- */
+@media (max-width: 991px) {
+  .ldc-grid {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+
+  .ldc-visual-wrapper {
+    max-width: 440px;
+  }
+
+  .ldc-content-inner {
+    max-width: 100%;
+    text-align: center;
+  }
+
+  .ldc-btn-wrapper {
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 575px) {
+  .ldc-section {
+    padding-top: 50px;
+    padding-bottom: 50px;
+  }
+
+  .ldc-countdown-wrapper {
+    gap: 10px;
+  }
+
+  .ldc-timer-card {
+    padding: 12px 6px;
+  }
+
+  .ldc-timer-num {
+    font-size: 20px;
+  }
+
+  .ldc-timer-label {
+    font-size: 9.5px;
+  }
+
+  .ldc-stamp-circle {
+    width: 85px;
+    height: 85px;
+  }
+
+  .ldc-stamp-hashtag {
+    font-size: 15px;
+  }
+}

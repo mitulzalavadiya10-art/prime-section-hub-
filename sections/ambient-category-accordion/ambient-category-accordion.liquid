@@ -1,0 +1,537 @@
+{%- comment -%} Section: ASI - Category Accord #1 | ID: ambient-category-accordion {%- endcomment -%}
+{%- comment -%}
+  ----------------------------------------------------------------------------
+  Prime Section Hub - Ambient Category Accordion
+  Interactive ambient full-bleed category tabs with frosted glass accordion,
+  instant background cross-fade, and smooth thumbnail reveal.
+  ----------------------------------------------------------------------------
+{%- endcomment -%}
+
+{%- style -%}
+  #shopify-section-{{ section.id }} {
+    flex-grow: 1 !important;
+  }
+  #aca-{{ section.id }} {
+    {%- if section.settings.height_mode == 'custom' -%}
+      --aca-height: {{ section.settings.section_height | default: 750 }}px;
+      --aca-height-mobile: {{ section.settings.section_height_mobile | default: 600 }}px;
+    {%- else -%}
+      --aca-height: 100vh;
+      --aca-height-mobile: 100svh;
+    {%- endif -%}
+    --aca-title-size: {{ section.settings.title_font_size | default: 42 }}px;
+    --aca-title-color: {{ section.settings.title_color | default: '#ffffff' }};
+    {%- assign card_bg = section.settings.card_bg_color | default: '#1C1814' -%}
+    {%- assign card_alpha = section.settings.card_bg_opacity | default: 70 | divided_by: 100.0 -%}
+    --aca-card-bg: {{ card_bg | color_modify: 'alpha', card_alpha }};
+    {%- assign border_col = section.settings.card_border_color | default: '#ffffff' -%}
+    {%- assign border_alpha = section.settings.card_border_opacity | default: 12 | divided_by: 100.0 -%}
+    --aca-card-border: {{ border_col | color_modify: 'alpha', border_alpha }};
+    --aca-card-radius: {{ section.settings.card_border_radius | default: 22 }}px;
+    --aca-card-blur: {{ section.settings.card_blur | default: 24 }}px;
+    --aca-card-text: {{ section.settings.card_text_color | default: '#ffffff' }};
+    --aca-btn-bg: {{ section.settings.btn_bg_color | default: '#ffffff' }};
+    --aca-btn-text: {{ section.settings.btn_text_color | default: '#000000' }};
+    --aca-btn-hover-bg: {{ section.settings.btn_hover_bg | default: '#f0f0f0' }};
+    --aca-overlay-opacity: {{ section.settings.overlay_opacity | default: 35 | divided_by: 100.0 }};
+  }
+{%- endstyle -%}
+
+<section
+  id="aca-{{ section.id }}"
+  class="aca-section"
+  data-section-id="{{ section.id }}"
+  data-trigger-mode="{{ section.settings.trigger_mode | default: 'hover' }}"
+  data-autoplay="{{ section.settings.enable_autoplay | default: false }}"
+  data-interval="{{ section.settings.autoplay_interval | default: 5000 }}"
+  aria-label="{{ section.settings.heading | default: 'Categories' | escape }}"
+>
+  <!-- Full-Width Background Scenes Track -->
+  <div class="aca-bg-container" aria-hidden="true">
+    {%- for block in section.blocks -%}
+      <div
+        class="aca-bg-slide {% if forloop.first %}aca-bg-slide--active{% endif %}"
+        data-index="{{ forloop.index0 }}"
+        {{ block.shopify_attributes }}
+      >
+        {%- if block.settings.bg_image != blank -%}
+          <picture class="aca-bg-picture">
+            {%- if block.settings.bg_image_mobile != blank -%}
+              <source
+                media="(max-width: 768px)"
+                srcset="{{ block.settings.bg_image_mobile | image_url: width: 800 }} 800w, {{ block.settings.bg_image_mobile | image_url: width: 1200 }} 1200w"
+                sizes="100vw"
+              >
+            {%- endif -%}
+            <img
+              src="{{ block.settings.bg_image | image_url: width: 2400 }}"
+              srcset="{{ block.settings.bg_image | image_url: width: 1200 }} 1200w, {{ block.settings.bg_image | image_url: width: 1920 }} 1920w, {{ block.settings.bg_image | image_url: width: 2400 }} 2400w"
+              sizes="100vw"
+              alt="{{ block.settings.title | default: 'Category ambient background' | escape }}"
+              loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"
+              class="aca-bg-img"
+            >
+          </picture>
+        {%- else -%}
+          {%- assign placeholder_idx = forloop.index0 | modulo: 2 | plus: 1 -%}
+          <div class="aca-placeholder-bg-wrap">
+            {{ 'lifestyle-' | append: placeholder_idx | placeholder_svg_tag: 'aca-placeholder-bg' }}
+          </div>
+        {%- endif -%}
+        <div class="aca-bg-overlay"></div>
+      </div>
+    {%- else -%}
+      <!-- Default 4 Category Fallback Slides -->
+      {%- for i in (1..4) -%}
+        {%- assign p_idx = forloop.index0 | modulo: 2 | plus: 1 -%}
+        <div class="aca-bg-slide {% if forloop.first %}aca-bg-slide--active{% endif %}" data-index="{{ forloop.index0 }}">
+          <div class="aca-placeholder-bg-wrap">
+            {{ 'lifestyle-' | append: p_idx | placeholder_svg_tag: 'aca-placeholder-bg' }}
+          </div>
+          <div class="aca-bg-overlay"></div>
+        </div>
+      {%- endfor -%}
+    {%- endfor -%}
+  </div>
+
+  <!-- Ambient Content Stage -->
+  <div class="aca-stage aca-stage--{{ section.settings.card_position | default: 'left' }}">
+    
+    <!-- Section Title Header -->
+    {%- if section.settings.heading != blank -%}
+      <div class="aca-header">
+        <h2 class="aca-title">{{ section.settings.heading }}</h2>
+        {%- if section.settings.subheading != blank -%}
+          <p class="aca-subtitle">{{ section.settings.subheading }}</p>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    <!-- Floating Frosted Glass Accordion Menu -->
+    <div class="aca-floating-card">
+      <div class="aca-accordion-list" role="tablist" aria-label="{{ section.settings.heading | default: 'Categories' | escape }}">
+        
+        {%- for block in section.blocks -%}
+          <div
+            class="aca-item {% if forloop.first %}aca-item--active{% endif %}"
+            data-index="{{ forloop.index0 }}"
+            {{ block.shopify_attributes }}
+          >
+            <!-- Accordion Category Trigger -->
+            <button
+              type="button"
+              class="aca-item-trigger"
+              role="tab"
+              aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+              aria-expanded="{% if forloop.first %}true{% else %}false{% endif %}"
+              aria-controls="aca-content-{{ section.id }}-{{ forloop.index0 }}"
+              id="aca-tab-{{ section.id }}-{{ forloop.index0 }}"
+            >
+              <span class="aca-item-title">{{ block.settings.title | default: 'Category' }}</span>
+              <span class="aca-item-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="9" height="9" fill="currentColor">
+                  <polygon points="7 4 17 12 7 20 7 4"></polygon>
+                </svg>
+              </span>
+            </button>
+
+            <!-- Accordion Expandable Body (Thumbnail & Optional CTA) -->
+            <div
+              id="aca-content-{{ section.id }}-{{ forloop.index0 }}"
+              class="aca-item-body"
+              role="tabpanel"
+              aria-labelledby="aca-tab-{{ section.id }}-{{ forloop.index0 }}"
+            >
+              <div class="aca-item-body-inner">
+                <div class="aca-thumb-wrapper">
+                  {%- if block.settings.thumbnail_image != blank -%}
+                    <img
+                      src="{{ block.settings.thumbnail_image | image_url: width: 1000 }}"
+                      srcset="{{ block.settings.thumbnail_image | image_url: width: 500 }} 500w, {{ block.settings.thumbnail_image | image_url: width: 1000 }} 1000w"
+                      sizes="(max-width: 768px) 340px, 490px"
+                      alt="{{ block.settings.title | default: 'Category preview' | escape }}"
+                      loading="lazy"
+                      class="aca-thumb-img"
+                    >
+                  {%- else -%}
+                    {%- assign thumb_idx = forloop.index0 | modulo: 6 | plus: 1 -%}
+                    {{ 'product-' | append: thumb_idx | placeholder_svg_tag: 'aca-placeholder-thumb' }}
+                  {%- endif -%}
+
+                  {%- if block.settings.link != blank -%}
+                    <a
+                      href="{{ block.settings.link }}"
+                      class="aca-thumb-click-overlay"
+                      aria-label="{{ block.settings.title | escape }}"
+                      {% if block.settings.open_in_new_tab %}target="_blank" rel="noopener noreferrer"{% endif %}
+                    ></a>
+                  {%- endif -%}
+                </div>
+
+                {%- if block.settings.button_label != blank -%}
+                  <div class="aca-btn-wrap">
+                    <a
+                      href="{{ block.settings.link | default: '#' }}"
+                      class="aca-action-btn"
+                      {% if block.settings.open_in_new_tab and block.settings.link != blank %}target="_blank" rel="noopener noreferrer"{% endif %}
+                    >
+                      <span>{{ block.settings.button_label }}</span>
+                      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                        <polyline points="12 5 19 12 12 19"></polyline>
+                      </svg>
+                    </a>
+                  </div>
+                {%- endif -%}
+              </div>
+            </div>
+          </div>
+        {%- else -%}
+          <!-- Fallback 4 Categories if no blocks added yet -->
+          {%- assign fallback_titles = "Speakers,Climate,Security,Light" | split: "," -%}
+          {%- for title in fallback_titles -%}
+            <div class="aca-item {% if forloop.first %}aca-item--active{% endif %}" data-index="{{ forloop.index0 }}">
+              <button
+                type="button"
+                class="aca-item-trigger"
+                role="tab"
+                aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+                aria-expanded="{% if forloop.first %}true{% else %}false{% endif %}"
+              >
+                <span class="aca-item-title">{{ title }}</span>
+                <span class="aca-item-arrow" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="9" height="9" fill="currentColor">
+                    <polygon points="7 4 17 12 7 20 7 4"></polygon>
+                  </svg>
+                </span>
+              </button>
+              <div class="aca-item-body">
+                <div class="aca-item-body-inner">
+                  <div class="aca-thumb-wrapper">
+                    {%- assign thumb_idx = forloop.index0 | modulo: 6 | plus: 1 -%}
+                    {{ 'product-' | append: thumb_idx | placeholder_svg_tag: 'aca-placeholder-thumb' }}
+                  </div>
+                </div>
+              </div>
+            </div>
+          {%- endfor -%}
+        {%- endfor -%}
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "ASI - Category Accord #1",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section Title"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading Text",
+      "default": "Categories"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading / Eyebrow (Optional)"
+    },
+    {
+      "type": "range",
+      "id": "title_font_size",
+      "min": 24,
+      "max": 64,
+      "step": 2,
+      "unit": "px",
+      "default": 42,
+      "label": "Title Font Size"
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "Title Text Color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "header",
+      "content": "Layout & Dimensions"
+    },
+    {
+      "type": "select",
+      "id": "height_mode",
+      "label": "Section Height Display",
+      "options": [
+        {
+          "value": "fullscreen",
+          "label": "Full Screen (100vh - Recommended)"
+        },
+        {
+          "value": "custom",
+          "label": "Custom Pixel Height"
+        }
+      ],
+      "default": "fullscreen"
+    },
+    {
+      "type": "range",
+      "id": "section_height",
+      "min": 500,
+      "max": 950,
+      "step": 25,
+      "unit": "px",
+      "default": 750,
+      "label": "Custom Desktop Height"
+    },
+    {
+      "type": "range",
+      "id": "section_height_mobile",
+      "min": 400,
+      "max": 800,
+      "step": 20,
+      "unit": "px",
+      "default": 600,
+      "label": "Custom Mobile Height"
+    },
+    {
+      "type": "select",
+      "id": "card_position",
+      "label": "Menu Card Position (Desktop)",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "header",
+      "content": "Glassmorphism Card Styling"
+    },
+    {
+      "type": "color",
+      "id": "card_bg_color",
+      "label": "Card Background Color",
+      "default": "#1C1814"
+    },
+    {
+      "type": "range",
+      "id": "card_bg_opacity",
+      "min": 10,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 70,
+      "label": "Card Glass Opacity"
+    },
+    {
+      "type": "color",
+      "id": "card_border_color",
+      "label": "Card Border Color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "range",
+      "id": "card_border_opacity",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "%",
+      "default": 12,
+      "label": "Card Border Opacity"
+    },
+    {
+      "type": "color",
+      "id": "card_text_color",
+      "label": "Category Title Color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "range",
+      "id": "card_border_radius",
+      "min": 12,
+      "max": 36,
+      "step": 2,
+      "unit": "px",
+      "default": 22,
+      "label": "Card Corner Radius"
+    },
+    {
+      "type": "range",
+      "id": "card_blur",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 24,
+      "label": "Glass Blur Intensity"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "min": 0,
+      "max": 70,
+      "step": 5,
+      "unit": "%",
+      "default": 35,
+      "label": "Left Vignette Intensity"
+    },
+    {
+      "type": "header",
+      "content": "Interaction & Autoplay"
+    },
+    {
+      "type": "select",
+      "id": "trigger_mode",
+      "label": "Desktop Switch Trigger",
+      "options": [
+        {
+          "value": "hover",
+          "label": "Hover (Desktop) / Tap (Mobile)"
+        },
+        {
+          "value": "click",
+          "label": "Click / Tap Only"
+        }
+      ],
+      "default": "hover"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_autoplay",
+      "label": "Enable Auto-Rotate Categories",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "autoplay_interval",
+      "min": 3000,
+      "max": 9000,
+      "step": 500,
+      "unit": "ms",
+      "default": 5000,
+      "label": "Auto-Rotate Interval"
+    },
+    {
+      "type": "header",
+      "content": "Action Button Styling"
+    },
+    {
+      "type": "color",
+      "id": "btn_bg_color",
+      "label": "Button Background",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "btn_text_color",
+      "label": "Button Text Color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "btn_hover_bg",
+      "label": "Button Hover Background",
+      "default": "#F0F0F0"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "category_item",
+      "name": "Category Item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Category Title",
+          "default": "Speakers"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Category Collection / Page Link"
+        },
+        {
+          "type": "checkbox",
+          "id": "open_in_new_tab",
+          "label": "Open Link in New Tab",
+          "default": false
+        },
+        {
+          "type": "header",
+          "content": "Ambient Full Background Image"
+        },
+        {
+          "type": "image_picker",
+          "id": "bg_image",
+          "label": "Desktop Ambient Scene Image",
+          "info": "1920 x 1080px (16:9) recommended"
+        },
+        {
+          "type": "image_picker",
+          "id": "bg_image_mobile",
+          "label": "Mobile Ambient Scene Image (Optional)",
+          "info": "800 x 1200px (2:3) recommended"
+        },
+        {
+          "type": "header",
+          "content": "Menu Card Thumbnail"
+        },
+        {
+          "type": "image_picker",
+          "id": "thumbnail_image",
+          "label": "Card Thumbnail Preview Image",
+          "info": "1000 x 1000px (1:1) recommended"
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Button Label (Optional)"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "ASI - Category Accord #1",
+      "category": "Image with text",
+      "blocks": [
+        {
+          "type": "category_item",
+          "settings": {
+            "title": "Speakers"
+          }
+        },
+        {
+          "type": "category_item",
+          "settings": {
+            "title": "Climate"
+          }
+        },
+        {
+          "type": "category_item",
+          "settings": {
+            "title": "Security"
+          }
+        },
+        {
+          "type": "category_item",
+          "settings": {
+            "title": "Light"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

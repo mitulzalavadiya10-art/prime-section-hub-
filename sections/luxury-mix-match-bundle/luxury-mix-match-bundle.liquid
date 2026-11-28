@@ -1,0 +1,456 @@
+{%- comment -%} Section: ASI - Mix Match #1 | ID: luxury-mix-match-bundle {%- endcomment -%}
+{% comment %}
+  Mix & Match Lookbook Bundle Section
+  Prime Section Hub
+  Interactive Lookbook with numbered pulsing hotspots, connected product list, variant selectors, and 1-click bundle Add-to-Cart.
+{% endcomment %}
+
+<div
+  class="lmm-section lmm-section-{{ section.id }}"
+  id="lmm-section-{{ section.id }}"
+  style="
+    --lmm-bg: {{ section.settings.bg_color }};
+    --lmm-pad-top: {{ section.settings.padding_top }}px;
+    --lmm-pad-bottom: {{ section.settings.padding_bottom }}px;
+    --lmm-max-w: {{ section.settings.max_width }}px;
+    --lmm-title-color: {{ section.settings.heading_color }};
+    --lmm-bundle-bg: {{ section.settings.bundle_btn_bg }};
+    --lmm-bundle-text: {{ section.settings.bundle_btn_color }};
+  "
+>
+  <div class="lmm-container">
+    {% for block in section.blocks %}
+      <div
+        class="lmm-slide {% if forloop.first %}lmm-slide--active{% endif %}"
+        id="lmm-slide-{{ block.id }}"
+        data-slide-index="{{ forloop.index0 }}"
+        {{ block.shopify_attributes }}
+      >
+        <div class="lmm-grid">
+          {% comment %} Left Column: Product List & Bundle Action {% endcomment %}
+          <div class="lmm-col-left">
+            <div class="lmm-header">
+              {% if section.settings.subheading != blank %}
+                <span class="lmm-subheading">{{ section.settings.subheading }}</span>
+              {% endif %}
+              {% if section.settings.heading != blank %}
+                <h2 class="lmm-heading">{{ section.settings.heading }}</h2>
+              {% endif %}
+            </div>
+
+            <div class="lmm-products-list">
+              {%- assign has_products = false -%}
+              {%- if block.settings.product_1 != blank or block.settings.product_2 != blank or block.settings.product_3 != blank -%}
+                {%- assign has_products = true -%}
+              {%- endif -%}
+
+              {% if has_products %}
+                {% comment %} Product 1 {% endcomment %}
+                {% if block.settings.product_1 != blank %}
+                  {% assign p1 = block.settings.product_1 %}
+                  <div class="lmm-product-item" data-pin-index="1" data-variant-id="{{ p1.first_available_variant.id }}">
+                    <div class="lmm-num-badge">01</div>
+                    <div class="lmm-prod-thumb">
+                      {% if p1.featured_image != blank %}
+                        <img src="{{ p1.featured_image | image_url: width: 240 }}" alt="{{ p1.title | escape }}" loading="lazy" />
+                      {% else %}
+                        {{ 'product-1' | placeholder_svg_tag: 'lmm-placeholder-svg' }}
+                      {% endif %}
+                    </div>
+                    <div class="lmm-prod-details">
+                      <a href="{{ p1.url }}" class="lmm-prod-title">{{ p1.title }}</a>
+                      {% if p1.variants.size > 1 %}
+                        <select class="lmm-variant-select">
+                          {% for variant in p1.variants %}
+                            <option value="{{ variant.id }}" data-price="{{ variant.price | money }}" {% if variant == p1.first_available_variant %}selected{% endif %} {% unless variant.available %}disabled{% endunless %}>
+                              {{ variant.title }} {% unless variant.available %}(Sold Out){% endunless %}
+                            </option>
+                          {% endfor %}
+                        </select>
+                      {% endif %}
+                      <div class="lmm-prod-price">{{ p1.price | money }}</div>
+                    </div>
+                    <button type="button" class="lmm-single-atc-btn" data-variant-id="{{ p1.first_available_variant.id }}" aria-label="Add to bag">
+                      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>
+                      </svg>
+                    </button>
+                  </div>
+                {% endif %}
+
+                {% comment %} Product 2 {% endcomment %}
+                {% if block.settings.product_2 != blank %}
+                  {% assign p2 = block.settings.product_2 %}
+                  <div class="lmm-product-item" data-pin-index="2" data-variant-id="{{ p2.first_available_variant.id }}">
+                    <div class="lmm-num-badge">02</div>
+                    <div class="lmm-prod-thumb">
+                      {% if p2.featured_image != blank %}
+                        <img src="{{ p2.featured_image | image_url: width: 240 }}" alt="{{ p2.title | escape }}" loading="lazy" />
+                      {% else %}
+                        {{ 'product-2' | placeholder_svg_tag: 'lmm-placeholder-svg' }}
+                      {% endif %}
+                    </div>
+                    <div class="lmm-prod-details">
+                      <a href="{{ p2.url }}" class="lmm-prod-title">{{ p2.title }}</a>
+                      {% if p2.variants.size > 1 %}
+                        <select class="lmm-variant-select">
+                          {% for variant in p2.variants %}
+                            <option value="{{ variant.id }}" data-price="{{ variant.price | money }}" {% if variant == p2.first_available_variant %}selected{% endif %} {% unless variant.available %}disabled{% endunless %}>
+                              {{ variant.title }} {% unless variant.available %}(Sold Out){% endunless %}
+                            </option>
+                          {% endfor %}
+                        </select>
+                      {% endif %}
+                      <div class="lmm-prod-price">{{ p2.price | money }}</div>
+                    </div>
+                    <button type="button" class="lmm-single-atc-btn" data-variant-id="{{ p2.first_available_variant.id }}" aria-label="Add to bag">
+                      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>
+                      </svg>
+                    </button>
+                  </div>
+                {% endif %}
+
+                {% comment %} Product 3 {% endcomment %}
+                {% if block.settings.product_3 != blank %}
+                  {% assign p3 = block.settings.product_3 %}
+                  <div class="lmm-product-item" data-pin-index="3" data-variant-id="{{ p3.first_available_variant.id }}">
+                    <div class="lmm-num-badge">03</div>
+                    <div class="lmm-prod-thumb">
+                      {% if p3.featured_image != blank %}
+                        <img src="{{ p3.featured_image | image_url: width: 240 }}" alt="{{ p3.title | escape }}" loading="lazy" />
+                      {% else %}
+                        {{ 'product-3' | placeholder_svg_tag: 'lmm-placeholder-svg' }}
+                      {% endif %}
+                    </div>
+                    <div class="lmm-prod-details">
+                      <a href="{{ p3.url }}" class="lmm-prod-title">{{ p3.title }}</a>
+                      {% if p3.variants.size > 1 %}
+                        <select class="lmm-variant-select">
+                          {% for variant in p3.variants %}
+                            <option value="{{ variant.id }}" data-price="{{ variant.price | money }}" {% if variant == p3.first_available_variant %}selected{% endif %} {% unless variant.available %}disabled{% endunless %}>
+                              {{ variant.title }} {% unless variant.available %}(Sold Out){% endunless %}
+                            </option>
+                          {% endfor %}
+                        </select>
+                      {% endif %}
+                      <div class="lmm-prod-price">{{ p3.price | money }}</div>
+                    </div>
+                    <button type="button" class="lmm-single-atc-btn" data-variant-id="{{ p3.first_available_variant.id }}" aria-label="Add to bag">
+                      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>
+                      </svg>
+                    </button>
+                  </div>
+                {% endif %}
+
+              {% else %}
+                {% comment %} Realistic Mock Fallback {% endcomment %}
+                {% assign mock_titles = "Loop Hoops,Peach Lily Bracelet,Becca Necklace" | split: "," %}
+                {% for idx in (0..2) %}
+                  {% assign num = idx | plus: 1 %}
+                  <div class="lmm-product-item" data-pin-index="{{ num }}">
+                    <div class="lmm-num-badge">0{{ num }}</div>
+                    <div class="lmm-prod-thumb">
+                      {{ 'product-' | append: num | placeholder_svg_tag: 'lmm-placeholder-svg' }}
+                    </div>
+                    <div class="lmm-prod-details">
+                      <span class="lmm-prod-title">{{ mock_titles[idx] }}</span>
+                      <select class="lmm-variant-select">
+                        <option>Black / S</option>
+                        <option>Gold / M</option>
+                        <option>Silver / L</option>
+                      </select>
+                      <div class="lmm-prod-price">$80.00</div>
+                    </div>
+                    <button type="button" class="lmm-single-atc-btn" aria-label="Add to bag">
+                      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>
+                      </svg>
+                    </button>
+                  </div>
+                {% endfor %}
+              {% endif %}
+            </div>
+
+            {% comment %} 1-Click Bundle Add To Cart Button {% endcomment %}
+            <div class="lmm-bundle-action">
+              <button type="button" class="lmm-bundle-btn">
+                <span class="lmm-bundle-btn-text">
+                  {{ section.settings.bundle_btn_text }}
+                </span>
+                <span class="lmm-bundle-btn-icon">↗</span>
+              </button>
+            </div>
+          </div>
+
+          {% comment %} Right Column: Model Lookbook with Hotspots {% endcomment %}
+          <div class="lmm-col-right">
+            <div class="lmm-lookbook-media">
+              {% if block.settings.look_image != blank %}
+                <img
+                  src="{{ block.settings.look_image | image_url: width: 1400 }}"
+                  alt="{{ section.settings.heading | escape }}"
+                  loading="lazy"
+                  class="lmm-look-img"
+                />
+              {% else %}
+                {{ 'lifestyle-1' | placeholder_svg_tag: 'lmm-look-img lmm-placeholder-svg' }}
+              {% endif %}
+
+              {% comment %} Hotspot Pins {% endcomment %}
+              <div
+                class="lmm-hotspot"
+                data-pin-index="1"
+                style="left: {{ block.settings.pin_1_x | default: 68 }}%; top: {{ block.settings.pin_1_y | default: 36 }}%;"
+              >
+                <div class="lmm-hotspot-ripple"></div>
+                <div class="lmm-hotspot-pin">1</div>
+              </div>
+
+              <div
+                class="lmm-hotspot"
+                data-pin-index="2"
+                style="left: {{ block.settings.pin_2_x | default: 87 }}%; top: {{ block.settings.pin_2_y | default: 78 }}%;"
+              >
+                <div class="lmm-hotspot-ripple"></div>
+                <div class="lmm-hotspot-pin">2</div>
+              </div>
+
+              <div
+                class="lmm-hotspot"
+                data-pin-index="3"
+                style="left: {{ block.settings.pin_3_x | default: 65 }}%; top: {{ block.settings.pin_3_y | default: 71 }}%;"
+              >
+                <div class="lmm-hotspot-ripple"></div>
+                <div class="lmm-hotspot-pin">3</div>
+              </div>
+            </div>
+
+            {% comment %} Slider Arrows Navigation {% endcomment %}
+            {% if section.blocks.size > 1 %}
+              <div class="lmm-slider-nav">
+                <button type="button" class="lmm-nav-arrow lmm-nav-prev" aria-label="Previous Look">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M19 12H5M12 19l-7-7 7-7"/>
+                  </svg>
+                </button>
+                <button type="button" class="lmm-nav-arrow lmm-nav-next" aria-label="Next Look">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                  </svg>
+                </button>
+              </div>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "ASI - Mix Match #1",
+  "tag": "section",
+  "class": "section-mix-match-lookbook",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Header Typography"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Mix & Match"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Layering with basic pieces designed"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Color",
+      "default": "#98651e"
+    },
+    {
+      "type": "header",
+      "content": "Bundle Button Settings"
+    },
+    {
+      "type": "text",
+      "id": "bundle_btn_text",
+      "label": "Bundle Button Text",
+      "default": "Add All to Cart - Only $69.99"
+    },
+    {
+      "type": "color",
+      "id": "bundle_btn_bg",
+      "label": "Bundle Button Background",
+      "default": "#6b661d"
+    },
+    {
+      "type": "color",
+      "id": "bundle_btn_color",
+      "label": "Bundle Button Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Layout & Spacing"
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "label": "Max Width",
+      "min": 1000,
+      "max": 1600,
+      "step": 50,
+      "unit": "px",
+      "default": 1400
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Section Background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding Top",
+      "min": 0,
+      "max": 120,
+      "step": 5,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding Bottom",
+      "min": 0,
+      "max": 120,
+      "step": 5,
+      "unit": "px",
+      "default": 60
+    }
+  ],
+  "blocks": [
+    {
+      "type": "look_slide",
+      "name": "Lookbook Look",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "look_image",
+          "label": "Lookbook Model Image",
+          "info": "800 x 1000px (4:5) recommended"
+        },
+        {
+          "type": "header",
+          "content": "Product 1 (Earring / Top)"
+        },
+        {
+          "type": "product",
+          "id": "product_1",
+          "label": "Product 1"
+        },
+        {
+          "type": "range",
+          "id": "pin_1_x",
+          "label": "Pin 1 Horizontal Position (X%)",
+          "min": 5,
+          "max": 95,
+          "step": 1,
+          "unit": "%",
+          "default": 68
+        },
+        {
+          "type": "range",
+          "id": "pin_1_y",
+          "label": "Pin 1 Vertical Position (Y%)",
+          "min": 5,
+          "max": 95,
+          "step": 1,
+          "unit": "%",
+          "default": 36
+        },
+        {
+          "type": "header",
+          "content": "Product 2 (Bracelet / Hand)"
+        },
+        {
+          "type": "product",
+          "id": "product_2",
+          "label": "Product 2"
+        },
+        {
+          "type": "range",
+          "id": "pin_2_x",
+          "label": "Pin 2 Horizontal Position (X%)",
+          "min": 5,
+          "max": 95,
+          "step": 1,
+          "unit": "%",
+          "default": 87
+        },
+        {
+          "type": "range",
+          "id": "pin_2_y",
+          "label": "Pin 2 Vertical Position (Y%)",
+          "min": 5,
+          "max": 95,
+          "step": 1,
+          "unit": "%",
+          "default": 78
+        },
+        {
+          "type": "header",
+          "content": "Product 3 (Necklace / Body)"
+        },
+        {
+          "type": "product",
+          "id": "product_3",
+          "label": "Product 3"
+        },
+        {
+          "type": "range",
+          "id": "pin_3_x",
+          "label": "Pin 3 Horizontal Position (X%)",
+          "min": 5,
+          "max": 95,
+          "step": 1,
+          "unit": "%",
+          "default": 65
+        },
+        {
+          "type": "range",
+          "id": "pin_3_y",
+          "label": "Pin 3 Vertical Position (Y%)",
+          "min": 5,
+          "max": 95,
+          "step": 1,
+          "unit": "%",
+          "default": 71
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "ASI - Mix Match #1",
+      "category": "Collections",
+      "blocks": [
+        {
+          "type": "look_slide"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

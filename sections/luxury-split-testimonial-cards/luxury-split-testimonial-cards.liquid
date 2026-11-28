@@ -1,0 +1,364 @@
+{%- comment -%} Section: ASI - Split Quote #1 | ID: luxury-split-testimonial-cards {%- endcomment -%}
+{% comment %}
+  Luxury Split Testimonial Cards
+  Prime Section Hub
+  Editorial review cards featuring split image + quote layout, star rating, verified buyer badge, and purchased item tag.
+  Features 100% Single-Row Horizontal Scroll Slider with smooth Navigation Controls.
+{% endcomment %}
+
+<div
+  class="lstc-section lstc-section-{{ section.id }}"
+  id="lstc-section-{{ section.id }}"
+  style="
+    --lstc-bg: {{ section.settings.bg_color }};
+    --lstc-pad-top: {{ section.settings.padding_top }}px;
+    --lstc-pad-bottom: {{ section.settings.padding_bottom }}px;
+    --lstc-max-w: {{ section.settings.max_width }}px;
+    --lstc-title-color: {{ section.settings.title_color }};
+    --lstc-accent-color: {{ section.settings.accent_color }};
+    --lstc-card-bg: {{ section.settings.card_bg }};
+    --lstc-card-radius: {{ section.settings.card_border_radius }}px;
+  "
+>
+  <div class="lstc-container">
+    {% comment %} Header with Title & Slider Nav Arrows {% endcomment %}
+    <div class="lstc-header-row">
+      <div class="lstc-header">
+        {% if section.settings.subheading != blank %}
+          <span class="lstc-subheading">{{ section.settings.subheading }}</span>
+        {% endif %}
+        {% if section.settings.heading != blank %}
+          <h2 class="lstc-heading">{{ section.settings.heading }}</h2>
+        {% endif %}
+      </div>
+
+      {% comment %} Slider Navigation Controls {% endcomment %}
+      <div class="lstc-nav-controls">
+        <button type="button" class="lstc-nav-arrow lstc-nav-prev" aria-label="Previous Testimonials">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"/>
+          </svg>
+        </button>
+        <button type="button" class="lstc-nav-arrow lstc-nav-next" aria-label="Next Testimonials">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    {% comment %} Testimonials Single-Row Horizontal Slider Track {% endcomment %}
+    <div class="lstc-track">
+      {% if section.blocks.size > 0 %}
+        {% for block in section.blocks %}
+          {% if block.type == 'testimonial' %}
+            <div class="lstc-card" {{ block.shopify_attributes }}>
+              <div class="lstc-card-inner">
+                {% comment %} Left Media Column {% endcomment %}
+                <div class="lstc-card-media">
+                  {% if block.settings.image != blank %}
+                    <img
+                      src="{{ block.settings.image | image_url: width: 600 }}"
+                      alt="{{ block.settings.author_name | default: 'Customer Photo' | escape }}"
+                      loading="lazy"
+                      class="lstc-media-img"
+                    >
+                  {% else %}
+                    {% capture lstc_ph %}{% cycle 'lifestyle-1', 'lifestyle-2', 'collection-1' %}{% endcapture %}
+                    {{ lstc_ph | placeholder_svg_tag: 'lstc-media-img lstc-placeholder-svg' }}
+                  {% endif %}
+                </div>
+
+                {% comment %} Right Content Column {% endcomment %}
+                <div class="lstc-card-content">
+                  {% comment %} Star Rating {% endcomment %}
+                  <div class="lstc-rating" aria-label="{{ block.settings.rating | default: 5 }} out of 5 stars">
+                    {% assign rating_num = block.settings.rating | default: 5 %}
+                    {% for i in (1..5) %}
+                      {% if i <= rating_num %}
+                        <span class="lstc-star lstc-star--filled">★</span>
+                      {% else %}
+                        <span class="lstc-star lstc-star--empty">★</span>
+                      {% endif %}
+                    {% endfor %}
+                  </div>
+
+                  {% comment %} Quote Content {% endcomment %}
+                  {% if block.settings.quote != blank %}
+                    <blockquote class="lstc-quote">
+                      “{{ block.settings.quote }}”
+                    </blockquote>
+                  {% endif %}
+
+                  {% comment %} Author Footer {% endcomment %}
+                  <div class="lstc-author-block">
+                    <div class="lstc-author-meta">
+                      {% if block.settings.author_avatar != blank %}
+                        <img
+                          src="{{ block.settings.author_avatar | image_url: width: 100 }}"
+                          alt="{{ block.settings.author_name | escape }}"
+                          class="lstc-avatar-img"
+                          loading="lazy"
+                        >
+                      {% else %}
+                        <div class="lstc-avatar-fallback">
+                          {{ block.settings.author_name | default: 'E' | slice: 0 }}
+                        </div>
+                      {% endif %}
+
+                      <div class="lstc-author-info">
+                        <div class="lstc-author-name-row">
+                          <span class="lstc-author-name">{{ block.settings.author_name | default: 'Emily Carter' }}</span>
+                          {% if block.settings.show_verified %}
+                            <span class="lstc-verified-badge">
+                              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" fill="#16A34A"/>
+                                <path d="M7.5 12L10.5 15L16.5 9" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                              </svg>
+                              <span>Verified</span>
+                            </span>
+                          {% endif %}
+                        </div>
+
+                        {% if block.settings.purchased_item != blank %}
+                          <div class="lstc-item-tag">
+                            <span class="lstc-item-label">Item purchased:</span>
+                            <span class="lstc-item-name">{{ block.settings.purchased_item }}</span>
+                          </div>
+                        {% endif %}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          {% endif %}
+        {% endfor %}
+      {% else %}
+        {% comment %} Realistic Mock Fallback Cards {% endcomment %}
+        {% assign mock_names = "Emily Carter,Sophia Loren,Olivia Vance,Isabella Ross" | split: "," %}
+        {% assign mock_items = "Round Huggie Hoop Earrings,Gold Delicate Chain Necklace,Gold Spiral Stacking Ring,Diamond Solitaire Pendant" | split: "," %}
+
+        {% for idx in (0..3) %}
+          {% assign ph_num = idx | plus: 1 %}
+          <div class="lstc-card">
+            <div class="lstc-card-inner">
+              <div class="lstc-card-media">
+                {{ 'lifestyle-' | append: ph_num | placeholder_svg_tag: 'lstc-media-img lstc-placeholder-svg' }}
+              </div>
+              <div class="lstc-card-content">
+                <div class="lstc-rating">
+                  <span class="lstc-star lstc-star--filled">★</span>
+                  <span class="lstc-star lstc-star--filled">★</span>
+                  <span class="lstc-star lstc-star--filled">★</span>
+                  <span class="lstc-star lstc-star--filled">★</span>
+                  <span class="lstc-star lstc-star--filled">★</span>
+                </div>
+                <blockquote class="lstc-quote">
+                  “The quality of the clothes exceeded my expectations. Every piece feels premium, and the designs are so trendy. I'm obsessed with my new wardrobe additions!”
+                </blockquote>
+                <div class="lstc-author-block">
+                  <div class="lstc-author-meta">
+                    <div class="lstc-avatar-fallback">{{ mock_names[idx] | slice: 0 }}</div>
+                    <div class="lstc-author-info">
+                      <div class="lstc-author-name-row">
+                        <span class="lstc-author-name">{{ mock_names[idx] }}</span>
+                        <span class="lstc-verified-badge">
+                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" fill="#16A34A"/>
+                            <path d="M7.5 12L10.5 15L16.5 9" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                          </svg>
+                          <span>Verified</span>
+                        </span>
+                      </div>
+                      <div class="lstc-item-tag">
+                        <span class="lstc-item-label">Item purchased:</span>
+                        <span class="lstc-item-name">{{ mock_items[idx] }}</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "ASI - Split Quote #1",
+  "tag": "section",
+  "class": "section-split-testimonial-cards",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Header & Typography"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Testimonials"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Love By Customers"
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "Heading Color",
+      "default": "#98651e"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Rating Star & Accent Color",
+      "default": "#f59e0b"
+    },
+    {
+      "type": "header",
+      "content": "Layout & Spacing"
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "label": "Container Max Width",
+      "min": 1000,
+      "max": 1600,
+      "step": 50,
+      "unit": "px",
+      "default": 1400
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Section Background",
+      "default": "#f9f9fb"
+    },
+    {
+      "type": "color",
+      "id": "card_bg",
+      "label": "Card Background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "card_border_radius",
+      "label": "Card Border Radius",
+      "min": 0,
+      "max": 24,
+      "step": 2,
+      "unit": "px",
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding Top",
+      "min": 0,
+      "max": 120,
+      "step": 5,
+      "unit": "px",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding Bottom",
+      "min": 0,
+      "max": 120,
+      "step": 5,
+      "unit": "px",
+      "default": 60
+    }
+  ],
+  "blocks": [
+    {
+      "type": "testimonial",
+      "name": "Testimonial Card",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Testimonial Photo (Left)",
+          "info": "1200 x 1200px (1:1) recommended"
+        },
+        {
+          "type": "range",
+          "id": "rating",
+          "label": "Star Rating",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "default": 5
+        },
+        {
+          "type": "textarea",
+          "id": "quote",
+          "label": "Review Quote",
+          "default": "The quality of the clothes exceeded my expectations. Every piece feels premium, and the designs are so trendy. I'm obsessed with my new wardrobe additions!"
+        },
+        {
+          "type": "image_picker",
+          "id": "author_avatar",
+          "label": "Author Avatar (Optional)",
+          "info": "200 x 200px (1:1) recommended"
+        },
+        {
+          "type": "text",
+          "id": "author_name",
+          "label": "Author Name",
+          "default": "Emily Carter"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_verified",
+          "label": "Show Verified Badge",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "purchased_item",
+          "label": "Purchased Item Name",
+          "default": "Round Huggie Hoop Earrings"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "ASI - Split Quote #1",
+      "category": "Testimonials",
+      "blocks": [
+        {
+          "type": "testimonial",
+          "settings": {
+            "author_name": "Emily Carter",
+            "purchased_item": "Round Huggie Hoop Earrings"
+          }
+        },
+        {
+          "type": "testimonial",
+          "settings": {
+            "author_name": "Sophia Loren",
+            "purchased_item": "Gold Delicate Chain Necklace"
+          }
+        },
+        {
+          "type": "testimonial",
+          "settings": {
+            "author_name": "Olivia Vance",
+            "purchased_item": "Gold Spiral Stacking Ring"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

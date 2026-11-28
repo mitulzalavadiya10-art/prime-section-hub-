@@ -1,0 +1,269 @@
+/* Stiletto Dynamic Hero CSS */
+.sdh-wrapper {
+  position: relative;
+  width: 100%;
+  height: var(--sdh-height, 100vh);
+  min-height: 500px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  background-color: #000;
+}
+
+.sdh-media {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+}
+
+.sdh-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to right, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.1) 60%, rgba(0,0,0,0) 100%);
+  z-index: 2;
+}
+
+.sdh-content-container {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 0 6vw;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.sdh-text-content {
+  max-width: 600px;
+  color: #fff;
+  text-align: left;
+}
+
+.sdh-heading {
+  font-family: var(--font-heading-family, sans-serif);
+  font-size: clamp(40px, 6vw, 72px);
+  line-height: 1.1;
+  font-weight: 400;
+  margin: 0 0 20px 0;
+  letter-spacing: 1px;
+}
+
+.sdh-description {
+  font-family: var(--font-body-family, sans-serif);
+  font-size: 16px;
+  line-height: 1.6;
+  margin: 0 0 40px 0;
+  opacity: 0.9;
+}
+
+.sdh-buttons {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+}
+
+.sdh-btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  padding: 12px 32px;
+  font-family: var(--font-body-family, sans-serif);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.sdh-btn-solid {
+  background-color: #fff;
+  color: #000;
+  border: 1px solid #fff;
+}
+
+.sdh-btn-solid:hover {
+  background-color: #000;
+  color: #fff;
+  border-color: #000;
+}
+
+.sdh-btn-outline {
+  background-color: transparent;
+  color: #fff;
+  border: 1px solid #fff;
+}
+
+.sdh-btn-outline:hover {
+  background-color: #fff;
+  color: #000;
+}
+
+/* Floating Product Widget */
+.sdh-widget-wrapper {
+  position: absolute;
+  bottom: 4vw;
+  right: 6vw;
+  z-index: 4;
+  width: 280px;
+}
+
+.sdh-widget-nav {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.sdh-nav-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(0,0,0,0.4);
+  border: none;
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.sdh-nav-btn:hover {
+  background: rgba(0,0,0,0.8);
+}
+
+.sdh-nav-btn svg {
+  width: 12px;
+  height: 12px;
+  fill: currentColor;
+}
+
+.sdh-widget-card {
+  background: #fff;
+  border-radius: 4px;
+  padding: 15px;
+  display: flex;
+  gap: 15px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+  text-decoration: none;
+  color: #000;
+  transition: transform 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.sdh-widget-card:hover {
+  transform: translateY(-5px);
+}
+
+.sdh-widget-slides {
+  display: flex;
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+.sdh-slide {
+  min-width: 100%;
+  display: flex;
+  gap: 15px;
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.sdh-widget-image {
+  width: 80px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.sdh-widget-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.sdh-widget-title {
+  font-family: var(--font-heading-family, sans-serif);
+  font-size: 13px;
+  font-weight: 500;
+  text-transform: uppercase;
+  margin: 0 0 5px 0;
+  line-height: 1.3;
+}
+
+.sdh-widget-price {
+  font-family: var(--font-body-family, sans-serif);
+  font-size: 13px;
+  color: #666;
+  margin: 0 0 10px 0;
+}
+
+.sdh-widget-link {
+  font-family: var(--font-body-family, sans-serif);
+  font-size: 11px;
+  text-transform: lowercase;
+  text-decoration: underline;
+  color: #000;
+}
+
+@media screen and (max-width: 768px) {
+  .sdh-wrapper {
+    height: var(--sdh-height, 100vh);
+    min-height: 600px;
+    padding: 80px 0 40px 0;
+    align-items: center;
+    flex-direction: column;
+    justify-content: center;
+    box-sizing: border-box;
+  }
+  
+  .sdh-overlay {
+    background: rgba(0,0,0,0.4);
+  }
+
+  .sdh-content-container {
+    padding: 0 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    flex: 1;
+    justify-content: center;
+  }
+
+  .sdh-heading {
+    font-size: clamp(40px, 12vw, 60px);
+  }
+
+  .sdh-buttons {
+    justify-content: center;
+  }
+
+  .sdh-widget-wrapper {
+    position: relative;
+    bottom: auto;
+    right: auto;
+    width: calc(100% - 40px);
+    margin: 40px auto 0 auto;
+  }
+  
+  .sdh-widget-nav {
+    justify-content: flex-end;
+  }
+}

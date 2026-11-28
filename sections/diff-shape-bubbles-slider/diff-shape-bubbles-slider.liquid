@@ -1,0 +1,272 @@
+{%- comment -%} Section: ASI - DIFF Shape #1 | ID: diff-shape-bubbles-slider {%- endcomment -%}
+<div class="dsbs-section" id="dsbs-{{ section.id }}" style="--dsbs-bg-color: {{ section.settings.bg_color }}; --dsbs-text-color: {{ section.settings.text_color }}; --dsbs-border-color: {{ section.settings.border_color }}; --dsbs-padding-top: {{ section.settings.padding_top }}px; --dsbs-padding-bottom: {{ section.settings.padding_bottom }}px;">
+  <div class="dsbs-container">
+    {% if section.settings.title != blank or section.settings.subtitle != blank %}
+      <div class="dsbs-header">
+        {% if section.settings.title != blank %}
+          <h2 class="dsbs-title">{{ section.settings.title }}</h2>
+        {% endif %}
+        {% if section.settings.subtitle != blank %}
+          <p class="dsbs-subtitle">{{ section.settings.subtitle }}</p>
+        {% endif %}
+      </div>
+    {% endif %}
+
+    <div class="dsbs-slider-outer">
+      <div class="dsbs-slider-wrapper">
+        <button type="button" class="dsbs-arrow dsbs-arrow--prev dsbs-arrow--hidden" id="dsbs-prev-{{ section.id }}" aria-label="Previous">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+
+        <div class="dsbs-slider-track" id="dsbs-track-{{ section.id }}">
+          {% for block in section.blocks %}
+            <a href="{{ block.settings.link | default: '#' }}" class="dsbs-bubble-item" {{ block.shopify_attributes }}>
+              <div class="dsbs-bubble-img-wrap">
+                <div class="dsbs-img-inner">
+                  {% if block.settings.image != blank %}
+                    <img src="{{ block.settings.image | image_url: width: 300 }}" alt="{{ block.settings.title | escape }}" class="dsbs-primary-img" loading="lazy" width="150" height="150" />
+                  {% else %}
+                    {{ 'product-1' | placeholder_svg_tag: 'dsbs-primary-img dsbs-placeholder' }}
+                  {% endif %}
+
+                  {% if block.settings.hover_image != blank %}
+                    <img src="{{ block.settings.hover_image | image_url: width: 300 }}" alt="{{ block.settings.title | escape }} Product" class="dsbs-hover-img" loading="lazy" width="150" height="150" />
+                  {% else %}
+                    {{ 'product-2' | placeholder_svg_tag: 'dsbs-hover-img dsbs-placeholder' }}
+                  {% endif %}
+                </div>
+              </div>
+              <span class="dsbs-bubble-label">{{ block.settings.title }}</span>
+            </a>
+          {% endfor %}
+        </div>
+
+        <button type="button" class="dsbs-arrow dsbs-arrow--next" id="dsbs-next-{{ section.id }}" aria-label="Next">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  function initDiffBubbles() {
+    var track = document.getElementById('dsbs-track-{{ section.id }}');
+    var prevBtn = document.getElementById('dsbs-prev-{{ section.id }}');
+    var nextBtn = document.getElementById('dsbs-next-{{ section.id }}');
+
+    if (!track || track.dataset.initialized === 'true') return;
+    track.dataset.initialized = 'true';
+
+    function updateArrowVisibility() {
+      if (!track || !prevBtn || !nextBtn) return;
+      var scrollLeft = track.scrollLeft;
+      var maxScroll = track.scrollWidth - track.clientWidth;
+
+      if (maxScroll <= 5) {
+        prevBtn.classList.add('dsbs-arrow--hidden');
+        nextBtn.classList.add('dsbs-arrow--hidden');
+        return;
+      }
+
+      if (scrollLeft <= 5) {
+        prevBtn.classList.add('dsbs-arrow--hidden');
+      } else {
+        prevBtn.classList.remove('dsbs-arrow--hidden');
+      }
+
+      if (scrollLeft >= maxScroll - 5) {
+        nextBtn.classList.add('dsbs-arrow--hidden');
+      } else {
+        nextBtn.classList.remove('dsbs-arrow--hidden');
+      }
+    }
+
+    if (prevBtn && nextBtn) {
+      prevBtn.addEventListener('click', function() {
+        track.scrollBy({ left: -340, behavior: 'smooth' });
+        setTimeout(updateArrowVisibility, 350);
+      });
+      nextBtn.addEventListener('click', function() {
+        track.scrollBy({ left: 340, behavior: 'smooth' });
+        setTimeout(updateArrowVisibility, 350);
+      });
+      track.addEventListener('scroll', updateArrowVisibility, { passive: true });
+      window.addEventListener('resize', updateArrowVisibility, { passive: true });
+      
+      track._cleanup = function() {
+        track.removeEventListener('scroll', updateArrowVisibility);
+        window.removeEventListener('resize', updateArrowVisibility);
+        delete track.dataset.initialized;
+      };
+
+      setTimeout(updateArrowVisibility, 100);
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initDiffBubbles);
+  } else {
+    initDiffBubbles();
+  }
+
+  document.addEventListener('shopify:section:load', function(e) {
+    if (e.detail && e.detail.sectionId === '{{ section.id }}') {
+      initDiffBubbles();
+    }
+  });
+
+  document.addEventListener('shopify:section:unload', function(e) {
+    if (e.detail && e.detail.sectionId === '{{ section.id }}') {
+      var track = document.getElementById('dsbs-track-{{ section.id }}');
+      if (track && track._cleanup) track._cleanup();
+    }
+  });
+})();
+</script>
+
+{% schema %}
+{
+  "name": "ASI - DIFF Shape #1",
+  "tag": "section",
+  "class": "section-diff-shape-bubbles",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Shop Sunglasses by Frame Shape"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subheading",
+      "default": "CURATED COLLECTIONS"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#111111"
+    },
+    {
+      "type": "color",
+      "id": "border_color",
+      "label": "Bubble Border Color",
+      "default": "#e5e0d8"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 16,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Top Padding",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 16,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom Padding",
+      "default": 48
+    }
+  ],
+  "blocks": [
+    {
+      "type": "bubble",
+      "name": "Frame Shape Bubble",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Shape Name",
+          "default": "Aviator"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Primary Model Photo",
+          "info": "1000 x 1000px (1:1) recommended"
+        },
+        {
+          "type": "image_picker",
+          "id": "hover_image",
+          "label": "Hover Product Photo",
+          "info": "1000 x 1000px (1:1) recommended"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Collection Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "ASI - DIFF Shape #1",
+      "category": "Sliders",
+      "blocks": [
+        {
+          "type": "bubble",
+          "settings": {
+            "title": "Aviator"
+          }
+        },
+        {
+          "type": "bubble",
+          "settings": {
+            "title": "Cat Eye"
+          }
+        },
+        {
+          "type": "bubble",
+          "settings": {
+            "title": "Shield"
+          }
+        },
+        {
+          "type": "bubble",
+          "settings": {
+            "title": "Square"
+          }
+        },
+        {
+          "type": "bubble",
+          "settings": {
+            "title": "Small"
+          }
+        },
+        {
+          "type": "bubble",
+          "settings": {
+            "title": "Round"
+          }
+        },
+        {
+          "type": "bubble",
+          "settings": {
+            "title": "Oversized"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

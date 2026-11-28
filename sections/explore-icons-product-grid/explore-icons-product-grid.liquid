@@ -1,0 +1,786 @@
+{%- comment -%} Section: ASI - Explore Icons #1 | ID: explore-icons-product-grid {%- endcomment -%}
+{%- style -%}
+  .eipg-wrapper-{{ section.id }} {
+    --eipg-bg-color: {{ section.settings.section_bg | default: '#FFFFFF' }};
+    --eipg-text-color: {{ section.settings.text_color | default: '#111111' }};
+    --eipg-subtitle-color: {{ section.settings.subtitle_color | default: '#666666' }};
+    --eipg-sale-color: {{ section.settings.sale_badge_color | default: '#D93838' }};
+    --eipg-padding-top: {{ section.settings.padding_top | default: 60 }}px;
+    --eipg-padding-bottom: {{ section.settings.padding_bottom | default: 60 }}px;
+    --eipg-padding-horizontal: {{ section.settings.padding_horizontal | default: 40 }}px;
+    {%- if section.settings.full_width -%}
+      --eipg-max-width: 100%;
+    {%- else -%}
+      --eipg-max-width: {{ section.settings.max_width | default: 1600 }}px;
+    {%- endif -%}
+
+    background-color: var(--eipg-bg-color);
+    padding-top: var(--eipg-padding-top);
+    padding-bottom: var(--eipg-padding-bottom);
+    width: 100%;
+  }
+
+  .eipg-container-{{ section.id }} {
+    max-width: var(--eipg-max-width);
+    margin: 0 auto;
+    padding-left: var(--eipg-padding-horizontal);
+    padding-right: var(--eipg-padding-horizontal);
+    box-sizing: border-box;
+    width: 100%;
+  }
+
+  /* Header */
+  .eipg-header-{{ section.id }} {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 32px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    padding-bottom: 16px;
+  }
+
+  .eipg-header-left-{{ section.id }} {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .eipg-subtitle-{{ section.id }} {
+    font-size: 13px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--eipg-subtitle-color);
+    margin: 0;
+  }
+
+  .eipg-heading-{{ section.id }} {
+    font-family: var(--heading-font-family, "Playfair Display", Georgia, serif);
+    font-size: {{ section.settings.heading_size | default: 32 }}px;
+    color: var(--eipg-text-color);
+    margin: 0;
+    line-height: 1.2;
+  }
+
+  .eipg-link-{{ section.id }} {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--eipg-text-color);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: opacity 0.2s ease;
+  }
+
+  .eipg-link-{{ section.id }}:hover {
+    opacity: 0.7;
+  }
+
+  /* Grid vs Carousel Layout Desktop */
+  {%- if section.settings.desktop_layout == 'swipe' -%}
+    .eipg-grid-{{ section.id }} {
+      display: flex !important;
+      flex-wrap: nowrap !important;
+      overflow-x: auto !important;
+      scroll-snap-type: x mandatory !important;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 16px !important;
+      gap: 24px !important;
+      width: 100% !important;
+      scrollbar-width: none;
+    }
+    .eipg-grid-{{ section.id }}::-webkit-scrollbar {
+      display: none;
+    }
+    .eipg-grid-{{ section.id }} .eipg-card-{{ section.id }} {
+      flex: 0 0 calc((100% - (24px * ({{ section.settings.columns_desktop }} - 1))) / {{ section.settings.columns_desktop }}) !important;
+      min-width: 240px !important;
+      scroll-snap-align: start;
+    }
+  {%- else -%}
+    .eipg-grid-{{ section.id }} {
+      display: grid;
+      grid-template-columns: repeat({{ section.settings.columns_desktop }}, 1fr);
+      gap: 24px;
+      width: 100%;
+    }
+  {%- endif -%}
+
+  .eipg-header-right-{{ section.id }} {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .eipg-arrow-nav-{{ section.id }} {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .eipg-arrow-btn {
+    background: transparent;
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 14px;
+    color: var(--eipg-text-color);
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .eipg-arrow-btn:hover {
+    background-color: rgba(0, 0, 0, 0.06);
+    border-color: var(--eipg-text-color);
+  }
+
+  @media screen and (max-width: 990px) {
+    .eipg-grid-{{ section.id }} {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    .eipg-wrapper-{{ section.id }} {
+      padding-top: max(24px, calc(var(--eipg-padding-top) * 0.6));
+      padding-bottom: max(24px, calc(var(--eipg-padding-bottom) * 0.6));
+    }
+
+    .eipg-container-{{ section.id }} {
+      padding-left: 16px !important;
+      padding-right: 16px !important;
+    }
+
+    {%- if section.settings.mobile_layout == 'swipe' -%}
+      .eipg-grid-{{ section.id }} {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        scroll-snap-type: x mandatory !important;
+        scroll-behavior: smooth;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 12px !important;
+        gap: 12px !important;
+        width: 100% !important;
+        margin: 0 !important;
+        scrollbar-width: none;
+      }
+      .eipg-grid-{{ section.id }}::-webkit-scrollbar {
+        display: none;
+      }
+      .eipg-grid-{{ section.id }} .eipg-card-{{ section.id }} {
+        flex: 0 0 calc(78% - 6px) !important;
+        min-width: 0 !important;
+        scroll-snap-align: start;
+      }
+    {%- else -%}
+      .eipg-grid-{{ section.id }} {
+        display: grid !important;
+        grid-template-columns: repeat({{ section.settings.columns_mobile | default: 2 }}, 1fr) !important;
+        gap: 12px !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      .eipg-grid-{{ section.id }} .eipg-card-{{ section.id }} {
+        width: 100% !important;
+        min-width: 0 !important;
+      }
+    {%- endif -%}
+
+    .eipg-heading-{{ section.id }} {
+      font-size: {{ section.settings.heading_size | times: 0.8 }}px;
+    }
+  }
+
+  /* Product Card */
+  .eipg-card-{{ section.id }} {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: inherit;
+    position: relative;
+  }
+
+  .eipg-image-box-{{ section.id }} {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    background-color: transparent;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    box-sizing: border-box;
+    border-radius: {{ section.settings.card_border_radius }}px;
+  }
+
+  .eipg-image-{{ section.id }} {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .eipg-image-box-{{ section.id }} svg {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .eipg-card-{{ section.id }}:hover .eipg-image-{{ section.id }},
+  .eipg-card-{{ section.id }}:hover .eipg-image-box-{{ section.id }} svg {
+    transform: scale(1.06);
+  }
+
+  /* Sale Badge */
+  .eipg-badge-{{ section.id }} {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--eipg-sale-color);
+    z-index: 2;
+  }
+
+  /* Card Info */
+  .eipg-info-{{ section.id }} {
+    padding-top: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .eipg-title-{{ section.id }} {
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.35;
+    color: var(--eipg-text-color);
+    margin: 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    word-break: break-word;
+  }
+
+  .eipg-price-box-{{ section.id }} {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+  }
+
+  .eipg-price-{{ section.id }} {
+    font-weight: 500;
+    color: var(--eipg-text-color);
+  }
+
+  .eipg-price-sale-{{ section.id }} {
+    font-weight: 600;
+    color: var(--eipg-sale-color);
+  }
+
+  .eipg-price-compare-{{ section.id }} {
+    font-weight: 400;
+    color: #888888;
+    text-decoration: line-through;
+    font-size: 13px;
+  }
+{%- endstyle -%}
+
+<div class="eipg-wrapper-{{ section.id }}">
+  <div class="eipg-container-{{ section.id }}">
+    
+    {%- if section.settings.subtitle != blank or section.settings.heading != blank or section.settings.link_text != blank -%}
+      <div class="eipg-header-{{ section.id }}">
+        <div class="eipg-header-left-{{ section.id }}">
+          {%- if section.settings.subtitle != blank -%}
+            <span class="eipg-subtitle-{{ section.id }}">{{ section.settings.subtitle }}</span>
+          {%- endif -%}
+          {%- if section.settings.heading != blank -%}
+            <h2 class="eipg-heading-{{ section.id }}">{{ section.settings.heading }}</h2>
+          {%- endif -%}
+        </div>
+        <div class="eipg-header-right-{{ section.id }}">
+          {%- if section.settings.link_text != blank -%}
+            <a href="{{ section.settings.link_url | default: '/collections/all' }}" class="eipg-link-{{ section.id }}">
+              {{ section.settings.link_text }} &rarr;
+            </a>
+          {%- endif -%}
+          {%- if section.settings.desktop_layout == 'swipe' -%}
+            <div class="eipg-arrow-nav-{{ section.id }}">
+              <button class="eipg-arrow-btn eipg-prev-btn-{{ section.id }}" aria-label="Previous Products">&larr;</button>
+              <button class="eipg-arrow-btn eipg-next-btn-{{ section.id }}" aria-label="Next Products">&rarr;</button>
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+    {%- endif -%}
+
+    <div class="eipg-grid-{{ section.id }}">
+
+      {%- if section.blocks.size > 0 -%}
+        {%- for block in section.blocks -%}
+          {%- assign prod = block.settings.product -%}
+          {%- assign cycle_index = forloop.index0 | modulo: 6 | plus: 1 -%}
+          {%- assign placeholder_name = 'product-' | append: cycle_index -%}
+          <a href="{{ prod.url | default: '#' }}" class="eipg-card-{{ section.id }}" {{ block.shopify_attributes }}>
+            <div class="eipg-image-box-{{ section.id }}">
+              {%- if prod != blank and prod.compare_at_price > prod.price -%}
+                <span class="eipg-badge-{{ section.id }}">Sale</span>
+              {%- endif -%}
+
+              {%- if block.settings.custom_image != blank -%}
+                <img src="{{ block.settings.custom_image | image_url: width: 600 }}" alt="{{ block.settings.custom_title | default: prod.title | escape }}" class="eipg-image-{{ section.id }}" loading="lazy">
+              {%- elsif prod != blank and prod.featured_image != blank -%}
+                <img src="{{ prod.featured_image | image_url: width: 600 }}" alt="{{ prod.title | escape }}" class="eipg-image-{{ section.id }}" loading="lazy">
+              {%- else -%}
+                {{ placeholder_name | placeholder_svg_tag: 'eipg-placeholder-svg' }}
+              {%- endif -%}
+            </div>
+
+            <div class="eipg-info-{{ section.id }}">
+              <h3 class="eipg-title-{{ section.id }}">
+                {%- if block.settings.custom_title != blank -%}
+                  {{ block.settings.custom_title }}
+                {%- elsif prod != blank -%}
+                  {{ prod.title }}
+                {%- else -%}
+                  {%- case cycle_index -%}
+                    {%- when 1 -%}Verdant Signet Ring
+                    {%- when 2 -%}Pear Cut Solitaire Necklace
+                    {%- when 3 -%}Pearl Loop Earrings
+                    {%- when 4 -%}Scarlet Stone Band
+                    {%- else -%}Product Item {{ forloop.index }}
+                  {%- endcase -%}
+                {%- endif -%}
+              </h3>
+
+              <div class="eipg-price-box-{{ section.id }}">
+                {%- if block.settings.custom_price != blank -%}
+                  <span class="eipg-price-{{ section.id }}">{{ block.settings.custom_price }}</span>
+                {%- elsif prod != blank -%}
+                  {%- if prod.compare_at_price > prod.price -%}
+                    <span class="eipg-price-sale-{{ section.id }}">{{ prod.price | money }}</span>
+                    <span class="eipg-price-compare-{{ section.id }}">{{ prod.compare_at_price | money }}</span>
+                  {%- else -%}
+                    <span class="eipg-price-{{ section.id }}">{{ prod.price | money }}</span>
+                  {%- endif -%}
+                {%- else -%}
+                  {%- case cycle_index -%}
+                    {%- when 2 -%}
+                      <span class="eipg-price-sale-{{ section.id }}">$185.00</span>
+                      <span class="eipg-price-compare-{{ section.id }}">$198.00</span>
+                    {%- when 3 -%}
+                      <span class="eipg-price-{{ section.id }}">$128.00</span>
+                    {%- when 4 -%}
+                      <span class="eipg-price-{{ section.id }}">$158.00</span>
+                    {%- else -%}
+                      <span class="eipg-price-{{ section.id }}">$148.00</span>
+                  {%- endcase -%}
+                {%- endif -%}
+              </div>
+            </div>
+          </a>
+        {%- endfor -%}
+
+      {%- elsif section.settings.collection != blank -%}
+        {%- assign collection_products = collections[section.settings.collection].products -%}
+        {%- for prod in collection_products limit: section.settings.products_to_show -%}
+          {%- assign cycle_index = forloop.index0 | modulo: 6 | plus: 1 -%}
+          {%- assign placeholder_name = 'product-' | append: cycle_index -%}
+          <a href="{{ prod.url }}" class="eipg-card-{{ section.id }}">
+            <div class="eipg-image-box-{{ section.id }}">
+              {%- if prod.compare_at_price > prod.price -%}
+                <span class="eipg-badge-{{ section.id }}">Sale</span>
+              {%- endif -%}
+
+              {%- if prod.featured_image != blank -%}
+                <img src="{{ prod.featured_image | image_url: width: 600 }}" alt="{{ prod.title | escape }}" class="eipg-image-{{ section.id }}" loading="lazy">
+              {%- else -%}
+                {{ placeholder_name | placeholder_svg_tag: 'eipg-placeholder-svg' }}
+              {%- endif -%}
+            </div>
+
+            <div class="eipg-info-{{ section.id }}">
+              <h3 class="eipg-title-{{ section.id }}">{{ prod.title }}</h3>
+              <div class="eipg-price-box-{{ section.id }}">
+                {%- if prod.compare_at_price > prod.price -%}
+                  <span class="eipg-price-sale-{{ section.id }}">{{ prod.price | money }}</span>
+                  <span class="eipg-price-compare-{{ section.id }}">{{ prod.compare_at_price | money }}</span>
+                {%- else -%}
+                  <span class="eipg-price-{{ section.id }}">{{ prod.price | money }}</span>
+                {%- endif -%}
+              </div>
+            </div>
+          </a>
+        {%- endfor -%}
+
+      {%- else -%}
+        {%- comment -%} Onboarding Default 4 Items {%- endcomment -%}
+        
+        <!-- Item 1 -->
+        <div class="eipg-card-{{ section.id }}">
+          <div class="eipg-image-box-{{ section.id }}">
+            {{ 'product-1' | placeholder_svg_tag: 'eipg-placeholder-svg' }}
+          </div>
+          <div class="eipg-info-{{ section.id }}">
+            <h3 class="eipg-title-{{ section.id }}">Verdant Signet Ring</h3>
+            <div class="eipg-price-box-{{ section.id }}">
+              <span class="eipg-price-{{ section.id }}">$148.00</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 2 -->
+        <div class="eipg-card-{{ section.id }}">
+          <div class="eipg-image-box-{{ section.id }}">
+            <span class="eipg-badge-{{ section.id }}">Sale</span>
+            {{ 'product-2' | placeholder_svg_tag: 'eipg-placeholder-svg' }}
+          </div>
+          <div class="eipg-info-{{ section.id }}">
+            <h3 class="eipg-title-{{ section.id }}">Pear Cut Solitaire Necklace</h3>
+            <div class="eipg-price-box-{{ section.id }}">
+              <span class="eipg-price-sale-{{ section.id }}">$185.00</span>
+              <span class="eipg-price-compare-{{ section.id }}">$198.00</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 3 -->
+        <div class="eipg-card-{{ section.id }}">
+          <div class="eipg-image-box-{{ section.id }}">
+            {{ 'product-3' | placeholder_svg_tag: 'eipg-placeholder-svg' }}
+          </div>
+          <div class="eipg-info-{{ section.id }}">
+            <h3 class="eipg-title-{{ section.id }}">Pearl Loop Earrings</h3>
+            <div class="eipg-price-box-{{ section.id }}">
+              <span class="eipg-price-{{ section.id }}">$128.00</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 4 -->
+        <div class="eipg-card-{{ section.id }}">
+          <div class="eipg-image-box-{{ section.id }}">
+            {{ 'product-4' | placeholder_svg_tag: 'eipg-placeholder-svg' }}
+          </div>
+          <div class="eipg-info-{{ section.id }}">
+            <h3 class="eipg-title-{{ section.id }}">Scarlet Stone Band</h3>
+            <div class="eipg-price-box-{{ section.id }}">
+              <span class="eipg-price-{{ section.id }}">$158.00</span>
+            </div>
+          </div>
+        </div>
+      {%- endif -%}
+
+    </div>
+  </div>
+</div>
+
+<script>
+  (function() {
+    function initSlider() {
+      const prevBtn = document.querySelector('.eipg-prev-btn-{{ section.id }}');
+      const nextBtn = document.querySelector('.eipg-next-btn-{{ section.id }}');
+      const grid = document.querySelector('.eipg-grid-{{ section.id }}');
+      if (!grid) return;
+
+      if (prevBtn) {
+        prevBtn.addEventListener('click', function(e) {
+          e.preventDefault();
+          grid.scrollBy({ left: -340, behavior: 'smooth' });
+        });
+      }
+      if (nextBtn) {
+        nextBtn.addEventListener('click', function(e) {
+          e.preventDefault();
+          grid.scrollBy({ left: 340, behavior: 'smooth' });
+        });
+      }
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initSlider);
+    } else {
+      initSlider();
+    }
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "ASI - Explore Icons #1",
+  "tag": "section",
+  "class": "section-explore-icons-product-grid",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section Header"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle / Category Label",
+      "default": "Products"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading Title",
+      "default": "Explore Our Icons"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "min": 20,
+      "max": 54,
+      "step": 2,
+      "unit": "px",
+      "label": "Heading Font Size",
+      "default": 32
+    },
+    {
+      "type": "text",
+      "id": "link_text",
+      "label": "Action Link Text",
+      "default": "Shop All"
+    },
+    {
+      "type": "url",
+      "id": "link_url",
+      "label": "Action Link URL"
+    },
+    {
+      "type": "header",
+      "content": "Dynamic Data Source"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Select Collection (Optional)"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "label": "Products to Show (Collection Mode)",
+      "default": 4
+    },
+    {
+      "type": "header",
+      "content": "Layout & Full Width Controls"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Enable Edge-To-Edge Full Width",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "desktop_layout",
+      "label": "Desktop View Layout",
+      "options": [
+        {
+          "value": "grid",
+          "label": "Grid Layout"
+        },
+        {
+          "value": "swipe",
+          "label": "Horizontal Swipe / Carousel"
+        }
+      ],
+      "default": "grid"
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "min": 2,
+      "max": 6,
+      "step": 1,
+      "label": "Desktop Columns Per Row",
+      "default": 4
+    },
+    {
+      "type": "select",
+      "id": "mobile_layout",
+      "label": "Mobile View Layout",
+      "options": [
+        {
+          "value": "swipe",
+          "label": "Horizontal Swipe / Slider"
+        },
+        {
+          "value": "grid",
+          "label": "Grid Layout"
+        }
+      ],
+      "default": "grid"
+    },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "label": "Mobile Columns (Grid Mode Only)",
+      "options": [
+        {
+          "value": "1",
+          "label": "1 Column"
+        },
+        {
+          "value": "2",
+          "label": "2 Columns"
+        }
+      ],
+      "default": "2"
+    },
+    {
+      "type": "header",
+      "content": "Colors & Styling"
+    },
+    {
+      "type": "color",
+      "id": "section_bg",
+      "label": "Section Background",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#111111"
+    },
+    {
+      "type": "color",
+      "id": "subtitle_color",
+      "label": "Subtitle Color",
+      "default": "#666666"
+    },
+    {
+      "type": "color",
+      "id": "sale_badge_color",
+      "label": "Sale Badge & Sale Price Color",
+      "default": "#D93838"
+    },
+    {
+      "type": "range",
+      "id": "card_border_radius",
+      "min": 0,
+      "max": 20,
+      "step": 2,
+      "unit": "px",
+      "label": "Card Border Radius",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Section Layout Spacing"
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "min": 1000,
+      "max": 2000,
+      "step": 50,
+      "unit": "px",
+      "label": "Maximum Container Width (When Full Width Disabled)",
+      "default": 1600
+    },
+    {
+      "type": "range",
+      "id": "padding_horizontal",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Side Padding (Left & Right)",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 20,
+      "max": 120,
+      "step": 10,
+      "unit": "px",
+      "label": "Top Padding",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 20,
+      "max": 120,
+      "step": 10,
+      "unit": "px",
+      "label": "Bottom Padding",
+      "default": 60
+    }
+  ],
+  "blocks": [
+    {
+      "type": "product",
+      "name": "Product Block",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Select Product"
+        },
+        {
+          "type": "image_picker",
+          "id": "custom_image",
+          "label": "Custom Product Image (Optional Override)",
+          "info": "800 x 1000px (4:5) recommended"
+        },
+        {
+          "type": "text",
+          "id": "custom_title",
+          "label": "Custom Title (Optional Override)"
+        },
+        {
+          "type": "text",
+          "id": "custom_price",
+          "label": "Custom Price (Optional Override)",
+          "placeholder": "$148.00"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "ASI - Explore Icons #1",
+      "category": "Products",
+      "blocks": [
+        {
+          "type": "product"
+        },
+        {
+          "type": "product"
+        },
+        {
+          "type": "product"
+        },
+        {
+          "type": "product"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

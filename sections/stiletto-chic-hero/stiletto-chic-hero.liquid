@@ -1,0 +1,151 @@
+{%- comment -%} Section: ASI - Chic Hero #1 | ID: stiletto-chic-hero {%- endcomment -%}
+{%- style -%}
+  .sch-wrapper-{{ section.id }} {
+    --sch-height: {{ section.settings.desktop_height }};
+  }
+{%- endstyle -%}
+
+{{ 'stiletto-chic-hero.css' | asset_url | stylesheet_tag }}
+
+<div class="sch-wrapper sch-wrapper-{{ section.id }}">
+  
+  {%- comment -%} Background Media {%- endcomment -%}
+  {%- if section.settings.bg_video != blank -%}
+    <video class="sch-media" autoplay loop muted playsinline>
+      {%- for source in section.settings.bg_video.sources -%}
+        <source src="{{ source.url }}" type="{{ source.mime_type }}">
+      {%- endfor -%}
+    </video>
+  {%- elsif section.settings.bg_image != blank -%}
+    <img src="{{ section.settings.bg_image | image_url: width: 2000 }}" alt="{{ section.settings.heading | escape }}" class="sch-media" loading="lazy">
+  {%- else -%}
+    {{ 'lifestyle-2' | placeholder_svg_tag: 'sch-media' }}
+  {%- endif -%}
+
+  {%- comment -%} Overlay Gradient {%- endcomment -%}
+  <div class="sch-overlay" style="opacity: {{ section.settings.overlay_opacity | divided_by: 100.0 }}"></div>
+
+  {%- comment -%} Top Right Content {%- endcomment -%}
+  <div class="sch-top-right-content">
+    {%- if section.settings.heading != blank -%}
+      <h2 class="sch-heading">{{ section.settings.heading }}</h2>
+    {%- endif -%}
+    
+    {%- if section.settings.btn_label != blank -%}
+      <a href="{{ section.settings.btn_link | default: '#' }}" class="sch-btn">{{ section.settings.btn_label }}</a>
+    {%- endif -%}
+  </div>
+
+  {%- comment -%} Bottom Left Product Widget {%- endcomment -%}
+  {%- assign product = section.settings.featured_product -%}
+  <div class="sch-widget-wrapper">
+    <a href="{{ product.url | default: '#' }}" class="sch-widget-card">
+      <div class="sch-widget-info">
+        <h4 class="sch-widget-title">{{ product.title | default: 'MEGGIE MAXI DRESS IN NOIR' }}</h4>
+        {%- if product.vendor != blank -%}
+          <p class="sch-widget-vendor" style="font-size: 10px; text-transform: uppercase; margin: -4px 0 6px 0; opacity: 0.7;">{{ product.vendor }}</p>
+        {%- endif -%}
+        <p class="sch-widget-price">{{ product.price | default: 42900 | money }}</p>
+        <span class="sch-widget-link">Choose options</span>
+      </div>
+      <div class="sch-widget-image-container">
+        {%- if product != blank and product.featured_image != blank -%}
+          <img src="{{ product.featured_image | image_url: width: 200 }}" alt="{{ product.title | escape }}" class="sch-widget-image">
+        {%- else -%}
+          {{ 'product-1' | placeholder_svg_tag: 'sch-widget-image' }}
+        {%- endif -%}
+      </div>
+    </a>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "ASI - Chic Hero #1",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Background Media"
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_image",
+      "label": "Background Image",
+      "info": "1920 x 1080px (16:9) recommended. Displays if no video is selected."
+    },
+    {
+      "type": "video",
+      "id": "bg_video",
+      "label": "Background Video",
+      "info": "Autoplays in the background. Recommended format: .mp4"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "label": "Overlay Opacity",
+      "default": 20
+    },
+    {
+      "type": "select",
+      "id": "desktop_height",
+      "label": "Desktop Height",
+      "options": [
+        {
+          "value": "500px",
+          "label": "Small (500px)"
+        },
+        {
+          "value": "700px",
+          "label": "Medium (700px)"
+        },
+        {
+          "value": "100vh",
+          "label": "Full Screen"
+        }
+      ],
+      "default": "100vh"
+    },
+    {
+      "type": "header",
+      "content": "Content (Top Right)"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "BE CHIC"
+    },
+    {
+      "type": "text",
+      "id": "btn_label",
+      "label": "Button Label",
+      "default": "SHOP DRESSES"
+    },
+    {
+      "type": "url",
+      "id": "btn_link",
+      "label": "Button Link"
+    },
+    {
+      "type": "header",
+      "content": "Featured Product Widget (Bottom Left)"
+    },
+    {
+      "type": "product",
+      "id": "featured_product",
+      "label": "Featured Product"
+    }
+  ],
+  "presets": [
+    {
+      "name": "ASI - Chic Hero #1"
+    }
+  ]
+}
+{% endschema %}

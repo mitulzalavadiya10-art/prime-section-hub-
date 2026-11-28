@@ -1,0 +1,407 @@
+/* Build Your Ring Banner - CSS */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&family=Pinyon+Script&display=swap');
+
+.byr-promo-banner-container {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  font-family: 'Montserrat', sans-serif;
+  color: var(--byr-text, #404040);
+  background-color: var(--byr-desktop-bg, #ffffff);
+}
+
+.byr-promo-banner-wrapper {
+  position: relative;
+  width: 100%;
+  min-height: 600px;
+}
+
+/* Background Images */
+.byr-promo-banner-image-container {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+.byr-absolute-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.byr-bg-image-desktop {
+  display: none;
+}
+.byr-bg-image-mobile {
+  display: block;
+}
+
+@media (min-width: 768px) {
+  .byr-bg-image-desktop {
+    display: block;
+  }
+  .byr-bg-image-mobile {
+    display: none;
+  }
+  .byr-promo-banner-container {
+    background-color: transparent;
+  }
+}
+
+/* Content Overlay */
+.byr-promo-banner-content-container {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+@media (min-width: 768px) {
+  .byr-promo-banner-content-container {
+    align-items: center;
+  }
+}
+
+.byr-content-wrapper {
+  width: 100%;
+  height: 100%;
+  padding: 32px 24px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+}
+
+@media (min-width: 768px) {
+  .byr-content-wrapper {
+    flex-direction: row;
+    align-items: stretch;
+    justify-content: space-between;
+    max-width: 1536px;
+    margin: 0 auto;
+    padding: 64px;
+    height: auto;
+  }
+}
+
+/* Mobile Header */
+.byr-mobile-header {
+  margin-bottom: 24px;
+  color: var(--byr-mobile-title, #000000);
+}
+
+@media (min-width: 768px) {
+  .byr-mobile-header {
+    display: none;
+  }
+}
+
+.byr-mobile-header-icons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.byr-plus-icon {
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.byr-title {
+  font-size: 36px;
+  line-height: 1.1;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin: 0;
+  font-family: 'Cormorant', serif;
+}
+
+@media (min-width: 1280px) {
+  .byr-title {
+    font-size: 48px;
+  }
+}
+
+/* Desktop Blocks */
+.byr-desktop-block {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  width: 50%;
+  max-width: 400px;
+  z-index: 10;
+  position: relative;
+}
+
+@media (min-width: 768px) {
+  .byr-desktop-block {
+    display: flex;
+  }
+}
+
+.byr-block-content {
+  text-align: center;
+  color: var(--byr-text, #404040);
+}
+
+.byr-block-icon {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 24px;
+}
+.byr-block-icon svg,
+.byr-block-icon img,
+.byr-icon img {
+  width: 65px;
+  height: 65px;
+  object-fit: contain;
+  color: var(--byr-title, #000000);
+}
+
+.byr-block-title {
+  font-size: 48px;
+  line-height: 1;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 0;
+  font-family: 'Cormorant', serif;
+  color: var(--byr-title, #000000);
+}
+
+.byr-block-text {
+  font-size: 28px;
+  line-height: 1.2;
+  margin-top: 16px;
+  max-width: 360px;
+  margin-left: auto;
+  margin-right: auto;
+  font-family: 'Pinyon Script', cursive;
+}
+
+/* Buttons */
+.byr-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 16px;
+  line-height: 1.2;
+  border-radius: 9999px;
+  white-space: nowrap;
+  border: 1px solid var(--byr-btn-border, #000000);
+  padding: 12px 24px;
+  margin-top: 24px;
+  text-decoration: none;
+  background-color: var(--byr-btn-bg, transparent);
+  color: var(--byr-btn-text, #000000);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+@media (min-width: 768px) {
+  .byr-btn {
+    font-size: 18px;
+    padding: 22px 48px;
+  }
+}
+
+.byr-btn:hover {
+  background-color: var(--byr-btn-bg-hover, #000000);
+  color: var(--byr-btn-text-hover, #ffffff);
+  border-color: var(--byr-btn-border-hover, #000000);
+}
+
+.byr-btn-arrow {
+  display: none;
+  width: 16px;
+  height: 16px;
+}
+
+@media (min-width: 768px) {
+  .byr-btn-arrow {
+    display: block;
+  }
+}
+
+.byr-btn-full {
+  width: 100%;
+}
+
+/* Center Animated Images */
+.byr-animation-container {
+  position: relative;
+  width: 100%;
+  max-width: 300px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (min-width: 768px) {
+  .byr-animation-container {
+    max-width: 400px;
+  }
+}
+
+.byr-animation-diamond {
+  width: 100%;
+  position: relative;
+  z-index: 2;
+  animation: floatDiamond 4s ease-in-out infinite;
+}
+
+.byr-animation-diamond img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.byr-animation-setting {
+  width: 100%;
+  margin-top: -20px;
+  position: relative;
+  z-index: 1;
+}
+
+.byr-animation-setting img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+@keyframes floatDiamond {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
+/* Animations */
+@keyframes byrFloatDiamond {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-8px);
+  }
+}
+
+.byr-animation-diamond img, .byr-placeholder-image {
+  animation: byrFloatDiamond 2s ease-in-out infinite alternate;
+}
+
+.byr-placeholder-icon {
+  width: 65px;
+  height: 65px;
+  background-color: #f4f4f4;
+  fill: #a0a0a0;
+}
+.byr-placeholder-image {
+  width: 100%;
+  height: auto;
+  max-width: 600px;
+  background-color: transparent;
+  fill: #a0a0a0;
+}
+.byr-placeholder-bg {
+  background-color: #f4f4f4;
+  fill: #a0a0a0;
+}
+
+/* Mobile Footer */
+.byr-mobile-footer {
+  position: relative;
+  z-index: 10;
+  margin-top: auto;
+  padding-bottom: 24px;
+}
+
+@media (min-width: 768px) {
+  .byr-mobile-footer {
+    display: none;
+  }
+}
+
+.byr-mobile-footer-text {
+  font-size: 18px;
+  line-height: 1.2;
+  margin-bottom: 0;
+  color: var(--byr-mobile-text, #000000);
+}
+
+.byr-mobile-buttons {
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0 40px;
+}
+
+.byr-mobile-quiz-link {
+  margin-top: 24px;
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.2;
+  font-weight: 500;
+  color: rgba(0, 0, 0, 0.6);
+}
+
+.byr-mobile-quiz-link a {
+  text-transform: uppercase;
+  text-decoration: underline;
+  color: #000000;
+  font-size: 15px;
+}
+
+.byr-mobile-quiz-subtext {
+  text-align: center;
+  font-size: 14px;
+  color: rgba(0, 0, 0, 0.6);
+  margin-top: 4px;
+}
+
+/* Desktop Footer */
+.byr-desktop-footer {
+  display: none;
+  position: absolute;
+  bottom: 24px;
+  left: 0;
+  right: 0;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.2;
+  font-weight: 500;
+  color: rgba(0, 0, 0, 0.6);
+}
+
+@media (min-width: 768px) {
+  .byr-desktop-footer {
+    display: flex;
+  }
+}
+
+.byr-desktop-footer a {
+  text-transform: uppercase;
+  text-decoration: underline;
+  color: #000000;
+  font-size: 15px;
+}
+
+.byr-footer-subtext {
+  width: 100%;
+}

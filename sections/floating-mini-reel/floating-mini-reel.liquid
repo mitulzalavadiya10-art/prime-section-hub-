@@ -1,0 +1,188 @@
+{%- comment -%} Section: ASI - Float Reel #1 | ID: floating-mini-reel {%- endcomment -%}
+<div id="fmr-wrapper-{{ block.id }}">
+  {% if block.settings.video != blank %}
+    {% assign product = all_products[block.settings.product] %}
+    {% assign video_url = "" %}
+    {% for source in block.settings.video.sources %}
+      {% if source.format == 'mp4' %}
+        {% assign video_url = source.url %}
+      {% endif %}
+    {% endfor %}
+    {% if video_url == "" %}
+      {% assign video_url = block.settings.video.sources[0].url %}
+    {% endif %}
+
+    {% assign border_style = block.settings.border_color %}
+    {% if border_style == blank or border_style == 'rgba(0,0,0,0)' %}
+      {% assign border_style = block.settings.border_gradient %}
+    {% endif %}
+    {% if border_style == blank or border_style == 'rgba(0,0,0,0)' %}
+      {% assign border_style = "linear-gradient(45deg,#f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%)" %}
+    {% endif %}
+
+    <div class="fmr-widget-box fmr-pos-{{ block.settings.position }}" id="fmrWidgetBox-{{ block.id }}" style="
+      --width: {{ block.settings.width }};
+      --offset-x: {{ block.settings.offset_x }}px;
+      --offset-y: {{ block.settings.offset_y }}px;
+      --mobile-width: {{ block.settings.mobile_width }};
+      --mobile-offset-x: {{ block.settings.mobile_offset_x }}px;
+      --mobile-offset-y: {{ block.settings.mobile_offset_y }}px;
+      --border-bg: {{ border_style }};
+    ">
+      <button class="fmr-widget-close" id="fmrWidgetClose-{{ block.id }}">✕</button>
+      <div class="fmr-video-area" id="fmrTrigger-{{ block.id }}">
+        {{ block.settings.video | video_tag: autoplay: true, loop: true, muted: true, playsinline: true }}
+        <div class="fmr-play-overlay">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+            <path d="M8 5v14l11-7z"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="fmr-modal-bg" id="fmrModal-{{ block.id }}">
+      <div class="fmr-modal-inner {% if product == blank %}fmr-no-product{% endif %}" id="fmrModalInner-{{ block.id }}">
+        <button class="fmr-modal-close" id="fmrModalCloseBtn-{{ block.id }}">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M1 1L13 13M1 13L13 1L1 13Z" stroke="black" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <div class="fmr-modal-video-box">
+          <video id="fmrModalVideo-{{ block.id }}" controls playsinline src="{{ video_url }}"></video>
+        </div>
+        {% if product != blank %}
+        <div class="fmr-product-box">
+          <img src="{{ product.featured_image | image_url: width: 600 }}" alt="{{ product.title | escape }}" class="fmr-product-img" width="600" height="600">
+          <div class="fmr-product-title">{{ product.title }}</div>
+          <div class="fmr-product-price">{{ product.price | money }}</div>
+          <a href="{{ product.url }}" class="fmr-btn">Shop Now</a>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  {% endif %}
+</div>
+
+{% schema %}
+{
+  "name": "ASI - Float Reel #1",
+  "target": "section",
+  "stylesheet": "floating-mini-reel.css",
+  "javascript": "floating-mini-reel.js",
+  "available_if": "{{ app.metafields.purchases.floating_mini_reel }}",
+  "settings": [
+    {
+      "type": "video",
+      "id": "video",
+      "label": "Upload Video",
+      "info": "Vertical video (9:16) recommended."
+    },
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Link a Product",
+      "info": "If selected, clicking the video opens a split-screen popup. If empty, it opens just the video."
+    },
+    {
+      "type": "select",
+      "id": "position",
+      "label": "Widget Position",
+      "options": [
+        {
+          "value": "bottom-right",
+          "label": "Bottom Right"
+        },
+        {
+          "value": "bottom-left",
+          "label": "Bottom Left"
+        }
+      ],
+      "default": "bottom-right"
+    },
+    {
+      "type": "header",
+      "content": "Border & Colors"
+    },
+    {
+      "type": "color_background",
+      "id": "border_gradient",
+      "label": "Border Gradient / Color",
+      "default": "linear-gradient(45deg,#f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%)"
+    },
+    {
+      "type": "color",
+      "id": "border_color",
+      "label": "Solid Border Color (Optional)",
+      "info": "Overrides gradient if selected"
+    },
+    {
+      "type": "header",
+      "content": "Desktop Size & Spacing"
+    },
+    {
+      "type": "range",
+      "id": "width",
+      "label": "Video Width (px)",
+      "min": 100,
+      "max": 300,
+      "step": 10,
+      "default": 140
+    },
+    {
+      "type": "range",
+      "id": "offset_x",
+      "label": "Side Margin (px)",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "offset_y",
+      "label": "Bottom Margin (px)",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 30
+    },
+    {
+      "type": "header",
+      "content": "Mobile Size & Spacing"
+    },
+    {
+      "type": "range",
+      "id": "mobile_width",
+      "label": "Mobile Video Width (px)",
+      "min": 80,
+      "max": 200,
+      "step": 5,
+      "default": 100
+    },
+    {
+      "type": "range",
+      "id": "mobile_offset_x",
+      "label": "Mobile Side Margin (px)",
+      "min": 0,
+      "max": 50,
+      "step": 2,
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "mobile_offset_y",
+      "label": "Mobile Bottom Margin (px)",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 20
+    }
+  ],
+  "presets": [
+    {
+      "name": "ASI - Float Reel #1",
+      "category": "Custom Sections"
+    }
+  ]
+}
+{% endschema %}

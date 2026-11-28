@@ -1,0 +1,309 @@
+{%- comment -%} Section: ASI - Luxury Countd #1 | ID: luxury-countdown-hero {%- endcomment -%}
+{% comment %}
+  Prime Section Hub — Luxury Countdown Hero
+  Full-width hero banner with animated number-slide countdown, background image, overlay, heading and CTA.
+{% endcomment %}
+
+<div
+  class="lch-section"
+  id="lch-{{ section.id }}"
+  style="
+    --lch-overlay-color: {{ section.settings.overlay_color }};
+    --lch-overlay-opacity: {{ section.settings.overlay_opacity | divided_by: 100.0 }};
+    --lch-text-color: {{ section.settings.text_color }};
+    --lch-eyebrow-color: {{ section.settings.eyebrow_color }};
+    --lch-number-color: {{ section.settings.number_color }};
+    --lch-label-color: {{ section.settings.label_color }};
+    --lch-sep-color: {{ section.settings.separator_color }};
+    --lch-btn-bg: {{ section.settings.btn_bg_color }};
+    --lch-btn-text: {{ section.settings.btn_text_color }};
+    --lch-btn-hover: {{ section.settings.btn_hover_color }};
+    --lch-max-w: {{ section.settings.container_width }}px;
+    --lch-pt: {{ section.settings.padding_top }}px;
+    --lch-pb: {{ section.settings.padding_bottom }}px;
+    --lch-min-h: {{ section.settings.min_height }}px;
+  "
+>
+  {%- if section.settings.bg_image != blank -%}
+    <div class="lch-bg">
+      {{ section.settings.bg_image | image_url: width: 2400 | image_tag:
+        loading: 'lazy',
+        class: 'lch-bg-img',
+        sizes: '100vw',
+        widths: '800, 1200, 1600, 2000, 2400'
+      }}
+    </div>
+  {%- endif -%}
+  <div class="lch-overlay"></div>
+
+  <div class="lch-container">
+
+    {%- comment -%} LEFT: Text Content {%- endcomment -%}
+    <div class="lch-content">
+      {%- if section.settings.eyebrow != blank -%}
+        <span class="lch-eyebrow">{{ section.settings.eyebrow | escape }}</span>
+      {%- endif -%}
+      {%- if section.settings.heading != blank -%}
+        <h2 class="lch-heading">{{ section.settings.heading | escape }}</h2>
+      {%- endif -%}
+      {%- if section.settings.description != blank -%}
+        <p class="lch-desc">{{ section.settings.description | escape }}</p>
+      {%- endif -%}
+      {%- if section.settings.btn_label != blank -%}
+        <a href="{{ section.settings.btn_url | default: '#' }}" class="lch-btn">
+          {{ section.settings.btn_label | escape }}
+        </a>
+      {%- endif -%}
+    </div>
+
+    {%- comment -%} RIGHT: Countdown Timer {%- endcomment -%}
+    <div
+      class="lch-timer"
+      id="lchTimer-{{ section.id }}"
+      data-end="{{ section.settings.end_date }}"
+    >
+      <div class="lch-unit">
+        <div class="lch-flip-box">
+          <span class="lch-num" id="lch-d-{{ section.id }}">00</span>
+        </div>
+        <span class="lch-label">{{ section.settings.label_days | default: 'DAYS' | escape }}</span>
+      </div>
+
+      <div class="lch-sep">:</div>
+
+      <div class="lch-unit">
+        <div class="lch-flip-box">
+          <span class="lch-num" id="lch-h-{{ section.id }}">00</span>
+        </div>
+        <span class="lch-label">{{ section.settings.label_hours | default: 'HOURS' | escape }}</span>
+      </div>
+
+      <div class="lch-sep">:</div>
+
+      <div class="lch-unit">
+        <div class="lch-flip-box">
+          <span class="lch-num" id="lch-m-{{ section.id }}">00</span>
+        </div>
+        <span class="lch-label">{{ section.settings.label_mins | default: 'MIN' | escape }}</span>
+      </div>
+
+      <div class="lch-sep">:</div>
+
+      <div class="lch-unit">
+        <div class="lch-flip-box">
+          <span class="lch-num" id="lch-s-{{ section.id }}">00</span>
+        </div>
+        <span class="lch-label">{{ section.settings.label_secs | default: 'SEC' | escape }}</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "ASI - Luxury Countd #1",
+  "tag": "section",
+  "class": "section-luxury-countdown-hero",
+  "stylesheet": "luxury-countdown-hero.css",
+  "javascript": "luxury-countdown-hero.js",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Background"
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_image",
+      "label": "Background Image",
+      "info": "1920 x 1080px (16:9) recommended"
+    },
+    {
+      "type": "color",
+      "id": "overlay_color",
+      "label": "Overlay Color",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "unit": "%",
+      "label": "Overlay Opacity",
+      "default": 40
+    },
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow Text",
+      "default": "SPECIAL"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "BIRTHDAY SALE"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Shop our selection of exclusive rings, earrings, bracelets and necklaces at reduced prices during our Birthday Sale. Hurry up!"
+    },
+    {
+      "type": "text",
+      "id": "btn_label",
+      "label": "Button Label",
+      "default": "Shop Now"
+    },
+    {
+      "type": "url",
+      "id": "btn_url",
+      "label": "Button Link"
+    },
+    {
+      "type": "header",
+      "content": "Countdown Timer"
+    },
+    {
+      "type": "text",
+      "id": "end_date",
+      "label": "End Date & Time",
+      "info": "Format: YYYY-MM-DDTHH:MM:SS e.g. 2025-12-31T23:59:59",
+      "default": "2025-12-31T23:59:59"
+    },
+    {
+      "type": "text",
+      "id": "label_days",
+      "label": "Days Label",
+      "default": "DAYS"
+    },
+    {
+      "type": "text",
+      "id": "label_hours",
+      "label": "Hours Label",
+      "default": "HOURS"
+    },
+    {
+      "type": "text",
+      "id": "label_mins",
+      "label": "Minutes Label",
+      "default": "MIN"
+    },
+    {
+      "type": "text",
+      "id": "label_secs",
+      "label": "Seconds Label",
+      "default": "SEC"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Heading & Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "eyebrow_color",
+      "label": "Eyebrow Color",
+      "default": "#bbbbbb"
+    },
+    {
+      "type": "color",
+      "id": "number_color",
+      "label": "Countdown Number Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "label_color",
+      "label": "Countdown Label Color",
+      "default": "#999999"
+    },
+    {
+      "type": "color",
+      "id": "separator_color",
+      "label": "Separator ( : ) Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "btn_bg_color",
+      "label": "Button Background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "btn_text_color",
+      "label": "Button Text",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "btn_hover_color",
+      "label": "Button Hover Background",
+      "default": "#e5e5e5"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "range",
+      "id": "min_height",
+      "min": 300,
+      "max": 800,
+      "step": 20,
+      "unit": "px",
+      "label": "Minimum Section Height",
+      "default": 500
+    },
+    {
+      "type": "range",
+      "id": "container_width",
+      "min": 800,
+      "max": 1800,
+      "step": 40,
+      "unit": "px",
+      "label": "Max Container Width",
+      "default": 1400
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 80
+    }
+  ],
+  "presets": [
+    {
+      "name": "ASI - Luxury Countd #1",
+      "category": "Promotional"
+    }
+  ]
+}
+{% endschema %}

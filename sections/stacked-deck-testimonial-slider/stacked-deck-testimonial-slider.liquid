@@ -1,0 +1,331 @@
+{%- comment -%} Section: ASI - Stacked Review #1 | ID: stacked-deck-testimonial-slider {%- endcomment -%}
+{% comment %}
+  Stacked Card Deck Testimonial Slider
+  Prime Section Hub
+  3D Card Shuffle Deck Testimonial Showcase with smooth slide-out re-indexing animation.
+{% endcomment %}
+
+<div
+  class="sdt-section sdt-section-{{ section.id }} color-{{ section.settings.color_scheme | default: 'scheme-1' }} gradient"
+  id="sdt-section-{{ section.id }}"
+  style="
+    --sdt-bg-1: {{ section.settings.bg_gradient_start | default: '#42292d' }};
+    --sdt-bg-2: {{ section.settings.bg_gradient_end | default: '#1a162b' }};
+    --sdt-text-color: {{ section.settings.text_color | default: '#ffffff' }};
+    --sdt-star-color: {{ section.settings.star_color | default: '#ff9500' }};
+    --sdt-pad-top: {{ section.settings.padding_top }}px;
+    --sdt-pad-bottom: {{ section.settings.padding_bottom }}px;
+    --sdt-max-w: {{ section.settings.max_width }}px;
+  "
+>
+  <div class="sdt-container {% if section.settings.enable_full_width %}sdt-container--full-width{% endif %}">
+    <div
+      class="sdt-box"
+      data-autoplay="{{ section.settings.autoplay }}"
+      data-speed="{{ section.settings.autoplay_speed | default: 5 }}"
+    >
+      <div class="sdt-grid">
+        {% comment %} Left Column: 3D Stacked Card Deck {% endcomment %}
+        <div class="sdt-deck-col">
+          <div class="sdt-deck">
+            {% if section.blocks.size > 0 %}
+              {% for block in section.blocks %}
+                {% if block.type == 'testimonial_slide' %}
+                  <div
+                    class="sdt-card {% if forloop.first %}sdt-card--active{% endif %}"
+                    data-slide-index="{{ forloop.index0 }}"
+                    style="--card-init-idx: {{ forloop.index0 }};"
+                    {{ block.shopify_attributes }}
+                  >
+                    <div class="sdt-card-inner">
+                      {% if block.settings.image != blank %}
+                        <img
+                          src="{{ block.settings.image | image_url: width: 800 }}"
+                          alt="{{ block.settings.author_name | escape }}"
+                          loading="lazy"
+                          class="sdt-img"
+                          width="800"
+                          height="800"
+                        >
+                      {% else %}
+                        {%- assign pi = forloop.index0 | modulo: 6 | plus: 1 -%}
+                        {{ 'collection-' | append: pi | placeholder_svg_tag: 'sdt-img sdt-placeholder' }}
+                      {% endif %}
+                    </div>
+                  </div>
+                {% endif %}
+              {% endfor %}
+            {% else %}
+              {% for i in (1..3) %}
+                {%- assign pi = forloop.index0 | modulo: 6 | plus: 1 -%}
+                <div class="sdt-card {% if forloop.first %}sdt-card--active{% endif %}" data-slide-index="{{ forloop.index0 }}">
+                  <div class="sdt-card-inner">
+                    {{ 'collection-' | append: pi | placeholder_svg_tag: 'sdt-img sdt-placeholder' }}
+                  </div>
+                </div>
+              {% endfor %}
+            {% endif %}
+          </div>
+        </div>
+
+        {% comment %} Right Column: Review Quote & Nav Pill {% endcomment %}
+        <div class="sdt-content-col">
+          {% comment %} Slides Text Container {% endcomment %}
+          <div class="sdt-text-slides">
+            {% if section.blocks.size > 0 %}
+              {% for block in section.blocks %}
+                {% if block.type == 'testimonial_slide' %}
+                  <div
+                    class="sdt-text-slide {% if forloop.first %}sdt-text-slide--active{% endif %}"
+                    data-slide-index="{{ forloop.index0 }}"
+                  >
+                    {% comment %} Rating Stars {% endcomment %}
+                    <div class="sdt-stars" aria-label="{{ block.settings.rating }} out of 5 stars">
+                      {% assign rating_num = block.settings.rating | default: 5 %}
+                      {% for star in (1..rating_num) %}
+                        <span class="sdt-star">★</span>
+                      {% endfor %}
+                    </div>
+
+                    {% comment %} Quote Body {% endcomment %}
+                    {% if block.settings.quote != blank %}
+                      <p class="sdt-quote">{{ block.settings.quote }}</p>
+                    {% endif %}
+
+                    {% comment %} Author Info Row {% endcomment %}
+                    <div class="sdt-author-wrap">
+                      <div class="sdt-author-badge">
+                        <svg class="sdt-badge-check" viewBox="0 0 24 24" width="15" height="15" fill="#00d084">
+                          <circle cx="12" cy="12" r="10" fill="#00d084"/>
+                          <path d="M9 12l2 2 4-4" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <span class="sdt-author-name">{{ block.settings.author_name }}</span>
+                      </div>
+                      {% if block.settings.product_title != blank %}
+                        <div class="sdt-purchased-tag">
+                          Purchased items: <span class="sdt-prod-title">{{ block.settings.product_title }}</span>
+                        </div>
+                      {% endif %}
+                    </div>
+                  </div>
+                {% endif %}
+              {% endfor %}
+            {% else %}
+              <div class="sdt-text-slide sdt-text-slide--active" data-slide-index="0">
+                <div class="sdt-stars">★★★★★</div>
+                <p class="sdt-quote">The sound quality blew me away! The headphones are lightweight yet deliver powerful bass and crisp highs.</p>
+                <div class="sdt-author-wrap">
+                  <div class="sdt-author-badge">
+                    <span class="sdt-author-name">Sarah K.</span>
+                  </div>
+                  <div class="sdt-purchased-tag">Purchased items: TimeCore Active S1</div>
+                </div>
+              </div>
+            {% endif %}
+          </div>
+
+          {% comment %} Navigation Control Pill {% endcomment %}
+          <div class="sdt-nav-pill">
+            <button class="sdt-nav-btn sdt-nav-btn--prev" type="button" aria-label="Previous slide">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 5 12 12 5"></polyline>
+              </svg>
+            </button>
+            <div class="sdt-nav-progress">
+              <div class="sdt-nav-bar"></div>
+            </div>
+            <button class="sdt-nav-btn sdt-nav-btn--next" type="button" aria-label="Next slide">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "ASI - Stacked Review #1",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Layout Settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_full_width",
+      "label": "Enable Full Width Layout",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "min": 900,
+      "max": 1400,
+      "step": 50,
+      "unit": "px",
+      "label": "Maximum Width",
+      "default": 1150
+    },
+    {
+      "type": "header",
+      "content": "Slider Settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "Enable Auto Play",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "autoplay_speed",
+      "min": 3,
+      "max": 10,
+      "step": 1,
+      "unit": "s",
+      "label": "Auto Play Duration",
+      "default": 5
+    },
+    {
+      "type": "header",
+      "content": "Color Settings"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color Scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "color",
+      "id": "bg_gradient_start",
+      "label": "Gradient Background Start",
+      "default": "#3d2528"
+    },
+    {
+      "type": "color",
+      "id": "bg_gradient_end",
+      "label": "Gradient Background End",
+      "default": "#1a162b"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "star_color",
+      "label": "Rating Star Color",
+      "default": "#ff9500"
+    },
+    {
+      "type": "header",
+      "content": "Section Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Top Padding",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom Padding",
+      "default": 60
+    }
+  ],
+  "blocks": [
+    {
+      "type": "testimonial_slide",
+      "name": "Testimonial Slide",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Card Image",
+          "info": "1000 x 1000px (1:1) recommended"
+        },
+        {
+          "type": "text",
+          "id": "author_name",
+          "label": "Author Name",
+          "default": "Sarah K."
+        },
+        {
+          "type": "text",
+          "id": "product_title",
+          "label": "Purchased Product Name",
+          "default": "TimeCore Active S1"
+        },
+        {
+          "type": "textarea",
+          "id": "quote",
+          "label": "Testimonial Quote",
+          "default": "The sound quality blew me away! The headphones are lightweight yet deliver powerful bass and crisp highs. I can wear them for hours without any discomfort—perfect for both work and workouts."
+        },
+        {
+          "type": "range",
+          "id": "rating",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "label": "Star Rating",
+          "default": 5
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "ASI - Stacked Review #1",
+      "category": "Testimonials",
+      "blocks": [
+        {
+          "type": "testimonial_slide",
+          "settings": {
+            "author_name": "Sarah K.",
+            "product_title": "TimeCore Active S1",
+            "quote": "The sound quality blew me away! The headphones are lightweight yet deliver powerful bass and crisp highs. I can wear them for hours without any discomfort—perfect for both work and workouts.",
+            "rating": 5
+          }
+        },
+        {
+          "type": "testimonial_slide",
+          "settings": {
+            "author_name": "Mia L.",
+            "product_title": "UltraComfort S88 Plus",
+            "quote": "These headphones are a game-changer for the gym. Sweat-resistant, durable, and the battery life is unbelievable. I've gone through multiple sessions without needing a recharge.",
+            "rating": 5
+          }
+        },
+        {
+          "type": "testimonial_slide",
+          "settings": {
+            "author_name": "Daniel R.",
+            "product_title": "QuietDot S3",
+            "quote": "Finally found a speaker that's both compact and powerful! The design is sleek, the connection is instant, and the sound fills the room. Friends always ask me where I got it.",
+            "rating": 5
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

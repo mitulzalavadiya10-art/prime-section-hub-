@@ -1,0 +1,612 @@
+{%- comment -%} Section: ASI - Luxury Dynamic #1 | ID: luxury-dynamic-header {%- endcomment -%}
+{%- comment -%}
+  Luxury Dynamic Overlay Header — Maison STRASS Inspired
+  Ultra-luxury sticky header with seamless transparent-to-solid transitions,
+  slide-out navigation drawer with multi-level nesting, live search overlay,
+  and native Shopify localization/cart integration.
+{%- endcomment -%}
+
+{%- assign is_index = false -%}
+{%- if request.page_type == 'index' or template.name == 'index' or template == 'index' -%}
+  {%- assign is_index = true -%}
+{%- endif -%}
+
+<header
+  id="LuxuryHeader-{{ section.id }}"
+  class="ld-header {% if section.settings.enable_transparent and is_index %}ld-header--transparent-init{% endif %} {% if section.settings.enable_sticky %}ld-header--sticky{% endif %}"
+  data-section-id="{{ section.id }}"
+  data-transparent="{{ section.settings.enable_transparent }}"
+  data-sticky="{{ section.settings.enable_sticky }}"
+  style="
+    --ld-trans-text: {{ section.settings.transparent_text_color }};
+    --ld-scrolled-bg: {{ section.settings.scrolled_bg_color }};
+    --ld-scrolled-text: {{ section.settings.scrolled_text_color }};
+    --ld-border-color: {{ section.settings.border_bottom_color }};
+    --ld-drawer-bg: {{ section.settings.drawer_bg_color }};
+    --ld-drawer-text: {{ section.settings.drawer_text_color }};
+    --ld-logo-width: {{ section.settings.logo_width }}px;
+    --ld-logo-mobile-width: {{ section.settings.logo_mobile_width }}px;
+    --ld-header-height: {{ section.settings.header_height }}px;
+  "
+>
+  <div class="ld-header__container">
+    
+    <!-- LEFT: HAMBURGER TRIGGER -->
+    <div class="ld-header__left">
+      <button
+        type="button"
+        class="ld-hamburger-btn"
+        aria-label="Open Navigation Menu"
+        aria-expanded="false"
+        aria-controls="LuxuryDrawer-{{ section.id }}"
+      >
+        <span class="ld-hamburger-line ld-hamburger-line--top"></span>
+        <span class="ld-hamburger-line ld-hamburger-line--mid"></span>
+        <span class="ld-hamburger-line ld-hamburger-line--bot"></span>
+      </button>
+
+      {%- if section.settings.menu != blank and section.settings.desktop_nav_mode == 'inline' -%}
+        <nav class="ld-inline-nav" aria-label="Desktop Navigation">
+          <ul class="ld-inline-nav__list">
+            {%- for link in linklists[section.settings.menu].links limit: 4 -%}
+              <li class="ld-inline-nav__item">
+                <a href="{{ link.url }}" class="ld-inline-nav__link">{{ link.title | upcase }}</a>
+              </li>
+            {%- endfor -%}
+          </ul>
+        </nav>
+      {%- endif -%}
+    </div>
+
+    <!-- CENTER: BRAND LOGO -->
+    <div class="ld-header__center">
+      <a href="{{ routes.root_url }}" class="ld-logo-link" aria-label="{{ shop.name }}">
+        {%- if section.settings.logo != blank -%}
+          <img
+            src="{{ section.settings.logo | image_url: width: 400 }}"
+            alt="{{ section.settings.logo.alt | default: shop.name }}"
+            class="ld-logo-img ld-logo-img--main"
+            width="{{ section.settings.logo_width }}"
+            loading="eager"
+          >
+          {%- if section.settings.logo_transparent != blank -%}
+            <img
+              src="{{ section.settings.logo_transparent | image_url: width: 400 }}"
+              alt="{{ section.settings.logo_transparent.alt | default: shop.name }}"
+              class="ld-logo-img ld-logo-img--transparent"
+              width="{{ section.settings.logo_width }}"
+              loading="eager"
+            >
+          {%- endif -%}
+        {%- else -%}
+          <span class="ld-logo-text">{{ section.settings.brand_name | default: shop.name | upcase }}</span>
+        {%- endif -%}
+      </a>
+    </div>
+
+    <!-- RIGHT: TOOLS (LOCALIZATION, ACCOUNT, SEARCH, CART) -->
+    <div class="ld-header__right">
+      
+      <!-- Country / Currency Selector -->
+      {%- if section.settings.show_currency -%}
+        <div class="ld-localization-wrapper">
+          <button
+            type="button"
+            class="ld-localization-btn"
+            aria-expanded="false"
+            aria-haspopup="listbox"
+            aria-label="Currency Selector"
+          >
+            <span class="ld-flag-icon">🇫🇷</span>
+            <span class="ld-currency-code">{{ localization.country.currency.iso_code | default: 'EUR' }} {{ localization.country.currency.symbol | default: '€' }}</span>
+            <svg class="ld-dropdown-chevron" width="8" height="5" viewBox="0 0 8 5" fill="none">
+              <path d="M1 1L4 4L7 1" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+
+          <!-- Dropdown List -->
+          <div class="ld-localization-dropdown" role="listbox">
+            <div class="ld-localization-dropdown__inner">
+              <span class="ld-dropdown-heading">Select Country / Currency</span>
+              {%- if localization.available_countries.size > 0 -%}
+                {%- form 'localization', id: 'HeaderLocalizationForm' -%}
+                  <input type="hidden" name="country_code" value="{{ localization.country.iso_code }}">
+                  <ul class="ld-currency-list">
+                    {%- for country in localization.available_countries -%}
+                      <li>
+                        <button
+                          type="submit"
+                          name="country_code"
+                          value="{{ country.iso_code }}"
+                          class="ld-currency-option {% if country.iso_code == localization.country.iso_code %}ld-currency-option--active{% endif %}"
+                        >
+                          <span class="ld-option-name">{{ country.name }}</span>
+                          <span class="ld-option-currency">{{ country.currency.iso_code }} ({{ country.currency.symbol }})</span>
+                        </button>
+                      </li>
+                    {%- endfor -%}
+                  </ul>
+                {%- endform -%}
+              {%- else -%}
+                <ul class="ld-currency-list">
+                  <li><a href="#" class="ld-currency-option ld-currency-option--active"><span>🇫🇷 France</span> <span>EUR (€)</span></a></li>
+                  <li><a href="#" class="ld-currency-option"><span>🇺🇸 United States</span> <span>USD ($)</span></a></li>
+                  <li><a href="#" class="ld-currency-option"><span>🇬🇧 United Kingdom</span> <span>GBP (£)</span></a></li>
+                  <li><a href="#" class="ld-currency-option"><span>🇩🇪 Germany</span> <span>EUR (€)</span></a></li>
+                  <li><a href="#" class="ld-currency-option"><span>🇨🇭 Switzerland</span> <span>CHF</span></a></li>
+                  <li><a href="#" class="ld-currency-option"><span>🇯🇵 Japan</span> <span>JPY (¥)</span></a></li>
+                </ul>
+              {%- endif -%}
+            </div>
+          </div>
+        </div>
+      {%- endif -%}
+
+      <!-- Customer Account / Login -->
+      {%- if section.settings.show_account and shop.customer_accounts_enabled or section.settings.force_show_account -%}
+        <div class="ld-account-wrapper">
+          <a
+            href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}"
+            class="ld-account-link"
+            aria-label="Account Login"
+          >
+            <span class="ld-account-text">
+              {%- if customer -%}
+                ACCOUNT
+              {%- else -%}
+                LOGIN
+              {%- endif -%}
+            </span>
+          </a>
+        </div>
+      {%- endif -%}
+
+      <!-- Search Trigger -->
+      {%- if section.settings.show_search -%}
+        <button
+          type="button"
+          class="ld-search-btn"
+          aria-label="Search"
+          aria-expanded="false"
+        >
+          <span class="ld-search-text">SEARCH</span>
+          <svg class="ld-search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+      {%- endif -%}
+
+      <!-- Cart Trigger / Badge -->
+      {%- if section.settings.show_cart -%}
+        <a href="{{ routes.cart_url }}" class="ld-cart-link" aria-label="Shopping Cart">
+          {%- if section.settings.cart_style == 'text' -%}
+            <span class="ld-cart-text">CART (<span class="ld-cart-count">{{ cart.item_count | default: 0 }}</span>)</span>
+          {%- else -%}
+            <div class="ld-cart-icon-wrap">
+              <svg class="ld-cart-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <path d="M16 10a4 4 0 0 1-8 0"></path>
+              </svg>
+              <span class="ld-cart-bubble">{{ cart.item_count | default: 0 }}</span>
+            </div>
+          {%- endif -%}
+        </a>
+      {%- endif -%}
+
+    </div>
+  </div>
+
+  <!-- ─── SLIDE-OUT NAVIGATION DRAWER ─── -->
+  <div id="LuxuryDrawer-{{ section.id }}" class="ld-drawer" aria-hidden="true" role="dialog">
+    <div class="ld-drawer__backdrop"></div>
+    <div class="ld-drawer__panel">
+      
+      <!-- Drawer Header with Close Button -->
+      <div class="ld-drawer__header">
+        <button type="button" class="ld-drawer__close" aria-label="Close Menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Drawer Main Navigation List -->
+      <div class="ld-drawer__body">
+        <nav class="ld-drawer-nav" aria-label="Main Navigation">
+          <ul class="ld-drawer-nav__list">
+            {%- if section.settings.menu != blank and linklists[section.settings.menu].links.size > 0 -%}
+              {%- for link in linklists[section.settings.menu].links -%}
+                <li class="ld-drawer-nav__item {% if link.links != blank %}ld-drawer-nav__item--has-sub{% endif %}">
+                  {%- if link.links != blank -%}
+                    <button type="button" class="ld-drawer-nav__btn" aria-expanded="false">
+                      <span class="ld-drawer-nav__title">{{ link.title | upcase }}</span>
+                      <svg class="ld-drawer-nav__arrow" width="7" height="11" viewBox="0 0 7 11" fill="none">
+                        <path d="M1 1L5.5 5.5L1 10" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                    </button>
+                    <!-- Level 2 Submenu Accordion -->
+                    <div class="ld-drawer-sub">
+                      <ul class="ld-drawer-sub__list">
+                        {%- for child_link in link.links -%}
+                          <li class="ld-drawer-sub__item {% if child_link.links != blank %}ld-drawer-sub__item--has-grandchild{% endif %}">
+                            {%- if child_link.links != blank -%}
+                              <button type="button" class="ld-drawer-sub__btn" aria-expanded="false">
+                                <span>{{ child_link.title | upcase }}</span>
+                                <svg width="6" height="9" viewBox="0 0 7 11" fill="none">
+                                  <path d="M1 1L5.5 5.5L1 10" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                              </button>
+                              <!-- Level 3 Grandchild Submenu -->
+                              <ul class="ld-drawer-grandchild__list">
+                                {%- for grandchild_link in child_link.links -%}
+                                  <li>
+                                    <a href="{{ grandchild_link.url }}" class="ld-drawer-grandchild__link">{{ grandchild_link.title }}</a>
+                                  </li>
+                                {%- endfor -%}
+                              </ul>
+                            {%- else -%}
+                              <a href="{{ child_link.url }}" class="ld-drawer-sub__link">{{ child_link.title }}</a>
+                            {%- endif -%}
+                          </li>
+                        {%- endfor -%}
+                      </ul>
+                    </div>
+                  {%- else -%}
+                    <a href="{{ link.url }}" class="ld-drawer-nav__link">
+                      <span class="ld-drawer-nav__title">{{ link.title | upcase }}</span>
+                    </a>
+                  {%- endif -%}
+                </li>
+              {%- endfor -%}
+            {%- else -%}
+              <!-- Default Luxury Fallback Links if no menu selected -->
+              <li class="ld-drawer-nav__item ld-drawer-nav__item--has-sub">
+                <button type="button" class="ld-drawer-nav__btn" aria-expanded="false">
+                  <span class="ld-drawer-nav__title">JEWELRY</span>
+                  <svg class="ld-drawer-nav__arrow" width="7" height="11" viewBox="0 0 7 11" fill="none"><path d="M1 1L5.5 5.5L1 10" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <div class="ld-drawer-sub">
+                  <ul class="ld-drawer-sub__list">
+                    <li><a href="/collections/all" class="ld-drawer-sub__link">All Fine Jewelry</a></li>
+                    <li><a href="/collections/rings" class="ld-drawer-sub__link">Diamond Rings</a></li>
+                    <li><a href="/collections/necklaces" class="ld-drawer-sub__link">Gold Necklaces & Pendants</a></li>
+                    <li><a href="/collections/earrings" class="ld-drawer-sub__link">Sculptural Earrings</a></li>
+                    <li><a href="/collections/bracelets" class="ld-drawer-sub__link">Cuffs & Bangles</a></li>
+                  </ul>
+                </div>
+              </li>
+              <li class="ld-drawer-nav__item ld-drawer-nav__item--has-sub">
+                <button type="button" class="ld-drawer-nav__btn" aria-expanded="false">
+                  <span class="ld-drawer-nav__title">COLLECTIONS</span>
+                  <svg class="ld-drawer-nav__arrow" width="7" height="11" viewBox="0 0 7 11" fill="none"><path d="M1 1L5.5 5.5L1 10" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <div class="ld-drawer-sub">
+                  <ul class="ld-drawer-sub__list">
+                    <li><a href="/collections/autumn-capsule" class="ld-drawer-sub__link">Autumn Couture Capsule</a></li>
+                    <li><a href="/collections/solitaire" class="ld-drawer-sub__link">The Solitaire Collection</a></li>
+                    <li><a href="/collections/heritage" class="ld-drawer-sub__link">Heritage High Craft</a></li>
+                  </ul>
+                </div>
+              </li>
+              <li class="ld-drawer-nav__item">
+                <a href="/blogs/news" class="ld-drawer-nav__link"><span class="ld-drawer-nav__title">MAGAZINE</span></a>
+              </li>
+              <li class="ld-drawer-nav__item">
+                <a href="/pages/about" class="ld-drawer-nav__link"><span class="ld-drawer-nav__title">ABOUT</span></a>
+              </li>
+              <li class="ld-drawer-nav__item">
+                <a href="/pages/faq" class="ld-drawer-nav__link"><span class="ld-drawer-nav__title">FAQ</span></a>
+              </li>
+              <li class="ld-drawer-nav__item ld-drawer-nav__item--has-sub">
+                <button type="button" class="ld-drawer-nav__btn" aria-expanded="false">
+                  <span class="ld-drawer-nav__title">PRESETS</span>
+                  <svg class="ld-drawer-nav__arrow" width="7" height="11" viewBox="0 0 7 11" fill="none"><path d="M1 1L5.5 5.5L1 10" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <div class="ld-drawer-sub">
+                  <ul class="ld-drawer-sub__list">
+                    <li><a href="#" class="ld-drawer-sub__link">Bridal Lookbook</a></li>
+                    <li><a href="#" class="ld-drawer-sub__link">Gift Curation</a></li>
+                  </ul>
+                </div>
+              </li>
+            {%- endif -%}
+          </ul>
+        </nav>
+      </div>
+
+      <!-- Drawer Footer with Account & Currency -->
+      <div class="ld-drawer__footer">
+        {%- if section.settings.show_account -%}
+          <a href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}" class="ld-drawer-account">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            <span>{%- if customer -%}ACCOUNT{%- else -%}LOGIN{%- endif -%}</span>
+          </a>
+        {%- endif -%}
+
+        {%- if section.settings.show_currency -%}
+          <div class="ld-drawer-currency">
+            <button type="button" class="ld-drawer-currency-btn" aria-label="Change Currency">
+              <span class="ld-flag-icon">🇫🇷</span>
+              <span class="ld-currency-text">EUR €</span>
+              <svg width="8" height="5" viewBox="0 0 8 5" fill="none"><path d="M1 1L4 4L7 1" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+        {%- endif -%}
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ─── LIVE SEARCH MODAL OVERLAY ─── -->
+  {%- if section.settings.show_search -%}
+    <div id="LuxurySearchModal-{{ section.id }}" class="ld-search-modal" aria-hidden="true" role="dialog">
+      <div class="ld-search-modal__backdrop"></div>
+      <div class="ld-search-modal__panel">
+        <div class="ld-search-modal__container">
+          
+          <div class="ld-search-modal__header">
+            <span class="ld-search-modal__eyebrow">EXPLORE STORE</span>
+            <button type="button" class="ld-search-modal__close" aria-label="Close Search">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+          </div>
+
+          <form action="{{ routes.search_url }}" method="get" role="search" class="ld-search-form">
+            <input type="hidden" name="type" value="product">
+            <div class="ld-search-input-wrap">
+              <svg class="ld-search-input-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input
+                type="search"
+                name="q"
+                placeholder="Search jewelry, collections, gemstones..."
+                class="ld-search-input"
+                autocomplete="off"
+                autocorrect="off"
+                spellcheck="false"
+              >
+              <button type="submit" class="ld-search-submit" aria-label="Submit Search">
+                <span>DISCOVER</span>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+              </button>
+            </div>
+          </form>
+
+          <!-- Quick Suggestion Tags -->
+          <div class="ld-search-quick">
+            <span class="ld-search-quick__label">TRENDING SEARCHES:</span>
+            <div class="ld-search-quick__tags">
+              <a href="{{ routes.search_url }}?q=Diamond+Rings" class="ld-quick-tag">Diamond Rings</a>
+              <a href="{{ routes.search_url }}?q=18K+Gold+Earrings" class="ld-quick-tag">18K Gold Earrings</a>
+              <a href="{{ routes.search_url }}?q=Tennis+Bracelets" class="ld-quick-tag">Tennis Bracelets</a>
+              <a href="{{ routes.search_url }}?q=Solitaire+Pendant" class="ld-quick-tag">Solitaire Pendant</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  {%- endif -%}
+
+</header>
+
+{% schema %}
+{
+  "name": "ASI - Luxury Dynamic #1",
+  "tag": "section",
+  "class": "section-luxury-dynamic-header",
+  "enabled_on": {
+    "templates": [
+      "*"
+    ],
+    "groups": [
+      "header"
+    ]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "Behavior & Stickiness"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_transparent",
+      "label": "Transparent Overlay at Top of Page",
+      "default": true,
+      "info": "Overlays cleanly over your top Hero Banner before user scrolls down."
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_sticky",
+      "label": "Sticky Header on Scroll",
+      "default": true,
+      "info": "Pins header to top with smooth glassmorphic solid background transition."
+    },
+    {
+      "type": "range",
+      "id": "header_height",
+      "min": 50,
+      "max": 90,
+      "step": 2,
+      "unit": "px",
+      "label": "Header Height",
+      "default": 64
+    },
+    {
+      "type": "header",
+      "content": "Logo & Brand Identity"
+    },
+    {
+      "type": "text",
+      "id": "brand_name",
+      "label": "Brand Name (Text Fallback)",
+      "default": "STRASS"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Main Brand Logo",
+      "info": "300 x 100px (PNG with transparent background) recommended"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo_transparent",
+      "label": "Alternate White Logo (For Transparent Mode)",
+      "info": "300 x 100px (PNG with transparent background) recommended"
+    },
+    {
+      "type": "range",
+      "id": "logo_width",
+      "min": 60,
+      "max": 240,
+      "step": 5,
+      "unit": "px",
+      "label": "Logo Width (Desktop)",
+      "default": 110
+    },
+    {
+      "type": "range",
+      "id": "logo_mobile_width",
+      "min": 50,
+      "max": 180,
+      "step": 5,
+      "unit": "px",
+      "label": "Logo Width (Mobile)",
+      "default": 85
+    },
+    {
+      "type": "header",
+      "content": "Navigation & Drawer"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Main Navigation Menu",
+      "default": "main-menu"
+    },
+    {
+      "type": "select",
+      "id": "desktop_nav_mode",
+      "label": "Desktop Navigation Style",
+      "options": [
+        {
+          "value": "drawer",
+          "label": "Minimal Hamburger Drawer Only"
+        },
+        {
+          "value": "inline",
+          "label": "Hamburger Drawer + Inline Quick Links"
+        }
+      ],
+      "default": "drawer"
+    },
+    {
+      "type": "header",
+      "content": "Header Tools & Actions"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_currency",
+      "label": "Show Currency / Country Selector",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_account",
+      "label": "Show Customer Login Link",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "force_show_account",
+      "label": "Always Show Login in Theme Preview",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_search",
+      "label": "Show Search Button",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_cart",
+      "label": "Show Shopping Cart",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "cart_style",
+      "label": "Cart Button Format",
+      "options": [
+        {
+          "value": "text",
+          "label": "Text with Count — CART (0)"
+        },
+        {
+          "value": "icon",
+          "label": "Shopping Bag Icon with Count Badge"
+        }
+      ],
+      "default": "text"
+    },
+    {
+      "type": "header",
+      "content": "Colors & Styling"
+    },
+    {
+      "type": "color",
+      "id": "transparent_text_color",
+      "label": "Transparent Mode Text & Icons",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "scrolled_bg_color",
+      "label": "Scrolled Solid Background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "scrolled_text_color",
+      "label": "Scrolled Text & Icons",
+      "default": "#111111"
+    },
+    {
+      "type": "color",
+      "id": "border_bottom_color",
+      "label": "Scrolled Bottom Border / Separator",
+      "default": "rgba(0, 0, 0, 0.06)"
+    },
+    {
+      "type": "color",
+      "id": "drawer_bg_color",
+      "label": "Drawer Panel Background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "drawer_text_color",
+      "label": "Drawer Navigation Text",
+      "default": "#111111"
+    }
+  ],
+  "presets": [
+    {
+      "name": "ASI - Luxury Dynamic #1",
+      "category": "Header"
+    }
+  ]
+}
+{% endschema %}

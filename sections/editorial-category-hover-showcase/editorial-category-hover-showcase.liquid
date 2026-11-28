@@ -1,0 +1,581 @@
+{%- comment -%} Section: ASI - Category Hover #1 | ID: editorial-category-hover-showcase {%- endcomment -%}
+{%- style -%}
+  @import url('https://fonts.googleapis.com/css2?family=Marcellus&display=swap');
+
+  .echs-wrapper-{{ section.id }} {
+    --echs-bg-color: {{ section.settings.bg_color }};
+    --echs-text-color: {{ section.settings.text_color }};
+    --echs-dim-color: {{ section.settings.dim_color }};
+    --echs-eyebrow-color: {{ section.settings.eyebrow_color }};
+    --echs-font-size: {{ section.settings.font_size }}px;
+    --echs-font-size-mobile: {{ section.settings.font_size_mobile | default: 28 }}px;
+    --echs-eyebrow-size: {{ section.settings.eyebrow_size }}px;
+    --echs-dim-opacity: {{ section.settings.dim_opacity | divided_by: 100.0 }};
+    --echs-preview-max-width: {{ section.settings.preview_max_width }}px;
+    --echs-preview-top-offset: {{ section.settings.preview_top_offset }}%;
+    --echs-preview-radius: {{ section.settings.preview_radius }}px;
+    --echs-padding-top: {{ section.settings.padding_top }}px;
+    --echs-padding-bottom: {{ section.settings.padding_bottom }}px;
+    --echs-padding-horizontal: {{ section.settings.padding_horizontal }}px;
+    {%- if section.settings.full_width -%}
+      --echs-max-width: 100%;
+    {%- else -%}
+      --echs-max-width: {{ section.settings.max_width }}px;
+    {%- endif -%}
+
+    background-color: var(--echs-bg-color);
+    padding-top: var(--echs-padding-top);
+    padding-bottom: var(--echs-padding-bottom);
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .echs-container-{{ section.id }} {
+    max-width: var(--echs-max-width);
+    margin: 0 auto;
+    padding-left: var(--echs-padding-horizontal);
+    padding-right: var(--echs-padding-horizontal);
+    box-sizing: border-box;
+    position: relative;
+    z-index: 2;
+  }
+
+  .echs-eyebrow-{{ section.id }} {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: var(--echs-eyebrow-size);
+    color: var(--echs-eyebrow-color);
+    text-transform: lowercase;
+    margin-bottom: 24px;
+    letter-spacing: 0.01em;
+    font-weight: 400;
+  }
+
+  .echs-nav-wrap-{{ section.id }} {
+    position: relative;
+    width: 100%;
+    min-height: 280px;
+    display: flex;
+    align-items: center;
+  }
+
+  .echs-list-{{ section.id }} {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 16px;
+    row-gap: 8px;
+    width: 100%;
+    position: relative;
+    z-index: 5;
+  }
+
+  .echs-item-{{ section.id }} {
+    display: inline-block;
+  }
+
+  .echs-link-{{ section.id }} {
+    font-family: "Marcellus", Georgia, "Times New Roman", serif !important;
+    font-style: normal;
+    font-weight: 400;
+    font-size: var(--echs-font-size);
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    color: var(--echs-text-color);
+    text-decoration: none;
+    cursor: pointer;
+    display: inline-block;
+    transition: color 0.3s ease, opacity 0.3s ease, transform 0.3s ease;
+  }
+
+  /* Default state when no hover is active */
+  .echs-list-{{ section.id }} .echs-link-{{ section.id }} {
+    color: var(--echs-text-color);
+    opacity: 1;
+  }
+
+  /* Active JS hover state: Hovered item stays dark (#000000), unhovered items dim (#a0b2c6) */
+  .echs-list-{{ section.id }}.has-hovered .echs-link-{{ section.id }} {
+    color: var(--echs-dim-color) !important;
+    opacity: var(--echs-dim-opacity) !important;
+  }
+
+  .echs-list-{{ section.id }}.has-hovered .echs-item-{{ section.id }}.is-active .echs-link-{{ section.id }} {
+    color: var(--echs-text-color) !important;
+    opacity: 1 !important;
+    transform: scale(1.01);
+  }
+
+  /* Center Floating Image Preview Stage (Desktop Only) */
+  .echs-preview-stage-{{ section.id }} {
+    position: absolute;
+    top: var(--echs-preview-top-offset);
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: var(--echs-preview-max-width);
+    aspect-ratio: 3 / 4;
+    pointer-events: none;
+    z-index: 10;
+  }
+
+  .echs-preview-img-wrap-{{ section.id }} {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transform: scale(0.92);
+    transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1), transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    border-radius: var(--echs-preview-radius);
+    overflow: hidden;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.15);
+  }
+
+  .echs-preview-img-wrap-{{ section.id }}.is-active {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .echs-preview-img-{{ section.id }} {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .echs-preview-svg-{{ section.id }} {
+    width: 100%;
+    height: 100%;
+    background-color: #F5F4EF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  @media screen and (max-width: 990px) {
+    .echs-link-{{ section.id }} {
+      font-size: calc(var(--echs-font-size) * 0.75);
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    .echs-wrapper-{{ section.id }} {
+      padding-top: max(24px, calc(var(--echs-padding-top) * 0.5));
+      padding-bottom: max(24px, calc(var(--echs-padding-bottom) * 0.5));
+    }
+
+    .echs-container-{{ section.id }} {
+      padding-left: 16px !important;
+      padding-right: 16px !important;
+    }
+
+    /* Hide preview image completely on mobile screens */
+    .echs-preview-stage-{{ section.id }} {
+      display: none !important;
+    }
+    .echs-link-{{ section.id }} {
+      font-size: var(--echs-font-size-mobile) !important;
+      line-height: 1.25;
+    }
+
+    {%- if section.settings.mobile_layout == 'stacked' -%}
+      .echs-list-{{ section.id }} {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 16px !important;
+      }
+      .echs-item-{{ section.id }} {
+        width: 100% !important;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+        padding-bottom: 12px;
+      }
+      .echs-link-{{ section.id }} {
+        display: block !important;
+        width: 100% !important;
+      }
+    {%- endif -%}
+  }
+{%- endstyle -%}
+
+<div class="echs-wrapper-{{ section.id }}" id="echs-wrapper-{{ section.id }}">
+  <div class="echs-container-{{ section.id }}">
+    
+    {%- if section.settings.eyebrow != blank -%}
+      <div class="echs-eyebrow-{{ section.id }}">{{ section.settings.eyebrow }}</div>
+    {%- endif -%}
+
+    <div class="echs-nav-wrap-{{ section.id }}">
+      <ul class="echs-list-{{ section.id }}" role="list">
+        {%- if section.blocks.size > 0 -%}
+          {%- for block in section.blocks -%}
+            <li class="echs-item-{{ section.id }}" data-block-id="{{ block.id }}" data-index="{{ forloop.index0 }}" {{ block.shopify_attributes }}>
+              <a href="{{ block.settings.url | default: '#' }}" class="echs-link-{{ section.id }}">
+                {{ block.settings.title }}{%- unless forloop.last -%},&nbsp;{%- endunless -%}
+              </a>
+            </li>
+          {%- endfor -%}
+        {%- else -%}
+          <li class="echs-item-{{ section.id }}" data-index="0"><a href="#" class="echs-link-{{ section.id }}">Rings,&nbsp;</a></li>
+          <li class="echs-item-{{ section.id }}" data-index="1"><a href="#" class="echs-link-{{ section.id }}">Earrings,&nbsp;</a></li>
+          <li class="echs-item-{{ section.id }}" data-index="2"><a href="#" class="echs-link-{{ section.id }}">Necklaces,&nbsp;</a></li>
+          <li class="echs-item-{{ section.id }}" data-index="3"><a href="#" class="echs-link-{{ section.id }}">Best Sellers,&nbsp;</a></li>
+          <li class="echs-item-{{ section.id }}" data-index="4"><a href="#" class="echs-link-{{ section.id }}">Sale,&nbsp;</a></li>
+          <li class="echs-item-{{ section.id }}" data-index="5"><a href="#" class="echs-link-{{ section.id }}">Shop All</a></li>
+        {%- endif -%}
+      </ul>
+
+      <!-- Center Floating Image Preview Stage (Desktop Only) -->
+      <div class="echs-preview-stage-{{ section.id }}" aria-hidden="true">
+        {%- if section.blocks.size > 0 -%}
+          {%- for block in section.blocks -%}
+            {%- assign cycle_index = forloop.index0 | modulo: 6 | plus: 1 -%}
+            {%- assign placeholder_name = 'product-' | append: cycle_index -%}
+            <div class="echs-preview-img-wrap-{{ section.id }}" data-preview-id="{{ block.id }}">
+              {%- if block.settings.image != blank -%}
+                <img src="{{ block.settings.image | image_url: width: 800 }}" alt="{{ block.settings.title | escape }}" loading="lazy" class="echs-preview-img-{{ section.id }}">
+              {%- else -%}
+                <div class="echs-preview-svg-{{ section.id }}">
+                  {{ placeholder_name | placeholder_svg_tag: 'eipg-placeholder-svg' }}
+                </div>
+              {%- endif -%}
+            </div>
+          {%- endfor -%}
+        {%- else -%}
+          <div class="echs-preview-img-wrap-{{ section.id }}"><div class="echs-preview-svg-{{ section.id }}">{{ 'product-1' | placeholder_svg_tag }}</div></div>
+          <div class="echs-preview-img-wrap-{{ section.id }}"><div class="echs-preview-svg-{{ section.id }}">{{ 'product-2' | placeholder_svg_tag }}</div></div>
+          <div class="echs-preview-img-wrap-{{ section.id }}"><div class="echs-preview-svg-{{ section.id }}">{{ 'product-3' | placeholder_svg_tag }}</div></div>
+          <div class="echs-preview-img-wrap-{{ section.id }}"><div class="echs-preview-svg-{{ section.id }}">{{ 'product-4' | placeholder_svg_tag }}</div></div>
+          <div class="echs-preview-img-wrap-{{ section.id }}"><div class="echs-preview-svg-{{ section.id }}">{{ 'product-5' | placeholder_svg_tag }}</div></div>
+          <div class="echs-preview-img-wrap-{{ section.id }}"><div class="echs-preview-svg-{{ section.id }}">{{ 'product-6' | placeholder_svg_tag }}</div></div>
+        {%- endif -%}
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+(function() {
+  'use strict';
+
+  function initEchsSection(wrapper) {
+    if (!wrapper) return;
+    const list = wrapper.querySelector('[class*="echs-list-"]');
+    const items = wrapper.querySelectorAll('[class*="echs-item-"]');
+    const previews = wrapper.querySelectorAll('[class*="echs-preview-img-wrap-"]');
+
+    if (!list || !items.length) return;
+
+    function activateIndex(index) {
+      list.classList.add('has-hovered');
+      items.forEach((item, idx) => {
+        if (idx === index) {
+          item.classList.add('is-active');
+        } else {
+          item.classList.remove('is-active');
+        }
+      });
+      previews.forEach((prev, idx) => {
+        if (idx === index) {
+          prev.classList.add('is-active');
+        } else {
+          prev.classList.remove('is-active');
+        }
+      });
+    }
+
+    function resetAll() {
+      list.classList.remove('has-hovered');
+      items.forEach(item => item.classList.remove('is-active'));
+      previews.forEach(prev => prev.classList.remove('is-active'));
+    }
+
+    items.forEach((item, index) => {
+      item.addEventListener('mouseenter', () => activateIndex(index));
+      item.addEventListener('touchstart', () => activateIndex(index), { passive: true });
+      item.addEventListener('focus', () => activateIndex(index));
+    });
+
+    list.addEventListener('mouseleave', resetAll);
+    wrapper.addEventListener('mouseleave', resetAll);
+  }
+
+  function initAll() {
+    document.querySelectorAll('[id^="echs-wrapper-"]').forEach(initEchsSection);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initAll);
+  } else {
+    initAll();
+  }
+
+  if (window.Shopify && window.Shopify.designMode) {
+    document.addEventListener('shopify:section:load', function(event) {
+      const sec = event.target.querySelector('[id^="echs-wrapper-"]');
+      if (sec) initEchsSection(sec);
+    });
+  }
+})();
+</script>
+
+{% schema %}
+{
+  "name": "ASI - Category Hover #1",
+  "tag": "section",
+  "class": "section-editorial-category-hover-showcase",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section Header"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow Text",
+      "default": "Shop categories"
+    },
+    {
+      "type": "range",
+      "id": "eyebrow_size",
+      "min": 10,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Eyebrow Font Size",
+      "default": 13
+    },
+    {
+      "type": "header",
+      "content": "Typography & Hover Effects"
+    },
+    {
+      "type": "range",
+      "id": "font_size",
+      "min": 32,
+      "max": 110,
+      "step": 2,
+      "unit": "px",
+      "label": "Category Font Size (Desktop)",
+      "default": 84
+    },
+    {
+      "type": "range",
+      "id": "font_size_mobile",
+      "min": 18,
+      "max": 50,
+      "step": 2,
+      "unit": "px",
+      "label": "Category Font Size (Mobile)",
+      "default": 28
+    },
+    {
+      "type": "range",
+      "id": "dim_opacity",
+      "min": 10,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "label": "Un-hovered Text Dim Opacity",
+      "default": 100
+    },
+    {
+      "type": "header",
+      "content": "Floating Preview Image Stage"
+    },
+    {
+      "type": "range",
+      "id": "preview_max_width",
+      "min": 200,
+      "max": 600,
+      "step": 20,
+      "unit": "px",
+      "label": "Preview Image Maximum Width",
+      "default": 340
+    },
+    {
+      "type": "range",
+      "id": "preview_top_offset",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "label": "Preview Image Vertical Position (Top %)",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "preview_radius",
+      "min": 0,
+      "max": 30,
+      "step": 2,
+      "unit": "px",
+      "label": "Preview Image Border Radius",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Colors & Layout"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Section Background",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Active Text Color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "dim_color",
+      "label": "Dimmed Text Color",
+      "default": "#a0b2c6"
+    },
+    {
+      "type": "color",
+      "id": "eyebrow_color",
+      "label": "Eyebrow Text Color",
+      "default": "#888888"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Enable Edge-To-Edge Full Width",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "mobile_layout",
+      "label": "Mobile View Layout",
+      "options": [
+        {
+          "value": "inline",
+          "label": "Inline Wrapped Typography"
+        },
+        {
+          "value": "stacked",
+          "label": "Vertical Stacked Menu List"
+        }
+      ],
+      "default": "inline"
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "min": 1000,
+      "max": 2000,
+      "step": 50,
+      "unit": "px",
+      "label": "Maximum Container Width (When Full Width Disabled)",
+      "default": 1600
+    },
+    {
+      "type": "range",
+      "id": "padding_horizontal",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Side Padding (Left & Right)",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 20,
+      "max": 140,
+      "step": 10,
+      "unit": "px",
+      "label": "Top Padding",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 20,
+      "max": 140,
+      "step": 10,
+      "unit": "px",
+      "label": "Bottom Padding",
+      "default": 80
+    }
+  ],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Category Item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Category Title",
+          "default": "Category Name"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Category Link URL"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Hover Preview Image",
+          "info": "900 x 1200px (3:4) recommended"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "ASI - Category Hover #1",
+      "category": "Collections",
+      "blocks": [
+        {
+          "type": "category",
+          "settings": {
+            "title": "Rings"
+          }
+        },
+        {
+          "type": "category",
+          "settings": {
+            "title": "Earrings"
+          }
+        },
+        {
+          "type": "category",
+          "settings": {
+            "title": "Necklaces"
+          }
+        },
+        {
+          "type": "category",
+          "settings": {
+            "title": "Best Sellers"
+          }
+        },
+        {
+          "type": "category",
+          "settings": {
+            "title": "Sale"
+          }
+        },
+        {
+          "type": "category",
+          "settings": {
+            "title": "Shop All"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

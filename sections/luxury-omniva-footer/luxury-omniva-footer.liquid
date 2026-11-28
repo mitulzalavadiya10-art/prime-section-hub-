@@ -1,0 +1,556 @@
+{%- comment -%} Section: ASI - Omniva Footer #1 | ID: luxury-omniva-footer {%- endcomment -%}
+{% comment %}
+  Omniva Luxury Footer Section
+  Prime Section Hub
+  A premium multi-column footer featuring brand & contact details, collapsible mobile accordion menus, newsletter form, language/currency selectors, and custom uploadable payment icons.
+{% endcomment %}
+
+<div
+  class="lof-section lof-section-{{ section.id }}"
+  id="lof-section-{{ section.id }}"
+  style="
+    --lof-bg: {{ section.settings.bg_color }};
+    --lof-text: {{ section.settings.text_color }};
+    --lof-heading-color: {{ section.settings.heading_color }};
+    --lof-accent-color: {{ section.settings.accent_color }};
+    --lof-border-color: {{ section.settings.border_color }};
+    --lof-pad-top: {{ section.settings.padding_top }}px;
+    --lof-pad-bottom: {{ section.settings.padding_bottom }}px;
+    --lof-max-w: {{ section.settings.max_width }}px;
+  "
+>
+  <div class="lof-container">
+    {% comment %} Top Footer Columns Grid {% endcomment %}
+    <div class="lof-grid">
+      {% if section.blocks.size > 0 %}
+        {% for block in section.blocks %}
+          {% case block.type %}
+            {% when 'brand_info' %}
+              {% comment %} Column 1: Brand & Contact Info {% endcomment %}
+              <div class="lof-col lof-col-brand" {{ block.shopify_attributes }}>
+                {% if block.settings.logo != blank %}
+                  <img
+                    src="{{ block.settings.logo | image_url: width: 300 }}"
+                    alt="{{ shop.name | escape }}"
+                    class="lof-logo-img"
+                    loading="lazy"
+                  >
+                {% else %}
+                  <h2 class="lof-brand-name">{{ block.settings.brand_name | default: shop.name | default: 'Omniva' }}</h2>
+                {% endif %}
+
+                <div class="lof-contact-list">
+                  {% if block.settings.address != blank %}
+                    <div class="lof-contact-item">
+                      <svg class="lof-contact-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                        <circle cx="12" cy="10" r="3"/>
+                      </svg>
+                      <span>{{ block.settings.address }}</span>
+                    </div>
+                  {% endif %}
+
+                  {% if block.settings.phone != blank %}
+                    <div class="lof-contact-item">
+                      <svg class="lof-contact-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                      </svg>
+                      <a href="tel:{{ block.settings.phone | replace: ' ', '' }}">{{ block.settings.phone }}</a>
+                    </div>
+                  {% endif %}
+
+                  {% if block.settings.email != blank %}
+                    <div class="lof-contact-item">
+                      <svg class="lof-contact-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                        <polyline points="22,6 12,13 2,6"/>
+                      </svg>
+                      <a href="mailto:{{ block.settings.email }}">{{ block.settings.email }}</a>
+                    </div>
+                  {% endif %}
+                </div>
+
+                {% if block.settings.directions_url != blank %}
+                  <a href="{{ block.settings.directions_url }}" class="lof-directions-link" target="_blank" rel="noopener">
+                    <span>{{ block.settings.directions_label | default: 'Get direction' }}</span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <line x1="7" y1="17" x2="17" y2="7"/>
+                      <polyline points="7 7 17 7 17 17"/>
+                    </svg>
+                  </a>
+                {% endif %}
+
+                {% if block.settings.show_socials %}
+                  <div class="lof-social-row">
+                    <a href="{{ settings.social_facebook_link | default: '#' }}" class="lof-social-icon" aria-label="Facebook">
+                      <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                    </a>
+                    <a href="{{ settings.social_instagram_link | default: '#' }}" class="lof-social-icon" aria-label="Instagram">
+                      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                    </a>
+                    <a href="{{ settings.social_linkedin_link | default: '#' }}" class="lof-social-icon" aria-label="LinkedIn">
+                      <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+                    </a>
+                    <a href="{{ settings.social_twitter_link | default: '#' }}" class="lof-social-icon" aria-label="X Twitter">
+                      <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                    </a>
+                  </div>
+                {% endif %}
+              </div>
+
+            {% when 'menu' %}
+              {% comment %} Dynamic Menu Linklist Column with Collapsible Mobile Accordion {% endcomment %}
+              <div class="lof-col lof-col-menu" {{ block.shopify_attributes }}>
+                {% if block.settings.title != blank %}
+                  <h3 class="lof-col-title lof-accordion-toggle">
+                    <span>{{ block.settings.title }}</span>
+                    <svg class="lof-accordion-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="6 9 12 15 18 9"/>
+                    </svg>
+                  </h3>
+                {% endif %}
+
+                <div class="lof-accordion-content">
+                  {%- assign footer_linklist = block.settings.menu -%}
+                  {% if footer_linklist != blank and footer_linklist.links.size > 0 %}
+                    <ul class="lof-menu-list">
+                      {% for link in footer_linklist.links %}
+                        <li>
+                          <a href="{{ link.url }}">{{ link.title }}</a>
+                        </li>
+                      {% endfor %}
+                    </ul>
+                  {% else %}
+                    <ul class="lof-menu-list">
+                      {% if block.settings.title contains 'About' or forloop.index == 2 %}
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Our Story</a></li>
+                        <li><a href="#">Our Store</a></li>
+                      {% else %}
+                        <li><a href="#">Privacy Policies</a></li>
+                        <li><a href="#">Terms & Conditions</a></li>
+                        <li><a href="#">Returns & Refunds</a></li>
+                        <li><a href="#">FAQ's</a></li>
+                        <li><a href="#">Shipping</a></li>
+                      {% endif %}
+                    </ul>
+                  {% endif %}
+                </div>
+              </div>
+
+            {% when 'newsletter' %}
+              {% comment %} Newsletter Subscription Column {% endcomment %}
+              <div class="lof-col lof-col-newsletter" {{ block.shopify_attributes }}>
+                {% if block.settings.title != blank %}
+                  <h3 class="lof-col-title">{{ block.settings.title }}</h3>
+                {% endif %}
+
+                {% if block.settings.text != blank %}
+                  <p class="lof-newsletter-text">{{ block.settings.text }}</p>
+                {% endif %}
+
+                {% form 'customer', class: 'lof-newsletter-form' %}
+                  <input type="hidden" name="contact[tags]" value="newsletter">
+                  <div class="lof-input-group">
+                    <input
+                      type="email"
+                      name="contact[email]"
+                      class="lof-input"
+                      placeholder="{{ block.settings.placeholder | default: 'Enter your email' }}"
+                      required
+                    >
+                    <button type="submit" class="lof-submit-btn" aria-label="Subscribe">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="5" y1="12" x2="19" y2="12"/>
+                        <polyline points="12 5 19 12 12 19"/>
+                      </svg>
+                    </button>
+                  </div>
+                  {% if form.posted_successfully? %}
+                    <p class="lof-form-success">Thank you for subscribing!</p>
+                  {% endif %}
+                {% endform %}
+
+                {% if block.settings.compliance_text != blank %}
+                  <p class="lof-compliance-text">
+                    {{ block.settings.compliance_text }}
+                  </p>
+                {% endif %}
+              </div>
+          {% endcase %}
+        {% endfor %}
+      {% else %}
+        {% comment %} Default Presets Mock Layout (4 Columns) {% endcomment %}
+
+        {% comment %} Column 1: Brand & Contact {% endcomment %}
+        <div class="lof-col lof-col-brand">
+          <h2 class="lof-brand-name">{{ shop.name | default: 'Omniva' }}</h2>
+          <div class="lof-contact-list">
+            <div class="lof-contact-item">
+              <svg class="lof-contact-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+              <span>15 Yarran St, Punchbowl 2198 NSW, Australia</span>
+            </div>
+            <div class="lof-contact-item">
+              <svg class="lof-contact-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+              <a href="tel:6483421245">(64) 8342 1245</a>
+            </div>
+            <div class="lof-contact-item">
+              <svg class="lof-contact-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                <polyline points="22,6 12,13 2,6"/>
+              </svg>
+              <a href="mailto:support@example.com">support@example.com</a>
+            </div>
+          </div>
+          <a href="#" class="lof-directions-link">
+            <span>Get direction</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="7" y1="17" x2="17" y2="7"/>
+              <polyline points="7 7 17 7 17 17"/>
+            </svg>
+          </a>
+          <div class="lof-social-row">
+            <a href="#" class="lof-social-icon" aria-label="Facebook"><svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+            <a href="#" class="lof-social-icon" aria-label="Instagram"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+            <a href="#" class="lof-social-icon" aria-label="LinkedIn"><svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+            <a href="#" class="lof-social-icon" aria-label="X"><svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+          </div>
+        </div>
+
+        {% comment %} Column 2: About Us Menu {% endcomment %}
+        <div class="lof-col lof-col-menu">
+          <h3 class="lof-col-title lof-accordion-toggle">
+            <span>About Us</span>
+            <svg class="lof-accordion-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </h3>
+          <div class="lof-accordion-content">
+            <ul class="lof-menu-list">
+              <li><a href="#">About Us</a></li>
+              <li><a href="#">Contact Us</a></li>
+              <li><a href="#">Our Story</a></li>
+              <li><a href="#">Our Store</a></li>
+            </ul>
+          </div>
+        </div>
+
+        {% comment %} Column 3: Resource Menu {% endcomment %}
+        <div class="lof-col lof-col-menu">
+          <h3 class="lof-col-title lof-accordion-toggle">
+            <span>Resource</span>
+            <svg class="lof-accordion-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </h3>
+          <div class="lof-accordion-content">
+            <ul class="lof-menu-list">
+              <li><a href="#">Privacy Policies</a></li>
+              <li><a href="#">Terms & Conditions</a></li>
+              <li><a href="#">Returns & Refunds</a></li>
+              <li><a href="#">FAQ's</a></li>
+              <li><a href="#">Shipping</a></li>
+            </ul>
+          </div>
+        </div>
+
+        {% comment %} Column 4: Newsletter Box {% endcomment %}
+        <div class="lof-col lof-col-newsletter">
+          <h3 class="lof-col-title">Subscribe Newsletter</h3>
+          <p class="lof-newsletter-text">We invite you to register to read the latest news, offers and events about our company. We promise not spam your inbox.</p>
+          <div class="lof-newsletter-form">
+            <div class="lof-input-group">
+              <input type="email" class="lof-input" placeholder="Enter your email" required>
+              <button type="submit" class="lof-submit-btn" aria-label="Subscribe">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="5" y1="12" x2="19" y2="12"/>
+                  <polyline points="12 5 19 12 12 19"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+          <p class="lof-compliance-text">
+            *By entering the e-mail you accept the <a href="#">terms and conditions</a> and the <a href="#">privacy policy</a>.
+          </p>
+        </div>
+      {% endif %}
+    </div>
+
+    {% comment %} Bottom Bar (Copyright, Locales & Dynamic Uploaded Payment Icons) {% endcomment %}
+    <div class="lof-bottom-bar">
+      <div class="lof-bottom-left">
+        {% if section.settings.show_locale_selectors %}
+          <div class="lof-selector-group">
+            <span class="lof-selector">English ▾</span>
+            <span class="lof-selector">🇺🇸 United States (USD $) ▾</span>
+          </div>
+        {% endif %}
+      </div>
+
+      <div class="lof-bottom-center">
+        <p class="lof-copyright">
+          {{ section.settings.copyright_text | default: 'Copyright © 2026 by Omniva. All Rights Reserved.' }}
+        </p>
+      </div>
+
+      <div class="lof-bottom-right">
+        {% comment %} BLANK BY DEFAULT: Render uploaded custom payment icons image ONLY if uploaded by user {% endcomment %}
+        {% if section.settings.payment_icons_image != blank %}
+          <div class="lof-payment-icons">
+            <img
+              src="{{ section.settings.payment_icons_image | image_url: width: 600 }}"
+              alt="Payment Options"
+              loading="lazy"
+              class="lof-payment-img"
+            >
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "ASI - Omniva Footer #1",
+  "tag": "footer",
+  "class": "section-omniva-luxury-footer",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Footer Background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Color",
+      "default": "#18181b"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Body & Link Color",
+      "default": "#52525b"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent Color",
+      "default": "#18181b"
+    },
+    {
+      "type": "color",
+      "id": "border_color",
+      "label": "Border Color",
+      "default": "#e4e4e7"
+    },
+    {
+      "type": "header",
+      "content": "Bottom Bar & Payment Image Upload"
+    },
+    {
+      "type": "text",
+      "id": "copyright_text",
+      "label": "Copyright Text",
+      "default": "Copyright © 2026 by Omniva. All Rights Reserved."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_locale_selectors",
+      "label": "Show Language & Country Selectors",
+      "default": true
+    },
+    {
+      "type": "image_picker",
+      "id": "payment_icons_image",
+      "label": "Upload Custom Payment Icons Image (Blank by default until uploaded)",
+      "info": "120 x 120px (SVG or transparent PNG) recommended"
+    },
+    {
+      "type": "header",
+      "content": "Layout & Spacing"
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "label": "Container Max Width",
+      "min": 1000,
+      "max": 1600,
+      "step": 50,
+      "unit": "px",
+      "default": 1400
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding Top",
+      "min": 20,
+      "max": 140,
+      "step": 5,
+      "unit": "px",
+      "default": 70
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding Bottom",
+      "min": 20,
+      "max": 140,
+      "step": 5,
+      "unit": "px",
+      "default": 40
+    }
+  ],
+  "blocks": [
+    {
+      "type": "brand_info",
+      "name": "Brand & Contact Info",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "logo",
+          "label": "Brand Logo Image",
+          "info": "300 x 100px (PNG with transparent background) recommended"
+        },
+        {
+          "type": "text",
+          "id": "brand_name",
+          "label": "Brand Name (If no logo)",
+          "default": "Omniva"
+        },
+        {
+          "type": "text",
+          "id": "address",
+          "label": "Physical Address",
+          "default": "15 Yarran St, Punchbowl 2198 NSW, Australia"
+        },
+        {
+          "type": "text",
+          "id": "phone",
+          "label": "Phone Number",
+          "default": "(64) 8342 1245"
+        },
+        {
+          "type": "text",
+          "id": "email",
+          "label": "Email Address",
+          "default": "support@example.com"
+        },
+        {
+          "type": "text",
+          "id": "directions_label",
+          "label": "Directions Link Text",
+          "default": "Get direction"
+        },
+        {
+          "type": "url",
+          "id": "directions_url",
+          "label": "Directions Link URL"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_socials",
+          "label": "Show Social Media Icons",
+          "default": true
+        }
+      ]
+    },
+    {
+      "type": "menu",
+      "name": "Navigation Menu Column",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Column Title",
+          "default": "About Us"
+        },
+        {
+          "type": "link_list",
+          "id": "menu",
+          "label": "Select Shopify Navigation Menu"
+        }
+      ]
+    },
+    {
+      "type": "newsletter",
+      "name": "Newsletter Box",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Newsletter Title",
+          "default": "Subscribe Newsletter"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Description Text",
+          "default": "We invite you to register to read the latest news, offers and events about our company. We promise not spam your inbox."
+        },
+        {
+          "type": "text",
+          "id": "placeholder",
+          "label": "Input Placeholder",
+          "default": "Enter your email"
+        },
+        {
+          "type": "textarea",
+          "id": "compliance_text",
+          "label": "Compliance Disclaimer",
+          "default": "*By entering the e-mail you accept the terms and conditions and the privacy policy."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "ASI - Omniva Footer #1",
+      "category": "Newsletter",
+      "blocks": [
+        {
+          "type": "brand_info",
+          "settings": {
+            "brand_name": "Omniva",
+            "address": "15 Yarran St, Punchbowl 2198 NSW, Australia",
+            "phone": "(64) 8342 1245",
+            "email": "support@example.com"
+          }
+        },
+        {
+          "type": "menu",
+          "settings": {
+            "title": "About Us"
+          }
+        },
+        {
+          "type": "menu",
+          "settings": {
+            "title": "Resource"
+          }
+        },
+        {
+          "type": "newsletter",
+          "settings": {
+            "title": "Subscribe Newsletter"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

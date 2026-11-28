@@ -1,0 +1,472 @@
+[
+  {
+    "keywords": [
+      "hi",
+      "hello",
+      "hey",
+      "greetings",
+      "good morning",
+      "good afternoon",
+      "yo",
+      "sup"
+    ],
+    "question": "Hello! How can I help you today?",
+    "answer": "Hi there! 👋 I'm your Prime Section Hub assistant. How can I help you customize your store, set up discounts, or configure your rewards today?"
+  },
+  {
+    "keywords": [
+      "how are you",
+      "how is it going",
+      "how do you do",
+      "how are you doing"
+    ],
+    "question": "How are you doing?",
+    "answer": "I'm doing great, thank you for asking! 😊 I'm ready to help you build a high-converting storefront. What can I do for you today?"
+  },
+  {
+    "keywords": [
+      "who are you",
+      "what is your name",
+      "are you a robot",
+      "are you real",
+      "identity",
+      "about you",
+      "your name"
+    ],
+    "question": "Who are you and what do you do?",
+    "answer": "I am the Prime Section Hub Assistant—a smart chatbot built to guide you through installing sections, configuring bundles, setting up loyalty rewards, and boosting your sales!"
+  },
+  {
+    "keywords": [
+      "thank you",
+      "thanks",
+      "awesome",
+      "perfect",
+      "great",
+      "thank",
+      "appreciate"
+    ],
+    "question": "Thank you!",
+    "answer": "You're very welcome! 🌟 I'm glad I could help. Let me know if you have any other questions or if you want to explore more options."
+  },
+  {
+    "keywords": [
+      "bye",
+      "goodbye",
+      "see you",
+      "exit",
+      "quit",
+      "talk to you later"
+    ],
+    "question": "Goodbye!",
+    "answer": "Goodbye! 👋 Have a wonderful day, and happy selling on your Shopify store! Don't hesitate to reach out if you need help later."
+  },
+  {
+    "keywords": [
+      "install",
+      "add section",
+      "how to add",
+      "theme",
+      "customizer",
+      "setup section",
+      "active section",
+      "place section"
+    ],
+    "question": "How do I install and activate a section in my Shopify theme?",
+    "answer": "To add a section to your storefront, follow these step-by-step instructions:\n1. Click the 'Explore Sections' tab in the app navigation menu.\n2. Browse the sections directory, select the layout you like (e.g. Arch Slider, Testimonials Grid), and click the 'Install Section' button. This copies the section files into your active theme assets.\n3. Open your Shopify Admin -> Online Store -> Themes -> Click the 'Customize' button next to your active theme.\n4. In the theme customizer editor sidebar, click 'Add Section' at the bottom of any template page area.\n5. Search for the section name (all our sections are prefixed with 'Prime Section Hub -'). Click to add it, then drag it up or down to place it anywhere on your page!\n6. Configure your custom images, titles, and buttons in the sidebar settings, then click 'Save' in the top right."
+  },
+  {
+    "keywords": [
+      "not showing",
+      "missing",
+      "invisible",
+      "cant see",
+      "unable to see",
+      "enable embed",
+      "app embed",
+      "embed toggle",
+      "activate widget"
+    ],
+    "question": "Why is my installed section or discount widget not showing up on the website?",
+    "answer": "If your installed sections, bundles, or rewards widget are not showing up on your live site, the most common reason is that the Shopify App Embed is turned off. Follow these steps to activate it:\n1. Open your Shopify admin panel -> Online Store -> Themes -> Click 'Customize' next to your active theme.\n2. In the theme editor left sidebar, click the third icon from the top (looks like a layer or gear, representing 'App Embeds').\n3. Locate 'Prime Section Hub' in the list and toggle the switch to ON.\n4. Click 'Save' in the top-right corner. The sections and widgets will now render instantly on your storefront!"
+  },
+  {
+    "keywords": [
+      "pricing",
+      "cost",
+      "free tier",
+      "billing",
+      "charge",
+      "refund",
+      "one-time",
+      "purchase",
+      "sections cost",
+      "paid"
+    ],
+    "question": "What are your pricing plans and how does billing work?",
+    "answer": "Prime Section Hub offers free and premium sections to suit stores of all sizes:\n- Free Sections: We have many essential sections available completely free with no charges.\n- Premium Sections: Premium sections can be unlocked individually via a low, one-time payment ($1 to $10 depending on the section). There are no monthly subscriptions or recurring fees. You only pay once and keep the section forever.\nAll charges are processed securely through Shopify's official Billing API on your standard Shopify invoice."
+  },
+  {
+    "keywords": [
+      "speed",
+      "slow",
+      "performance",
+      "gtmetrix",
+      "lighthouse",
+      "minify",
+      "code size",
+      "cdn",
+      "optimize"
+    ],
+    "question": "Will Prime Section Hub sections slow down my store's loading speed?",
+    "answer": "No! Prime Section Hub sections are designed from the ground up for maximum speed. Unlike other apps that load heavy external React/JavaScript scripts, Prime Section Hub writes native Liquid code and minified CSS/JS directly into your theme. Assets are served instantly via Shopify's fast global CDN. We don't load external libraries, so your Lighthouse and GTmetrix speed scores remain unaffected."
+  },
+  {
+    "keywords": [
+      "arch slider",
+      "circular slider",
+      "arch-slider",
+      "collection slider",
+      "slider settings",
+      "auto play",
+      "speed",
+      "transition"
+    ],
+    "question": "How do I configure the Collection Arch Slider section?",
+    "answer": "The Collection Arch Slider is a premium feature located in the 'Explore Sections' catalog. It displays collection items in a gorgeous curved arch layout with interactive smooth transitions. Once installed:\n1. Open Shopify Theme Customizer, add the 'Prime Section Hub Collection Arch Slider' section.\n2. In the settings panel, select the Shopify collections you want to feature.\n3. Configure options such as arch curve depth, slide transition speed, auto-play duration, and custom border radius.\n4. You can also edit typography, header alignment, navigation button colors, and custom overlay gradients directly from the editor."
+  },
+  {
+    "keywords": [
+      "bundle discount",
+      "bundle save",
+      "discount percentage",
+      "fixed discount",
+      "create bundle",
+      "product page bundle",
+      "edit bundle"
+    ],
+    "question": "How do I set up a 'Bundle & Save' discount for my products?",
+    "answer": "To set up a product bundle discount:\n1. Click the 'Bundle & Save' tab in the app.\n2. Click the 'Create New Bundle' button.\n3. Enter a friendly name for your bundle (e.g. Winter Essentials Pack).\n4. Select the products you want to group together.\n5. Choose the discount model: Percentage Discount (e.g. 15% off) or Fixed Amount Discount (e.g. Save $20).\n6. Save the bundle settings. The discount banner and quick 'Add Bundle' button will automatically appear on the product pages of the selected items."
+  },
+  {
+    "keywords": [
+      "loyalty",
+      "grow rewards",
+      "rewards widget",
+      "points system",
+      "earn points",
+      "signup bonus",
+      "referral link",
+      "vip tiers"
+    ],
+    "question": "How do I set up the 'Grow & Loyalty Rewards' widget for customers?",
+    "answer": "Our Loyalty program incentivizes repeat purchases and sharing:\n1. Go to the 'Grow & Rewards' page in the app dashboard.\n2. Turn on the 'Loyalty Program Widget' switch.\n3. Configure Earning Rules: e.g., 5 points per $1 spent, 100 points for creating a customer account, 50 points for social shares.\n4. Configure Reward Rules: e.g., 500 points = $5 Discount, 1000 points = 15% Off coupon.\n5. Customize the launcher appearance (bubble text, floating position, launcher color, logo).\nOnce active, customers will see a rewards launcher bubble at the bottom of the storefront where they can log in, view point balances, and redeem coupons."
+  },
+  {
+    "keywords": [
+      "custom css",
+      "styling CSS",
+      "add style",
+      "custom layout",
+      "advanced code",
+      "inject style",
+      "overwrite css"
+    ],
+    "question": "Can I add custom CSS styles to Prime Section Hub templates?",
+    "answer": "Yes! Every Prime Section Hub template has an 'Advanced Custom CSS' field located at the bottom of the section settings inside the Shopify Theme Editor. You can write custom styles (e.g. `.prime-section-hub-title { font-size: 28px; }`) directly in this text box to override default colors, borders, font weights, and spacing, without altering your main theme stylesheet."
+  },
+  {
+    "keywords": [
+      "contact support",
+      "help center",
+      "email address",
+      "developer email",
+      "submit ticket",
+      "technical help",
+      "bug report"
+    ],
+    "question": "How can I contact your support team or request help?",
+    "answer": "We are dedicated to helping your store succeed! You can reach us in two ways:\n1. Go to the 'Help & Resources' tab in the app sidebar to watch video walkthroughs or submit a contact support form.\n2. Send an email directly to our support desk at mitulzalavadiya10@gmail.com. We answer all technical and installation requests within 2-4 hours, free of charge."
+  },
+  {
+    "keywords": [
+      "liquid blocks",
+      "html section",
+      "custom liquid",
+      "inject html",
+      "custom scripts",
+      "liquid coding"
+    ],
+    "question": "Do you support Custom HTML/Liquid sections?",
+    "answer": "Yes! If you want to render custom scripts, tracker codes, or personalized layouts, we offer a 'Custom HTML/Liquid' template in our section library. You can install it, add it to your page layout in the theme editor, and paste any custom Liquid or HTML code directly into the settings block."
+  },
+  {
+    "keywords": [
+      "cache",
+      "browser cache",
+      "old version",
+      "changes not saving",
+      "refresh section",
+      "clear cache"
+    ],
+    "question": "Why are my changes or updates not showing up after editing?",
+    "answer": "If you customize colors or text inside the Theme Editor but the live site shows old values, it is usually due to browser or CDN caching. Try checking your store in an Incognito/Private window, or clear your browser cache (Ctrl+F5 or Cmd+Shift+R). If the issue persists, ensure you saved the theme customizer edits by clicking 'Save' in the Shopify top-right corner."
+  },
+  {
+    "keywords": [
+      "theme uninstall",
+      "delete section",
+      "cleanup code",
+      "clean code",
+      "uninstall app"
+    ],
+    "question": "How do I delete an installed section or clean up theme files?",
+    "answer": "To remove a section from your page:\n1. Open your Shopify Theme Editor, hover over the Prime Section Hub section block in the sidebar, and click the trash can icon to delete it from the template layout.\n2. If you want to permanently delete the section files from your theme assets, go to 'Explore Sections' -> 'Installed Sections' list inside our app, find your section, and click 'Uninstall File'. This cleanly deletes the liquid asset file, keeping your theme completely clean."
+  },
+  {
+    "keywords": [
+      "mobile layout",
+      "responsive",
+      "desktop view",
+      "phone display",
+      "ipad size",
+      "tablet alignment",
+      "hide on mobile"
+    ],
+    "question": "Are Prime Section Hub sections responsive and mobile-friendly?",
+    "answer": "Yes! All sections are developed with a 'Mobile-First' design responsive system. They automatically scale, snap, and resize to look stunning on mobile screens, tablets, laptops, and wide desktop displays. Most sections also include mobile-specific settings in the theme editor, allowing you to toggle slide heights, column spacing, and text sizes specifically for mobile views."
+  },
+  {
+    "keywords": [
+      "cancel",
+      "cancel subscription",
+      "uninstall app",
+      "billing refund",
+      "stop charge"
+    ],
+    "question": "Can I get a refund or cancel a purchase?",
+    "answer": "Since we do not charge monthly subscription fees, there is no plan to cancel! You only pay one-time fees for premium sections you choose to buy. If you purchased a premium section by mistake, we offer a 7-day refund policy. Just contact our support team at mitulzalavadiya10@gmail.com with your store details."
+  },
+  {
+    "keywords": [
+      "marquee",
+      "scrolling text",
+      "ticker",
+      "sliding text",
+      "announcement bar",
+      "news ticker"
+    ],
+    "question": "How do I configure a Scrolling Text Marquee section?",
+    "answer": "The Scrolling Text Marquee is great for announcement bars or promotional tickers. Install the 'Prime Section Hub Marquee' from the catalog. In the Theme Editor, customize your text items, scroll speed (direction left/right), background color, scroll pause on hover, and text separation icons."
+  },
+  {
+    "keywords": [
+      "logo list",
+      "logo grid",
+      "brand logos",
+      "partners logo",
+      "trust badges",
+      "trust logos"
+    ],
+    "question": "How do I setup a Partner Logo List or Trust Badge grid?",
+    "answer": "Establish trust by displaying brand logos. Install the Logo List section. In the customizer, upload transparent PNG logos, adjust logo width, column count, grayscale effect (hover to colored), and layout margins for clean section spacing."
+  },
+  {
+    "keywords": [
+      "video background",
+      "mp4 video",
+      "youtube video",
+      "hero video",
+      "autoplay video",
+      "vimeo"
+    ],
+    "question": "Can I add a background video to my sections?",
+    "answer": "Yes! Install our 'Hero Video Banner' section. Upload your MP4 video file to Shopify Files, copy the link, and paste it into the section's video URL field. The section supports mute by default, autoplay loop, text overlays, play buttons, and background opacity overlays."
+  },
+  {
+    "keywords": [
+      "faq accordion",
+      "qna list",
+      "collapse layout",
+      "questions dropdown",
+      "expand FAQ"
+    ],
+    "question": "How do I create a collapsing FAQ Accordion section?",
+    "answer": "To answer customer queries inline, install our 'FAQ Accordion' section. In the Theme Editor, you can add question/answer blocks that expand on click. You can configure icons (+ / - or arrows), title fonts, border style, and background colors."
+  },
+  {
+    "keywords": [
+      "testimonials",
+      "customer reviews",
+      "rating stars",
+      "slider review",
+      "carousel review"
+    ],
+    "question": "How do I design a Customer Reviews/Testimonials slider?",
+    "answer": "Install the 'Testimonials Slider' section. Add individual review blocks containing customer names, star ratings (1-5), review text, and profile avatars. Select dynamic carousel options like navigation dots, autoplay, and slide columns count."
+  },
+  {
+    "keywords": [
+      "image comparison",
+      "before after",
+      "slider image",
+      "before/after",
+      "reveal image"
+    ],
+    "question": "How does the Before/After Image Comparison section work?",
+    "answer": "Perfect for cosmetic or result-oriented products. Install our 'Before/After Comparison Slider' section. Upload two images (Before and After) of identical dimensions, customize slide label handles, slider line colors, and mouse drag behaviors."
+  },
+  {
+    "keywords": [
+      "instagram grid",
+      "social feed",
+      "image gallery",
+      "photo grid",
+      "instagram feed"
+    ],
+    "question": "Can I add an Instagram-style image grid or product gallery?",
+    "answer": "Yes! Install our 'Image Gallery Grid' section. You can upload custom lifestyle photos, link them to specific product pages, customize hover zoom animations, column widths, gaps, and custom headings."
+  },
+  {
+    "keywords": [
+      "product grid",
+      "collection list",
+      "feature product",
+      "shop grid",
+      "product carousel"
+    ],
+    "question": "How do I display a Featured Product Grid or Collection list?",
+    "answer": "Install the 'Featured Product Grid' section. Choose your target Shopify collection, configure column metrics (e.g. 4 columns on desktop, 2 on mobile), enable 'Quick Buy' buttons, price badges, and sale indicators."
+  },
+  {
+    "keywords": [
+      "newsletter signup",
+      "email collect",
+      "newsletter box",
+      "subscription banner",
+      "email form"
+    ],
+    "question": "How do I configure the Email Newsletter Signup Banner?",
+    "answer": "To build your email list, install the 'Newsletter Signup' section. Add a form input block that automatically syncs with Shopify's Customer database, style the subscribe button, heading text, background images, and custom success messages."
+  },
+  {
+    "keywords": [
+      "timeline",
+      "our story",
+      "brand history",
+      "steps flow",
+      "process road"
+    ],
+    "question": "How do I create a vertical Brand Story Timeline?",
+    "answer": "Showcase your brand history by installing our 'Story Timeline' section. Add milestone blocks specifying years, descriptions, and thumbnails. Customize timeline line colors, fonts, and animation reveal options."
+  },
+  {
+    "keywords": [
+      "tabs block",
+      "tab switch",
+      "tab layout",
+      "multi content",
+      "nested tabs"
+    ],
+    "question": "How do I display multi-row descriptions using Tabs?",
+    "answer": "Reduce page clutter by using interactive tabs. Install the 'Tabbed Layout' section. Create tab items specifying tab titles and custom rich text. Users can switch between tabs (e.g. Description, Size Guide, Shipping) smoothly."
+  },
+  {
+    "keywords": [
+      "free trial",
+      "trial days",
+      "try premium",
+      "test section"
+    ],
+    "question": "Do you offer a free trial for premium sections?",
+    "answer": "Yes! Every store gets a 7-day all-access free trial. During the trial period, you can install and test any premium section directly on your live theme or preview it in our dedicated sandbox theme without paying upfront."
+  },
+  {
+    "keywords": [
+      "referral reward",
+      "share link",
+      "refer link",
+      "invite friend",
+      "customer referral"
+    ],
+    "question": "How do customer referrals work in the Loyalty Program?",
+    "answer": "When the loyalty widget is active, customers will see a 'Refer a Friend' tab. It generates a unique referral link. When their friend clicks it and makes a purchase, the system automatically awards reward points or discount codes to both the referrer and the referee."
+  },
+  {
+    "keywords": [
+      "vip tiers",
+      "vip levels",
+      "customer tiers",
+      "loyalty tiers",
+      "bronze silver gold"
+    ],
+    "question": "How can I setup VIP Loyalty levels?",
+    "answer": "Under the 'Grow & Loyalty Rewards' settings, you can establish VIP Tiers (e.g. Bronze, Silver, Gold). Customers auto-tier based on their total points earned or money spent. Higher tiers can unlock point multipliers (e.g. 2x points on silver) and exclusive birthday coupons."
+  },
+  {
+    "keywords": [
+      "points expiry",
+      "expire points",
+      "loyalty expiry",
+      "points duration",
+      "reset points"
+    ],
+    "question": "Can I set an expiration date for customer loyalty points?",
+    "answer": "Yes! Inside the 'Grow & Rewards' settings, you can define a points expiry rule (e.g. Points expire after 365 days of inactivity). The system will automatically alert customers via email 30 days before their point balances are set to expire."
+  },
+  {
+    "keywords": [
+      "bundle customizer",
+      "bundle appearance",
+      "styling bundle",
+      "bundle design",
+      "bundle position"
+    ],
+    "question": "How do I customize the appearance of the Bundle & Save widget?",
+    "answer": "You can fully match the widget design with your store theme. Open our 'Bundle & Save' configuration dashboard inside the app. You can customize button background colors, hover states, border curves, font sizing, and discount label colors."
+  },
+  {
+    "keywords": [
+      "auto discount",
+      "shopify auto discount",
+      "coupon override",
+      "discount code stack",
+      "stack discounts"
+    ],
+    "question": "Are Prime Section Hub bundles compatible with Shopify automatic discount codes?",
+    "answer": "Yes. Prime Section Hub's checkout integrations are designed to work smoothly with standard Shopify discount settings. However, Shopify has rules regarding discount stacking. We recommend checking your Shopify discount settings to ensure coupon codes generated by Prime Section Hub are allowed to stack with automated store promotions."
+  },
+  {
+    "keywords": [
+      "layout shift",
+      "cls error",
+      "layout jumps",
+      "visual shift",
+      "optimize loading"
+    ],
+    "question": "Why is there a brief layout shift (CLS) when pages load?",
+    "answer": "Layout shift happens if image dimensions aren't defined. Most Prime Section Hub templates pre-allocate height sizes dynamically. If you notice jumps, make sure that you are utilizing Shopify-responsive cropped images. If you need CSS adjustments, contact our support team and we will fix it instantly."
+  },
+  {
+    "keywords": [
+      "clear files",
+      "theme backup",
+      "revert theme",
+      "backup sections",
+      "theme file duplicate"
+    ],
+    "question": "Does Prime Section Hub back up theme files before file installations?",
+    "answer": "Yes! When you click 'Install Section' on any component, our installer automatically checks your active theme assets. It creates a backup instance before adding the new Liquid code files, ensuring your theme files are always protected and easy to restore."
+  },
+  {
+    "keywords": [
+      "translation",
+      "language",
+      "multilingual",
+      "localize text",
+      "change text language"
+    ],
+    "question": "Are your sections compatible with multilingual translation apps?",
+    "answer": "Yes! All Prime Section Hub templates utilize native Shopify localization translation strings. If you use translation apps (like Shopify Translate & Adapt, Weglot, or Langify), they will automatically detect our section settings text fields, letting you localize all text directly."
+  }
+]

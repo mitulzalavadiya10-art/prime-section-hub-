@@ -1,0 +1,402 @@
+/* ─── Luxury Minimal Animated Announcement Bar — laab- prefix ──────────── */
+
+.laab-bar {
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+  z-index: 1010;
+  background-color: var(--laab-bg, #1a2421);
+  color: var(--laab-text, #ffffff);
+  padding-top: var(--laab-pt, 9px);
+  padding-bottom: var(--laab-pb, 9px);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: var(--laab-font-size, 11.5px);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 500;
+  overflow: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.laab-bar.laab--sticky {
+  position: sticky;
+  top: 0;
+  z-index: 1010;
+}
+
+.laab-bar.laab--hidden {
+  display: none !important;
+}
+
+.laab-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  width: 100%;
+  max-width: var(--laab-max-w, 1400px);
+  margin: 0 auto;
+  padding-left: 20px;
+  padding-right: 40px;
+  box-sizing: border-box;
+}
+
+/* Visibility toggles for Desktop vs Mobile text */
+.laab-mob-only {
+  display: none !important;
+}
+
+.laab-desk-only {
+  display: inline !important;
+}
+
+/* ─── Mode 1: Clean Infinite Marquee Ticker ─────────────────────────────── */
+.laab-marquee-wrap {
+  display: flex;
+  overflow: hidden;
+  user-select: none;
+  width: 100%;
+}
+
+.laab-marquee-track {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  animation: laabMarqueeAnim var(--laab-speed, 28s) linear infinite;
+  will-change: transform;
+}
+
+.laab-marquee-wrap:hover .laab-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes laabMarqueeAnim {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.laab-marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 28px;
+  flex-shrink: 0;
+}
+
+.laab-separator {
+  display: inline-flex;
+  align-items: center;
+  opacity: 0.4;
+  margin-left: 14px;
+  font-size: 9px;
+}
+
+/* ─── Mode 2: Clean Smooth Slide-Up Carousel ────────────────────────────── */
+.laab-slider-wrap {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.laab-slider-track {
+  position: relative;
+  width: 100%;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.laab-slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+  box-sizing: border-box;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(14px);
+  filter: blur(2px);
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), filter 0.4s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.laab-slide.is-active {
+  position: absolute;
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  filter: blur(0);
+  pointer-events: auto;
+  z-index: 2;
+}
+
+.laab-slide.is-leaving {
+  opacity: 0;
+  visibility: visible;
+  transform: translateY(-14px);
+  filter: blur(2px);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Slider Subtle Navigation Arrows (Desktop) */
+.laab-slider-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: inherit;
+  opacity: 0.5;
+  cursor: pointer;
+  padding: 4px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  z-index: 10;
+}
+
+.laab-slider-btn:hover {
+  opacity: 1;
+  transform: translateY(-50%) scale(1.1);
+}
+
+.laab-slider-btn--prev {
+  left: 0;
+}
+
+.laab-slider-btn--next {
+  right: 0;
+}
+
+.laab-arrow-icon {
+  width: 12px;
+  height: 12px;
+  fill: currentColor;
+}
+
+/* ─── Mode 3: Clean Minimalist Live Countdown Timer ─────────────────────── */
+.laab-countdown-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.laab-timer-text {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  opacity: 0.95;
+}
+
+/* ─── 1-Click Copy Coupon Code Pill (Clean & Minimal) ───────────────────── */
+.laab-copy-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  padding: 2px 8px;
+  border-radius: 2px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: none;
+  outline: none;
+  text-decoration: none;
+  user-select: none;
+}
+
+.laab-copy-pill:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.laab-copy-icon {
+  width: 10px;
+  height: 10px;
+  fill: currentColor;
+  opacity: 0.8;
+}
+
+/* ─── Minimal Highlight Tag ────────────────────────────────────────────── */
+.laab-tag {
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  opacity: 0.9;
+  margin-right: 4px;
+}
+
+/* Clean SVG Icon */
+.laab-icon {
+  width: 13px;
+  height: 13px;
+  fill: currentColor;
+  display: inline-block;
+  vertical-align: middle;
+  flex-shrink: 0;
+  opacity: 0.85;
+}
+
+/* Clean Underline Link */
+.laab-link {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 600;
+  transition: opacity 0.2s ease;
+  margin-left: 4px;
+}
+
+.laab-link:hover {
+  opacity: 0.75;
+}
+
+/* ─── Minimal Dismiss Button ───────────────────────────────────────────── */
+.laab-close-btn {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: inherit;
+  opacity: 0.45;
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.2s ease;
+  z-index: 20;
+}
+
+.laab-close-btn:hover {
+  opacity: 0.9;
+}
+
+.laab-close-icon {
+  width: 11px;
+  height: 11px;
+  fill: currentColor;
+}
+
+/* ─── Mobile Viewports (<= 768px) ──────────────────────────────────────── */
+@media (max-width: 768px) {
+  .laab-desk-only {
+    display: none !important;
+  }
+
+  .laab-mob-only {
+    display: inline !important;
+  }
+
+  .laab-bar {
+    font-size: 10.5px;
+    letter-spacing: 0.06em;
+    padding-top: 8px;
+    padding-bottom: 8px;
+    line-height: 1.35;
+  }
+
+  .laab-container {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  /* Hide arrows on mobile so text has full width without clipping */
+  .laab-slider-btn {
+    display: none !important;
+  }
+
+  /* Allow track to wrap multi-line text naturally without cut-off */
+  .laab-slider-track {
+    height: auto !important;
+    min-height: 20px;
+    overflow: visible !important;
+  }
+
+  .laab-slide {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    width: 100% !important;
+    height: auto !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 4px 6px !important;
+    text-align: center !important;
+    padding: 0 !important;
+    display: none !important;
+  }
+
+  .laab-slide.is-active {
+    display: inline-flex !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+    filter: none !important;
+    animation: laabFadeInMobile 0.35s ease forwards;
+  }
+
+  .laab-slide.is-leaving {
+    display: none !important;
+  }
+
+  @keyframes laabFadeInMobile {
+    0% {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .laab-text {
+    display: inline;
+    text-align: center;
+  }
+
+  .laab-tag {
+    display: inline;
+    margin-right: 2px;
+  }
+
+  .laab-copy-pill {
+    padding: 2px 6px;
+    font-size: 9.5px;
+    margin-left: 2px;
+  }
+
+  .laab-marquee-item {
+    padding: 0 16px;
+    gap: 6px;
+  }
+
+  .laab-countdown-wrap {
+    gap: 6px;
+    justify-content: center;
+  }
+}

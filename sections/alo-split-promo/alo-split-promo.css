@@ -1,0 +1,122 @@
+/* Alo Split Promo CSS */
+.asp-container {
+  width: 100%;
+  padding: var(--asp-padding-y, 60px) var(--asp-padding-x, 40px);
+  box-sizing: border-box;
+  background-color: var(--asp-section-bg, #ffffff);
+}
+
+.asp-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--asp-gap, 40px);
+  width: 100%;
+  max-width: var(--asp-max-width, 1400px);
+  margin: 0 auto;
+}
+
+.asp-block {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Image */
+.asp-image-wrapper {
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.asp-image-wrapper::before {
+  content: "";
+  display: block;
+  /* Default aspect ratio is slightly taller than square, e.g., 4:5 or 1:1.1 */
+  padding-bottom: var(--asp-aspect-ratio, 110%);
+}
+
+.asp-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s ease;
+}
+
+.asp-block:hover .asp-image {
+  transform: scale(1.03);
+}
+
+/* Overlapping Text Box (The Cutout Effect) */
+.asp-text-box {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  background-color: var(--asp-bg-color, #ffffff);
+  /* The padding creates the "cutout" space between the image and text */
+  padding: 30px 0 0 30px;
+  text-align: right;
+  max-width: 85%;
+  z-index: 2;
+  box-sizing: border-box;
+}
+
+/* Subtitle */
+.asp-subtitle {
+  font-family: var(--font-body-family, sans-serif);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--asp-text-color, #000000);
+  margin: 0 0 10px 0;
+  line-height: 1.2;
+}
+
+/* Heading */
+.asp-heading {
+  font-family: var(--font-heading-family, sans-serif);
+  font-size: clamp(20px, 2.5vw, 28px);
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--asp-text-color, #000000);
+  margin: 0 0 15px 0;
+}
+
+/* Link */
+.asp-link {
+  font-family: var(--font-body-family, sans-serif);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--asp-text-color, #000000);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  transition: opacity 0.3s ease;
+}
+
+.asp-link:hover {
+  opacity: 0.7;
+}
+
+/* Responsive Styles */
+@media screen and (max-width: 768px) {
+  .asp-container {
+    padding: 40px 20px;
+  }
+  
+  .asp-grid {
+    grid-template-columns: 1fr;
+    gap: 50px;
+  }
+
+  .asp-text-box {
+    padding: 20px 0 0 20px;
+  }
+  
+  .asp-heading {
+    font-size: 22px;
+  }
+}

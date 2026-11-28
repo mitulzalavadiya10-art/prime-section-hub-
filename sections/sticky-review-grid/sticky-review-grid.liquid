@@ -1,0 +1,697 @@
+{%- comment -%} Section: ASI - Sticky Review #1 | ID: sticky-review-grid {%- endcomment -%}
+{% comment %}
+  Sticky Review Grid Section
+  Created for Shopify Theme Storefronts
+  Pinned viewport section where review cards stream smoothly through the screen while central heading stays fixed.
+{% endcomment %}
+
+{% assign blocks_count = section.blocks.size %}
+{% if blocks_count == 0 %}{% assign blocks_count = 6 %}{% endif %}
+
+{% assign track_height_vh = blocks_count | times: 45 | plus: 180 %}
+{% if track_height_vh < 280 %}{% assign track_height_vh = 280 %}{% endif %}
+
+<section
+  id="srg-section-{{ section.id }}"
+  class="srg-track srg-track-{{ section.id }}"
+  data-section-id="{{ section.id }}"
+  style="
+    --srg-track-height: {{ section.settings.scroll_track_height | default: track_height_vh }}vh;
+    --srg-bg-color: {{ section.settings.bg_color | default: '#eaf2f8' }};
+    --srg-heading-color: {{ section.settings.heading_color | default: '#0f172a' }};
+    --srg-subheading-color: {{ section.settings.subheading_color | default: '#0f172a' }};
+    --srg-card-bg: {{ section.settings.card_bg_color | default: '#ffffff' }};
+    --srg-card-text: {{ section.settings.card_text_color | default: '#334155' }};
+    --srg-author-color: {{ section.settings.author_color | default: '#0f172a' }};
+    --srg-star-color: {{ section.settings.star_color | default: '#f59e0b' }};
+    --srg-radius: {{ section.settings.card_corner_radius | default: 22 }}px;
+    --srg-card-gap: {{ section.settings.card_vertical_gap | default: 540 }}px;
+  "
+>
+  <!-- Pinned Viewport Screen (Stays fixed at top: 0, height: 100vh) -->
+  <div class="srg-sticky-screen">
+    
+    <!-- Central Pinned Section Header (Fixed dead-center on screen) -->
+    <div class="srg-header-fixed">
+      {%- if section.settings.heading != blank or section.settings.subheading != blank -%}
+        <div class="srg-header">
+          {%- if section.settings.subheading != blank -%}
+            <span class="srg-subheading">{{ section.settings.subheading }}</span>
+          {%- endif -%}
+
+          {%- if section.settings.heading != blank -%}
+            <h2 class="srg-heading">{{ section.settings.heading | newline_to_br }}</h2>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    <!-- 3 Vertical Columns Layout (Cards stream through pinned screen) -->
+    <div class="srg-grid-layout{% if section.settings.enable_full_width %} srg-grid-layout--full-width{% endif %}" data-srg-grid>
+      
+      <!-- Left Column Track -->
+      <div class="srg-col srg-col--left">
+        {%- assign has_blocks = false -%}
+        {%- if section.blocks.size > 0 -%}
+          {%- assign has_blocks = true -%}
+          {%- for block in section.blocks -%}
+            {%- assign col_pos = block.settings.column_position | default: 'auto' -%}
+            {%- assign mod3 = forloop.index0 | modulo: 3 -%}
+            {%- if col_pos == 'left' or col_pos == 'auto' and mod3 == 0 -%}
+              <div class="srg-card-item srg-card-shadow-subtle" {{ block.shopify_attributes }}>
+                {%- if block.settings.show_image -%}
+                  <div class="srg-card-media">
+                    {%- if block.settings.image != blank -%}
+                      <img src="{{ block.settings.image | image_url: width: 800 }}" alt="{{ block.settings.author_name | default: 'Customer review' | escape }}" loading="lazy" width="400" height="400" class="srg-card-img" />
+                    {%- else -%}
+                      <div class="srg-card-placeholder">
+                        {% assign p_idx = forloop.index | modulo: 2 | plus: 1 %}
+                        {% assign p_name = 'lifestyle-' | append: p_idx %}
+                        {{ p_name | placeholder_svg_tag: 'srg-placeholder-svg' }}
+                      </div>
+                    {%- endif -%}
+                  </div>
+                {%- endif -%}
+
+                <div class="srg-card-body">
+                  {%- if block.settings.rating > 0 -%}
+                    <div class="srg-card-rating" aria-label="{{ block.settings.rating }} out of 5 stars">
+                      {%- for i in (1..5) -%}
+                        <svg class="srg-star {% if i <= block.settings.rating %}srg-star--full{% else %}srg-star--empty{% endif %}" viewBox="0 0 20 20" fill="currentColor">
+                          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                        </svg>
+                      {%- endfor -%}
+                    </div>
+                  {%- endif -%}
+
+                  {%- if block.settings.review_text != blank -%}
+                    <p class="srg-card-quote">"{{ block.settings.review_text }}"</p>
+                  {%- endif -%}
+
+                  {%- if block.settings.author_name != blank -%}
+                    <div class="srg-card-author-row">
+                      <span class="srg-card-author">{{ block.settings.author_name }}</span>
+                      {%- if block.settings.verified_buyer -%}
+                        <span class="srg-verified-badge" title="Verified Customer">
+                          <svg viewBox="0 0 20 20" fill="currentColor" class="srg-verified-icon">
+                            <path fill-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                          </svg>
+                          Verified
+                        </span>
+                      {%- endif -%}
+                    </div>
+                  {%- endif -%}
+
+                  {%- if block.settings.product_title != blank -%}
+                    <div class="srg-product-divider"></div>
+                    <{% if block.settings.product_url != blank %}a href="{{ block.settings.product_url }}"{% else %}div{% endif %} class="srg-product-chip">
+                      {%- if block.settings.product_image != blank -%}
+                        <div class="srg-product-thumb">
+                          <img src="{{ block.settings.product_image | image_url: width: 100 }}" alt="{{ block.settings.product_title | escape }}" loading="lazy" width="36" height="36" />
+                        </div>
+                      {%- else -%}
+                        <div class="srg-product-thumb srg-product-thumb--placeholder">
+                          {% assign prod_idx = forloop.index | modulo: 5 | plus: 1 %}
+                          {% assign prod_svg_name = 'product-' | append: prod_idx %}
+                          {{ prod_svg_name | placeholder_svg_tag: 'srg-chip-svg' }}
+                        </div>
+                      {%- endif -%}
+                      <span class="srg-product-title">{{ block.settings.product_title }}</span>
+                    </{% if block.settings.product_url != blank %}a{% else %}div{% endif %}>
+                  {%- endif -%}
+                </div>
+              </div>
+            {%- endif -%}
+          {%- endfor -%}
+        {%- endif -%}
+
+        {%- unless has_blocks -%}
+          <!-- Default Demo Left Column Cards -->
+          <div class="srg-card-item srg-card-shadow-subtle">
+            <div class="srg-card-media">
+              <div class="srg-card-placeholder">
+                {{ 'lifestyle-1' | placeholder_svg_tag: 'srg-placeholder-svg' }}
+              </div>
+            </div>
+            <div class="srg-card-body">
+              <p class="srg-card-quote">"Amazing look and quality! The dress is beautiful. It fits perfect and is excellent quality."</p>
+              <div class="srg-card-author-row">
+                <span class="srg-card-author">Tony S.</span>
+              </div>
+              <div class="srg-product-divider"></div>
+              <div class="srg-product-chip">
+                <div class="srg-product-thumb srg-product-thumb--placeholder">
+                  {{ 'product-1' | placeholder_svg_tag: 'srg-placeholder-svg' }}
+                </div>
+                <span class="srg-product-title">Straw Hat Beige</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="srg-card-item srg-card-shadow-subtle">
+            <div class="srg-card-media">
+              <div class="srg-card-placeholder">
+                {{ 'lifestyle-2' | placeholder_svg_tag: 'srg-placeholder-svg' }}
+              </div>
+            </div>
+            <div class="srg-card-body">
+              <p class="srg-card-quote">"Love this outfit! Great material, flattering shape, and even better than expected."</p>
+              <div class="srg-card-author-row">
+                <span class="srg-card-author">Amanda B.</span>
+              </div>
+              <div class="srg-product-divider"></div>
+              <div class="srg-product-chip">
+                <div class="srg-product-thumb srg-product-thumb--placeholder">
+                  {{ 'product-2' | placeholder_svg_tag: 'srg-placeholder-svg' }}
+                </div>
+                <span class="srg-product-title">Denim Collar Top</span>
+              </div>
+            </div>
+          </div>
+        {%- endunless -%}
+      </div>
+
+      <!-- Center Column Track -->
+      <div class="srg-col srg-col--center">
+        {%- if has_blocks -%}
+          {%- for block in section.blocks -%}
+            {%- assign col_pos = block.settings.column_position | default: 'auto' -%}
+            {%- assign mod3 = forloop.index0 | modulo: 3 -%}
+            {%- if col_pos == 'center' or col_pos == 'auto' and mod3 == 1 -%}
+              <div class="srg-card-item srg-card-shadow-subtle" {{ block.shopify_attributes }}>
+                {%- if block.settings.show_image -%}
+                  <div class="srg-card-media">
+                    {%- if block.settings.image != blank -%}
+                      <img src="{{ block.settings.image | image_url: width: 800 }}" alt="{{ block.settings.author_name | default: 'Customer review' | escape }}" loading="lazy" width="400" height="400" class="srg-card-img" />
+                    {%- else -%}
+                      <div class="srg-card-placeholder">
+                        {% assign p_idx = forloop.index | modulo: 2 | plus: 1 %}
+                        {% assign p_name = 'lifestyle-' | append: p_idx %}
+                        {{ p_name | placeholder_svg_tag: 'srg-placeholder-svg' }}
+                      </div>
+                    {%- endif -%}
+                  </div>
+                {%- endif -%}
+
+                <div class="srg-card-body">
+                  {%- if block.settings.rating > 0 -%}
+                    <div class="srg-card-rating" aria-label="{{ block.settings.rating }} out of 5 stars">
+                      {%- for i in (1..5) -%}
+                        <svg class="srg-star {% if i <= block.settings.rating %}srg-star--full{% else %}srg-star--empty{% endif %}" viewBox="0 0 20 20" fill="currentColor">
+                          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                        </svg>
+                      {%- endfor -%}
+                    </div>
+                  {%- endif -%}
+
+                  {%- if block.settings.review_text != blank -%}
+                    <p class="srg-card-quote">"{{ block.settings.review_text }}"</p>
+                  {%- endif -%}
+
+                  {%- if block.settings.author_name != blank -%}
+                    <div class="srg-card-author-row">
+                      <span class="srg-card-author">{{ block.settings.author_name }}</span>
+                      {%- if block.settings.verified_buyer -%}
+                        <span class="srg-verified-badge" title="Verified Customer">
+                          <svg viewBox="0 0 20 20" fill="currentColor" class="srg-verified-icon">
+                            <path fill-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                          </svg>
+                          Verified
+                        </span>
+                      {%- endif -%}
+                    </div>
+                  {%- endif -%}
+
+                  {%- if block.settings.product_title != blank -%}
+                    <div class="srg-product-divider"></div>
+                    <{% if block.settings.product_url != blank %}a href="{{ block.settings.product_url }}"{% else %}div{% endif %} class="srg-product-chip">
+                      {%- if block.settings.product_image != blank -%}
+                        <div class="srg-product-thumb">
+                          <img src="{{ block.settings.product_image | image_url: width: 100 }}" alt="{{ block.settings.product_title | escape }}" loading="lazy" width="36" height="36" />
+                        </div>
+                      {%- else -%}
+                        <div class="srg-product-thumb srg-product-thumb--placeholder">
+                          {% assign prod_idx = forloop.index | modulo: 5 | plus: 1 %}
+                          {% assign prod_svg_name = 'product-' | append: prod_idx %}
+                          {{ prod_svg_name | placeholder_svg_tag: 'srg-chip-svg' }}
+                        </div>
+                      {%- endif -%}
+                      <span class="srg-product-title">{{ block.settings.product_title }}</span>
+                    </{% if block.settings.product_url != blank %}a{% else %}div{% endif %}>
+                  {%- endif -%}
+                </div>
+              </div>
+            {%- endif -%}
+          {%- endfor -%}
+        {%- endif -%}
+
+        {%- unless has_blocks -%}
+          <!-- Default Demo Center Column Cards -->
+          <div class="srg-card-item srg-card-shadow-subtle">
+            <div class="srg-card-media">
+              <div class="srg-card-placeholder">
+                {{ 'lifestyle-1' | placeholder_svg_tag: 'srg-placeholder-svg' }}
+              </div>
+            </div>
+            <div class="srg-card-body">
+              <p class="srg-card-quote">"Such great quality! Fits beautifully and looks stunning for any occasion."</p>
+              <div class="srg-card-author-row">
+                <span class="srg-card-author">Chloe M.</span>
+              </div>
+              <div class="srg-product-divider"></div>
+              <div class="srg-product-chip">
+                <div class="srg-product-thumb srg-product-thumb--placeholder">
+                  {{ 'product-3' | placeholder_svg_tag: 'srg-placeholder-svg' }}
+                </div>
+                <span class="srg-product-title">Basic Tee</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="srg-card-item srg-card-shadow-subtle">
+            <div class="srg-card-media">
+              <div class="srg-card-placeholder">
+                {{ 'lifestyle-2' | placeholder_svg_tag: 'srg-placeholder-svg' }}
+              </div>
+            </div>
+            <div class="srg-card-body">
+              <p class="srg-card-quote">"The fit is amazing and the material feels premium. Highly recommend this style!"</p>
+              <div class="srg-card-author-row">
+                <span class="srg-card-author">Dylan P.</span>
+              </div>
+              <div class="srg-product-divider"></div>
+              <div class="srg-product-chip">
+                <div class="srg-product-thumb srg-product-thumb--placeholder">
+                  {{ 'product-4' | placeholder_svg_tag: 'srg-placeholder-svg' }}
+                </div>
+                <span class="srg-product-title">Drawstring Shorts</span>
+              </div>
+            </div>
+          </div>
+        {%- endunless -%}
+      </div>
+
+      <!-- Right Column Track -->
+      <div class="srg-col srg-col--right">
+        {%- if has_blocks -%}
+          {%- for block in section.blocks -%}
+            {%- assign col_pos = block.settings.column_position | default: 'auto' -%}
+            {%- assign mod3 = forloop.index0 | modulo: 3 -%}
+            {%- if col_pos == 'right' or col_pos == 'auto' and mod3 == 2 -%}
+              <div class="srg-card-item srg-card-shadow-subtle" {{ block.shopify_attributes }}>
+                {%- if block.settings.show_image -%}
+                  <div class="srg-card-media">
+                    {%- if block.settings.image != blank -%}
+                      <img src="{{ block.settings.image | image_url: width: 800 }}" alt="{{ block.settings.author_name | default: 'Customer review' | escape }}" loading="lazy" width="400" height="400" class="srg-card-img" />
+                    {%- else -%}
+                      <div class="srg-card-placeholder">
+                        {% assign p_idx = forloop.index | modulo: 2 | plus: 1 %}
+                        {% assign p_name = 'lifestyle-' | append: p_idx %}
+                        {{ p_name | placeholder_svg_tag: 'srg-placeholder-svg' }}
+                      </div>
+                    {%- endif -%}
+                  </div>
+                {%- endif -%}
+
+                <div class="srg-card-body">
+                  {%- if block.settings.rating > 0 -%}
+                    <div class="srg-card-rating" aria-label="{{ block.settings.rating }} out of 5 stars">
+                      {%- for i in (1..5) -%}
+                        <svg class="srg-star {% if i <= block.settings.rating %}srg-star--full{% else %}srg-star--empty{% endif %}" viewBox="0 0 20 20" fill="currentColor">
+                          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                        </svg>
+                      {%- endfor -%}
+                    </div>
+                  {%- endif -%}
+
+                  {%- if block.settings.review_text != blank -%}
+                    <p class="srg-card-quote">"{{ block.settings.review_text }}"</p>
+                  {%- endif -%}
+
+                  {%- if block.settings.author_name != blank -%}
+                    <div class="srg-card-author-row">
+                      <span class="srg-card-author">{{ block.settings.author_name }}</span>
+                      {%- if block.settings.verified_buyer -%}
+                        <span class="srg-verified-badge" title="Verified Customer">
+                          <svg viewBox="0 0 20 20" fill="currentColor" class="srg-verified-icon">
+                            <path fill-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                          </svg>
+                          Verified
+                        </span>
+                      {%- endif -%}
+                    </div>
+                  {%- endif -%}
+
+                  {%- if block.settings.product_title != blank -%}
+                    <div class="srg-product-divider"></div>
+                    <{% if block.settings.product_url != blank %}a href="{{ block.settings.product_url }}"{% else %}div{% endif %} class="srg-product-chip">
+                      {%- if block.settings.product_image != blank -%}
+                        <div class="srg-product-thumb">
+                          <img src="{{ block.settings.product_image | image_url: width: 100 }}" alt="{{ block.settings.product_title | escape }}" loading="lazy" width="36" height="36" />
+                        </div>
+                      {%- else -%}
+                        <div class="srg-product-thumb srg-product-thumb--placeholder">
+                          {% assign prod_idx = forloop.index | modulo: 5 | plus: 1 %}
+                          {% assign prod_svg_name = 'product-' | append: prod_idx %}
+                          {{ prod_svg_name | placeholder_svg_tag: 'srg-chip-svg' }}
+                        </div>
+                      {%- endif -%}
+                      <span class="srg-product-title">{{ block.settings.product_title }}</span>
+                    </{% if block.settings.product_url != blank %}a{% else %}div{% endif %}>
+                  {%- endif -%}
+                </div>
+              </div>
+            {%- endif -%}
+          {%- endfor -%}
+        {%- endif -%}
+
+        {%- unless has_blocks -%}
+          <!-- Default Demo Right Column Cards -->
+          <div class="srg-card-item srg-card-shadow-subtle">
+            <div class="srg-card-media">
+              <div class="srg-card-placeholder">
+                {{ 'lifestyle-2' | placeholder_svg_tag: 'srg-placeholder-svg' }}
+              </div>
+            </div>
+            <div class="srg-card-body">
+              <p class="srg-card-quote">"Beautiful piece! The fit is perfect and the quality feels exceptional in every way."</p>
+              <div class="srg-card-author-row">
+                <span class="srg-card-author">Juniper</span>
+              </div>
+              <div class="srg-product-divider"></div>
+              <div class="srg-product-chip">
+                <div class="srg-product-thumb srg-product-thumb--placeholder">
+                  {{ 'product-4' | placeholder_svg_tag: 'srg-placeholder-svg' }}
+                </div>
+                <span class="srg-product-title">Light Jacket Grey</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="srg-card-item srg-card-shadow-subtle">
+            <div class="srg-card-media">
+              <div class="srg-card-placeholder">
+                {{ 'lifestyle-1' | placeholder_svg_tag: 'srg-placeholder-svg' }}
+              </div>
+            </div>
+            <div class="srg-card-body">
+              <p class="srg-card-quote">"Gorgeous design and top-notch quality. This quickly became my new favorite."</p>
+              <div class="srg-card-author-row">
+                <span class="srg-card-author">Brian S.</span>
+              </div>
+              <div class="srg-product-divider"></div>
+              <div class="srg-product-chip">
+                <div class="srg-product-thumb srg-product-thumb--placeholder">
+                  {{ 'product-5' | placeholder_svg_tag: 'srg-placeholder-svg' }}
+                </div>
+                <span class="srg-product-title">Stripe Backpack Brown</span>
+              </div>
+            </div>
+          </div>
+        {%- endunless -%}
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "ASI - Sticky Review #1",
+  "tag": "section",
+  "class": "section-sticky-review-grid",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section Header"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "WHAT CUSTOMERS SAY"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Over 500 Happy Reviews"
+    },
+    {
+      "type": "header",
+      "content": "Layout & Container"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_full_width",
+      "label": "Enable Full Width Layout",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Pinned Viewport Scroll Engine"
+    },
+    {
+      "type": "range",
+      "id": "scroll_track_height",
+      "min": 200,
+      "max": 600,
+      "step": 20,
+      "unit": "vh",
+      "label": "Scroll Track Height (Pin Duration)",
+      "default": 350
+    },
+    {
+      "type": "header",
+      "content": "Section Colors"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#eaf2f8"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Color",
+      "default": "#0f172a"
+    },
+    {
+      "type": "color",
+      "id": "subheading_color",
+      "label": "Subheading Color",
+      "default": "#0f172a"
+    },
+    {
+      "type": "header",
+      "content": "Card Styling & Colors"
+    },
+    {
+      "type": "color",
+      "id": "card_bg_color",
+      "label": "Card Background Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "card_text_color",
+      "label": "Quote Text Color",
+      "default": "#334155"
+    },
+    {
+      "type": "color",
+      "id": "author_color",
+      "label": "Author Name Color",
+      "default": "#0f172a"
+    },
+    {
+      "type": "color",
+      "id": "star_color",
+      "label": "Star Rating Color",
+      "default": "#f59e0b"
+    },
+    {
+      "type": "range",
+      "id": "card_corner_radius",
+      "min": 8,
+      "max": 32,
+      "step": 2,
+      "unit": "px",
+      "label": "Card Corner Radius",
+      "default": 22
+    },
+    {
+      "type": "range",
+      "id": "card_vertical_gap",
+      "min": 240,
+      "max": 800,
+      "step": 20,
+      "unit": "px",
+      "label": "Card Vertical Spacing (Gap)",
+      "default": 540
+    }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Customer Review Card",
+      "settings": [
+        {
+          "type": "select",
+          "id": "column_position",
+          "label": "Column Position",
+          "options": [
+            {
+              "value": "auto",
+              "label": "Auto Balance"
+            },
+            {
+              "value": "left",
+              "label": "Left Column"
+            },
+            {
+              "value": "center",
+              "label": "Center Column"
+            },
+            {
+              "value": "right",
+              "label": "Right Column"
+            }
+          ],
+          "default": "auto"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_image",
+          "label": "Show Card Image",
+          "default": true
+        },
+        {
+          "type": "range",
+          "id": "rating",
+          "min": 0,
+          "max": 5,
+          "step": 1,
+          "label": "Star Rating (0 = Hide Stars)",
+          "default": 0
+        },
+        {
+          "type": "checkbox",
+          "id": "verified_buyer",
+          "label": "Show Verified Badge",
+          "default": false
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Customer / Review Photo (Optional)",
+          "info": "1000 x 1000px (1:1) recommended"
+        },
+        {
+          "type": "textarea",
+          "id": "review_text",
+          "label": "Review Quote Text",
+          "default": "Amazing look and quality! The dress is beautiful and fits perfect."
+        },
+        {
+          "type": "text",
+          "id": "author_name",
+          "label": "Customer Name",
+          "default": "Tony S."
+        },
+        {
+          "type": "header",
+          "content": "Product Chip Tag"
+        },
+        {
+          "type": "image_picker",
+          "id": "product_image",
+          "label": "Product Thumbnail (Optional)",
+          "info": "1000 x 1000px (1:1) recommended"
+        },
+        {
+          "type": "text",
+          "id": "product_title",
+          "label": "Product Name",
+          "default": "Straw Hat Beige"
+        },
+        {
+          "type": "url",
+          "id": "product_url",
+          "label": "Product Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "ASI - Sticky Review #1",
+      "category": "Testimonials",
+      "blocks": [
+        {
+          "type": "review",
+          "settings": {
+            "column_position": "left",
+            "show_image": true,
+            "author_name": "Tony S.",
+            "product_title": "Straw Hat Beige",
+            "review_text": "Amazing look and quality! The dress is beautiful. It fits perfect and is excellent quality."
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "column_position": "right",
+            "show_image": true,
+            "author_name": "Juniper",
+            "product_title": "Light Jacket Grey",
+            "review_text": "Beautiful piece! The fit is perfect and the quality feels exceptional in every way."
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "column_position": "center",
+            "show_image": true,
+            "author_name": "Chloe M.",
+            "product_title": "Basic Tee",
+            "review_text": "Such great quality! Fits beautifully and looks stunning for any occasion."
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "column_position": "left",
+            "show_image": true,
+            "author_name": "Amanda B.",
+            "product_title": "Denim Collar Top",
+            "review_text": "Love this outfit! Great material, flattering shape, and even better than expected."
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "column_position": "right",
+            "show_image": true,
+            "author_name": "Brian S.",
+            "product_title": "Stripe Backpack Brown",
+            "review_text": "Gorgeous design and top-notch quality. This quickly became my new favorite."
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "column_position": "center",
+            "show_image": true,
+            "author_name": "Dylan P.",
+            "product_title": "Drawstring Shorts",
+            "review_text": "The fit is amazing and the material feels premium. Highly recommend this style!"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,1681 @@
+{%- comment -%} Section: ASI - Hero Slider #1 | ID: atelier-hero-slider {%- endcomment -%}
+{% comment %}
+  --------------------------------------------------------------------------
+  Atelier Hero Slider — Prime Section Hub
+  Professional Luxury Editorial Hero Slideshow
+  Includes 3 Signature Slides by default:
+  1. Slide 1: Hero Slide (Headline, Primary CTA + 2 Frosted Glass Collection Badges)
+  2. Slide 2: Hero Slide (Headline, Subheading + Dual Animated CTAs)
+  3. Slide 3: Split Dual-Image Slide (Side-by-side images + Typography & CTA Badges)
+  Features:
+  - All 3 slides pre-configured by default (Pre-added in presets)
+  - Frosted glass blur background collection buttons under Shop Now
+  - 100% Dynamic Responsive Picture (Desktop & Mobile image pickers)
+  - Centered cover framing on both desktop & mobile (Zero face/subject cutoff)
+  - Clean, professional Shopify Theme Editor controls
+  - Official Shopify vector lifestyle placeholder
+  --------------------------------------------------------------------------
+{% endcomment %}
+
+{%- style -%}
+  #shopify-section-{{ section.id }} {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+  {%- if section.settings.full_width -%}
+    #shopify-section-{{ section.id }} {
+      grid-column: 1 / -1 !important;
+    }
+  {%- endif -%}
+{%- endstyle -%}
+
+{%- liquid
+  assign full_width = section.settings.full_width
+  assign height_mode = section.settings.height_mode | default: 'viewport_100'
+  assign desktop_height = section.settings.desktop_height | default: 750
+  assign mobile_height = section.settings.mobile_height | default: 600
+  assign transition_effect = section.settings.transition_effect | default: 'slide'
+  assign autoplay = section.settings.autoplay
+  assign autoplay_speed = section.settings.autoplay_speed | default: 5
+  assign show_arrows = section.settings.show_arrows
+  assign arrows_pos = section.settings.arrows_position | default: 'bottom_right'
+  assign show_pagination = section.settings.show_pagination
+  assign bg_color = section.settings.bg_color | default: '#111111'
+  assign text_color = section.settings.text_color | default: '#ffffff'
+
+  assign slide_count = section.blocks.size
+  if slide_count == 0
+    assign slide_count = 3
+  endif
+
+  assign container_w = section.settings.content_max_width | default: 'full'
+  if container_w == 'full'
+    assign container_max_w = '100%'
+  else
+    assign container_max_w = container_w | append: 'px'
+  endif
+
+  assign has_controls = false
+  if show_arrows or show_pagination
+    if slide_count > 1
+      assign has_controls = true
+    endif
+  endif
+-%}
+
+<div
+  class="ahs-section-root {% if full_width %}ahs-section-root--full-width{% else %}ahs-section-root--container{% endif %} ahs-height-mode--{{ height_mode }} {% if has_controls %}ahs-has-controls{% endif %} {% if show_arrows %}ahs-has-arrows ahs-arrows-pos--{{ arrows_pos }}{% endif %}"
+  id="ahs-section-{{ section.id }}"
+  data-section-id="{{ section.id }}"
+  data-autoplay="{{ autoplay }}"
+  data-autoplay-speed="{{ autoplay_speed }}"
+  data-transition="{{ transition_effect }}"
+  style="
+    --ahs-desktop-height: {{ desktop_height }}px;
+    --ahs-mobile-height: {{ mobile_height }}px;
+    --ahs-bg-color: {{ bg_color }};
+    --ahs-default-text-color: {{ text_color }};
+    --ahs-container-max-w: {{ container_max_w }};
+  "
+>
+  <div class="ahs-slider-wrapper" aria-roledescription="carousel" aria-label="Hero Slideshow">
+    <div class="ahs-slider-track ahs-transition--{{ transition_effect }}">
+      {%- if section.blocks.size > 0 -%}
+        {%- for block in section.blocks -%}
+          {%- liquid
+            assign is_active = forloop.first
+            assign overlay_opacity = block.settings.overlay_opacity | default: 25 | divided_by: 100.0
+            assign block_text_color = block.settings.text_color | default: text_color
+            assign pos = block.settings.content_position | default: 'bottom_left'
+            assign align = block.settings.text_align | default: 'left'
+
+            assign desktop_img = block.settings.image
+            assign mobile_img = block.settings.mobile_image
+
+            assign has_image = false
+            if block.type == 'slide_split_images' or block.type == 'slide_split'
+              if block.settings.left_image != blank or block.settings.left_mobile_image != blank or block.settings.right_image != blank or block.settings.right_mobile_image != blank
+                assign has_image = true
+              endif
+            else
+              if desktop_img != blank or mobile_img != blank
+                assign has_image = true
+              endif
+            endif
+          -%}
+
+          <div
+            class="ahs-slide ahs-slide--{{ block.type }} {% if is_active %}ahs-slide--active{% endif %} {% if has_image %}ahs-slide--has-media{% else %}ahs-slide--is-placeholder{% endif %}"
+            id="ahs-slide-{{ block.id }}"
+            data-block-id="{{ block.id }}"
+            data-slide-index="{{ forloop.index0 }}"
+            role="group"
+            aria-roledescription="slide"
+            aria-label="Slide {{ forloop.index }} of {{ section.blocks.size }}"
+            style="
+              --ahs-slide-overlay: {{ overlay_opacity }};
+              --ahs-slide-text-color: {{ block_text_color }};
+            "
+            {{ block.shopify_attributes }}
+          >
+            {%- case block.type -%}
+
+              {%- comment -%}
+                ==============================================================
+                SLIDE 1: SINGLE CTA + FROSTED COLLECTION BUTTONS
+                ==============================================================
+              {%- endcomment -%}
+              {%- when 'slide_single_cta', 'slide_collection_pills', 'slide' -%}
+                {%- liquid
+                  assign btn_text = block.settings.button_text | default: block.settings.button_1_text
+                  assign btn_link = block.settings.button_link | default: block.settings.button_1_link
+                -%}
+                <div class="ahs-slide-media {% unless has_image %}ahs-slide-media--placeholder{% endunless %}">
+                  {%- if has_image -%}
+                    <picture class="ahs-media-picture">
+                      {%- if mobile_img != blank -%}
+                        <source
+                          media="(max-width: 767px)"
+                          srcset="
+                            {{ mobile_img | image_url: width: 450 }} 450w,
+                            {{ mobile_img | image_url: width: 750 }} 750w,
+                            {{ mobile_img | image_url: width: 1000 }} 1000w,
+                            {{ mobile_img | image_url: width: 1400 }} 1400w
+                          "
+                          sizes="100vw"
+                        >
+                      {%- endif -%}
+                      {%- if desktop_img != blank -%}
+                        <img
+                          src="{{ desktop_img | image_url: width: 2000 }}"
+                          srcset="
+                            {{ desktop_img | image_url: width: 1000 }} 1000w,
+                            {{ desktop_img | image_url: width: 1600 }} 1600w,
+                            {{ desktop_img | image_url: width: 2200 }} 2200w,
+                            {{ desktop_img | image_url: width: 2800 }} 2800w
+                          "
+                          sizes="100vw"
+                          alt="{{ block.settings.heading | escape | default: shop.name }}"
+                          class="ahs-media-img"
+                          loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"
+                          decoding="async"
+                          width="{{ desktop_img.width | default: 2000 }}"
+                          height="{{ desktop_img.height | default: 1125 }}"
+                        >
+                      {%- else -%}
+                        <img
+                          src="{{ mobile_img | image_url: width: 1000 }}"
+                          srcset="
+                            {{ mobile_img | image_url: width: 450 }} 450w,
+                            {{ mobile_img | image_url: width: 750 }} 750w,
+                            {{ mobile_img | image_url: width: 1000 }} 1000w,
+                            {{ mobile_img | image_url: width: 1400 }} 1400w
+                          "
+                          sizes="100vw"
+                          alt="{{ block.settings.heading | escape | default: shop.name }}"
+                          class="ahs-media-img"
+                          loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"
+                          decoding="async"
+                          width="{{ mobile_img.width | default: 1000 }}"
+                          height="{{ mobile_img.height | default: 1333 }}"
+                        >
+                      {%- endif -%}
+                    </picture>
+                    <div class="ahs-slide-scrim" style="background: rgba(0, 0, 0, {{ overlay_opacity }});"></div>
+                  {%- else -%}
+                    <div class="ahs-media-placeholder">
+                      {{ 'lifestyle-1' | placeholder_svg_tag: 'ahs-placeholder-svg placeholder-svg' }}
+                    </div>
+                  {%- endif -%}
+                </div>
+
+                <div class="ahs-slide-inner ahs-pos--{{ pos }} ahs-align--{{ align }}">
+                  <div class="ahs-content-box">
+                    {%- if block.settings.eyebrow != blank -%}
+                      <div class="ahs-eyebrow">{{ block.settings.eyebrow }}</div>
+                    {%- endif -%}
+
+                    {%- if block.settings.heading != blank -%}
+                      <h2
+                        class="ahs-headline"
+                        style="--ahs-heading-size: {{ block.settings.heading_size | default: 56 }}px; --ahs-heading-size-mobile: {{ block.settings.heading_size_mobile | default: 32 }}px;"
+                      >
+                        {{ block.settings.heading | newline_to_br }}
+                      </h2>
+                    {%- endif -%}
+
+                    {%- if btn_text != blank -%}
+                      <div class="ahs-buttons-row">
+                        <a
+                          href="{{ btn_link | default: '#' }}"
+                          class="ahs-btn ahs-btn--primary"
+                        >
+                          {{ btn_text }}
+                        </a>
+                      </div>
+                    {%- endif -%}
+
+                    {%- comment -%} Frosted Glass Blur Collection Buttons {%- endcomment -%}
+                    {%- if block.settings.show_pills != false -%}
+                      <div class="ahs-pills-row">
+                        {%- comment -%} Pill 1 {%- endcomment -%}
+                        {%- assign pill_1_coll = block.settings.pill_1_collection -%}
+                        {%- assign pill_1_url = pill_1_coll.url | default: block.settings.pill_1_link -%}
+                        {%- assign pill_1_title = block.settings.pill_1_title | default: pill_1_coll.title | default: 'Modern Grit' -%}
+                        {%- assign pill_1_img = block.settings.pill_1_image | default: pill_1_coll.featured_image -%}
+
+                        {%- if pill_1_title != blank -%}
+                          <a
+                            href="{{ pill_1_url | default: '#' }}"
+                            class="ahs-collection-pill"
+                            aria-label="{{ pill_1_title | escape }}"
+                          >
+                            <div class="ahs-pill-thumb {% if pill_1_img == blank %}ahs-pill-thumb--placeholder{% endif %}">
+                              {%- if pill_1_img != blank -%}
+                                <img
+                                  src="{{ pill_1_img | image_url: width: 120 }}"
+                                  alt="{{ pill_1_title | escape }}"
+                                  loading="lazy"
+                                  width="44"
+                                  height="44"
+                                >
+                              {%- else -%}
+                                <div class="ahs-pill-placeholder-icon">
+                                  {{ 'product-1' | placeholder_svg_tag: 'ahs-pill-svg placeholder-svg' }}
+                                </div>
+                              {%- endif -%}
+                            </div>
+                            <div class="ahs-pill-info">
+                              <span class="ahs-pill-title">{{ pill_1_title }}</span>
+                              <span class="ahs-pill-sub">{{ block.settings.pill_1_subtext | default: 'Shop now' }}</span>
+                            </div>
+                          </a>
+                        {%- endif -%}
+
+                        {%- comment -%} Pill 2 {%- endcomment -%}
+                        {%- assign pill_2_coll = block.settings.pill_2_collection -%}
+                        {%- assign pill_2_url = pill_2_coll.url | default: block.settings.pill_2_link -%}
+                        {%- assign pill_2_title = block.settings.pill_2_title | default: pill_2_coll.title | default: 'Everywear' -%}
+                        {%- assign pill_2_img = block.settings.pill_2_image | default: pill_2_coll.featured_image -%}
+
+                        {%- if pill_2_title != blank -%}
+                          <a
+                            href="{{ pill_2_url | default: '#' }}"
+                            class="ahs-collection-pill"
+                            aria-label="{{ pill_2_title | escape }}"
+                          >
+                            <div class="ahs-pill-thumb {% if pill_2_img == blank %}ahs-pill-thumb--placeholder{% endif %}">
+                              {%- if pill_2_img != blank -%}
+                                <img
+                                  src="{{ pill_2_img | image_url: width: 120 }}"
+                                  alt="{{ pill_2_title | escape }}"
+                                  loading="lazy"
+                                  width="44"
+                                  height="44"
+                                >
+                              {%- else -%}
+                                <div class="ahs-pill-placeholder-icon">
+                                  {{ 'product-2' | placeholder_svg_tag: 'ahs-pill-svg placeholder-svg' }}
+                                </div>
+                              {%- endif -%}
+                            </div>
+                            <div class="ahs-pill-info">
+                              <span class="ahs-pill-title">{{ pill_2_title }}</span>
+                              <span class="ahs-pill-sub">{{ block.settings.pill_2_subtext | default: 'Shop now' }}</span>
+                            </div>
+                          </a>
+                        {%- endif -%}
+                      </div>
+                    {%- endif -%}
+                  </div>
+                </div>
+
+              {%- comment -%}
+                ==============================================================
+                SLIDE 2: DUAL CTA HERO SLIDE
+                ==============================================================
+              {%- endcomment -%}
+              {%- when 'slide_dual_cta' -%}
+                <div class="ahs-slide-media {% unless has_image %}ahs-slide-media--placeholder{% endunless %}">
+                  {%- if has_image -%}
+                    <picture class="ahs-media-picture">
+                      {%- if mobile_img != blank -%}
+                        <source
+                          media="(max-width: 767px)"
+                          srcset="
+                            {{ mobile_img | image_url: width: 450 }} 450w,
+                            {{ mobile_img | image_url: width: 750 }} 750w,
+                            {{ mobile_img | image_url: width: 1000 }} 1000w,
+                            {{ mobile_img | image_url: width: 1400 }} 1400w
+                          "
+                          sizes="100vw"
+                        >
+                      {%- endif -%}
+                      {%- if desktop_img != blank -%}
+                        <img
+                          src="{{ desktop_img | image_url: width: 2000 }}"
+                          srcset="
+                            {{ desktop_img | image_url: width: 1000 }} 1000w,
+                            {{ desktop_img | image_url: width: 1600 }} 1600w,
+                            {{ desktop_img | image_url: width: 2200 }} 2200w,
+                            {{ desktop_img | image_url: width: 2800 }} 2800w
+                          "
+                          sizes="100vw"
+                          alt="{{ block.settings.heading | escape | default: shop.name }}"
+                          class="ahs-media-img"
+                          loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"
+                          decoding="async"
+                          width="{{ desktop_img.width | default: 2000 }}"
+                          height="{{ desktop_img.height | default: 1125 }}"
+                        >
+                      {%- else -%}
+                        <img
+                          src="{{ mobile_img | image_url: width: 1000 }}"
+                          srcset="
+                            {{ mobile_img | image_url: width: 450 }} 450w,
+                            {{ mobile_img | image_url: width: 750 }} 750w,
+                            {{ mobile_img | image_url: width: 1000 }} 1000w,
+                            {{ mobile_img | image_url: width: 1400 }} 1400w
+                          "
+                          sizes="100vw"
+                          alt="{{ block.settings.heading | escape | default: shop.name }}"
+                          class="ahs-media-img"
+                          loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"
+                          decoding="async"
+                          width="{{ mobile_img.width | default: 1000 }}"
+                          height="{{ mobile_img.height | default: 1333 }}"
+                        >
+                      {%- endif -%}
+                    </picture>
+                    <div class="ahs-slide-scrim" style="background: rgba(0, 0, 0, {{ overlay_opacity }});"></div>
+                  {%- else -%}
+                    <div class="ahs-media-placeholder">
+                      {{ 'lifestyle-2' | placeholder_svg_tag: 'ahs-placeholder-svg placeholder-svg' }}
+                    </div>
+                  {%- endif -%}
+                </div>
+
+                <div class="ahs-slide-inner ahs-pos--{{ pos }} ahs-align--{{ align }}">
+                  <div class="ahs-content-box">
+                    {%- if block.settings.eyebrow != blank -%}
+                      <div class="ahs-eyebrow">{{ block.settings.eyebrow }}</div>
+                    {%- endif -%}
+
+                    {%- if block.settings.heading != blank -%}
+                      <h2
+                        class="ahs-headline"
+                        style="--ahs-heading-size: {{ block.settings.heading_size | default: 56 }}px; --ahs-heading-size-mobile: {{ block.settings.heading_size_mobile | default: 32 }}px;"
+                      >
+                        {{ block.settings.heading | newline_to_br }}
+                      </h2>
+                    {%- endif -%}
+
+                    {%- if block.settings.subheading != blank -%}
+                      <div class="ahs-subheading">
+                        {{ block.settings.subheading }}
+                      </div>
+                    {%- endif -%}
+
+                    {%- if block.settings.button_1_text != blank or block.settings.button_2_text != blank -%}
+                      <div class="ahs-buttons-row">
+                        {%- if block.settings.button_1_text != blank -%}
+                          <a
+                            href="{{ block.settings.button_1_link | default: '#' }}"
+                            class="ahs-btn ahs-btn--primary"
+                          >
+                            {{ block.settings.button_1_text }}
+                          </a>
+                        {%- endif -%}
+
+                        {%- if block.settings.button_2_text != blank -%}
+                          <a
+                            href="{{ block.settings.button_2_link | default: '#' }}"
+                            class="ahs-btn ahs-btn--secondary"
+                          >
+                            {{ block.settings.button_2_text }}
+                          </a>
+                        {%- endif -%}
+                      </div>
+                    {%- endif -%}
+                  </div>
+                </div>
+
+              {%- comment -%}
+                ==============================================================
+                SLIDE 3: SPLIT DUAL-IMAGE SLIDE
+                ==============================================================
+              {%- endcomment -%}
+              {%- when 'slide_split_images', 'slide_split' -%}
+                {%- liquid
+                  assign left_desktop = block.settings.left_image
+                  assign left_mobile = block.settings.left_mobile_image
+                  assign has_left = false
+                  if left_desktop != blank or left_mobile != blank
+                    assign has_left = true
+                  endif
+
+                  assign right_desktop = block.settings.right_image
+                  assign right_mobile = block.settings.right_mobile_image
+                  assign has_right = false
+                  if right_desktop != blank or right_mobile != blank
+                    assign has_right = true
+                  endif
+                -%}
+                <div class="ahs-split-media-container">
+                  <div class="ahs-split-col ahs-split-col--left {% unless has_left %}ahs-split-col--placeholder{% endunless %}">
+                    {%- if has_left -%}
+                      <picture class="ahs-media-picture">
+                        {%- if left_mobile != blank -%}
+                          <source
+                            media="(max-width: 767px)"
+                            srcset="
+                              {{ left_mobile | image_url: width: 450 }} 450w,
+                              {{ left_mobile | image_url: width: 750 }} 750w,
+                              {{ left_mobile | image_url: width: 1000 }} 1000w
+                            "
+                            sizes="100vw"
+                          >
+                        {%- endif -%}
+                        {%- if left_desktop != blank -%}
+                          <img
+                            src="{{ left_desktop | image_url: width: 1400 }}"
+                            srcset="{{ left_desktop | image_url: width: 700 }} 700w, {{ left_desktop | image_url: width: 1200 }} 1200w, {{ left_desktop | image_url: width: 1600 }} 1600w"
+                            sizes="50vw"
+                            alt="{{ block.settings.heading | escape | default: 'Visual' }}"
+                            class="ahs-media-img"
+                            loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"
+                            decoding="async"
+                          >
+                        {%- else -%}
+                          <img
+                            src="{{ left_mobile | image_url: width: 900 }}"
+                            srcset="{{ left_mobile | image_url: width: 450 }} 450w, {{ left_mobile | image_url: width: 750 }} 750w, {{ left_mobile | image_url: width: 900 }} 900w"
+                            sizes="100vw"
+                            alt="{{ block.settings.heading | escape | default: 'Visual' }}"
+                            class="ahs-media-img"
+                            loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"
+                            decoding="async"
+                          >
+                        {%- endif -%}
+                      </picture>
+                      <div class="ahs-slide-scrim" style="background: rgba(0, 0, 0, {{ overlay_opacity }});"></div>
+                    {%- else -%}
+                      <div class="ahs-media-placeholder">
+                        {{ 'collection-1' | placeholder_svg_tag: 'ahs-placeholder-svg placeholder-svg' }}
+                      </div>
+                    {%- endif -%}
+                  </div>
+
+                  <div class="ahs-split-col ahs-split-col--right {% unless has_right %}ahs-split-col--placeholder-alt{% endunless %}">
+                    {%- if has_right -%}
+                      <picture class="ahs-media-picture">
+                        {%- if right_mobile != blank -%}
+                          <source
+                            media="(max-width: 767px)"
+                            srcset="
+                              {{ right_mobile | image_url: width: 450 }} 450w,
+                              {{ right_mobile | image_url: width: 750 }} 750w,
+                              {{ right_mobile | image_url: width: 1000 }} 1000w
+                            "
+                            sizes="100vw"
+                          >
+                        {%- endif -%}
+                        {%- if right_desktop != blank -%}
+                          <img
+                            src="{{ right_desktop | image_url: width: 1400 }}"
+                            srcset="{{ right_desktop | image_url: width: 700 }} 700w, {{ right_desktop | image_url: width: 1200 }} 1200w, {{ right_desktop | image_url: width: 1600 }} 1600w"
+                            sizes="50vw"
+                            alt="{{ block.settings.heading | escape | default: 'Visual' }}"
+                            class="ahs-media-img"
+                            loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"
+                            decoding="async"
+                          >
+                        {%- else -%}
+                          <img
+                            src="{{ right_mobile | image_url: width: 900 }}"
+                            srcset="{{ right_mobile | image_url: width: 450 }} 450w, {{ right_mobile | image_url: width: 750 }} 750w, {{ right_mobile | image_url: width: 900 }} 900w"
+                            sizes="100vw"
+                            alt="{{ block.settings.heading | escape | default: 'Visual' }}"
+                            class="ahs-media-img"
+                            loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"
+                            decoding="async"
+                          >
+                        {%- endif -%}
+                      </picture>
+                      <div class="ahs-slide-scrim" style="background: rgba(0, 0, 0, {{ overlay_opacity }});"></div>
+                    {%- else -%}
+                      <div class="ahs-media-placeholder">
+                        {{ 'collection-2' | placeholder_svg_tag: 'ahs-placeholder-svg placeholder-svg' }}
+                      </div>
+                    {%- endif -%}
+                  </div>
+                </div>
+
+                <div class="ahs-slide-inner ahs-pos--{{ pos }} ahs-align--{{ align }}">
+                  <div class="ahs-content-box">
+                    {%- if block.settings.eyebrow != blank -%}
+                      <div class="ahs-eyebrow">{{ block.settings.eyebrow }}</div>
+                    {%- endif -%}
+
+                    {%- if block.settings.heading != blank -%}
+                      <h2
+                        class="ahs-headline"
+                        style="--ahs-heading-size: {{ block.settings.heading_size | default: 56 }}px; --ahs-heading-size-mobile: {{ block.settings.heading_size_mobile | default: 30 }}px;"
+                      >
+                        {{ block.settings.heading | newline_to_br }}
+                      </h2>
+                    {%- endif -%}
+
+                    {%- if block.settings.subheading != blank -%}
+                      <div class="ahs-subheading">
+                        {{ block.settings.subheading }}
+                      </div>
+                    {%- endif -%}
+
+                    {%- if block.settings.button_1_text != blank or block.settings.button_2_text != blank -%}
+                      <div class="ahs-buttons-row">
+                        {%- if block.settings.button_1_text != blank -%}
+                          <a
+                            href="{{ block.settings.button_1_link | default: '#' }}"
+                            class="ahs-btn ahs-btn--primary"
+                          >
+                            {{ block.settings.button_1_text }}
+                          </a>
+                        {%- endif -%}
+
+                        {%- if block.settings.button_2_text != blank -%}
+                          <a
+                            href="{{ block.settings.button_2_link | default: '#' }}"
+                            class="ahs-btn ahs-btn--secondary"
+                          >
+                            {{ block.settings.button_2_text }}
+                          </a>
+                        {%- endif -%}
+                      </div>
+                    {%- endif -%}
+
+                    {%- comment -%} Optional Frosted Collection Pills for Slide 3 {%- endcomment -%}
+                    {%- if block.settings.show_pills != false -%}
+                      <div class="ahs-pills-row">
+                        {%- assign p3_1_title = block.settings.pill_1_title | default: 'Fine Rings' -%}
+                        {%- if p3_1_title != blank -%}
+                          <a
+                            href="{{ block.settings.pill_1_link | default: '#' }}"
+                            class="ahs-collection-pill"
+                            aria-label="{{ p3_1_title | escape }}"
+                          >
+                            <div class="ahs-pill-thumb {% if block.settings.pill_1_image == blank %}ahs-pill-thumb--placeholder{% endif %}">
+                              {%- if block.settings.pill_1_image != blank -%}
+                                <img
+                                  src="{{ block.settings.pill_1_image | image_url: width: 120 }}"
+                                  alt="{{ p3_1_title | escape }}"
+                                  loading="lazy"
+                                  width="44"
+                                  height="44"
+                                >
+                              {%- else -%}
+                                <div class="ahs-pill-placeholder-icon">
+                                  {{ 'product-3' | placeholder_svg_tag: 'ahs-pill-svg placeholder-svg' }}
+                                </div>
+                              {%- endif -%}
+                            </div>
+                            <div class="ahs-pill-info">
+                              <span class="ahs-pill-title">{{ p3_1_title }}</span>
+                              <span class="ahs-pill-sub">{{ block.settings.pill_1_subtext | default: 'Shop collection' }}</span>
+                            </div>
+                          </a>
+                        {%- endif -%}
+
+                        {%- assign p3_2_title = block.settings.pill_2_title | default: 'Gold Bands' -%}
+                        {%- if p3_2_title != blank -%}
+                          <a
+                            href="{{ block.settings.pill_2_link | default: '#' }}"
+                            class="ahs-collection-pill"
+                            aria-label="{{ p3_2_title | escape }}"
+                          >
+                            <div class="ahs-pill-thumb {% if block.settings.pill_2_image == blank %}ahs-pill-thumb--placeholder{% endif %}">
+                              {%- if block.settings.pill_2_image != blank -%}
+                                <img
+                                  src="{{ block.settings.pill_2_image | image_url: width: 120 }}"
+                                  alt="{{ p3_2_title | escape }}"
+                                  loading="lazy"
+                                  width="44"
+                                  height="44"
+                                >
+                              {%- else -%}
+                                <div class="ahs-pill-placeholder-icon">
+                                  {{ 'product-4' | placeholder_svg_tag: 'ahs-pill-svg placeholder-svg' }}
+                                </div>
+                              {%- endif -%}
+                            </div>
+                            <div class="ahs-pill-info">
+                              <span class="ahs-pill-title">{{ p3_2_title }}</span>
+                              <span class="ahs-pill-sub">{{ block.settings.pill_2_subtext | default: 'Shop collection' }}</span>
+                            </div>
+                          </a>
+                        {%- endif -%}
+                      </div>
+                    {%- endif -%}
+                  </div>
+                </div>
+
+            {%- endcase -%}
+          </div>
+        {%- endfor -%}
+      {%- else -%}
+        {%- comment -%}
+          ====================================================================
+          DEFAULT 3 SLIDES WHEN NO BLOCKS ADDED YET (ZERO BLANK STATE)
+          ====================================================================
+        {%- endcomment -%}
+
+        {%- comment -%} Slide 1 Default {%- endcomment -%}
+        <div
+          class="ahs-slide ahs-slide--slide_single_cta ahs-slide--active ahs-slide--is-placeholder"
+          id="ahs-slide-default-1"
+          data-slide-index="0"
+          role="group"
+          aria-roledescription="slide"
+          aria-label="Slide 1 of 3"
+          style="--ahs-slide-overlay: 0.25; --ahs-slide-text-color: #ffffff;"
+        >
+          <div class="ahs-slide-media ahs-slide-media--placeholder">
+            <div class="ahs-media-placeholder">
+              {{ 'lifestyle-1' | placeholder_svg_tag: 'ahs-placeholder-svg placeholder-svg' }}
+            </div>
+          </div>
+          <div class="ahs-slide-inner ahs-pos--bottom_left ahs-align--left">
+            <div class="ahs-content-box">
+              <h2 class="ahs-headline" style="--ahs-heading-size: 56px; --ahs-heading-size-mobile: 32px;">
+                UP TO 50% OFF<br>LIMITED TIME
+              </h2>
+              <div class="ahs-buttons-row">
+                <a href="#" class="ahs-btn ahs-btn--primary">SHOP NOW</a>
+              </div>
+              <div class="ahs-pills-row">
+                <a href="#" class="ahs-collection-pill">
+                  <div class="ahs-pill-thumb ahs-pill-thumb--placeholder">
+                    <div class="ahs-pill-placeholder-icon">
+                      {{ 'product-1' | placeholder_svg_tag: 'ahs-pill-svg placeholder-svg' }}
+                    </div>
+                  </div>
+                  <div class="ahs-pill-info">
+                    <span class="ahs-pill-title">Modern Grit</span>
+                    <span class="ahs-pill-sub">Shop now</span>
+                  </div>
+                </a>
+                <a href="#" class="ahs-collection-pill">
+                  <div class="ahs-pill-thumb ahs-pill-thumb--placeholder">
+                    <div class="ahs-pill-placeholder-icon">
+                      {{ 'product-2' | placeholder_svg_tag: 'ahs-pill-svg placeholder-svg' }}
+                    </div>
+                  </div>
+                  <div class="ahs-pill-info">
+                    <span class="ahs-pill-title">Everywear</span>
+                    <span class="ahs-pill-sub">Shop now</span>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {%- comment -%} Slide 2 Default {%- endcomment -%}
+        <div
+          class="ahs-slide ahs-slide--slide_dual_cta ahs-slide--is-placeholder"
+          id="ahs-slide-default-2"
+          data-slide-index="1"
+          role="group"
+          aria-roledescription="slide"
+          aria-label="Slide 2 of 3"
+          style="--ahs-slide-overlay: 0.25; --ahs-slide-text-color: #ffffff;"
+        >
+          <div class="ahs-slide-media ahs-slide-media--placeholder">
+            <div class="ahs-media-placeholder">
+              {{ 'lifestyle-2' | placeholder_svg_tag: 'ahs-placeholder-svg placeholder-svg' }}
+            </div>
+          </div>
+          <div class="ahs-slide-inner ahs-pos--bottom_left ahs-align--left">
+            <div class="ahs-content-box">
+              <h2 class="ahs-headline" style="--ahs-heading-size: 56px; --ahs-heading-size-mobile: 32px;">
+                FINAL WINTER<br>SALE HOURS
+              </h2>
+              <div class="ahs-subheading">
+                Explore the latest trends with our newest arrivals curated for style and elegance.
+              </div>
+              <div class="ahs-buttons-row">
+                <a href="#" class="ahs-btn ahs-btn--primary">SHOP MEN</a>
+                <a href="#" class="ahs-btn ahs-btn--secondary">SHOP WOMEN</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {%- comment -%} Slide 3 Default {%- endcomment -%}
+        <div
+          class="ahs-slide ahs-slide--slide_split_images ahs-slide--is-placeholder"
+          id="ahs-slide-default-3"
+          data-slide-index="2"
+          role="group"
+          aria-roledescription="slide"
+          aria-label="Slide 3 of 3"
+          style="--ahs-slide-overlay: 0.2; --ahs-slide-text-color: #ffffff;"
+        >
+          <div class="ahs-split-media-container">
+            <div class="ahs-split-col ahs-split-col--left ahs-split-col--placeholder">
+              <div class="ahs-media-placeholder">
+                {{ 'collection-1' | placeholder_svg_tag: 'ahs-placeholder-svg placeholder-svg' }}
+              </div>
+            </div>
+            <div class="ahs-split-col ahs-split-col--right ahs-split-col--placeholder-alt">
+              <div class="ahs-media-placeholder">
+                {{ 'collection-2' | placeholder_svg_tag: 'ahs-placeholder-svg placeholder-svg' }}
+              </div>
+            </div>
+          </div>
+          <div class="ahs-slide-inner ahs-pos--bottom_left ahs-align--left">
+            <div class="ahs-content-box">
+              <h2 class="ahs-headline" style="--ahs-heading-size: 56px; --ahs-heading-size-mobile: 30px;">
+                MODERN ATELIER<br>JEWELLERY
+              </h2>
+              <div class="ahs-buttons-row">
+                <a href="#" class="ahs-btn ahs-btn--primary">SHOP COLLECTION</a>
+              </div>
+              <div class="ahs-pills-row">
+                <a href="#" class="ahs-collection-pill">
+                  <div class="ahs-pill-thumb ahs-pill-thumb--placeholder">
+                    <div class="ahs-pill-placeholder-icon">
+                      {{ 'product-3' | placeholder_svg_tag: 'ahs-pill-svg placeholder-svg' }}
+                    </div>
+                  </div>
+                  <div class="ahs-pill-info">
+                    <span class="ahs-pill-title">Fine Rings</span>
+                    <span class="ahs-pill-sub">Shop collection</span>
+                  </div>
+                </a>
+                <a href="#" class="ahs-collection-pill">
+                  <div class="ahs-pill-thumb ahs-pill-thumb--placeholder">
+                    <div class="ahs-pill-placeholder-icon">
+                      {{ 'product-4' | placeholder_svg_tag: 'ahs-pill-svg placeholder-svg' }}
+                    </div>
+                  </div>
+                  <div class="ahs-pill-info">
+                    <span class="ahs-pill-title">Gold Bands</span>
+                    <span class="ahs-pill-sub">Shop collection</span>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      {%- endif -%}
+    </div>
+
+    {%- comment -%} Navigation Arrows {%- endcomment -%}
+    {%- if show_arrows and slide_count > 1 -%}
+      <div class="ahs-nav-dock ahs-nav-dock--{{ arrows_pos }}" aria-label="Slider navigation controls">
+        <button
+          type="button"
+          class="ahs-nav-btn ahs-nav-btn--prev"
+          aria-label="Previous slide"
+          data-ahs-action="prev"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+        <button
+          type="button"
+          class="ahs-nav-btn ahs-nav-btn--next"
+          aria-label="Next slide"
+          data-ahs-action="next"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+      </div>
+    {%- endif -%}
+
+    {%- comment -%} Pagination Dots {%- endcomment -%}
+    {%- if show_pagination and slide_count > 1 -%}
+      <div class="ahs-pagination-dots" role="tablist" aria-label="Slides">
+        {%- if section.blocks.size > 0 -%}
+          {%- for block in section.blocks -%}
+            <button
+              type="button"
+              class="ahs-dot {% if forloop.first %}ahs-dot--active{% endif %}"
+              role="tab"
+              aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+              aria-label="Slide {{ forloop.index }}"
+              data-ahs-index="{{ forloop.index0 }}"
+            ></button>
+          {%- endfor -%}
+        {%- else -%}
+          {%- for i in (1..3) -%}
+            <button
+              type="button"
+              class="ahs-dot {% if forloop.first %}ahs-dot--active{% endif %}"
+              role="tab"
+              aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+              aria-label="Slide {{ forloop.index }}"
+              data-ahs-index="{{ forloop.index0 }}"
+            ></button>
+          {%- endfor -%}
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "ASI - Hero Slider #1",
+  "tag": "section",
+  "class": "atelier-hero-slider-section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Full Width (Edge-to-Edge)",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "content_max_width",
+      "label": "Content Container Width",
+      "options": [
+        {
+          "value": "full",
+          "label": "Full Screen (Edge-to-Edge)"
+        },
+        {
+          "value": "1600",
+          "label": "Wide (1600px)"
+        },
+        {
+          "value": "1400",
+          "label": "Standard (1400px)"
+        },
+        {
+          "value": "1200",
+          "label": "Compact (1200px)"
+        }
+      ],
+      "default": "full"
+    },
+    {
+      "type": "select",
+      "id": "height_mode",
+      "label": "Section Height",
+      "options": [
+        {
+          "value": "viewport_100",
+          "label": "Full Screen (100vh)"
+        },
+        {
+          "value": "large",
+          "label": "Large (750px)"
+        },
+        {
+          "value": "medium",
+          "label": "Medium (620px)"
+        },
+        {
+          "value": "small",
+          "label": "Small (500px)"
+        },
+        {
+          "value": "custom",
+          "label": "Custom Pixel Height"
+        }
+      ],
+      "default": "viewport_100"
+    },
+    {
+      "type": "range",
+      "id": "desktop_height",
+      "min": 450,
+      "max": 950,
+      "step": 25,
+      "unit": "px",
+      "label": "Custom Desktop Height",
+      "default": 750,
+      "info": "Active when Section Height is set to Custom Pixel Height"
+    },
+    {
+      "type": "range",
+      "id": "mobile_height",
+      "min": 400,
+      "max": 800,
+      "step": 20,
+      "unit": "px",
+      "label": "Custom Mobile Height",
+      "default": 600,
+      "info": "Active when Section Height is set to Custom Pixel Height"
+    },
+    {
+      "type": "header",
+      "content": "Slider Controls"
+    },
+    {
+      "type": "select",
+      "id": "transition_effect",
+      "label": "Transition Animation",
+      "options": [
+        {
+          "value": "slide",
+          "label": "Horizontal Slide"
+        },
+        {
+          "value": "fade",
+          "label": "Cross Fade"
+        }
+      ],
+      "default": "slide"
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "Enable Autoplay",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "autoplay_speed",
+      "min": 3,
+      "max": 10,
+      "step": 1,
+      "unit": "s",
+      "label": "Autoplay Duration",
+      "default": 5
+    },
+    {
+      "type": "checkbox",
+      "id": "show_arrows",
+      "label": "Show Navigation Arrows",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "arrows_position",
+      "label": "Navigation Arrows Position",
+      "options": [
+        {
+          "value": "bottom_right",
+          "label": "Bottom-Right Corner (Default)"
+        },
+        {
+          "value": "middle_right",
+          "label": "Middle-Right (Stacked)"
+        },
+        {
+          "value": "split_sides",
+          "label": "Split Sides (Left & Right)"
+        },
+        {
+          "value": "bottom_center",
+          "label": "Bottom Center"
+        }
+      ],
+      "default": "bottom_right"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_pagination",
+      "label": "Show Navigation Dots",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#111111"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Default Text Color",
+      "default": "#ffffff"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "slide_single_cta",
+      "name": "Hero Slide (Single CTA)",
+      "settings": [
+        {
+          "type": "header",
+          "content": "Images"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Desktop Image (1920 × 1080px)",
+          "info": "1920 x 1080px (16:9) recommended"
+        },
+        {
+          "type": "image_picker",
+          "id": "mobile_image",
+          "label": "Mobile Image (750 × 1000px)",
+          "info": "750 x 1000px (3:4) recommended. If empty, desktop image is used."
+        },
+        {
+          "type": "range",
+          "id": "overlay_opacity",
+          "min": 0,
+          "max": 80,
+          "step": 5,
+          "unit": "%",
+          "label": "Dark Overlay Opacity",
+          "default": 25,
+          "info": "Subtle tint for crystal-clear text readability."
+        },
+        {
+          "type": "header",
+          "content": "Content Layout"
+        },
+        {
+          "type": "select",
+          "id": "content_position",
+          "label": "Content Position",
+          "options": [
+            {
+              "value": "bottom_left",
+              "label": "Bottom Left (Default)"
+            },
+            {
+              "value": "bottom_center",
+              "label": "Bottom Center"
+            },
+            {
+              "value": "bottom_right",
+              "label": "Bottom Right"
+            },
+            {
+              "value": "middle_left",
+              "label": "Middle Left"
+            },
+            {
+              "value": "middle_center",
+              "label": "Middle Center"
+            },
+            {
+              "value": "middle_right",
+              "label": "Middle Right"
+            },
+            {
+              "value": "top_left",
+              "label": "Top Left"
+            },
+            {
+              "value": "top_center",
+              "label": "Top Center"
+            }
+          ],
+          "default": "bottom_left"
+        },
+        {
+          "type": "select",
+          "id": "text_align",
+          "label": "Text Alignment",
+          "options": [
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "center",
+              "label": "Center"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            }
+          ],
+          "default": "left"
+        },
+        {
+          "type": "header",
+          "content": "Text"
+        },
+        {
+          "type": "text",
+          "id": "eyebrow",
+          "label": "Eyebrow / Small Header"
+        },
+        {
+          "type": "textarea",
+          "id": "heading",
+          "label": "Headline",
+          "default": "UP TO 50% OFF\nLIMITED TIME"
+        },
+        {
+          "type": "range",
+          "id": "heading_size",
+          "min": 32,
+          "max": 84,
+          "step": 2,
+          "unit": "px",
+          "label": "Headline Size (Desktop)",
+          "default": 56
+        },
+        {
+          "type": "range",
+          "id": "heading_size_mobile",
+          "min": 24,
+          "max": 48,
+          "step": 2,
+          "unit": "px",
+          "label": "Headline Size (Mobile)",
+          "default": 32
+        },
+        {
+          "type": "color",
+          "id": "text_color",
+          "label": "Text Color",
+          "default": "#ffffff"
+        },
+        {
+          "type": "header",
+          "content": "Primary Button"
+        },
+        {
+          "type": "text",
+          "id": "button_text",
+          "label": "Button Label",
+          "default": "SHOP NOW"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "Button Link"
+        },
+        {
+          "type": "header",
+          "content": "Frosted Collection Buttons"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_pills",
+          "label": "Show Frosted Collection Buttons",
+          "default": true
+        },
+        {
+          "type": "paragraph",
+          "content": "Collection Button 1"
+        },
+        {
+          "type": "collection",
+          "id": "pill_1_collection",
+          "label": "Pick Shopify Collection"
+        },
+        {
+          "type": "image_picker",
+          "id": "pill_1_image",
+          "label": "Custom Thumbnail Image (Optional)",
+          "info": "120 x 120px (SVG or transparent PNG) recommended"
+        },
+        {
+          "type": "text",
+          "id": "pill_1_title",
+          "label": "Button 1 Title Override",
+          "default": "Modern Grit"
+        },
+        {
+          "type": "text",
+          "id": "pill_1_subtext",
+          "label": "Button 1 Sub-label",
+          "default": "Shop now"
+        },
+        {
+          "type": "url",
+          "id": "pill_1_link",
+          "label": "Button 1 Link (If collection not picked)"
+        },
+        {
+          "type": "paragraph",
+          "content": "Collection Button 2"
+        },
+        {
+          "type": "collection",
+          "id": "pill_2_collection",
+          "label": "Pick Shopify Collection"
+        },
+        {
+          "type": "image_picker",
+          "id": "pill_2_image",
+          "label": "Custom Thumbnail Image (Optional)",
+          "info": "120 x 120px (SVG or transparent PNG) recommended"
+        },
+        {
+          "type": "text",
+          "id": "pill_2_title",
+          "label": "Button 2 Title Override",
+          "default": "Everywear"
+        },
+        {
+          "type": "text",
+          "id": "pill_2_subtext",
+          "label": "Button 2 Sub-label",
+          "default": "Shop now"
+        },
+        {
+          "type": "url",
+          "id": "pill_2_link",
+          "label": "Button 2 Link (If collection not picked)"
+        }
+      ]
+    },
+    {
+      "type": "slide_dual_cta",
+      "name": "Hero Slide (Dual CTA)",
+      "settings": [
+        {
+          "type": "header",
+          "content": "Images"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Desktop Image (1920 × 1080px)",
+          "info": "1920 x 1080px (16:9) recommended"
+        },
+        {
+          "type": "image_picker",
+          "id": "mobile_image",
+          "label": "Mobile Image (750 × 1000px)",
+          "info": "750 x 1000px (3:4) recommended. If empty, desktop image is used."
+        },
+        {
+          "type": "range",
+          "id": "overlay_opacity",
+          "min": 0,
+          "max": 80,
+          "step": 5,
+          "unit": "%",
+          "label": "Dark Overlay Opacity",
+          "default": 25,
+          "info": "Subtle tint for crystal-clear text readability."
+        },
+        {
+          "type": "header",
+          "content": "Content Layout"
+        },
+        {
+          "type": "select",
+          "id": "content_position",
+          "label": "Content Position",
+          "options": [
+            {
+              "value": "bottom_left",
+              "label": "Bottom Left (Default)"
+            },
+            {
+              "value": "bottom_center",
+              "label": "Bottom Center"
+            },
+            {
+              "value": "bottom_right",
+              "label": "Bottom Right"
+            },
+            {
+              "value": "middle_left",
+              "label": "Middle Left"
+            },
+            {
+              "value": "middle_center",
+              "label": "Middle Center"
+            },
+            {
+              "value": "middle_right",
+              "label": "Middle Right"
+            },
+            {
+              "value": "top_left",
+              "label": "Top Left"
+            },
+            {
+              "value": "top_center",
+              "label": "Top Center"
+            }
+          ],
+          "default": "bottom_left"
+        },
+        {
+          "type": "select",
+          "id": "text_align",
+          "label": "Text Alignment",
+          "options": [
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "center",
+              "label": "Center"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            }
+          ],
+          "default": "left"
+        },
+        {
+          "type": "header",
+          "content": "Text"
+        },
+        {
+          "type": "text",
+          "id": "eyebrow",
+          "label": "Eyebrow / Small Header"
+        },
+        {
+          "type": "textarea",
+          "id": "heading",
+          "label": "Headline",
+          "default": "FINAL WINTER\nSALE HOURS"
+        },
+        {
+          "type": "range",
+          "id": "heading_size",
+          "min": 32,
+          "max": 84,
+          "step": 2,
+          "unit": "px",
+          "label": "Headline Size (Desktop)",
+          "default": 56
+        },
+        {
+          "type": "range",
+          "id": "heading_size_mobile",
+          "min": 24,
+          "max": 48,
+          "step": 2,
+          "unit": "px",
+          "label": "Headline Size (Mobile)",
+          "default": 32
+        },
+        {
+          "type": "textarea",
+          "id": "subheading",
+          "label": "Subheading / Description",
+          "default": "Explore the latest trends with our newest arrivals curated for style and elegance."
+        },
+        {
+          "type": "color",
+          "id": "text_color",
+          "label": "Text Color",
+          "default": "#ffffff"
+        },
+        {
+          "type": "header",
+          "content": "Buttons"
+        },
+        {
+          "type": "text",
+          "id": "button_1_text",
+          "label": "First Button Label",
+          "default": "SHOP MEN"
+        },
+        {
+          "type": "url",
+          "id": "button_1_link",
+          "label": "First Button Link"
+        },
+        {
+          "type": "text",
+          "id": "button_2_text",
+          "label": "Second Button Label",
+          "default": "SHOP WOMEN"
+        },
+        {
+          "type": "url",
+          "id": "button_2_link",
+          "label": "Second Button Link"
+        }
+      ]
+    },
+    {
+      "type": "slide_split_images",
+      "name": "Split Dual-Image Slide",
+      "settings": [
+        {
+          "type": "header",
+          "content": "Left Visual"
+        },
+        {
+          "type": "image_picker",
+          "id": "left_image",
+          "label": "Left Desktop Image (1200 × 1200px)",
+          "info": "1200 x 1200px (1:1) recommended"
+        },
+        {
+          "type": "image_picker",
+          "id": "left_mobile_image",
+          "label": "Left Mobile Image (750 × 750px)",
+          "info": "750 x 750px (1:1) recommended"
+        },
+        {
+          "type": "header",
+          "content": "Right Visual"
+        },
+        {
+          "type": "image_picker",
+          "id": "right_image",
+          "label": "Right Desktop Image (1200 × 1200px)",
+          "info": "1200 x 1200px (1:1) recommended"
+        },
+        {
+          "type": "image_picker",
+          "id": "right_mobile_image",
+          "label": "Right Mobile Image (750 × 750px)",
+          "info": "750 x 750px (1:1) recommended"
+        },
+        {
+          "type": "range",
+          "id": "overlay_opacity",
+          "min": 0,
+          "max": 80,
+          "step": 5,
+          "unit": "%",
+          "label": "Dark Overlay Opacity",
+          "default": 20
+        },
+        {
+          "type": "header",
+          "content": "Content Layout"
+        },
+        {
+          "type": "select",
+          "id": "content_position",
+          "label": "Content Position",
+          "options": [
+            {
+              "value": "bottom_left",
+              "label": "Bottom Left (Default)"
+            },
+            {
+              "value": "bottom_center",
+              "label": "Bottom Center"
+            },
+            {
+              "value": "middle_left",
+              "label": "Middle Left"
+            },
+            {
+              "value": "middle_center",
+              "label": "Middle Center"
+            }
+          ],
+          "default": "bottom_left"
+        },
+        {
+          "type": "select",
+          "id": "text_align",
+          "label": "Text Alignment",
+          "options": [
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "center",
+              "label": "Center"
+            }
+          ],
+          "default": "left"
+        },
+        {
+          "type": "header",
+          "content": "Text"
+        },
+        {
+          "type": "text",
+          "id": "eyebrow",
+          "label": "Eyebrow / Small Header"
+        },
+        {
+          "type": "textarea",
+          "id": "heading",
+          "label": "Headline",
+          "default": "MODERN ATELIER\nJEWELLERY"
+        },
+        {
+          "type": "range",
+          "id": "heading_size",
+          "min": 32,
+          "max": 84,
+          "step": 2,
+          "unit": "px",
+          "label": "Headline Size (Desktop)",
+          "default": 56
+        },
+        {
+          "type": "range",
+          "id": "heading_size_mobile",
+          "min": 24,
+          "max": 48,
+          "step": 2,
+          "unit": "px",
+          "label": "Headline Size (Mobile)",
+          "default": 30
+        },
+        {
+          "type": "textarea",
+          "id": "subheading",
+          "label": "Subheading / Description"
+        },
+        {
+          "type": "color",
+          "id": "text_color",
+          "label": "Text Color",
+          "default": "#ffffff"
+        },
+        {
+          "type": "header",
+          "content": "Buttons"
+        },
+        {
+          "type": "text",
+          "id": "button_1_text",
+          "label": "Button Label",
+          "default": "SHOP COLLECTION"
+        },
+        {
+          "type": "url",
+          "id": "button_1_link",
+          "label": "Button Link"
+        },
+        {
+          "type": "header",
+          "content": "Frosted Collection Buttons"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_pills",
+          "label": "Show Frosted Collection Buttons",
+          "default": true
+        },
+        {
+          "type": "image_picker",
+          "id": "pill_1_image",
+          "label": "Button 1 Thumbnail",
+          "info": "120 x 120px (SVG or transparent PNG) recommended"
+        },
+        {
+          "type": "text",
+          "id": "pill_1_title",
+          "label": "Button 1 Title",
+          "default": "Fine Rings"
+        },
+        {
+          "type": "text",
+          "id": "pill_1_subtext",
+          "label": "Button 1 Sub-label",
+          "default": "Shop collection"
+        },
+        {
+          "type": "url",
+          "id": "pill_1_link",
+          "label": "Button 1 Link"
+        },
+        {
+          "type": "image_picker",
+          "id": "pill_2_image",
+          "label": "Button 2 Thumbnail",
+          "info": "120 x 120px (SVG or transparent PNG) recommended"
+        },
+        {
+          "type": "text",
+          "id": "pill_2_title",
+          "label": "Button 2 Title",
+          "default": "Gold Bands"
+        },
+        {
+          "type": "text",
+          "id": "pill_2_subtext",
+          "label": "Button 2 Sub-label",
+          "default": "Shop collection"
+        },
+        {
+          "type": "url",
+          "id": "pill_2_link",
+          "label": "Button 2 Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "ASI - Hero Slider #1",
+      "category": "Hero",
+      "settings": {
+        "full_width": true,
+        "content_max_width": "full",
+        "height_mode": "viewport_100",
+        "autoplay": false,
+        "transition_effect": "slide",
+        "show_arrows": true,
+        "arrows_position": "bottom_right",
+        "bg_color": "#111111",
+        "text_color": "#ffffff"
+      },
+      "blocks": [
+        {
+          "type": "slide_single_cta",
+          "settings": {
+            "content_position": "bottom_left",
+            "text_align": "left",
+            "heading": "UP TO 50% OFF\nLIMITED TIME",
+            "button_text": "SHOP NOW",
+            "show_pills": true,
+            "pill_1_title": "Modern Grit",
+            "pill_1_subtext": "Shop now",
+            "pill_2_title": "Everywear",
+            "pill_2_subtext": "Shop now"
+          }
+        },
+        {
+          "type": "slide_dual_cta",
+          "settings": {
+            "content_position": "bottom_left",
+            "text_align": "left",
+            "heading": "FINAL WINTER\nSALE HOURS",
+            "subheading": "Explore the latest trends with our newest arrivals curated for style and elegance.",
+            "button_1_text": "SHOP MEN",
+            "button_2_text": "SHOP WOMEN"
+          }
+        },
+        {
+          "type": "slide_split_images",
+          "settings": {
+            "content_position": "bottom_left",
+            "text_align": "left",
+            "heading": "MODERN ATELIER\nJEWELLERY",
+            "button_1_text": "SHOP COLLECTION",
+            "show_pills": true,
+            "pill_1_title": "Fine Rings",
+            "pill_1_subtext": "Shop collection",
+            "pill_2_title": "Gold Bands",
+            "pill_2_subtext": "Shop collection"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

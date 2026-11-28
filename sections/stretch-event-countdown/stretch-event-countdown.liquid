@@ -1,0 +1,315 @@
+{%- comment -%} Section: ASI - Stretch Event #1 | ID: stretch-event-countdown {%- endcomment -%}
+{%- style -%}
+  #shopify-section-{{ section.id }} {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    overflow: clip;
+  }
+  #sec-{{ section.id }} {
+    --sec-bg: {{ section.settings.bg_color }};
+    --sec-text: {{ section.settings.text_color }};
+    --sec-accent: {{ section.settings.accent_color }};
+    --sec-btn-bg: {{ section.settings.btn_bg }};
+    --sec-btn-text: {{ section.settings.btn_text_color }};
+  }
+{%- endstyle -%}
+
+<div class="sec-wrapper" id="sec-{{ section.id }}" data-target-date="{{ section.settings.target_date | escape }}">
+  
+  <!-- Left Side: Image & Marquee -->
+  <div class="sec-image-col">
+    {%- if section.settings.image != blank -%}
+      {{ section.settings.image | image_url: width: 1400 | image_tag: loading: 'lazy', class: 'sec-hero-img' }}
+    {%- else -%}
+      {{ 'collection-1' | placeholder_svg_tag: 'sec-hero-placeholder' }}
+    {%- endif -%}
+
+    {%- if section.settings.marquee_text != blank -%}
+      <div class="sec-marquee-container">
+        {%- capture marquee_loop -%}
+          {%- for i in (1..10) -%}
+            {{ section.settings.marquee_text | escape }} &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+          {%- endfor -%}
+        {%- endcapture -%}
+        <div class="sec-marquee-content">
+          <div class="sec-marquee-text">{{ marquee_loop }}</div>
+          <div class="sec-marquee-text">{{ marquee_loop }}</div>
+        </div>
+      </div>
+    {%- endif -%}
+  </div>
+
+  <!-- Right Side: Content & Timer -->
+  <div class="sec-content-col">
+    <div class="sec-content-inner">
+      
+      {%- if section.settings.badge_text != blank -%}
+        <div class="sec-badge">
+          <span class="sec-badge-dot"></span>
+          {{ section.settings.badge_text | escape }}
+        </div>
+      {%- endif -%}
+
+      {%- if section.settings.heading != blank -%}
+        <div class="sec-heading-wrapper">
+          <h2 class="sec-heading">{{ section.settings.heading }}</h2>
+          <svg class="sec-underline-svg" viewBox="0 0 400 20" preserveAspectRatio="none">
+            <path d="M 0,10 Q 100,20 200,5 T 400,10" />
+          </svg>
+        </div>
+      {%- endif -%}
+
+      {%- if section.settings.description != blank -%}
+        <div class="sec-desc">
+          {{ section.settings.description }}
+        </div>
+      {%- endif -%}
+
+      <div class="sec-timer-wrapper">
+        <div class="sec-timer-block">
+          <span class="sec-timer-num" data-time="days">00</span>
+          <span class="sec-timer-label">days</span>
+        </div>
+        <div class="sec-timer-block">
+          <span class="sec-timer-num" data-time="hours">00</span>
+          <span class="sec-timer-label">hours</span>
+        </div>
+        <div class="sec-timer-block">
+          <span class="sec-timer-num" data-time="minutes">00</span>
+          <span class="sec-timer-label">min</span>
+        </div>
+        <div class="sec-timer-block">
+          <span class="sec-timer-num" data-time="seconds">00</span>
+          <span class="sec-timer-label">sec</span>
+        </div>
+      </div>
+
+      {%- if section.settings.btn_label != blank -%}
+        <div class="sec-cta-wrapper">
+          <a href="{{ section.settings.btn_url | default: '#' }}" class="sec-cta-btn">
+            {{ section.settings.btn_label | escape }}
+          </a>
+        </div>
+      {%- endif -%}
+
+    </div>
+  </div>
+</div>
+
+<script>
+  (function() {
+    function initStretchCountdown() {
+      const section = document.getElementById('sec-{{ section.id }}');
+      if (!section) return;
+
+      if (section._countdownInterval) {
+        clearInterval(section._countdownInterval);
+      }
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            section.classList.add('is-visible');
+            observer.unobserve(section);
+          }
+        });
+      }, { threshold: 0.15 });
+      observer.observe(section);
+
+      const targetDateStr = section.getAttribute('data-target-date') || '';
+      let targetDate;
+
+      if (targetDateStr.trim()) {
+        const formattedDateStr = targetDateStr.trim().replace(/-/g, '/');
+        targetDate = new Date(formattedDateStr).getTime();
+      }
+
+      if (!targetDate || isNaN(targetDate) || targetDate <= Date.now()) {
+        targetDate = Date.now() + (7 * 24 * 60 * 60 * 1000);
+      }
+
+      const elements = {
+        days: section.querySelector('[data-time="days"]'),
+        hours: section.querySelector('[data-time="hours"]'),
+        minutes: section.querySelector('[data-time="minutes"]'),
+        seconds: section.querySelector('[data-time="seconds"]')
+      };
+
+      function updateNumber(el, value) {
+        if (!el) return;
+        const formatted = value < 10 ? '0' + value : value;
+        if (el.innerText !== formatted.toString()) {
+          el.innerText = formatted;
+          el.classList.remove('tick');
+          void el.offsetWidth;
+          el.classList.add('tick');
+        }
+      }
+
+      function updateTimer() {
+        const now = Date.now();
+        const distance = targetDate - now;
+
+        if (distance <= 0) {
+          updateNumber(elements.days, 0);
+          updateNumber(elements.hours, 0);
+          updateNumber(elements.minutes, 0);
+          updateNumber(elements.seconds, 0);
+          if (section._countdownInterval) clearInterval(section._countdownInterval);
+          return;
+        }
+
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        updateNumber(elements.days, days);
+        updateNumber(elements.hours, hours);
+        updateNumber(elements.minutes, minutes);
+        updateNumber(elements.seconds, seconds);
+      }
+
+      updateTimer();
+      section._countdownInterval = setInterval(updateTimer, 1000);
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initStretchCountdown);
+    } else {
+      initStretchCountdown();
+    }
+
+    if (typeof Shopify !== 'undefined' && Shopify.designMode) {
+      document.addEventListener('shopify:section:load', function(e) {
+        if (e.detail && e.detail.sectionId === '{{ section.id }}') {
+          initStretchCountdown();
+        }
+      });
+      document.addEventListener('shopify:section:select', function(e) {
+        if (e.detail && e.detail.sectionId === '{{ section.id }}') {
+          initStretchCountdown();
+        }
+      });
+      document.addEventListener('shopify:section:unload', function(e) {
+        if (e.detail && e.detail.sectionId === '{{ section.id }}') {
+          const sec = document.querySelector('.sec-{{ section.id }}');
+          if (sec && sec._countdownInterval) {
+            clearInterval(sec._countdownInterval);
+          }
+        }
+      });
+    }
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "ASI - Stretch Event #1",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Image & Marquee Settings"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Left Image",
+      "info": "1200 x 1200px (1:1) recommended"
+    },
+    {
+      "type": "text",
+      "id": "marquee_text",
+      "label": "Vertical Marquee Text",
+      "default": "let's celebrate friendship"
+    },
+    {
+      "type": "header",
+      "content": "Event Content & Timer"
+    },
+    {
+      "type": "text",
+      "id": "badge_text",
+      "label": "Badge Text",
+      "default": "coming soon"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "mark your calendars."
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description",
+      "default": "<p>For our exclusive seasonal event! We're celebrating with a special offer. Benefit from an exceptional 20% discount on your order. The perfect gift for your loved ones.</p>"
+    },
+    {
+      "type": "text",
+      "id": "target_date",
+      "label": "Countdown Target Date",
+      "info": "Format: YYYY-MM-DD HH:MM:SS (e.g. 2026-12-31 23:59:59). If left blank or past, defaults to 7 days countdown.",
+      "default": "2026-12-31 23:59:59"
+    },
+    {
+      "type": "header",
+      "content": "Call To Action Button"
+    },
+    {
+      "type": "text",
+      "id": "btn_label",
+      "label": "Button Label",
+      "default": "Explore Collection"
+    },
+    {
+      "type": "url",
+      "id": "btn_url",
+      "label": "Button Link"
+    },
+    {
+      "type": "color",
+      "id": "btn_bg",
+      "label": "Button Background",
+      "default": "#e5a93d"
+    },
+    {
+      "type": "color",
+      "id": "btn_text_color",
+      "label": "Button Text Color",
+      "default": "#111111"
+    },
+    {
+      "type": "header",
+      "content": "Section Colors"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#3b2621"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "SVG Underline Color",
+      "default": "#e5a93d"
+    }
+  ],
+  "presets": [
+    {
+      "name": "ASI - Stretch Event #1"
+    }
+  ]
+}
+{% endschema %}

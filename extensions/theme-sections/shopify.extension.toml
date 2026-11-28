@@ -1,0 +1,7 @@
+api_version = "2026-10"
+uid = "b43cfaea-33c9-2dd4-8480-294b11b190468d34b570"
+
+[[extensions]]
+type = "theme"
+name = "Prime Section Hub - Theme Sections"
+handle = "section-app-theme"

@@ -1,0 +1,774 @@
+{%- comment -%} Section: ASI - Story Tabs #1 | ID: interactive-story-tabs {%- endcomment -%}
+{%- comment -%}
+  Interactive Story Tabs Section
+  A luxury 50/50 split dual-column section:
+  - Left: Full-bleed lifestyle background cross-fading smoothly matching the active tab
+  - Right: "TALK ABOUT YOUR BRAND" eyebrow, interactive story tab titles with active italic underline, dynamic 3-product thumbnail showcase per tab, and "MORE COLLECTION" CTA link.
+{%- endcomment -%}
+
+{%- style -%}
+.ist-section-{{ section.id }} {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background-color: {{ section.settings.bg_color_right }};
+  padding-top: {{ section.settings.padding_top }}px;
+  padding-bottom: {{ section.settings.padding_bottom }}px;
+  box-sizing: border-box;
+}
+
+.ist-grid-{{ section.id }} {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 100%;
+  min-height: 85vh;
+  align-items: stretch;
+  box-sizing: border-box;
+}
+
+/* Left Column - Lifestyle Stage */
+.ist-left-col-{{ section.id }} {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 550px;
+  overflow: hidden;
+  background-color: {{ section.settings.bg_color_left }};
+}
+
+.ist-lifestyle-layer-{{ section.id }} {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.6s;
+  transform: scale(1.03);
+  z-index: 1;
+}
+
+.ist-lifestyle-layer-{{ section.id }}.active {
+  opacity: 1;
+  visibility: visible;
+  transform: scale(1);
+  z-index: 2;
+}
+
+.ist-lifestyle-img-{{ section.id }} {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.ist-left-col-{{ section.id }} svg,
+.ist-placeholder-svg-{{ section.id }} {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  background-color: #f4f4f4;
+  fill: #808080;
+  display: block;
+}
+
+/* Right Column - Editorial Canvas */
+.ist-right-col-{{ section.id }} {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 60px 40px;
+  box-sizing: border-box;
+  background-color: {{ section.settings.bg_color_right }};
+}
+
+.ist-content-inner-{{ section.id }} {
+  width: 100%;
+  max-width: 580px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Top Eyebrow */
+.ist-eyebrow-{{ section.id }} {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  color: {{ section.settings.eyebrow_color }};
+  margin: 0 0 36px 0;
+}
+
+/* Tab Headings Container */
+.ist-tabs-nav-{{ section.id }} {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 48px;
+  width: 100%;
+}
+
+.ist-tab-btn-{{ section.id }} {
+  background: transparent;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  padding: 4px 12px;
+  font-family: var(--font-heading-family, var(--heading-font-family, "Playfair Display", "Cormorant Garamond", Georgia, serif));
+  font-size: clamp(32px, 4vw, {{ section.settings.heading_font_size }}px);
+  font-weight: 400;
+  line-height: 1.25;
+  color: {{ section.settings.inactive_color }};
+  position: relative;
+  transition: color 0.35s ease, transform 0.35s ease, opacity 0.35s ease;
+  user-select: none;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.ist-tab-btn-{{ section.id }}:hover {
+  color: {{ section.settings.active_color }};
+  opacity: 0.85;
+}
+
+.ist-tab-btn-{{ section.id }}.active {
+  color: {{ section.settings.active_color }};
+  font-style: italic;
+  opacity: 1;
+}
+
+/* Underline accent on active tab */
+.ist-tab-btn-{{ section.id }}::after {
+  content: '';
+  display: block;
+  width: 0;
+  height: 1.5px;
+  background-color: {{ section.settings.underline_color }};
+  transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  margin-top: 4px;
+}
+
+.ist-tab-btn-{{ section.id }}.active::after {
+  width: 100%;
+}
+
+/* Products Showcase Area */
+.ist-products-stage-{{ section.id }} {
+  position: relative;
+  width: 100%;
+  min-height: 180px;
+  margin-bottom: 44px;
+}
+
+.ist-products-panel-{{ section.id }} {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(14px);
+  transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.5s;
+  pointer-events: none;
+}
+
+.ist-products-panel-{{ section.id }}.active {
+  position: relative;
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+/* Single Product Thumbnail Card */
+.ist-product-card-{{ section.id }} {
+  flex: 0 1 150px;
+  max-width: 160px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ist-product-card-{{ section.id }}:hover {
+  transform: translateY(-8px);
+}
+
+.ist-product-img-wrapper-{{ section.id }} {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+}
+
+.ist-product-img-{{ section.id }} {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.ist-product-card-{{ section.id }}:hover .ist-product-img-{{ section.id }} {
+  transform: scale(1.05);
+}
+
+.ist-product-card-{{ section.id }} svg,
+.ist-prod-placeholder-{{ section.id }} {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 1 / 1;
+  background-color: #f4f4f4;
+  fill: #808080;
+  display: block;
+}
+
+.ist-product-title-{{ section.id }} {
+  font-size: 12px;
+  font-weight: 500;
+  color: {{ section.settings.active_color }};
+  margin-top: 10px;
+  margin-bottom: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.ist-product-card-{{ section.id }}:hover .ist-product-title-{{ section.id }} {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Bottom CTA Link */
+.ist-cta-wrapper-{{ section.id }} {
+  margin-top: 8px;
+}
+
+.ist-cta-link-{{ section.id }} {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  color: {{ section.settings.link_color }};
+  text-decoration: none;
+  border-bottom: 1.5px solid currentColor;
+  padding-bottom: 4px;
+  transition: opacity 0.25s ease, letter-spacing 0.25s ease;
+  display: inline-block;
+}
+
+.ist-cta-link-{{ section.id }}:hover {
+  opacity: 0.75;
+  letter-spacing: 0.26em;
+}
+
+/* Responsive Tablet & Mobile */
+@media (max-width: 990px) {
+  .ist-grid-{{ section.id }} {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+  .ist-left-col-{{ section.id }} {
+    position: relative;
+    height: 52vh;
+    min-height: 380px;
+  }
+  .ist-right-col-{{ section.id }} {
+    padding: 60px 24px;
+  }
+  .ist-products-panel-{{ section.id }} {
+    gap: 16px;
+  }
+  .ist-product-card-{{ section.id }} {
+    flex: 0 1 110px;
+  }
+  .ist-tab-btn-{{ section.id }} {
+    font-size: 32px;
+  }
+}
+
+@media (max-width: 480px) {
+  .ist-products-panel-{{ section.id }} {
+    gap: 12px;
+  }
+  .ist-product-card-{{ section.id }} {
+    flex: 0 1 95px;
+  }
+}
+{%- endstyle -%}
+
+<div class="ist-section-{{ section.id }}" id="ist-section-{{ section.id }}" data-trigger="{{ section.settings.trigger_event | default: 'click' }}">
+  <div class="ist-grid-{{ section.id }}">
+    
+    <!-- Left Column: Lifestyle Stage (Cross-Fading Layers) -->
+    <div class="ist-left-col-{{ section.id }}">
+      {% for block in section.blocks %}
+        <div class="ist-lifestyle-layer-{{ section.id }} {% if forloop.first %}active{% endif %}" data-tab-layer="{{ forloop.index0 }}">
+          {% if block.settings.lifestyle_image != blank %}
+            <img 
+              src="{{ block.settings.lifestyle_image | image_url: width: 1400 }}" 
+              alt="{{ block.settings.title | default: 'Lifestyle Collection' | escape }}" 
+              class="ist-lifestyle-img-{{ section.id }}" 
+              loading="{% if forloop.first %}eager{% else %}lazy{% endif %}" 
+            />
+          {% else %}
+            {% capture ist_lifestyle_placeholder %}{% cycle 'lifestyle-1', 'lifestyle-2', 'image' %}{% endcapture %}
+            {% capture ist_lifestyle_class %}ist-placeholder-svg-{{ section.id }}{% endcapture %}
+            {{ ist_lifestyle_placeholder | placeholder_svg_tag: ist_lifestyle_class }}
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+
+    <!-- Right Column: Editorial Canvas -->
+    <div class="ist-right-col-{{ section.id }}">
+      <div class="ist-content-inner-{{ section.id }}">
+        
+        <!-- Eyebrow -->
+        {% if section.settings.eyebrow != blank %}
+          <div class="ist-eyebrow-{{ section.id }}">{{ section.settings.eyebrow }}</div>
+        {% endif %}
+
+        <!-- Interactive Story Tab Headings -->
+        <div class="ist-tabs-nav-{{ section.id }}">
+          {% for block in section.blocks %}
+            <button 
+              type="button" 
+              class="ist-tab-btn-{{ section.id }} {% if forloop.first %}active{% endif %}" 
+              data-tab-index="{{ forloop.index0 }}"
+              data-tab-url="{{ block.settings.tab_url | default: section.settings.button_link | default: routes.all_products_collection_url }}"
+              {{ block.shopify_attributes }}
+            >
+              {{ block.settings.title | default: 'Collection Story' }}
+            </button>
+          {% endfor %}
+        </div>
+
+        <!-- Product Showcase Panels -->
+        <div class="ist-products-stage-{{ section.id }}">
+          {% for block in section.blocks %}
+            <div class="ist-products-panel-{{ section.id }} {% if forloop.first %}active{% endif %}" data-product-panel="{{ forloop.index0 }}">
+              
+              <!-- Product 1 -->
+              {% assign p1 = block.settings.product_1 %}
+              {% assign p1_img = block.settings.custom_image_1 %}
+              {% if p1_img == blank and p1 != blank and p1.featured_image != blank %}
+                {% assign p1_img = p1.featured_image %}
+              {% endif %}
+              {% assign p1_url = block.settings.tab_url %}
+              {% if p1 != blank %}{% assign p1_url = p1.url %}{% endif %}
+              {% if p1_url == blank %}{% assign p1_url = routes.all_products_collection_url %}{% endif %}
+
+              <a href="{{ p1_url }}" class="ist-product-card-{{ section.id }}">
+                <div class="ist-product-img-wrapper-{{ section.id }}">
+                  {% if p1_img != blank %}
+                    <img src="{{ p1_img | image_url: width: 500 }}" alt="{{ p1.title | default: block.settings.title | escape }}" class="ist-product-img-{{ section.id }}" loading="lazy" />
+                  {% else %}
+                    {% capture p1_placeholder %}{% cycle 'product-1', 'product-4' %}{% endcapture %}
+                    {% capture p1_class %}ist-prod-placeholder-{{ section.id }}{% endcapture %}
+                    {{ p1_placeholder | placeholder_svg_tag: p1_class }}
+                  {% endif %}
+                </div>
+                {% if p1 != blank %}
+                  <span class="ist-product-title-{{ section.id }}">{{ p1.title }}</span>
+                {% endif %}
+              </a>
+
+              <!-- Product 2 -->
+              {% assign p2 = block.settings.product_2 %}
+              {% assign p2_img = block.settings.custom_image_2 %}
+              {% if p2_img == blank and p2 != blank and p2.featured_image != blank %}
+                {% assign p2_img = p2.featured_image %}
+              {% endif %}
+              {% assign p2_url = block.settings.tab_url %}
+              {% if p2 != blank %}{% assign p2_url = p2.url %}{% endif %}
+              {% if p2_url == blank %}{% assign p2_url = routes.all_products_collection_url %}{% endif %}
+
+              <a href="{{ p2_url }}" class="ist-product-card-{{ section.id }}">
+                <div class="ist-product-img-wrapper-{{ section.id }}">
+                  {% if p2_img != blank %}
+                    <img src="{{ p2_img | image_url: width: 500 }}" alt="{{ p2.title | default: block.settings.title | escape }}" class="ist-product-img-{{ section.id }}" loading="lazy" />
+                  {% else %}
+                    {% capture p2_placeholder %}{% cycle 'product-2', 'product-5' %}{% endcapture %}
+                    {% capture p2_class %}ist-prod-placeholder-{{ section.id }}{% endcapture %}
+                    {{ p2_placeholder | placeholder_svg_tag: p2_class }}
+                  {% endif %}
+                </div>
+                {% if p2 != blank %}
+                  <span class="ist-product-title-{{ section.id }}">{{ p2.title }}</span>
+                {% endif %}
+              </a>
+
+              <!-- Product 3 -->
+              {% assign p3 = block.settings.product_3 %}
+              {% assign p3_img = block.settings.custom_image_3 %}
+              {% if p3_img == blank and p3 != blank and p3.featured_image != blank %}
+                {% assign p3_img = p3.featured_image %}
+              {% endif %}
+              {% assign p3_url = block.settings.tab_url %}
+              {% if p3 != blank %}{% assign p3_url = p3.url %}{% endif %}
+              {% if p3_url == blank %}{% assign p3_url = routes.all_products_collection_url %}{% endif %}
+
+              <a href="{{ p3_url }}" class="ist-product-card-{{ section.id }}">
+                <div class="ist-product-img-wrapper-{{ section.id }}">
+                  {% if p3_img != blank %}
+                    <img src="{{ p3_img | image_url: width: 500 }}" alt="{{ p3.title | default: block.settings.title | escape }}" class="ist-product-img-{{ section.id }}" loading="lazy" />
+                  {% else %}
+                    {% capture p3_placeholder %}{% cycle 'product-3', 'product-6' %}{% endcapture %}
+                    {% capture p3_class %}ist-prod-placeholder-{{ section.id }}{% endcapture %}
+                    {{ p3_placeholder | placeholder_svg_tag: p3_class }}
+                  {% endif %}
+                </div>
+                {% if p3 != blank %}
+                  <span class="ist-product-title-{{ section.id }}">{{ p3.title }}</span>
+                {% endif %}
+              </a>
+
+            </div>
+          {% endfor %}
+        </div>
+
+        <!-- Bottom CTA Link -->
+        {% if section.settings.button_label != blank %}
+          <div class="ist-cta-wrapper-{{ section.id }}">
+            <a 
+              href="{{ section.settings.button_link | default: routes.all_products_collection_url }}" 
+              class="ist-cta-link-{{ section.id }}"
+              id="ist-cta-link-{{ section.id }}"
+            >
+              {{ section.settings.button_label }}
+            </a>
+          </div>
+        {% endif %}
+
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+(function() {
+  function initInteractiveTabs() {
+    var section = document.getElementById('ist-section-{{ section.id }}');
+    if (!section) return;
+
+    var tabButtons = section.querySelectorAll('.ist-tab-btn-{{ section.id }}');
+    var lifestyleLayers = section.querySelectorAll('.ist-lifestyle-layer-{{ section.id }}');
+    var productPanels = section.querySelectorAll('.ist-products-panel-{{ section.id }}');
+    var ctaLink = section.querySelector('#ist-cta-link-{{ section.id }}');
+    var triggerMode = section.getAttribute('data-trigger') || 'click';
+
+    function switchTab(targetIndex) {
+      // Update Tab Buttons
+      tabButtons.forEach(function(btn, idx) {
+        if (idx === targetIndex) {
+          btn.classList.add('active');
+          var newUrl = btn.getAttribute('data-tab-url');
+          if (ctaLink && newUrl) {
+            ctaLink.setAttribute('href', newUrl);
+          }
+        } else {
+          btn.classList.remove('active');
+        }
+      });
+
+      // Update Lifestyle Background Layers
+      lifestyleLayers.forEach(function(layer, idx) {
+        if (idx === targetIndex) {
+          layer.classList.add('active');
+        } else {
+          layer.classList.remove('active');
+        }
+      });
+
+      // Update Product Showcase Panels
+      productPanels.forEach(function(panel, idx) {
+        if (idx === targetIndex) {
+          panel.classList.add('active');
+        } else {
+          panel.classList.remove('active');
+        }
+      });
+    }
+
+    tabButtons.forEach(function(btn, index) {
+      btn.addEventListener('click', function(e) {
+        e.preventDefault();
+        switchTab(index);
+      });
+
+      if (triggerMode === 'hover') {
+        btn.addEventListener('mouseenter', function() {
+          switchTab(index);
+        });
+      }
+    });
+
+    // Theme Editor Live Synchronization
+    document.addEventListener('shopify:block:select', function(e) {
+      if (e.detail.sectionId === '{{ section.id }}') {
+        var targetBtn = e.target.closest('.ist-tab-btn-{{ section.id }}');
+        if (targetBtn) {
+          var idx = parseInt(targetBtn.getAttribute('data-tab-index'), 10);
+          switchTab(idx);
+        }
+      }
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initInteractiveTabs);
+  } else {
+    initInteractiveTabs();
+  }
+  document.addEventListener('shopify:section:load', initInteractiveTabs);
+})();
+</script>
+
+{% schema %}
+{
+  "name": "ASI - Story Tabs #1",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Typography & Content"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow Text",
+      "default": "TALK ABOUT YOUR BRAND"
+    },
+    {
+      "type": "range",
+      "id": "heading_font_size",
+      "min": 28,
+      "max": 64,
+      "step": 2,
+      "unit": "px",
+      "default": 48,
+      "label": "Tab Titles Font Size"
+    },
+    {
+      "type": "select",
+      "id": "trigger_event",
+      "label": "Tab Switch Trigger",
+      "options": [
+        {
+          "value": "click",
+          "label": "On Click (Recommended)"
+        },
+        {
+          "value": "hover",
+          "label": "On Hover"
+        }
+      ],
+      "default": "click"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Bottom CTA Button Label",
+      "default": "MORE COLLECTION"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Bottom CTA Default Link"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "bg_color_right",
+      "label": "Right Canvas Background",
+      "default": "#f9f8f6"
+    },
+    {
+      "type": "color",
+      "id": "bg_color_left",
+      "label": "Left Lifestyle Background",
+      "default": "#e5e0d8"
+    },
+    {
+      "type": "color",
+      "id": "active_color",
+      "label": "Active Tab Title Color",
+      "default": "#1a1a1a"
+    },
+    {
+      "type": "color",
+      "id": "inactive_color",
+      "label": "Inactive Tab Title Color",
+      "default": "#b8b5ad"
+    },
+    {
+      "type": "color",
+      "id": "underline_color",
+      "label": "Active Underline Accent Color",
+      "default": "#1a1a1a"
+    },
+    {
+      "type": "color",
+      "id": "eyebrow_color",
+      "label": "Eyebrow Color",
+      "default": "#1a1a1a"
+    },
+    {
+      "type": "color",
+      "id": "link_color",
+      "label": "CTA Link Color",
+      "default": "#1a1a1a"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 0,
+      "label": "Padding Top"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 0,
+      "label": "Padding Bottom"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "tab_story",
+      "name": "Story Tab",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Tab Title",
+          "default": "Daily Essentials"
+        },
+        {
+          "type": "image_picker",
+          "id": "lifestyle_image",
+          "label": "Left Lifestyle Image for this Tab",
+          "info": "1000 x 1000px (1:1) recommended"
+        },
+        {
+          "type": "url",
+          "id": "tab_url",
+          "label": "Collection / Tab Link URL"
+        },
+        {
+          "type": "header",
+          "content": "Product 1"
+        },
+        {
+          "type": "product",
+          "id": "product_1",
+          "label": "Select Product 1"
+        },
+        {
+          "type": "image_picker",
+          "id": "custom_image_1",
+          "label": "Custom Image 1 (Overrides Product)",
+          "info": "1000 x 1000px (1:1) recommended"
+        },
+        {
+          "type": "header",
+          "content": "Product 2"
+        },
+        {
+          "type": "product",
+          "id": "product_2",
+          "label": "Select Product 2"
+        },
+        {
+          "type": "image_picker",
+          "id": "custom_image_2",
+          "label": "Custom Image 2 (Overrides Product)",
+          "info": "1000 x 1000px (1:1) recommended"
+        },
+        {
+          "type": "header",
+          "content": "Product 3"
+        },
+        {
+          "type": "product",
+          "id": "product_3",
+          "label": "Select Product 3"
+        },
+        {
+          "type": "image_picker",
+          "id": "custom_image_3",
+          "label": "Custom Image 3 (Overrides Product)",
+          "info": "1000 x 1000px (1:1) recommended"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "ASI - Story Tabs #1",
+      "category": "Story",
+      "blocks": [
+        {
+          "type": "tab_story",
+          "settings": {
+            "title": "Daily Essentials"
+          }
+        },
+        {
+          "type": "tab_story",
+          "settings": {
+            "title": "Winter Sale"
+          }
+        },
+        {
+          "type": "tab_story",
+          "settings": {
+            "title": "Simple Forms"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,40 @@
+html,
+body,
+.Polaris-Page,
+.Polaris-Frame,
+.Polaris-Frame__Content,
+.Polaris-Frame-Main {
+  margin: 0;
+  padding: 0;
+  background-color: var(--p-color-bg-surface-secondary, #f1f2f4) !important;
+}
+
+/* Force unified font family across the app dashboard */
+*,
+*:before,
+*:after {
+  box-sizing: border-box;
+  font-family: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* Ensure code, code blocks, pre-formatted text, and monospace elements retain monospace rendering */
+code,
+pre,
+kbd,
+samp,
+.monospace,
+.ai-code-block,
+[style*="font-family: monospace"],
+[style*="fontFamily: 'monospace'"],
+[style*="fontFamily: \"monospace\""] {
+  font-family: 'Courier New', Courier, Monaco, Consolas, monospace !important;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}

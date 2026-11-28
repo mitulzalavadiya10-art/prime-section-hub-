@@ -1,0 +1,537 @@
+{%- comment -%} Section: ASI - Story Stepper #1 | ID: editorial-story-stepper {%- endcomment -%}
+{% comment %}
+  Editorial Story Stepper
+  Prime Section Hub
+  A luxury editorial scroll-driven section featuring an expanding centered media card,
+  progressive horizontal slide reveals, active subtitle step highlighting, and diamond bullet indicators.
+{% endcomment %}
+
+{%- style -%}
+  #shopify-section-{{ section.id }} {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+  {%- if section.settings.full_width -%}
+    #shopify-section-{{ section.id }} {
+      grid-column: 1 / -1 !important;
+    }
+    #shopify-section-{{ section.id }} > .ess-section,
+    #ess-section-{{ section.id }} {
+      grid-column: 1 / -1 !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      margin: 0 !important;
+      padding-left: 0 !important;
+      padding-right: 0 !important;
+    }
+  {%- else -%}
+    #shopify-section-{{ section.id }} > .ess-section,
+    #ess-section-{{ section.id }} {
+      grid-column: 2 !important;
+      width: 100% !important;
+      max-width: 1440px !important;
+      margin-left: auto !important;
+      margin-right: auto !important;
+    }
+  {%- endif -%}
+{%- endstyle -%}
+
+{%- liquid
+  assign sec_fit = section.settings.image_fit | default: 'cover'
+  assign sec_pos = section.settings.image_position | default: 'center'
+-%}
+
+<div
+  class="ess-section ess-section-{{ section.id }} {% if section.settings.full_width %}ess-section--full-width force-full-width{% endif %}"
+  id="ess-section-{{ section.id }}"
+  style="
+    --ess-bg-color: {{ section.settings.bg_color | default: '#f7f4ef' }};
+    --ess-title-color: {{ section.settings.title_color | default: '#1a1816' }};
+    --ess-caption-color: {{ section.settings.caption_color | default: '#ffffff' }};
+    --ess-caption-active: {{ section.settings.caption_active_color | default: '#ffffff' }};
+    --ess-caption-dim: {{ section.settings.caption_dim_color | default: 'rgba(255, 255, 255, 0.38)' }};
+    --ess-scrim-opacity: {{ section.settings.scrim_opacity | default: 25 | divided_by: 100.0 }};
+    --ess-padding-top: {{ section.settings.padding_top | default: 0 }}px;
+    --ess-padding-bottom: {{ section.settings.padding_bottom | default: 0 }}px;
+  "
+>
+  <div class="ess-track" data-pacing="{{ section.settings.scroll_pacing | default: 'normal' }}">
+    <div class="ess-sticky-screen">
+      {% comment %} Background Hero Editorial Title {% endcomment %}
+      <div class="ess-title-container">
+        {% if section.settings.eyebrow != blank %}
+          <div class="ess-eyebrow">
+            {{ section.settings.eyebrow }}
+          </div>
+        {% endif %}
+
+        <div class="ess-main-headline">
+          {% if section.settings.title_line_1 != blank %}
+            <div class="ess-headline-line ess-headline-line--1">
+              {{ section.settings.title_line_1 }}
+            </div>
+          {% endif %}
+          {% if section.settings.title_line_2 != blank %}
+            <div class="ess-headline-line ess-headline-line--2">
+              {{ section.settings.title_line_2 }}
+            </div>
+          {% endif %}
+        </div>
+      </div>
+
+      {% comment %} Media Slides Stack {% endcomment %}
+      <div class="ess-slides-stack">
+        {% if section.blocks.size > 0 %}
+          {% for block in section.blocks %}
+            {% liquid
+              assign slide_idx = forloop.index0
+              assign slide_fit = block.settings.image_fit | default: 'inherit'
+              if slide_fit == 'inherit' or slide_fit == blank
+                assign slide_fit = sec_fit
+              endif
+              assign slide_pos = block.settings.image_position | default: 'inherit'
+              if slide_pos == 'inherit' or slide_pos == blank
+                assign slide_pos = sec_pos
+              endif
+            %}
+            <div
+              class="ess-slide-item {% if slide_idx == 0 %}ess-slide-item--expand{% else %}ess-slide-item--wipe{% endif %}"
+              data-slide-index="{{ slide_idx }}"
+              id="ess-slide-{{ section.id }}-{{ slide_idx }}"
+              style="z-index: {{ 10 | plus: slide_idx }};"
+              {{ block.shopify_attributes }}
+            >
+              <div class="ess-slide-media-wrap ess-media-fit--{{ slide_fit }}">
+                {% if block.settings.image != blank %}
+                  {% if slide_fit == 'contain_ambient' %}
+                    <div class="ess-ambient-backdrop" aria-hidden="true">
+                      <picture class="ess-ambient-picture">
+                        {% if block.settings.mobile_image != blank %}
+                          <source
+                            media="(max-width: 768px)"
+                            srcset="{{ block.settings.mobile_image | image_url: width: 600 }}"
+                          >
+                        {% endif %}
+                        <img
+                          src="{{ block.settings.image | image_url: width: 800 }}"
+                          alt=""
+                          loading="lazy"
+                          class="ess-ambient-img"
+                        >
+                      </picture>
+                    </div>
+                  {% endif %}
+                  <picture class="ess-slide-picture">
+                    {% if block.settings.mobile_image != blank %}
+                      <source
+                        media="(max-width: 768px)"
+                        srcset="{{ block.settings.mobile_image | image_url: width: 1400 }}"
+                      >
+                    {% endif %}
+                    <img
+                      src="{{ block.settings.image | image_url: width: 2800 }}"
+                      alt="{{ block.settings.alt_text | default: block.settings.caption_highlight | default: 'Story slide media' | escape }}"
+                      loading="lazy"
+                      class="ess-slide-img ess-fit--{{ slide_fit }} ess-pos--{{ slide_pos }}"
+                      width="2800"
+                      height="1750"
+                    >
+                  </picture>
+                {% else %}
+                  <div class="ess-slide-placeholder ess-slide-placeholder--{{ slide_idx | modulo: 3 }}">
+                    <div class="ess-placeholder-visual">
+                      {{ 'lifestyle-1' | placeholder_svg_tag: 'ess-placeholder-svg' }}
+                    </div>
+                  </div>
+                {% endif %}
+                <div class="ess-slide-scrim"></div>
+              </div>
+            </div>
+          {% endfor %}
+        {% else %}
+          {% comment %} Fallback Default 3 Slides if no blocks configured {% endcomment %}
+          {% for i in (0..2) %}
+            <div
+              class="ess-slide-item {% if i == 0 %}ess-slide-item--expand{% else %}ess-slide-item--wipe{% endif %}"
+              data-slide-index="{{ i }}"
+              id="ess-slide-{{ section.id }}-{{ i }}"
+              style="z-index: {{ 10 | plus: i }};"
+            >
+              <div class="ess-slide-media-wrap ess-media-fit--cover">
+                <div class="ess-slide-placeholder ess-slide-placeholder--{{ i }}">
+                  <div class="ess-placeholder-visual">
+                    {{ 'lifestyle-1' | placeholder_svg_tag: 'ess-placeholder-svg' }}
+                  </div>
+                </div>
+                <div class="ess-slide-scrim"></div>
+              </div>
+            </div>
+          {% endfor %}
+        {% endif %}
+      </div>
+
+      {% comment %} Pinned Bottom Subtitle Stepper Bar {% endcomment %}
+      <div class="ess-bottom-bar">
+        <div class="ess-caption-container">
+          {% if section.blocks.size > 0 %}
+            {% for block in section.blocks %}
+              <span
+                class="ess-caption-phrase {% if forloop.first %}ess-is-active{% endif %}"
+                data-phrase-index="{{ forloop.index0 }}"
+              >
+                {% if block.settings.caption_prefix != blank %}
+                  <em class="ess-caption-prefix">{{ block.settings.caption_prefix }}</em>
+                {% endif %}
+                {% if block.settings.caption_highlight != blank %}
+                  <span class="ess-caption-highlight">{{ block.settings.caption_highlight }}</span>
+                {% endif %}
+              </span>
+            {% endfor %}
+          {% else %}
+            <span class="ess-caption-phrase ess-is-active" data-phrase-index="0">
+              <em class="ess-caption-prefix">From </em>
+              <span class="ess-caption-highlight">DRESS,</span>
+            </span>
+            <span class="ess-caption-phrase" data-phrase-index="1">
+              <em class="ess-caption-prefix">to </em>
+              <span class="ess-caption-highlight">DATA,</span>
+            </span>
+            <span class="ess-caption-phrase" data-phrase-index="2">
+              <em class="ess-caption-prefix">to </em>
+              <span class="ess-caption-highlight">SCULPTURE.</span>
+            </span>
+          {% endif %}
+        </div>
+      </div>
+
+      {% comment %} Pinned Left Diamond Navigation Bullets {% endcomment %}
+      <div class="ess-bullets-nav" role="tablist" aria-label="Slide navigation">
+        {% if section.blocks.size > 0 %}
+          {% for block in section.blocks %}
+            <button
+              type="button"
+              role="tab"
+              class="ess-bullet-dot {% if forloop.first %}ess-bullet--active{% endif %}"
+              data-bullet-index="{{ forloop.index0 }}"
+              aria-label="Go to slide {{ forloop.index }}"
+              aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+            ></button>
+          {% endfor %}
+        {% else %}
+          {% for i in (0..2) %}
+            <button
+              type="button"
+              role="tab"
+              class="ess-bullet-dot {% if i == 0 %}ess-bullet--active{% endif %}"
+              data-bullet-index="{{ i }}"
+              aria-label="Go to slide {{ i | plus: 1 }}"
+              aria-selected="{% if i == 0 %}true{% else %}false{% endif %}"
+            ></button>
+          {% endfor %}
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "ASI - Story Stepper #1",
+  "tag": "section",
+  "class": "editorial-story-stepper-section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Layout Settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Full Width Section",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "scroll_pacing",
+      "label": "Scroll Animation Pacing",
+      "options": [
+        {
+          "value": "slow",
+          "label": "Cinematic & Slow"
+        },
+        {
+          "value": "normal",
+          "label": "Balanced & Normal"
+        },
+        {
+          "value": "fast",
+          "label": "Quick & Dynamic"
+        }
+      ],
+      "default": "normal"
+    },
+    {
+      "type": "header",
+      "content": "Image & Media Display"
+    },
+    {
+      "type": "select",
+      "id": "image_fit",
+      "label": "Image Fit (All Slides)",
+      "options": [
+        {
+          "value": "cover",
+          "label": "Cover (Full Screen Fill - Recommended)"
+        },
+        {
+          "value": "contain_ambient",
+          "label": "Fit with Ambient Glow (Show Full Image)"
+        },
+        {
+          "value": "contain",
+          "label": "Fit with Background (Show Full Image)"
+        }
+      ],
+      "default": "cover",
+      "info": "Choose how photos fill the screen. Use 'Fit with Ambient Glow' to display 100% of horizontal or vertical photos without cropping."
+    },
+    {
+      "type": "select",
+      "id": "image_position",
+      "label": "Image Focal Alignment",
+      "options": [
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "top",
+          "label": "Top (Recommended for portraits & models)"
+        },
+        {
+          "value": "bottom",
+          "label": "Bottom"
+        }
+      ],
+      "default": "center",
+      "info": "Prevents faces or heads from being cut off in portrait photos."
+    },
+    {
+      "type": "header",
+      "content": "Hero Headline"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "eyebrow",
+      "label": "Eyebrow / Subtitle",
+      "default": "<em>the</em> ESSENCE <em>of</em> VERO"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "title_line_1",
+      "label": "Headline Line 1",
+      "default": "<em>where</em> INNOVATION"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "title_line_2",
+      "label": "Headline Line 2",
+      "default": "<em>meets</em> CRAFTSMANSHIP"
+    },
+    {
+      "type": "header",
+      "content": "Color Styling"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Section Background",
+      "default": "#f7f4ef"
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "Headline Color",
+      "default": "#1a1816"
+    },
+    {
+      "type": "color",
+      "id": "caption_active_color",
+      "label": "Active Step Caption Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "caption_dim_color",
+      "label": "Inactive Step Caption Color",
+      "default": "rgba(255, 255, 255, 0.38)"
+    },
+    {
+      "type": "range",
+      "id": "scrim_opacity",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "unit": "%",
+      "label": "Image Dark Scrim Overlay",
+      "default": 25
+    },
+    {
+      "type": "header",
+      "content": "Section Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Top Spacing",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom Spacing",
+      "default": 0
+    }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Story Slide",
+      "limit": 6,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Desktop Image (High Resolution)",
+          "info": "1920 x 1080px (16:9) recommended"
+        },
+        {
+          "type": "image_picker",
+          "id": "mobile_image",
+          "label": "Mobile Image (Portrait)",
+          "info": "800 x 1200px (2:3) recommended"
+        },
+        {
+          "type": "header",
+          "content": "Slide Media Settings"
+        },
+        {
+          "type": "select",
+          "id": "image_fit",
+          "label": "Image Fit",
+          "options": [
+            {
+              "value": "inherit",
+              "label": "Use Section Default"
+            },
+            {
+              "value": "cover",
+              "label": "Cover (Full Screen Fill)"
+            },
+            {
+              "value": "contain_ambient",
+              "label": "Fit with Ambient Glow (No Cropping)"
+            },
+            {
+              "value": "contain",
+              "label": "Fit with Background (No Cropping)"
+            }
+          ],
+          "default": "inherit"
+        },
+        {
+          "type": "select",
+          "id": "image_position",
+          "label": "Image Focal Alignment",
+          "options": [
+            {
+              "value": "inherit",
+              "label": "Use Section Default"
+            },
+            {
+              "value": "center",
+              "label": "Center"
+            },
+            {
+              "value": "top",
+              "label": "Top (Recommended for portraits & models)"
+            },
+            {
+              "value": "bottom",
+              "label": "Bottom"
+            }
+          ],
+          "default": "inherit"
+        },
+        {
+          "type": "header",
+          "content": "Step Text"
+        },
+        {
+          "type": "text",
+          "id": "caption_prefix",
+          "label": "Step Prefix (Italic)",
+          "default": "From "
+        },
+        {
+          "type": "text",
+          "id": "caption_highlight",
+          "label": "Step Keyword (Uppercase)",
+          "default": "DRESS,"
+        },
+        {
+          "type": "text",
+          "id": "alt_text",
+          "label": "Image Alt Text"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "ASI - Story Stepper #1",
+      "category": "Image & Video",
+      "settings": {
+        "eyebrow": "<em>the</em> ESSENCE <em>of</em> VERO",
+        "title_line_1": "<em>where</em> INNOVATION",
+        "title_line_2": "<em>meets</em> CRAFTSMANSHIP"
+      },
+      "blocks": [
+        {
+          "type": "slide",
+          "settings": {
+            "caption_prefix": "From ",
+            "caption_highlight": "DRESS,"
+          }
+        },
+        {
+          "type": "slide",
+          "settings": {
+            "caption_prefix": "to ",
+            "caption_highlight": "DATA,"
+          }
+        },
+        {
+          "type": "slide",
+          "settings": {
+            "caption_prefix": "to ",
+            "caption_highlight": "SCULPTURE."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

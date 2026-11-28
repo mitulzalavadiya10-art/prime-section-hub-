@@ -1,0 +1,181 @@
+/* Prime Section Hub - Editorial News Grid CSS */
+
+.eng-section {
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.eng-container {
+  width: 100%;
+  max-width: var(--eng-container-max-width, 1400px);
+  margin: 0 auto;
+  padding: 0 24px;
+  box-sizing: border-box;
+}
+
+.eng-header {
+  margin-bottom: 40px;
+  box-sizing: border-box;
+}
+
+.eng-eyebrow {
+  display: inline-block;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 2.5px !important;
+  margin-bottom: 8px !important;
+  line-height: 1.2 !important;
+}
+
+.eng-heading {
+  margin: 0 0 10px 0 !important;
+  line-height: 1.2 !important;
+}
+
+.eng-subheading {
+  margin: 0 !important;
+  font-size: 14px !important;
+  line-height: 1.5 !important;
+  opacity: 0.85;
+}
+
+/* Grid Layout */
+.eng-grid {
+  display: grid;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Card */
+.eng-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  box-sizing: border-box;
+  background: transparent;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.eng-image-wrap {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.eng-image-wrap.aspect-landscape {
+  aspect-ratio: 16 / 10;
+}
+
+.eng-image-wrap.aspect-square {
+  aspect-ratio: 1 / 1;
+}
+
+.eng-image-wrap.aspect-portrait {
+  aspect-ratio: 4 / 5;
+}
+
+.eng-image-wrap.aspect-natural {
+  min-height: 260px;
+}
+
+.eng-img-primary,
+.eng-img-secondary {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease;
+  display: block;
+}
+
+.eng-img-secondary {
+  opacity: 0;
+  z-index: 2;
+}
+
+.eng-card:hover .eng-img-primary {
+  transform: scale(1.05);
+}
+
+.eng-card:hover .eng-img-secondary {
+  opacity: 1;
+  transform: scale(1.05);
+}
+
+.eng-placeholder-svg {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.eng-placeholder-svg svg {
+  width: 60%;
+  height: 60%;
+  opacity: 0.25;
+}
+
+/* Card Info */
+.eng-info {
+  padding-top: 16px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+}
+
+.eng-meta {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 1.5px !important;
+  margin-bottom: 6px !important;
+  opacity: 0.65;
+}
+
+.eng-title-wrap {
+  margin: 0 0 8px 0 !important;
+}
+
+.eng-title {
+  display: inline;
+  margin: 0 !important;
+  line-height: 1.35 !important;
+  transition: color 0.2s ease;
+  text-decoration: none;
+}
+
+.eng-title.underline-title {
+  text-decoration: underline !important;
+  text-underline-offset: 4px;
+}
+
+.eng-card:hover .eng-title {
+  opacity: 0.8;
+}
+
+.eng-excerpt {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  margin: 0 !important;
+  line-height: 1.6 !important;
+  opacity: 0.8;
+}
+
+@media (max-width: 900px) {
+  .eng-container {
+    padding: 0 16px;
+  }
+}

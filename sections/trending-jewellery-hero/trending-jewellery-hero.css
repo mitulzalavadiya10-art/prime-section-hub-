@@ -1,0 +1,174 @@
+/* Prime Section Hub - Trending Jewellery Hero CSS */
+
+.tjh-section {
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.tjh-full-width {
+  width: 100%;
+  max-width: 100%;
+  padding: 0;
+}
+
+.tjh-container {
+  width: 100%;
+  max-width: var(--tjh-container-max-width, 1400px);
+  margin: 0 auto;
+  padding: 0 32px;
+  box-sizing: border-box;
+}
+
+.tjh-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: var(--tjh-grid-gap, 0px);
+  width: 100%;
+  min-height: var(--tjh-min-height, 480px);
+  box-sizing: border-box;
+}
+
+.tjh-text-col {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  padding: 48px;
+  z-index: 2;
+}
+
+.tjh-eyebrow {
+  display: inline-block;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 2.5px !important;
+  margin-bottom: 12px !important;
+  line-height: 1.2 !important;
+}
+
+.tjh-heading {
+  font-family: var(--font-heading-family, var(--heading-font-family, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif)) !important;
+  margin: 0 0 14px 0 !important;
+  line-height: 1.2 !important;
+}
+
+.tjh-description {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  margin: 0 0 28px 0 !important;
+  line-height: 1.65 !important;
+  opacity: 0.8;
+}
+
+.tjh-btn-wrap {
+  display: flex;
+  margin-top: 4px;
+}
+
+.tjh-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 36px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 2px !important;
+  text-decoration: none;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  box-sizing: border-box;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.tjh-image-col {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 380px;
+  overflow: hidden;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tjh-image-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tjh-img-primary,
+.tjh-img-secondary {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease;
+  display: block;
+}
+
+.tjh-img-secondary {
+  opacity: 0;
+  z-index: 2;
+}
+
+.tjh-image-wrap:hover .tjh-img-primary {
+  transform: scale(1.04);
+}
+
+.tjh-image-wrap:hover .tjh-img-secondary {
+  opacity: 1;
+  transform: scale(1.04);
+}
+
+.tjh-placeholder-svg {
+  width: 100%;
+  height: 100%;
+  min-height: 380px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.25;
+}
+
+.tjh-placeholder-svg svg {
+  width: 50%;
+  height: 50%;
+}
+
+@media (max-width: 900px) {
+  .tjh-grid {
+    grid-template-columns: 1fr !important;
+    min-height: auto !important;
+  }
+
+  .tjh-text-col {
+    padding: 32px 20px !important;
+    text-align: center !important;
+    align-items: center !important;
+    order: 2 !important;
+  }
+
+  .tjh-image-col {
+    order: 1 !important;
+    min-height: 320px !important;
+  }
+
+  .tjh-btn-wrap {
+    justify-content: center !important;
+  }
+}

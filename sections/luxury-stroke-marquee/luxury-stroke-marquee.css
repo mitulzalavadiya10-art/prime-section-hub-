@@ -1,0 +1,119 @@
+/* ─── Editorial Stroke Marquee Stylesheet ────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap');
+
+.lsm-section {
+  width: 100%;
+  background-color: var(--lsm-bg, #ffffff);
+  padding-top: var(--lsm-pad-top, 24px);
+  padding-bottom: var(--lsm-pad-bottom, 24px);
+  overflow: hidden;
+  box-sizing: border-box;
+  position: relative;
+  user-select: none;
+}
+
+.lsm-marquee-wrapper {
+  display: flex;
+  width: max-content;
+  overflow: hidden;
+  position: relative;
+}
+
+.lsm-marquee-wrapper.lsm-pause-on-hover:hover .lsm-track {
+  animation-play-state: paused;
+}
+
+.lsm-track {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  white-space: nowrap;
+  animation: lsm-infinite-scroll var(--lsm-speed, 22s) linear infinite;
+  animation-direction: var(--lsm-dir, normal);
+  will-change: transform;
+}
+
+.lsm-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  padding-right: var(--lsm-gap, 60px);
+}
+
+.lsm-text {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-size: var(--lsm-font-size-desktop, 68px);
+  font-weight: var(--lsm-font-weight, 400);
+  letter-spacing: var(--lsm-letter-spacing, 0px);
+  line-height: 1.1;
+  text-decoration: none;
+  display: inline-block;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+/* ── Solid Fill Text (Warm Gold / Custom) ── */
+.lsm-text--solid {
+  color: var(--lsm-solid-color, #98651e);
+  -webkit-text-fill-color: var(--lsm-solid-color, #98651e);
+}
+
+/* ── Outline Stroke Text (Transparent Fill with Crisp Outline) ── */
+.lsm-text--stroke {
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 1.2px var(--lsm-stroke-color, #121212);
+}
+
+/* ── Custom Color ── */
+.lsm-text--custom {
+  color: var(--lsm-custom-color, #121212);
+  -webkit-text-fill-color: var(--lsm-custom-color, #121212);
+}
+
+/* ── Links ── */
+.lsm-link {
+  cursor: pointer;
+}
+.lsm-link:hover {
+  opacity: 0.8;
+  transform: scale(1.02);
+}
+
+/* ── Separator Icons ── */
+.lsm-icon {
+  font-size: calc(var(--lsm-font-size-desktop, 68px) * 0.45);
+  color: var(--lsm-solid-color, #98651e);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.85;
+}
+
+/* ── Keyframe Animation ── */
+@keyframes lsm-infinite-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-100%, 0, 0);
+  }
+}
+
+/* ── Responsive Breakpoints ── */
+@media screen and (max-width: 768px) {
+  .lsm-text {
+    font-size: var(--lsm-font-size-mobile, 36px);
+  }
+
+  .lsm-item {
+    padding-right: calc(var(--lsm-gap, 60px) * 0.65);
+  }
+
+  .lsm-text--stroke {
+    -webkit-text-stroke: 1px var(--lsm-stroke-color, #121212);
+  }
+
+  .lsm-icon {
+    font-size: calc(var(--lsm-font-size-mobile, 36px) * 0.45);
+  }
+}

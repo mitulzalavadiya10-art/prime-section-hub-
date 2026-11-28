@@ -1,0 +1,366 @@
+{%- comment -%} Section: ASI - Quiet Craft #1 | ID: quiet-craft-editorial-split {%- endcomment -%}
+{%- comment -%}
+  Quiet Craft Editorial Split Section
+  A luxury 50/50 dual-column FULL SCREEN (100vh) editorial layout:
+  - Left: Full-bleed lifestyle portrait image (or Shopify native lifestyle-1 placeholder SVG)
+  - Right: Centered warm cream canvas with eyebrow, serif heading, accent detail photo, and CTA link
+{%- endcomment -%}
+
+{%- style -%}
+.qce-section-{{ section.id }} {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  overflow: hidden;
+  background-color: {{ section.settings.bg_color_right }};
+  padding-top: {{ section.settings.padding_top }}px;
+  padding-bottom: {{ section.settings.padding_bottom }}px;
+}
+
+@media (min-width: 991px) {
+  .qce-section-{{ section.id }} {
+    min-height: 100vh;
+    height: 100vh;
+  }
+  .qce-grid-{{ section.id }} {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+    height: 100vh;
+    min-height: 100vh;
+    align-items: stretch;
+    box-sizing: border-box;
+  }
+  .qce-left-col-{{ section.id }} {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: 100vh;
+    overflow: hidden;
+    background-color: #e5e0d8;
+  }
+  .qce-right-col-{{ section.id }} {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: 100vh;
+    background-color: {{ section.settings.bg_color_right }};
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 40px;
+    gap: 28px;
+    text-align: center;
+    box-sizing: border-box;
+  }
+}
+
+/* Left Column - Lifestyle Portrait Image */
+.qce-left-img-{{ section.id }} {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.qce-left-svg-placeholder-{{ section.id }},
+.qce-left-col-{{ section.id }} svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #f4f4f4;
+  fill: #808080;
+  display: block;
+}
+
+.qce-left-col-{{ section.id }}:hover .qce-left-img-{{ section.id }} {
+  transform: scale(1.03);
+}
+
+/* Top Eyebrow Text */
+.qce-eyebrow-{{ section.id }} {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  color: {{ section.settings.eyebrow_color }};
+  margin: 0;
+}
+
+/* Main Heading */
+.qce-heading-{{ section.id }} {
+  font-family: var(--font-heading-family, var(--heading-font-family, "Playfair Display", "Cormorant Garamond", Georgia, serif));
+  font-size: clamp(28px, 3.6vw, 48px);
+  font-weight: 400;
+  line-height: 1.2;
+  color: {{ section.settings.heading_color }};
+  margin: 0;
+  max-width: 520px;
+  letter-spacing: -0.01em;
+}
+
+.qce-heading-{{ section.id }} em {
+  font-style: italic;
+  font-weight: 300;
+  font-family: inherit;
+  display: block;
+  margin-top: 4px;
+}
+
+/* Embedded Accent Detail Thumbnail Image */
+.qce-accent-wrapper-{{ section.id }} {
+  width: 100%;
+  max-width: {{ section.settings.accent_img_width }}px;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.07);
+  transition: transform 0.4s ease;
+}
+
+.qce-accent-wrapper-{{ section.id }}:hover {
+  transform: translateY(-4px);
+}
+
+.qce-accent-img-{{ section.id }} {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  display: block;
+}
+
+.qce-accent-wrapper-{{ section.id }} svg,
+.qce-accent-svg-placeholder-{{ section.id }} {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 4 / 5;
+  background-color: #f4f4f4;
+  fill: #808080;
+  display: block;
+}
+
+/* Bottom CTA Link */
+.qce-cta-wrapper-{{ section.id }} {
+  margin-top: 8px;
+}
+
+.qce-cta-link-{{ section.id }} {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: {{ section.settings.link_color }};
+  text-decoration: none;
+  border-bottom: 1.5px solid currentColor;
+  padding-bottom: 4px;
+  transition: opacity 0.25s ease, letter-spacing 0.25s ease;
+}
+
+.qce-cta-link-{{ section.id }}:hover {
+  opacity: 0.75;
+  letter-spacing: 0.22em;
+}
+
+/* Responsive Stacking */
+@media (max-width: 990px) {
+  .qce-section-{{ section.id }} {
+    min-height: auto;
+  }
+  .qce-grid-{{ section.id }} {
+    grid-template-columns: 1fr;
+    height: auto;
+    min-height: auto;
+  }
+  .qce-left-col-{{ section.id }} {
+    position: relative;
+    height: 50vh;
+    min-height: 380px;
+  }
+  .qce-right-col-{{ section.id }} {
+    height: auto;
+    min-height: auto;
+    padding: 60px 24px;
+    gap: 24px;
+  }
+}
+{%- endstyle -%}
+
+<div class="qce-section-{{ section.id }}">
+  <div class="qce-grid-{{ section.id }}">
+    
+    <!-- Left Column: Lifestyle Portrait Image -->
+    <div class="qce-left-col-{{ section.id }}">
+      {% if section.settings.left_image != blank %}
+        <img src="{{ section.settings.left_image | image_url: width: 1400 }}" alt="{{ section.settings.heading_text_1 | escape }}" class="qce-left-img-{{ section.id }}" loading="eager" />
+      {% else %}
+        {% capture qce_left_class %}qce-left-svg-placeholder-{{ section.id }}{% endcapture %}
+        {{ 'image' | placeholder_svg_tag: qce_left_class }}
+      {% endif %}
+    </div>
+
+    <!-- Right Column: Cream Canvas -->
+    <div class="qce-right-col-{{ section.id }}">
+      {% if section.settings.eyebrow_text != blank %}
+        <div class="qce-eyebrow-{{ section.id }}">{{ section.settings.eyebrow_text }}</div>
+      {% endif %}
+
+      <h2 class="qce-heading-{{ section.id }}">
+        {{ section.settings.heading_text_1 }}
+        {% if section.settings.heading_text_2 != blank %}
+          <em>{{ section.settings.heading_text_2 }}</em>
+        {% endif %}
+      </h2>
+
+      <!-- Accent Detail Image Thumbnail -->
+      <div class="qce-accent-wrapper-{{ section.id }}">
+        {% if section.settings.accent_image != blank %}
+          <img src="{{ section.settings.accent_image | image_url: width: 600 }}" alt="{{ section.settings.heading_text_1 | escape }}" class="qce-accent-img-{{ section.id }}" loading="lazy" />
+        {% else %}
+          {% capture qce_accent_class %}qce-accent-svg-placeholder-{{ section.id }}{% endcapture %}
+          {{ 'product-1' | placeholder_svg_tag: qce_accent_class }}
+        {% endif %}
+      </div>
+
+      <!-- Bottom CTA Link -->
+      {% if section.settings.button_label != blank %}
+        <div class="qce-cta-wrapper-{{ section.id }}">
+          <a href="{{ section.settings.button_link | default: routes.all_products_collection_url }}" class="qce-cta-link-{{ section.id }}">
+            {{ section.settings.button_label }}
+          </a>
+        </div>
+      {% endif %}
+
+    </div>
+
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "ASI - Quiet Craft #1",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Left Lifestyle Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "left_image",
+      "label": "Left Lifestyle Image",
+      "info": "800 x 1000px (4:5) recommended"
+    },
+    {
+      "type": "header",
+      "content": "Right Content & Typography"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow_text",
+      "label": "Eyebrow Text",
+      "default": "QUIET LEATHER CRAFT"
+    },
+    {
+      "type": "text",
+      "id": "heading_text_1",
+      "label": "Heading Line 1",
+      "default": "Handcrafted leather for"
+    },
+    {
+      "type": "text",
+      "id": "heading_text_2",
+      "label": "Heading Line 2 (Italicized)",
+      "default": "everyday life"
+    },
+    {
+      "type": "image_picker",
+      "id": "accent_image",
+      "label": "Right Accent Detail Image",
+      "info": "800 x 1000px (4:5) recommended"
+    },
+    {
+      "type": "range",
+      "id": "accent_img_width",
+      "min": 150,
+      "max": 450,
+      "step": 10,
+      "unit": "px",
+      "default": 260,
+      "label": "Accent Image Width"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button Label",
+      "default": "SUMMER COLLECTION"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+    },
+    {
+      "type": "header",
+      "content": "Colors & Layout"
+    },
+    {
+      "type": "color",
+      "id": "bg_color_right",
+      "label": "Right Canvas Background",
+      "default": "#f6f3eb"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Color",
+      "default": "#1a1a1a"
+    },
+    {
+      "type": "color",
+      "id": "eyebrow_color",
+      "label": "Eyebrow Color",
+      "default": "#333333"
+    },
+    {
+      "type": "color",
+      "id": "link_color",
+      "label": "Link Color",
+      "default": "#1a1a1a"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 0,
+      "label": "Padding Top"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 0,
+      "label": "Padding Bottom"
+    }
+  ],
+  "presets": [
+    {
+      "name": "ASI - Quiet Craft #1",
+      "category": "Story"
+    }
+  ]
+}
+{% endschema %}

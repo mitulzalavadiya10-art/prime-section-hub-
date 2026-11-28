@@ -1,0 +1,530 @@
+{%- comment -%} Section: ASI - Email Signup #1 | ID: editorial-newsletter {%- endcomment -%}
+{%- comment -%}
+  Editorial Newsletter Banner Section
+  Cinematic full-bleed background banner with luxury typography, centered underline input, and crisp subscribe button.
+{%- endcomment -%}
+
+{%- style -%}
+.enb-section-{{ section.id }} {
+  position: relative;
+  width: 100%;
+  min-height: {{ section.settings.min_height }}px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background-color: {{ section.settings.fallback_bg_color }};
+  padding-top: {{ section.settings.padding_top }}px;
+  padding-bottom: {{ section.settings.padding_bottom }}px;
+  box-sizing: border-box;
+}
+
+.enb-bg-layer-{{ section.id }} {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.enb-bg-img-{{ section.id }} {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.enb-bg-layer-{{ section.id }} svg,
+.enb-placeholder-svg-{{ section.id }} {
+  width: 100%;
+  height: 100%;
+  background-color: #222222;
+  fill: #555555;
+  display: block;
+}
+
+.enb-overlay-{{ section.id }} {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: {{ section.settings.overlay_color }};
+  opacity: {{ section.settings.overlay_opacity | divided_by: 100.0 }};
+  z-index: 2;
+  pointer-events: none;
+}
+
+.enb-container-{{ section.id }} {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 0 24px;
+  text-align: center;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Eyebrow */
+.enb-eyebrow-{{ section.id }} {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.24em !important;
+  color: {{ section.settings.text_color }} !important;
+  margin: 0 0 22px 0 !important;
+  opacity: 0.95;
+  line-height: 1.2 !important;
+}
+
+/* Heading */
+.enb-heading-{{ section.id }} {
+  font-family: var(--font-heading-family, var(--heading-font-family, "Playfair Display", "Cormorant Garamond", Georgia, serif)) !important;
+  font-size: clamp(32px, 5.5vw, {{ section.settings.heading_font_size }}px) !important;
+  font-weight: 400 !important;
+  text-transform: none !important;
+  line-height: 1.2 !important;
+  color: {{ section.settings.text_color }} !important;
+  margin: 0 0 44px 0 !important;
+  letter-spacing: -0.01em !important;
+}
+
+.enb-heading-{{ section.id }} i,
+.enb-heading-{{ section.id }} em {
+  font-style: italic !important;
+  font-family: inherit !important;
+  text-transform: none !important;
+  font-weight: inherit !important;
+}
+
+.enb-subheading-{{ section.id }} {
+  font-size: 15px !important;
+  color: {{ section.settings.text_color }} !important;
+  margin-top: -24px !important;
+  margin-bottom: 36px !important;
+  opacity: 0.85;
+  line-height: 1.6 !important;
+}
+
+/* Form Container */
+.enb-form-wrapper-{{ section.id }} {
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto;
+}
+
+.enb-form-{{ section.id }} {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  width: 100% !important;
+  gap: 24px !important;
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Email Input Field — Pure Underline Style */
+.enb-input-group-{{ section.id }} {
+  width: 100% !important;
+  position: relative !important;
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  box-shadow: none !important;
+}
+
+.enb-section-{{ section.id }} input[type="email"],
+.enb-section-{{ section.id }} .enb-input-{{ section.id }},
+#enb-email-{{ section.id }} {
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  min-height: 48px !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  border-bottom: 1.5px solid {{ section.settings.input_border_color }} !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  outline: none !important;
+  padding: 6px 0 14px 0 !important;
+  margin: 0 !important;
+  text-align: center !important;
+  font-family: var(--font-heading-family, var(--heading-font-family, "Playfair Display", "Cormorant Garamond", Georgia, serif)) !important;
+  font-size: 22px !important;
+  font-weight: 400 !important;
+  line-height: 1.3 !important;
+  color: {{ section.settings.text_color }} !important;
+  box-sizing: border-box !important;
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  transition: border-bottom-color 0.3s ease !important;
+}
+
+.enb-section-{{ section.id }} input[type="email"]::placeholder,
+.enb-section-{{ section.id }} .enb-input-{{ section.id }}::placeholder,
+#enb-email-{{ section.id }}::placeholder {
+  color: {{ section.settings.text_color }} !important;
+  opacity: 0.85 !important;
+  font-family: var(--font-heading-family, var(--heading-font-family, "Playfair Display", "Cormorant Garamond", Georgia, serif)) !important;
+  font-size: 22px !important;
+  font-weight: 400 !important;
+  font-style: normal !important;
+  text-align: center !important;
+}
+
+.enb-section-{{ section.id }} input[type="email"]:focus,
+.enb-section-{{ section.id }} .enb-input-{{ section.id }}:focus,
+#enb-email-{{ section.id }}:focus {
+  border-bottom-color: #ffffff !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* Submit Button — Solid Crisp Rectangle */
+.enb-section-{{ section.id }} .enb-btn-{{ section.id }},
+#enb-subscribe-{{ section.id }} {
+  width: 100% !important;
+  height: 52px !important;
+  min-height: 52px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 0 28px !important;
+  background: {{ section.settings.button_bg_color }} !important;
+  background-color: {{ section.settings.button_bg_color }} !important;
+  color: {{ section.settings.button_text_color }} !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  outline: none !important;
+  cursor: pointer !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.22em !important;
+  transition: opacity 0.3s ease, transform 0.3s ease !important;
+  box-sizing: border-box !important;
+}
+
+.enb-section-{{ section.id }} .enb-btn-{{ section.id }}:hover,
+#enb-subscribe-{{ section.id }}:hover {
+  opacity: 0.92 !important;
+  transform: translateY(-1px) !important;
+}
+
+.enb-btn-arrow-{{ section.id }} {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transition: transform 0.3s ease !important;
+  color: {{ section.settings.button_text_color }} !important;
+}
+
+.enb-section-{{ section.id }} .enb-btn-{{ section.id }}:hover .enb-btn-arrow-{{ section.id }} {
+  transform: translateX(5px) !important;
+}
+
+/* Feedback Alerts */
+.enb-alert-{{ section.id }} {
+  margin-top: 20px;
+  padding: 12px 18px;
+  font-size: 14px;
+  line-height: 1.5;
+  width: 100%;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.enb-alert-success-{{ section.id }} {
+  color: #ffffff;
+  background: rgba(46, 125, 50, 0.85);
+  border-radius: 2px;
+}
+
+.enb-alert-error-{{ section.id }} {
+  color: #ffffff;
+  background: rgba(198, 40, 40, 0.85);
+  border-radius: 2px;
+}
+
+/* Responsive */
+@media (max-width: 749px) {
+  .enb-section-{{ section.id }} {
+    min-height: 460px;
+    padding-top: 60px;
+    padding-bottom: 60px;
+  }
+  .enb-heading-{{ section.id }} {
+    font-size: 32px !important;
+    margin-bottom: 32px !important;
+  }
+  .enb-form-wrapper-{{ section.id }} {
+    max-width: 100%;
+  }
+}
+{%- endstyle -%}
+
+<div class="enb-section-{{ section.id }}" id="enb-section-{{ section.id }}">
+  
+  <!-- Background Image Layer -->
+  <div class="enb-bg-layer-{{ section.id }}">
+    {% if section.settings.bg_image != blank %}
+      <img 
+        src="{{ section.settings.bg_image | image_url: width: 2200 }}" 
+        alt="{{ section.settings.heading | strip_html | default: 'Newsletter' | escape }}" 
+        class="enb-bg-img-{{ section.id }}" 
+        loading="lazy" 
+      />
+    {% else %}
+      {% capture enb_placeholder %}{% cycle 'lifestyle-1', 'lifestyle-2' %}{% endcapture %}
+      {% capture enb_placeholder_class %}enb-placeholder-svg-{{ section.id }}{% endcapture %}
+      {{ enb_placeholder | placeholder_svg_tag: enb_placeholder_class }}
+    {% endif %}
+  </div>
+
+  <!-- Dimmer / Overlay Layer -->
+  <div class="enb-overlay-{{ section.id }}"></div>
+
+  <!-- Content Container -->
+  <div class="enb-container-{{ section.id }}">
+    
+    {% if section.settings.eyebrow != blank %}
+      <div class="enb-eyebrow-{{ section.id }}">{{ section.settings.eyebrow }}</div>
+    {% endif %}
+
+    {% if section.settings.heading != blank %}
+      <h2 class="enb-heading-{{ section.id }}">{{ section.settings.heading }}</h2>
+    {% endif %}
+
+    {% if section.settings.subheading != blank %}
+      <p class="enb-subheading-{{ section.id }}">{{ section.settings.subheading }}</p>
+    {% endif %}
+
+    <!-- Newsletter Form -->
+    <div class="enb-form-wrapper-{{ section.id }}">
+      {% form 'customer', class: 'enb-form-{{ section.id }}' %}
+        <input type="hidden" name="contact[tags]" value="newsletter">
+
+        {% if form.posted_successfully? %}
+          <div class="enb-alert-{{ section.id }} enb-alert-success-{{ section.id }}">
+            {{ section.settings.success_message | default: 'Thank you for subscribing to our newsletter!' }}
+          </div>
+        {% else %}
+          {% if form.errors %}
+            <div class="enb-alert-{{ section.id }} enb-alert-error-{{ section.id }}">
+              {{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}
+            </div>
+          {% endif %}
+
+          <div class="enb-input-group-{{ section.id }}">
+            <input
+              type="email"
+              name="contact[email]"
+              id="enb-email-{{ section.id }}"
+              class="enb-input-{{ section.id }}"
+              value="{{ form.email }}"
+              placeholder="{{ section.settings.placeholder_text | default: 'Email address' }}"
+              aria-label="{{ section.settings.placeholder_text | default: 'Email address' }}"
+              autocorrect="off"
+              autocapitalize="off"
+              autocomplete="email"
+              required
+            >
+          </div>
+
+          <button 
+            type="submit" 
+            class="enb-btn-{{ section.id }}" 
+            name="commit" 
+            id="enb-subscribe-{{ section.id }}"
+          >
+            <span>{{ section.settings.button_label | default: 'SUBSCRIBE' }}</span>
+            <span class="enb-btn-arrow-{{ section.id }}">
+              <svg width="20" height="12" viewBox="0 0 20 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M1 6H18.5M18.5 6L13.5 1M18.5 6L13.5 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          </button>
+        {% endif %}
+      {% endform %}
+    </div>
+
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "ASI - Email Signup #1",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Background & Overlay"
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_image",
+      "label": "Background Image",
+      "info": "1920 x 1080px (16:9) recommended"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "min": 0,
+      "max": 90,
+      "step": 5,
+      "unit": "%",
+      "default": 30,
+      "label": "Dark Overlay Opacity"
+    },
+    {
+      "type": "color",
+      "id": "overlay_color",
+      "label": "Overlay Color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "fallback_bg_color",
+      "label": "Fallback Background Color",
+      "default": "#2b221d"
+    },
+    {
+      "type": "range",
+      "id": "min_height",
+      "min": 400,
+      "max": 800,
+      "step": 20,
+      "unit": "px",
+      "default": 560,
+      "label": "Banner Minimum Height"
+    },
+    {
+      "type": "header",
+      "content": "Typography & Content"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow Text",
+      "default": "JOIN OUR CLUB"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Sign up to our newsletters"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading (Optional)"
+    },
+    {
+      "type": "range",
+      "id": "heading_font_size",
+      "min": 28,
+      "max": 64,
+      "step": 2,
+      "unit": "px",
+      "default": 48,
+      "label": "Heading Font Size"
+    },
+    {
+      "type": "header",
+      "content": "Form & Button"
+    },
+    {
+      "type": "text",
+      "id": "placeholder_text",
+      "label": "Input Placeholder Text",
+      "default": "Email address"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Submit Button Label",
+      "default": "SUBSCRIBE"
+    },
+    {
+      "type": "text",
+      "id": "success_message",
+      "label": "Success Message Text",
+      "default": "Thank you for subscribing to our newsletter!"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text & Line Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "input_border_color",
+      "label": "Input Underline Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "button_bg_color",
+      "label": "Button Background Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Button Text Color",
+      "default": "#1a1a1a"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 140,
+      "step": 4,
+      "unit": "px",
+      "default": 80,
+      "label": "Padding Top"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 140,
+      "step": 4,
+      "unit": "px",
+      "default": 80,
+      "label": "Padding Bottom"
+    }
+  ],
+  "presets": [
+    {
+      "name": "ASI - Email Signup #1",
+      "category": "Promotional"
+    }
+  ]
+}
+{% endschema %}
