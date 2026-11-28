@@ -25,7 +25,7 @@ async function tryConnect(datasourceUrl) {
 }
 
 async function warmDatabase() {
-  const base = process.env.DIRECT_URL || process.env.DATABASE_URL;
+  const base = process.env.DATABASE_URL_UNPOOLED || process.env.DIRECT_URL || process.env.DATABASE_URL;
   if (!base) {
     console.log("[WarmDB] No DATABASE_URL found, skipping warmup.");
     return;

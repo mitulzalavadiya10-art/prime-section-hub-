@@ -10,6 +10,23 @@ function getDatabaseUrl(): string | undefined {
     // console.warn("[Prisma] DATABASE_URL is not defined in process.env!");
     return undefined;
   }
+  try {
+    const parsed = new URL(url);
+    if (parsed.hostname.includes("-pooler.")) {
+      if (!parsed.searchParams.has("pgbouncer")) {
+        parsed.searchParams.set("pgbouncer", "true");
+      }
+      if (!parsed.searchParams.has("connect_timeout")) {
+        parsed.searchParams.set("connect_timeout", "90");
+      }
+      if (!parsed.searchParams.has("pool_timeout")) {
+        parsed.searchParams.set("pool_timeout", "90");
+      }
+      return parsed.toString();
+    }
+  } catch {
+    // Fall back to raw url if not a standard URL string
+  }
   return url;
 }
 

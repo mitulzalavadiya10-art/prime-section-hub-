@@ -1,3 +1,4 @@
 {
-  "framework": "vite"
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "react-router"
 }
