@@ -9,14 +9,12 @@ export const shouldRevalidate = ({ formMethod, actionResult, defaultShouldRevali
   if (actionResult) return true;
   return defaultShouldRevalidate;
 };
-import { getShopPlan } from "../subscription.server";
 import { getCached, setCached, invalidateShopCache } from "../utils/cache.server";
 import shoppingCartIcon from "../assets/images/shopping-cart.svg";
 import checkIcon from "../assets/images/check.svg";
 import settingsIcon from "../assets/images/settings.svg";
 import pencilIcon from "../assets/images/pencil.svg";
 import starIcon from "../assets/images/star.svg";
-import lockIcon from "../assets/images/lock.svg";
 import { useTranslation } from "react-i18next";
 import LanguageSwitcher from "../components/LanguageSwitcher";
 
@@ -315,32 +313,29 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
       return cachedData;
     }
 
-    // Run getShopPlan and GraphQL query in parallel
-    const [plan, gqlJson] = await Promise.all([
-      getShopPlan(shop),
-      admin.graphql(`
-        query {
-          products(first: 50) {
-            nodes {
-              id
-              title
-              description
-              featuredImage {
-                url
-              }
-              priceRangeV2 { minVariantPrice { amount currencyCode } }
+    // Load store products & themes in parallel
+    const gqlJson = await admin.graphql(`
+      query {
+        products(first: 50) {
+          nodes {
+            id
+            title
+            description
+            featuredImage {
+              url
             }
-          }
-          themes(first: 50) {
-            nodes {
-              id
-              name
-              role
-            }
+            priceRangeV2 { minVariantPrice { amount currencyCode } }
           }
         }
-      `).then(res => res.json()).catch(() => null)
-    ]);
+        themes(first: 50) {
+          nodes {
+            id
+            name
+            role
+          }
+        }
+      }
+    `).then(res => res.json()).catch(() => null);
     
     let storeProducts: any[] = [];
     let storeThemes: any[] = [];
@@ -364,10 +359,10 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
       }));
     }
 
-    const result = { shop, plan, storeProducts, storeThemes };
+    const result = { shop, storeProducts, storeThemes };
     return setCached(cacheKey, result, 60000);
   } catch (err: any) {
-    return { shop: "", plan: "free", storeProducts: [], storeThemes: [] };
+    return { shop: "", storeProducts: [], storeThemes: [] };
   }
 };
 
@@ -457,7 +452,7 @@ function GlowCard({ children, cls = "", onClick }: { children: React.ReactNode; 
 // ─── MAIN COMPONENT ────────────────────────────────────────────────────────────
 export default function ConversionBlocksPage() {
   const { t } = useTranslation();
-  const { plan, storeProducts = [], storeThemes = [], shop } = useLoaderData<typeof loader>();
+  const { storeProducts = [], storeThemes = [], shop } = useLoaderData<typeof loader>();
   const fetcher = useFetcher<any>();
   const navigate = useNavigate();
 
@@ -626,19 +621,8 @@ export default function ConversionBlocksPage() {
           </div>
         </div>
 
-        {/* View Toggle / Tabs */}
+        {/* Conversion Blocks Content */}
         <div className="cb-body">
-          <div className="cb-tabs-bar">
-            <button className={`cb-tab-btn${activeSubTab === "blocks" ? " active" : ""}`} onClick={() => setActiveSubTab("blocks")}>
-              {t("conversion_blocks.tab_blocks")}
-            </button>
-            <button className={`cb-tab-btn${activeSubTab === "subscribe" ? " active" : ""}`} onClick={() => setActiveSubTab("subscribe")}>
-              {t("conversion_blocks.tab_subscribe")}
-            </button>
-          </div>
-
-          {activeSubTab === "blocks" && (
-            <>
               {/* Getting Started Guide */}
               <div className="cb-card cb-intro-card">
                 <div className="cb-intro-left">
@@ -697,8 +681,8 @@ export default function ConversionBlocksPage() {
                     <div className="cb-lib-title">Tabs</div>
                     <div className="cb-lib-desc">Tabs w optional expert review</div>
                   </div>
-                  <button className="cb-lib-lock-btn">
-                    <img src={lockIcon} alt="" className="cb-lock-icon" /> {t("conversion_blocks.subscribe_unlock")}
+                  <button type="button" className="cb-outline-btn" style={{ width: "100%" }} onClick={startAiSetup}>
+                    {t("conversion_blocks.add_block", { defaultValue: "Add Block" })}
                   </button>
                 </GlowCard>
 
@@ -708,8 +692,8 @@ export default function ConversionBlocksPage() {
                     <div className="cb-lib-title">Atc button styling</div>
                     <div className="cb-lib-desc">Customise add to cart button</div>
                   </div>
-                  <button className="cb-lib-lock-btn">
-                    <img src={lockIcon} alt="" className="cb-lock-icon" /> {t("conversion_blocks.subscribe_unlock")}
+                  <button type="button" className="cb-outline-btn" style={{ width: "100%" }} onClick={startAiSetup}>
+                    {t("conversion_blocks.add_block", { defaultValue: "Add Block" })}
                   </button>
                 </GlowCard>
 
@@ -719,8 +703,8 @@ export default function ConversionBlocksPage() {
                     <div className="cb-lib-title">Video carousel</div>
                     <div className="cb-lib-desc">Showcase product w video</div>
                   </div>
-                  <button className="cb-lib-lock-btn">
-                    <img src={lockIcon} alt="" className="cb-lock-icon" /> {t("conversion_blocks.subscribe_unlock")}
+                  <button type="button" className="cb-outline-btn" style={{ width: "100%" }} onClick={startAiSetup}>
+                    {t("conversion_blocks.add_block", { defaultValue: "Add Block" })}
                   </button>
                 </GlowCard>
 
@@ -730,29 +714,11 @@ export default function ConversionBlocksPage() {
                     <div className="cb-lib-title">Addons</div>
                     <div className="cb-lib-desc">Complementary products</div>
                   </div>
-                  <button className="cb-lib-lock-btn">
-                    <img src={lockIcon} alt="" className="cb-lock-icon" /> {t("conversion_blocks.subscribe_unlock")}
+                  <button type="button" className="cb-outline-btn" style={{ width: "100%" }} onClick={startAiSetup}>
+                    {t("conversion_blocks.add_block", { defaultValue: "Add Block" })}
                   </button>
                 </GlowCard>
               </div>
-            </>
-          )}
-
-
-
-          {activeSubTab === "subscribe" && (
-            <div className="cb-card cb-empty-state">
-              <div style={{ fontSize: "36px" }}></div>
-              <div style={{ fontSize: "16px", fontWeight: "800", color: "#111111", marginTop: "10px" }}>{t("conversion_blocks.active_plan_free")}</div>
-              <div style={{ fontSize: "13px", color: "#666666", marginTop: "4px" }}>{t("conversion_blocks.upgrade_banner")}</div>
-              <button className="cb-solid-btn" style={{ marginTop: "16px" }} onClick={() => {
-                const search = typeof window !== "undefined" ? window.location.search : "";
-                navigate(`/app/billing${search}`);
-              }}>
-                {t("conversion_blocks.view_plans")}
-              </button>
-            </div>
-          )}
         </div>
       </div>
 
@@ -1248,9 +1214,6 @@ const S = `
 .cb-lib-img-placeholder{height:120px;background:#f4f4f5;border-radius:12px;border:1.5px dashed #e4e4e7;display:flex;align-items:center;justify-content:center;font-size:32px}
 .cb-lib-title{font-size:14.5px;font-weight:800;color:#111}
 .cb-lib-desc{font-size:12px;color:#666;margin-top:2px}
-.cb-lib-lock-btn{width:100%;padding:10px 0;border:1.5px solid #e4e4e7;border-radius:10px;background:#fff;font-size:13px;font-weight:700;color:#555;cursor:pointer;transition:all 0.2s;display:flex;align-items:center;justify-content:center;gap:6px}
-.cb-lib-lock-btn:hover{border-color:#000;color:#000}
-.cb-lock-icon{width:14px;height:14px;opacity:0.6}
 
 .cb-empty-state{text-align:center;padding:50px 20px;display:flex;flex-direction:column;align-items:center;justify-content:center}
 
@@ -1417,119 +1380,5 @@ const S = `
 @media(max-width:640px){
   .cb-ai-features-grid{grid-template-columns:1fr}
   .cb-intro-card{flex-direction:column;align-items:flex-start}
-}
-`;
-
-function PremiumLockScreen({ title, featureName, description, onUpgrade }: { title: string; featureName: string; description: string; onUpgrade: () => void }) {
-  return (
-    <div className="pls-container animate-fade">
-      <div className="pls-card">
-        <div className="pls-badge"> {title}</div>
-        <h2 className="pls-title">Unlock {featureName}</h2>
-        <p className="pls-desc">{description}</p>
-        <div className="pls-price-box">
-          <div className="pls-price">$9<span className="pls-mo">/month</span></div>
-          <p className="pls-price-sub">Includes all premium templates & advanced widgets</p>
-        </div>
-        <button type="button" className="pls-btn" onClick={onUpgrade}>
-           Upgrade to Prime Section Hub Plus
-        </button>
-        <p className="pls-hint">7-day free trial · Cancel anytime</p>
-      </div>
-    </div>
-  );
-}
-
-const PREMIUM_LOCK_CSS = `
-.pls-container {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 80px 24px;
-  min-height: calc(100vh - 120px);
-  background: #f6f6f7;
-}
-.pls-card {
-  background: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(20px);
-  border: 1.5px solid rgba(0, 0, 0, 0.08);
-  border-radius: 28px;
-  padding: 48px 36px;
-  max-width: 480px;
-  width: 100%;
-  text-align: center;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.04);
-  animation: plsFadeIn 0.5s ease;
-}
-@keyframes plsFadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
-.pls-badge {
-  display: inline-flex;
-  padding: 6px 14px;
-  border-radius: 99px;
-  background: #f3e8ff;
-  color: #6d28d9;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.5px;
-  margin-bottom: 20px;
-  text-transform: uppercase;
-}
-.pls-title {
-  font-size: 26px;
-  font-weight: 800;
-  color: #121212;
-  margin-bottom: 12px;
-  letter-spacing: -0.6px;
-}
-.pls-desc {
-  font-size: 14px;
-  color: #475569;
-  line-height: 1.65;
-  margin-bottom: 30px;
-}
-.pls-price-box {
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
-  border-radius: 20px;
-  padding: 20px;
-  margin-bottom: 30px;
-}
-.pls-price {
-  font-size: 32px;
-  font-weight: 800;
-  color: #121212;
-}
-.pls-mo {
-  font-size: 14px;
-  font-weight: 500;
-  color: #64748b;
-}
-.pls-price-sub {
-  font-size: 12px;
-  color: #64748b;
-  margin-top: 6px;
-}
-.pls-btn {
-  width: 100%;
-  padding: 14px;
-  border-radius: 12px;
-  background: #202223;
-  color: #ffffff;
-  border: none;
-  font-size: 15px;
-  font-weight: 700;
-  cursor: pointer;
-  box-shadow: 0 4px 14px rgba(32, 34, 35, 0.15);
-  transition: all 0.2s ease;
-}
-.pls-btn:hover {
-  background: #121212;
-  transform: translateY(-1px);
-  box-shadow: 0 6px 20px rgba(32, 34, 35, 0.25);
-}
-.pls-hint {
-  font-size: 12px;
-  color: #64748b;
-  margin-top: 14px;
 }
 `;

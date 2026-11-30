@@ -77,7 +77,7 @@ export interface TemplateSectionItem {
 export interface TemplateVariant {
   id: string;
   name: string;
-  badge: "Free" | "$12" | "Paid" | "Growth";
+  badge: "Free";
   ribbonBadge?: "NEW" | "HOT";
   headerFooterNotice?: string;
   requiredPlan?: "free" | "growth" | "all_access";
@@ -105,10 +105,10 @@ export const TEMPLATE_CATEGORIES: NicheCategory[] = [
       {
         id: "jewelry-template-vogue",
         name: "Editorial Vogue Flagship Suite",
-        badge: "$12",
+        badge: "Free",
         ribbonBadge: "NEW",
         headerFooterNotice: "Dynamic Hero + 7 Feature Sections + Feelings Footer Included",
-        price: 12,
+        price: 0,
         description: "An ultra-luxurious 9-section editorial homepage suite featuring dynamic hero slider, product grid, editorial spotlight, category hover showcase, craft spotlight, review card showcase, enduring value grid, latest stories, and feelings editorial footer ready in 1-click.",
         previewImage: templateFivePreviewImg,
         sections: [
@@ -268,10 +268,10 @@ export const TEMPLATE_CATEGORIES: NicheCategory[] = [
       {
         id: "jewelry-template-2",
         name: "Maison Classic Minimal",
-        badge: "$12",
+        badge: "Free",
         ribbonBadge: "HOT",
         headerFooterNotice: "Announcement Bar + Header + Footer Included",
-        price: 12,
+        price: 0,
         description: "A clean 10-section luxury jewelry & accessories lookbook stack with interactive countdown, hotspots, and customer review slider.",
         previewImage: maisonTemplatePreviewImg,
         sections: [
@@ -340,10 +340,10 @@ export const TEMPLATE_CATEGORIES: NicheCategory[] = [
       {
         id: "jewelry-template-1",
         name: "NOUK Haute Joaillerie Suite",
-        badge: "$12",
+        badge: "Free",
         ribbonBadge: "NEW",
         headerFooterNotice: "Announcement Bar + Header + Mega Menu + Footer Included",
-        price: 12,
+        price: 0,
         description: "An ultra-luxury, 15-section high-converting jewelry & editorial homepage stack featuring dynamic mega menu, interactive shimmer edge slider, and studio product showcases ready in one click.",
         previewImage: templateThreePreviewImg,
         sections: [
@@ -450,10 +450,10 @@ export const TEMPLATE_CATEGORIES: NicheCategory[] = [
       {
         id: "clothing-template-1",
         name: "Atelier Quiet Craft",
-        badge: "$12",
+        badge: "Free",
         ribbonBadge: "NEW",
         headerFooterNotice: "No Header & No Footer Included (Theme-Safe Stack)",
-        price: 12,
+        price: 0,
         description: "An ultra-luxury, editorial clothing and leather craft homepage stack with 8 curated sections ready in one click.",
         previewImage: templateTwoPreviewImg,
         sections: [

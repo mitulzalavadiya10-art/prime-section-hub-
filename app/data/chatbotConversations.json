@@ -188,31 +188,31 @@
     {
       "id": 6,
       "domain": "Prime Section Hub Support",
-      "problem": "App billing and pricing plans cancellation",
-      "customer_type": "frustrated merchant",
+      "problem": "Theme section and template access questions",
+      "customer_type": "new merchant",
       "dialogue": [
         {
           "role": "customer",
-          "text": "I am being billed for a plan but I want to downgrade to the free option. How can I stop charges?"
+          "text": "Do I need a paid plan or subscription to install the theme sections and homepage templates?"
         },
         {
           "role": "agent",
-          "text": "I understand. To cancel your premium subscription, navigate to the 'Pricing' page inside the app dashboard, and select the 'Downgrade to Free Plan' option."
+          "text": "Not at all! Every theme section, homepage template, AI tool, and conversion block inside Prime Section Hub is included at no charge."
         },
         {
           "role": "customer",
-          "text": "Will I be charged again next month if I downgrade today?"
+          "text": "Are there any expiration limits or hidden charges later?"
         },
         {
           "role": "agent",
-          "text": "No, once you downgrade, your premium subscription is instantly cancelled, and Shopify billing will stop all charges on your next monthly cycle. You will retain free starter section templates."
+          "text": "No expirations and no hidden fees. Once added to your theme, your sections remain ready to use."
         },
         {
           "role": "customer",
-          "text": "Okay, downgrade completed. Thanks for the quick info."
+          "text": "Awesome, thank you so much!"
         }
       ],
-      "resolution": "Assisted merchant with premium billing plan cancellation steps."
+      "resolution": "Confirmed full access to all sections and features with no fees."
     },
     {
       "id": 7,

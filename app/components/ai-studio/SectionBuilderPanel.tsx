@@ -2,7 +2,6 @@ import React from "react";
 import { useTranslation } from "react-i18next";
 
 interface SectionBuilderPanelProps {
-  hasGrowthAccess: boolean;
   isLoading: boolean;
   activeTab: string;
   liquidPrompt: string;
@@ -23,7 +22,6 @@ interface SectionBuilderPanelProps {
 }
 
 export function SectionBuilderPanel({
-  hasGrowthAccess,
   isLoading,
   activeTab,
   liquidPrompt,

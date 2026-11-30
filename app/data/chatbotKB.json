@@ -103,8 +103,8 @@
       "sections cost",
       "paid"
     ],
-    "question": "What are your pricing plans and how does billing work?",
-    "answer": "Prime Section Hub offers free and premium sections to suit stores of all sizes:\n- Free Sections: We have many essential sections available completely free with no charges.\n- Premium Sections: Premium sections can be unlocked individually via a low, one-time payment ($1 to $10 depending on the section). There are no monthly subscriptions or recurring fees. You only pay once and keep the section forever.\nAll charges are processed securely through Shopify's official Billing API on your standard Shopify invoice."
+    "question": "Are there any costs or fees for Prime Section Hub?",
+    "answer": "No — every Liquid theme section, homepage template, Conversion Block, AI Studio tool, and Instagram Reels feed in Prime Section Hub is included at no charge, with no subscriptions or hidden fees."
   },
   {
     "keywords": [
@@ -244,8 +244,8 @@
       "billing refund",
       "stop charge"
     ],
-    "question": "Can I get a refund or cancel a purchase?",
-    "answer": "Since we do not charge monthly subscription fees, there is no plan to cancel! You only pay one-time fees for premium sections you choose to buy. If you purchased a premium section by mistake, we offer a 7-day refund policy. Just contact our support team at mitulzalavadiya10@gmail.com with your store details."
+    "question": "Are there any recurring fees or subscriptions to cancel?",
+    "answer": "No! Prime Section Hub is 100% Free Forever with no subscriptions, one-time fees, or charges of any kind. If you ever decide to stop using the app, you can uninstall it anytime from your Shopify Admin -> Apps menu."
   },
   {
     "keywords": [
@@ -378,8 +378,8 @@
       "try premium",
       "test section"
     ],
-    "question": "Do you offer a free trial for premium sections?",
-    "answer": "Yes! Every store gets a 7-day all-access free trial. During the trial period, you can install and test any premium section directly on your live theme or preview it in our dedicated sandbox theme without paying upfront."
+    "question": "Is there a time limit or trial expiration on sections?",
+    "answer": "No time limit or trial expiration! All sections and homepage templates in Prime Section Hub are 100% free forever. You can install them directly into your active theme or test them safely in a demo theme anytime."
   },
   {
     "keywords": [

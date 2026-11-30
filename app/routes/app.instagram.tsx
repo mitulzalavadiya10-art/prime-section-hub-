@@ -53,7 +53,6 @@ const ExternalLinkIcon = () => (
 
 // --- Server-only imports -------------------------------------------------------
 import { authenticate } from "../shopify.server";
-import { getShopPlan } from "../subscription.server";
 import { Page, Card, Button, Banner, BlockStack, Text, Badge, Frame, Toast } from "@shopify/polaris";
 
 function logToFile(_msg: string) {
@@ -705,14 +704,8 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
     }
   `;
 
-  // Fetch GraphQL query and database calls in parallel
-  const [gqlJson, plan, purchase] = await Promise.all([
-    admin.graphql(query).then(res => res.json()).catch(() => null),
-    getShopPlan(shop).catch(() => "free"),
-    db.sectionPurchase.findFirst({
-      where: { shop, sectionId: "instagram-feed-dashboard", status: "active" },
-    }).catch(() => null)
-  ]);
+  // Fetch GraphQL query
+  const gqlJson = await admin.graphql(query).then(res => res.json()).catch(() => null);
   const installed = null;
   const data = (gqlJson || {}) as any;
 
@@ -754,9 +747,8 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
   });
 
   const isSectionInstalled = !!installed;
-  const isDashboardPurchased = !!purchase;
 
-  const result = { reels, savedUsername, shop, themeEditorUrl, isSectionInstalled, plan, isDashboardPurchased };
+  const result = { reels, savedUsername, shop, themeEditorUrl, isSectionInstalled };
   return setCached(cacheKey, result, 60000);
 };
 
@@ -1237,7 +1229,7 @@ type ModalState =
 
 export default function InstagramPage() {
   const { t } = useTranslation();
-  const { reels, savedUsername, themeEditorUrl, isSectionInstalled, plan, isDashboardPurchased } =
+  const { reels, savedUsername, themeEditorUrl, isSectionInstalled } =
     useLoaderData<typeof loader>();
   const saveBarRef = useRef<any>(null);
   const actionData = useActionData<typeof action>();
@@ -1245,17 +1237,6 @@ export default function InstagramPage() {
   const toggleFetcher = useFetcher();
   const navigation = useNavigation();
   const revalidator = useRevalidator();
-
-  const billingFetcher = useFetcher<any>();
-
-  useEffect(() => {
-    if (billingFetcher.data?.confirmationUrl && typeof window !== "undefined") {
-      if (window.top) window.top.location.href = billingFetcher.data.confirmationUrl;
-      else window.location.href = billingFetcher.data.confirmationUrl;
-    }
-  }, [billingFetcher.data]);
-
-  const isBuying = billingFetcher.state !== "idle";
 
 
 
@@ -1527,8 +1508,6 @@ export default function InstagramPage() {
         )}
 
         {/* -- Stats ------------------------------------------------------ */}
-        {(isDashboardPurchased || plan === "all_access") ? (
-          <>
             <div className="ig-stats">
           <div className="ig-stat">
             <div className="ig-stat-label">Account</div>
@@ -2031,98 +2010,6 @@ export default function InstagramPage() {
             </div>
           </aside>
         </div>
-        </>
-        ) : (
-          <div className="ig-premium-locked-dashboard">
-            <div className="ig-locked-grid">
-              
-              {/* Left Column: Lock Info */}
-              <div className="ig-locked-info-col">
-                <div className="ig-lock-badge-premium">
-                  <span className="ig-lock-crown"></span> Premium Feature
-                </div>
-                <h2 className="ig-locked-title-text">Instagram Reels Feed</h2>
-                <p className="ig-locked-paragraph">
-                  Bring your store to life! Showcase real, interactive Instagram Reels on your storefront to build social proof, trust, and boost conversions.
-                </p>
-
-                <div className="ig-locked-features-list">
-                  <div className="ig-locked-feature-item">
-                    <span className="ig-locked-feature-icon"></span>
-                    <div className="ig-locked-feature-text">
-                      <strong>Auto-Import Reels</strong>
-                      <p>Import all reels from your public Instagram account automatically.</p>
-                    </div>
-                  </div>
-                  <div className="ig-locked-feature-item">
-                    <span className="ig-locked-feature-icon"></span>
-                    <div className="ig-locked-feature-text">
-                      <strong>Zero Coding Required</strong>
-                      <p>Drag-and-drop the reels section via the Shopify Theme Editor instantly.</p>
-                    </div>
-                  </div>
-                  <div className="ig-locked-feature-item">
-                    <span className="ig-locked-feature-icon"></span>
-                    <div className="ig-locked-feature-text">
-                      <strong>Sleek Customization</strong>
-                      <p>Fully customize the grid, autoplay speed, spacing, and styling.</p>
-                    </div>
-                  </div>
-                </div>
-                
-                <div className="ig-locked-plans-row">
-                  <div className="ig-locked-plan-card current">
-                    <span className="plan-pill">Pricing</span>
-                    <h4>Free ($0/mo)</h4>
-                    <p>Standard sections included</p>
-                  </div>
-                  <div className="ig-locked-plan-card target">
-                    <span className="plan-pill premium">Required</span>
-                    <h4>One-time Unlock ($5)</h4>
-                    <p>Unlocks Instagram Feed</p>
-                  </div>
-                </div>
-                
-                <button
-                  type="button"
-                  className="ig-btn ig-btn-gradient ig-btn-locked-action"
-                  style={{ border: "none", cursor: "pointer", color: "#fff", display: "block", textAlign: "center" }}
-                  onClick={() => {
-                    billingFetcher.submit(
-                      {
-                        actionType: "purchase_section",
-                        sectionId: "instagram-feed-dashboard",
-                        price: "5",
-                        sectionName: "Instagram Reels Feed Dashboard",
-                      },
-                      { method: "POST", action: "/app/billing" }
-                    );
-                  }}
-                  disabled={isBuying}
-                >
-                  {isBuying ? "Redirecting to checkout..." : "Unlock Instagram Reels Feed ($5 One-time)"}
-                </button>
-              </div>
-
-              {/* Right Column: YouTube Video Embed */}
-              <div className="ig-locked-video-col">
-                <div className="ig-video-wrapper-locked">
-                  <iframe
-                    src="https://www.youtube.com/embed/4N3o7UhKauk"
-                    title="Instagram Reels Feed Tutorial"
-                    frameBorder="0"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    allowFullScreen
-                  />
-                </div>
-                <div className="ig-video-caption-locked">
-                  <span> Watch the quick guide to see it in action!</span>
-                </div>
-              </div>
-
-            </div>
-          </div>
-        )}
       </div>
 
         {/* Toast */}
@@ -2904,219 +2791,7 @@ const CSS = `
   .ig-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
 }
 
-/* Unified Premium Locked Dashboard styles */
-.ig-premium-locked-dashboard {
-  background: rgba(255, 255, 255, 0.75);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.6);
-  border-radius: 28px;
-  padding: 40px;
-  max-width: 980px;
-  margin: 32px auto 0;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.05), inset 0 1px 0 rgba(255,255,255,0.8);
-  position: relative;
-  overflow: hidden;
-}
-.ig-premium-locked-dashboard::before {
-  content: '';
-  position: absolute;
-  top: -100px;
-  right: -100px;
-  width: 350px;
-  height: 350px;
-  background: radial-gradient(circle, rgba(230,104,60,0.1) 0%, rgba(220,39,67,0.06) 40%, rgba(188,24,136,0.04) 70%, transparent 100%);
-  pointer-events: none;
-}
-.ig-premium-locked-dashboard::after {
-  content: '';
-  position: absolute;
-  bottom: -150px;
-  left: -150px;
-  width: 350px;
-  height: 350px;
-  background: radial-gradient(circle, rgba(188,24,136,0.08) 0%, rgba(220,39,67,0.05) 50%, transparent 100%);
-  pointer-events: none;
-}
-.ig-locked-grid {
-  display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  gap: 36px;
-  align-items: center;
-}
-.ig-lock-badge-premium {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background: #fffdf5;
-  border: 1px solid #fde68a;
-  color: #d97706;
-  font-size: 11px;
-  font-weight: 800;
-  padding: 4px 10px;
-  border-radius: 999px;
-  text-transform: uppercase;
-  margin-bottom: 16px;
-  width: fit-content;
-}
-.ig-lock-crown {
-  font-size: 13px;
-}
-.ig-locked-title-text {
-  font-size: 22px;
-  font-weight: 800;
-  color: #1a1a1a;
-  margin-bottom: 12px;
-  letter-spacing: -0.5px;
-}
-.ig-locked-paragraph {
-  font-size: 13px;
-  color: #6d7175;
-  line-height: 1.6;
-  margin-bottom: 24px;
-}
-.ig-locked-features-list {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  margin-bottom: 28px;
-  text-align: left;
-}
-.ig-locked-feature-item {
-  display: flex;
-  gap: 14px;
-  align-items: flex-start;
-}
-.ig-locked-feature-icon {
-  font-size: 20px;
-  width: 36px;
-  height: 36px;
-  background: #fff;
-  border: 1px solid #e2e8f0;
-  border-radius: 10px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.03);
-  flex-shrink: 0;
-}
-.ig-locked-feature-text strong {
-  display: block;
-  font-size: 13px;
-  color: #1a1a1a;
-  margin-bottom: 2px;
-}
-.ig-locked-feature-text p {
-  font-size: 11.5px;
-  color: #6d7175;
-  line-height: 1.4;
-}
-.ig-locked-plans-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
-  margin-bottom: 28px;
-}
-.ig-locked-plan-card {
-  border: 1px solid rgba(226, 232, 240, 0.8);
-  border-radius: 16px;
-  padding: 16px;
-  position: relative;
-  background: rgba(250, 250, 250, 0.5);
-  box-shadow: inset 0 1px 2px rgba(0,0,0,0.01);
-}
-.ig-locked-plan-card.target {
-  border: 1.5px solid #dc2743;
-  background: linear-gradient(135deg, rgba(255,253,245,0.7), rgba(254,242,242,0.7));
-  box-shadow: 0 4px 12px rgba(220,39,67,0.05);
-}
-.plan-pill {
-  position: absolute;
-  top: -10px;
-  left: 14px;
-  font-size: 8px;
-  font-weight: 800;
-  padding: 3px 8px;
-  border-radius: 999px;
-  text-transform: uppercase;
-  background: #e2e8f0;
-  color: #475569;
-  letter-spacing: 0.5px;
-}
-.plan-pill.premium {
-  background: linear-gradient(45deg, #e6683c, #dc2743);
-  color: #fff;
-}
-.ig-locked-plan-card h4 {
-  font-size: 13px;
-  font-weight: 700;
-  margin-top: 4px;
-  margin-bottom: 3px;
-  color: #1a1a1a;
-}
-.ig-locked-plan-card p {
-  font-size: 11px;
-  color: #6d7175;
-}
-.ig-btn-locked-action {
-  width: 100%;
-  padding: 14px;
-  font-size: 15px;
-  border-radius: 14px;
-  background: linear-gradient(45deg, #e6683c, #dc2743, #bc1888);
-  box-shadow: 0 8px 24px rgba(220,39,67,0.25);
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.ig-btn-locked-action:hover {
-  transform: translateY(-2px) scale(1.01);
-  box-shadow: 0 12px 30px rgba(220,39,67,0.35);
-}
-.ig-locked-video-col {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-.ig-video-wrapper-locked {
-  position: relative;
-  padding-bottom: 56.25%; /* 16:9 ratio */
-  height: 0;
-  overflow: hidden;
-  border-radius: 20px;
-  box-shadow: 0 12px 36px rgba(0,0,0,0.08);
-  border: 1.5px solid rgba(255, 255, 255, 0.8);
-  background: #000;
-}
-.ig-video-wrapper-locked iframe {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  border: 0;
-}
-.ig-video-caption-locked {
-  font-size: 11.5px;
-  color: #6d7175;
-  text-align: center;
-  font-weight: 600;
-  background: rgba(255,255,255,0.6);
-  padding: 6px 12px;
-  border-radius: 999px;
-  width: fit-content;
-  margin: 0 auto;
-  border: 1px solid rgba(0,0,0,0.04);
-}
-@media (max-width: 820px) {
-  .ig-locked-grid {
-    grid-template-columns: 1fr;
-    gap: 24px;
-  }
-  .ig-premium-locked-dashboard {
-    padding: 24px;
-  }
-}
-
-/* Video Section styles (for premium users at page bottom) */
+/* Video Section styles */
 .ig-video-section {
   margin: 40px auto 0;
   padding: 20px;
@@ -3159,138 +2834,6 @@ const CSS = `
 }
 .ig-btn-group {
   flex-wrap: nowrap;
-}
-`;
-
-function PremiumLockScreen({
-  title,
-  featureName,
-  description,
-  onUpgrade,
-  priceText = "$9",
-  subText = "Includes all premium templates & advanced widgets",
-  btnText = "Upgrade to Prime Section Hub Plus",
-  hintText = "7-day free trial · Cancel anytime"
-}: {
-  title: string;
-  featureName: string;
-  description: string;
-  onUpgrade: () => void;
-  priceText?: string;
-  subText?: string;
-  btnText?: string;
-  hintText?: string;
-}) {
-  return (
-    <div className="pls-container animate-fade">
-      <div className="pls-card">
-        <div className="pls-badge"> {title}</div>
-        <h2 className="pls-title">Unlock {featureName}</h2>
-        <p className="pls-desc">{description}</p>
-        <div className="pls-price-box">
-          <div className="pls-price">{priceText}</div>
-          <p className="pls-price-sub">{subText}</p>
-        </div>
-        <button type="button" className="pls-btn" onClick={onUpgrade}>
-          {btnText}
-        </button>
-        {hintText && <p className="pls-hint">{hintText}</p>}
-      </div>
-    </div>
-  );
-}
-
-const PREMIUM_LOCK_CSS = `
-.pls-container {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 80px 24px;
-  min-height: calc(100vh - 120px);
-  background: #f6f6f7;
-}
-.pls-card {
-  background: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(20px);
-  border: 1.5px solid rgba(0, 0, 0, 0.08);
-  border-radius: 28px;
-  padding: 48px 36px;
-  max-width: 480px;
-  width: 100%;
-  text-align: center;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.04);
-  animation: plsFadeIn 0.5s ease;
-}
-@keyframes plsFadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
-.pls-badge {
-  display: inline-flex;
-  padding: 6px 14px;
-  border-radius: 99px;
-  background: #f3e8ff;
-  color: #6d28d9;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.5px;
-  margin-bottom: 20px;
-  text-transform: uppercase;
-}
-.pls-title {
-  font-size: 26px;
-  font-weight: 800;
-  color: #121212;
-  margin-bottom: 12px;
-  letter-spacing: -0.6px;
-}
-.pls-desc {
-  font-size: 14px;
-  color: #475569;
-  line-height: 1.65;
-  margin-bottom: 30px;
-}
-.pls-price-box {
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
-  border-radius: 20px;
-  padding: 20px;
-  margin-bottom: 30px;
-}
-.pls-price {
-  font-size: 32px;
-  font-weight: 800;
-  color: #121212;
-}
-.pls-mo {
-  font-size: 14px;
-  font-weight: 500;
-  color: #64748b;
-}
-.pls-price-sub {
-  font-size: 12px;
-  color: #64748b;
-  margin-top: 6px;
-}
-.pls-btn {
-  width: 100%;
-  padding: 14px;
-  border-radius: 12px;
-  background: #202223;
-  color: #ffffff;
-  border: none;
-  font-size: 15px;
-  font-weight: 700;
-  cursor: pointer;
-  box-shadow: 0 4px 14px rgba(32, 34, 35, 0.15);
-  transition: all 0.2s ease;
-}
-.pls-btn:hover {
-  background: #121212;
-  transform: translateY(-1px);
-  box-shadow: 0 6px 20px rgba(32, 34, 35, 0.25);
-}
-.pls-hint {
-  font-size: 12px;
-  color: #64748b;
-  margin-top: 14px;
 }
 `;
 

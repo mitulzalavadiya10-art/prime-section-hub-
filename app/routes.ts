@@ -25,7 +25,6 @@ export default [
     route("conversion-blocks", "routes/app.conversion-blocks.tsx"),
     route("ai-studio", "routes/app.ai-studio.tsx"),
     route("help", "routes/app.help.tsx"),
-    route("billing", "routes/app.billing.tsx"),
     route("grow", "routes/app.grow.tsx"),
     route("admin", "routes/app.admin.tsx"),
     route("instagram", "routes/app.instagram.tsx"),

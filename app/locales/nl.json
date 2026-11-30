@@ -22,11 +22,7 @@
     "installed_badge": "Geïnstalleerd in thema",
     "preview": "Live demo",
     "view_details": "Details bekijken",
-    "free": "Gratis",
-    "premium": "Premie",
-    "pro": "Pro",
     "unlimited": "Onbeperkt",
-    "upgrade": "Pakket upgraden",
     "language": "Taal",
     "select_language": "Taal selecteren",
     "close": "Sluiten",
@@ -56,11 +52,6 @@
   },
   "toasts": {
     "asset_submitted": "Aanvraag voor aangepaste afbeeldingen succesvol ingediend!",
-    "section_unlocked": "Sectie ontgrendeld! U kunt deze nu toevoegen aan uw thema.",
-    "plan_downgraded": "Pakket gedowngraded naar Gratis.",
-    "plan_activated": "Pro-pakket geactiveerd! Alle premium-secties ontgrendeld.",
-    "sub_declined": "Abonnement geweigerd.",
-    "payment_declined": "Betaling geweigerd.",
     "fetching_reels": "Instagram Reels ophalen...",
     "enter_valid_username": "Voer een geldige Instagram-gebruikersnaam in.",
     "enter_step1_first": "Voer eerst uw gebruikersnaam in bij Stap 1.",
@@ -90,7 +81,7 @@
     "welcome": "Welkom bij Prime Section Hub",
     "subtitle": "Bouw Shopify-winkels met een hoge conversie via inheemse Liquid-secties zonder vertraging en AI Studio-tools.",
     "banner_title": "Nieuw: Botanical Routine Showcase, Beauty Essentials Accordeon, Shoppable Lookbook Hotspots & Luxe Categorie Raster",
-    "banner_desc": "We hebben zojuist 4 gloednieuwe premium secties uitgebracht met live demovideo's en instelbare opties.",
+    "banner_desc": "We hebben zojuist 4 gloednieuwe secties uitgebracht met live demovideo's en aanpasbare Liquid-instellingen.",
     "banner_btn": "Nieuwe secties verkennen →",
     "setup_guide": "Instelgids",
     "setup_guide_sub": "Aan de slag met Prime Section Hub.",
@@ -99,7 +90,7 @@
     "menu_help_docs": "Help & Documentatie",
     "menu_dismiss_guide": "Instelgids verbergen",
     "step_add_title": "Voeg uw eerste sectie toe",
-    "step_add_desc": "Blader door onze bibliotheek van {{count}}+ premium Liquid-secties en voeg ze met 1 klik toe aan uw actieve thema.",
+    "step_add_desc": "Blader door onze bibliotheek van {{count}}+ native Liquid-secties en voeg ze met 1 klik toe aan uw actieve thema.",
     "step_add_action": "Secties verkennen",
     "step_customize_title": "Pas uw eerste sectie aan",
     "step_customize_desc": "Ga naar de thema-editor en voeg de nieuwe sectie toe aan elke gewenste pagina. Pas lettertypen, kleuren en lay-outs aan.",
@@ -107,7 +98,7 @@
     "step_ai_title": "Maak inhoud met AI Studio",
     "step_ai_desc": "Gebruik AI Studio om pakkende kopteksten, sectieteksten en promotieteksten voor uw winkel te genereren.",
     "step_ai_action": "AI Studio openen",
-    "step_grow_title": "Ontgrendel Groei & Beloningen",
+    "step_grow_title": "Ontdek Groei & Beloningen",
     "step_grow_desc": "Ontdek hulpmiddelen voor winkelgroei, conversieboosters en verdien beloningen.",
     "step_grow_action": "Groei & Beloningen bekijken",
     "step_templates_title": "Homepage-sjablonen verkennen",
@@ -138,13 +129,13 @@
     "report_bug_desc": "Heeft u een fout of weergaveprobleem gevonden? We lossen het direct op.",
     "report_bug_btn": "Fout melden →",
     "contact_founder_title": "Contact opnemen met de oprichter & support",
-    "contact_founder_desc": "Vragen over thema-instellingen, maatwerk CSS of uw pakket? Stuur ons direct een bericht.",
+    "contact_founder_desc": "Heeft u vragen over thema-instelling, maatwerk of speciale verzoeken? Stuur ons direct een bericht.",
     "send_message_btn": "Bericht sturen →",
     "help_docs_title": "Help & Documentatie",
     "help_docs_desc": "Bekijk stap-voor-stap gidsen, veelgestelde vragen, video's en documentatie.",
     "view_docs_btn": "Documentatie bekijken →",
     "explore_library_card": "Bibliotheek verkennen",
-    "explore_library_desc": "Blader door {{count}}+ premium Liquid-secties voor uw winkel.",
+    "explore_library_desc": "Blader door {{count}}+ native Liquid-themasecties voor uw winkel.",
     "explore_library_btn": "Bibliotheek verkennen",
     "templates_card": "Homepage-sjablonen",
     "templates_card_desc": "{{count}} complete vooraf gebouwde winkelsjablonen.",
@@ -168,7 +159,7 @@
     "modal_msg_received_desc": "Bedankt! Ons team zal uw aanvraag beoordelen en reageren op uw winkel-e-mailadres ({{shop}}).",
     "modal_custom_sub": "Beschrijf het sectie-ontwerp, de lay-out of de functies die u nodig heeft.",
     "modal_bug_sub": "Beschrijf de fout of het probleem dat u bent tegengekomen.",
-    "modal_contact_sub": "Heeft u vragen over de installatie, aangepaste CSS of uw abonnement?",
+    "modal_contact_sub": "Heeft u vragen over installatie, aangepaste CSS of thema-instelling? Wij helpen u graag.",
     "modal_label_msg": "Uw bericht / Details",
     "modal_ph_custom": "bijv. Ik heb een interactieve hotspot-sectie nodig met video-achtergrond...",
     "modal_ph_bug": "bijv. De uitlijning van de Botanical Routine-sectie klopt niet op mobiel...",
@@ -202,18 +193,12 @@
     "installed_success_title": "Sectie succesvol toegevoegd aan uw winkel!",
     "installed_success_desc": "U kunt deze nu aanpassen in de Shopify Thema-editor.",
     "details_heading": "Bijzonderheden:",
-    "one_time_charge": "Eenmalige betaling",
-    "free_section": "Gratis sectie",
     "saved": "Opgeslagen",
     "save_for_later": "Opslaan voor later",
     "opening_editor": "Editor openen...",
     "open_in_theme_editor": "↗ Openen in thema-editor",
-    "purchase_and_add": "Nu kopen & toevoegen",
     "adding_to_theme": "Toevoegen aan thema...",
     "add_to_theme": "Sectie toevoegen aan thema",
-    "trust_payment": "Veilige betaling via Shopify",
-    "trust_fees": "Geen terugkerende kosten",
-    "trust_lifetime": "Levenslange toegang & gratis updates",
     "trust_works": "Werkt met elk Shopify-thema",
     "video_walkthrough": "Videodemonstratie",
     "customizer_controls": "Themacustomizer-besturing",
@@ -224,7 +209,7 @@
     "no_sections_sub": "Probeer uw filters of zoekterm aan te passen",
     "reset_filters": "Filters herstellen",
     "request_card_title": "Een sectie op maat aanvragen",
-    "request_card_desc": "Heeft u een specifiek sjabloon nodig? Laat het ons weten en we bouwen het gratis!",
+    "request_card_desc": "Heeft u een specifieke lay-out of functie nodig? Vertel ons wat u zoekt en ons engineeringteam bouwt het voor u!",
     "request_card_btn": "Idee voorstellen 💡",
     "request_assets_title": "Aangepaste afbeeldingen aanvragen",
     "request_assets_desc": "Heeft u aangepaste banners of gestylede productfoto's nodig? Beschrijf uw wensen!",
@@ -241,7 +226,6 @@
     "sort_default": "Sortering: Standaard",
     "sort_name_asc": "Naam A → Z",
     "sort_name_desc": "Naam Z → A",
-    "free_badge": "Alle secties momenteel gratis",
     "inspired_by": "Geïnspireerd door:",
     "made_by": "Gemaakt door:",
     "opening": "Openen...",
@@ -250,19 +234,10 @@
     "mobile_layout": "Indeling mobiele winkelpui",
     "in_development": "In ontwikkeling",
     "installed_badge": "Geïnstalleerd",
-    "purchased_badge": "Gekocht",
     "quick_mobile_preview": "Snel mobiel voorbeeld",
     "quick_preview": "Snel voorbeeld",
     "remove_saved": "Verwijderen uit opgeslagen",
     "uninstall_title": "Verwijder",
-    "one_time_purchase": "Eenmalige aankoop",
-    "redirecting_checkout": "Omleiden naar afrekenen...",
-    "buy_section": "Koopsectie (${{price}} Eenmalig)",
-    "secure_checkout": "Veilig afrekenen via Shopify Facturering",
-    "downgrade_title": "Downgraden naar een gratis abonnement?",
-    "keep_pro": "Behoud Pro",
-    "pro_tier_active": "PRO-niveau Actief",
-    "subscription_success": "Abonnement succesvol!",
     "installing": "Installeren...",
     "dont_close": "Sluit deze pagina alstublieft niet",
     "request_modal_title": "Vraag een aangepaste sectie aan",
@@ -278,7 +253,6 @@
       "auto_injected_title": "Sjabloonsuite geïnjecteerd!",
       "request_title_label": "Aangepaste sjabloonsuite aanvragen",
       "request_desc_placeholder": "Beschrijf de niche of esthetiek die u nodig heeft...",
-      "upgrade_to_growth": "Upgrade naar groeiplan om alle sjablonen te ontgrendelen",
       "uninstall_confirm": "Weet u zeker dat u deze sjabloonsuite wilt verwijderen?"
     },
     "title": "1-klik startpaginasjablonen",
@@ -296,7 +270,6 @@
     "all_desc": "Blader en installeer complete 1-klik-startpaginasjabloonstapels in elke winkelniche.",
     "niche_desc": "Selecteer hieronder een sjabloonstijl. Beweeg over het sjabloonvoorbeeld om automatisch door de volledige pagina-indeling te scrollen.",
     "hover_hint": "Beweeg de muisaanwijzer naar Volledig voorbeeld ↓",
-    "growth_required": "Groeiplan vereist voor deze premium sjabloonvariant.",
     "waiting": "Wachten",
     "included_sections_count": "INBEGREPEN SECTIES ({{count}})",
     "installed_badge": "GEÏNSTALLEERD"
@@ -341,22 +314,17 @@
     "suggestion_1": "Welke sectie verhoogt de conversie het beste?",
     "suggestion_2": "Hoe voeg ik secties toe aan mijn thema?",
     "suggestion_3": "Kan ik kleuren aanpassen zonder te coderen?",
-    "teaser_1": "Vraag mij over secties, prijzen of lay-outs! 💡",
-    "teaser_2": "Installeer premium carrousels in uw thema! 🚀",
+    "teaser_1": "Vraag mij over secties, sjablonen of lay-outs! 💡",
+    "teaser_2": "Installeer interactieve Collection Arch Sliders in uw thema!",
     "teaser_3": "Stel puntenmultipliers en verwijzingen in! ✨",
-    "welcome_msg": "Welkom bij Prime Section Hub! Ik ben uw ontwerp- en conversie-assistent. Stel gerust uw vragen!",
+    "welcome_msg": "Welkom bij Prime Section Hub! Ik ben uw design- en conversie-assistent. Vraag mij alles over secties, sjablonen, AI-tools of probleemoplossing!",
     "teaser_tooltip": "Hallo! Hoe kunnen we u helpen?",
     "feedback_positive": "Bedankt voor uw feedback!",
     "feedback_negative": "Genoteerd. We verbinden u door met de hulpmiddelen.",
-    "pricing_title": "Premium Secties (Eenmalig)",
-    "starter_plan": "Starter (Merk)",
-    "starter_desc": "Voettekstmerkteken verwijderen",
     "reels_title": "Winkelbare Reels",
     "shape_title": "Winkelen op Vorm",
     "ig_feed_title": "Instagram-feed",
     "arch_slider_title": "Boog-carrousel",
-    "one_time": "Eenmalige aankoop",
-    "view_pricing_btn": "Secties & Prijzen bekijken",
     "install_guide_title": "Visuele gids: Instelling",
     "install_step1_title": "Sectie installeren",
     "install_step1_desc": "Klik op 'Installeren' in de sectiebibliotheek.",
@@ -367,7 +335,7 @@
     "go_to_explore": "Ga naar sectiebibliotheek",
     "how_else_help": "Hoe kan ik u nog meer helpen? Kies een optie hieronder:",
     "explore_sections": "Secties verkennen",
-    "explore_sections_desc": "Prime Section Hub voegt premium Shopify-secties rechtstreeks toe aan uw thema.",
+    "explore_sections_desc": "Prime Section Hub voegt native Shopify-secties rechtstreeks toe aan uw thema.",
     "main_capabilities": "Belangrijkste functies:",
     "cap_1": "Boog- en cirkelsliders",
     "cap_2": "Rasterbanners & beoordelingen",
@@ -379,15 +347,11 @@
     "feat_1": "Beloningspunten voor accountcreatie, aankopen en reviews",
     "feat_2": "Klantverwijzingslinks",
     "feat_3": "VIP-niveaus & aanpasbare beloningswidget",
-    "pricing_billing_title": "Prijzen & Facturering",
-    "pricing_free_desc": "We bieden veel 100% gratis secties aan.",
-    "pricing_paid_desc": "Premium-secties zijn beschikbaar als eenmalige aankoop vanaf slechts $1. Geen maandelijkse abonnementskosten — u betaalt slechts eenmaal voor wat u gebruikt.",
     "troubleshoot_title": "Probleemoplossing & Helpcentrum",
     "troubleshoot_desc": "De meeste weergaveproblemen worden opgelost door te controleren of de Shopify App Embed is ingeschakeld.",
     "troubleshoot_sub": "Wilt u contact met ons opnemen of videotutorials bekijken, bezoek dan de sectie 'Hulp & Bronnen'.",
     "chip_sections": "Secties & Installatie",
     "chip_grow": "Groei & Beloningen",
-    "chip_pricing": "Prijzen & Facturering",
     "chip_support": "Hulp & Ondersteuning",
     "chip_real_person": "Spreken met een medewerker",
     "chip_how_install": "Hoe installeer ik secties?",
@@ -399,10 +363,9 @@
     "tab_home": "Home overzicht",
     "tab_assistant": "AI-assistent",
     "home_hero_title": "Winkelconversies maximaliseren",
-    "home_hero_desc": "Verhoog de gemiddelde bestelwaarde (AOV) met aanpasbare secties, kortingsbundels en loyaliteitsprogramma's.",
+    "home_hero_desc": "Verhoog uw gemiddelde bestelwaarde (AOV) met aanpasbare secties, kortingsbundels en verwijzingsprogramma's.",
     "home_modules_title": "App-modules & Instellingen",
     "home_help_title": "Helpcentrum",
-    "home_pricing_link": "Bekijk premium prijzen & secties",
     "home_guides_link": "Installatie- & probleemoplossingsgidsen",
     "talk_real_person": "Spreken met een medewerker",
     "chat_live_sub": "Chat live met ons ondersteuningsteam",
@@ -412,87 +375,6 @@
     "helpful": "Handig",
     "not_helpful": "Niet nuttig",
     "suggested_questions": "Voorgestelde vragen"
-  },
-  "billing": {
-    "title": "Pakketten & Prijzen",
-    "subtitle": "Kies het beste pakket voor uw winkel. Verhoog uw conversies met onbeperkte installaties.",
-    "current_plan": "Huidige Pakket",
-    "active": "Actief",
-    "upgrade": "Nu upgraden",
-    "downgrade": "Downgraden",
-    "monthly": "Maandelijkse facturering",
-    "annual": "Jaarlijkse facturering (Bespaar 20%)",
-    "features": "Pakketfuncties",
-    "free_desc": "Perfect om te beginnen met basis-secties.",
-    "pro_desc": "Beste keus voor groeiende winkels die conversies willen verhogen.",
-    "unlimited_desc": "Voor gevestigde merken die onbeperkte toegang & prioriteitssupport nodig hebben.",
-    "contact_support": "Een aangepast zakelijk pakket nodig? Neem contact op met support.",
-    "plan_free": "Vrij",
-    "plan_starter": "Voorgerecht",
-    "plan_growth": "Groei",
-    "plan_all_access": "Alle toegang",
-    "plan_free_desc": "Essentiële secties om aan de slag te gaan",
-    "plan_starter_desc": "Verwijder voettekstbranding en ontgrendel basisfuncties",
-    "plan_growth_desc": "Geavanceerde animaties, reels-feeds en maandelijkse claims",
-    "plan_all_access_desc": "Alle premiumsecties, aangepaste verzoeken en toegewijde ondersteuning",
-    "cancel_plan_question": "Je abonnement opzeggen?",
-    "switch_plan_question": "Overstappen naar {{plan}}?",
-    "downgrade_warning": "Alle premiumsecties worden uit uw Thema-editor verwijderd. U kunt op elk moment opnieuw upgraden.",
-    "go_back": "Ga terug",
-    "processing": "Verwerken...",
-    "confirm": "Bevestig",
-    "confirm_plan_change": "Planwijziging bevestigen",
-    "always_free": "Altijd gratis",
-    "per_month": "${{prijs}}/maand",
-    "most_popular": "Meest populair",
-    "required_for_section": "Vereist voor sectie",
-    "whats_included": "Wat is inbegrepen",
-    "cancel_plan": "Abonnement opzeggen",
-    "upgrade_to": "Upgrade naar {{plan}}",
-    "switch_to": "Schakel over naar {{plan}}",
-    "footer_note": "Alle abonnementen worden maandelijks gefactureerd · Op elk moment opzegbaar · Werkt met elk Shopify 2.0-thema",
-    "back_to_dashboard": "Terug naar Dashboard",
-    "your_plan": "Jouw abonnement:",
-    "per_month_short": "${{price}}/maand · Annuleer op elk gewenst moment",
-    "sections_unlocked_title": "Secties ontgrendeld met uw plan",
-    "sections_unlocked_sub": "Klik om alle ontgrendelde secties te bekijken",
-    "upgrade_unlock_desc": "Je ontgrendelt nieuwe secties onmiddellijk nadat je bent overgestapt op {{plan}} (${{price}}/maand).",
-    "downgrade_remove_desc": "Als u overschakelt naar {{plan}} wordt de toegang tot secties op een hoger niveau verwijderd.",
-    "plan_updated_toast": "Plan bijgewerkt naar {{plan}}! Secties gesynchroniseerd.",
-    "no_matching_faq": "Geen overeenkomende vragen gevonden.",
-    "unlocks": {
-      "free": [
-        "Loved By Customers",
-        "Trust Badges Bar",
-        "FAQ Accordion",
-        "Hero Split Banner",
-        "Newsletter Signup",
-        "Works with any Shopify 2.0 theme"
-      ],
-      "starter": [
-        "Remove footer branding badge",
-        "Everything in Free",
-        "Priority support"
-      ],
-      "growth": [
-        "Everything in Starter",
-        "Collection Arch Slider",
-        "Instagram Reels Feed",
-        "Advanced animations",
-        "Early access to new sections"
-      ],
-      "all_access": [
-        "Everything in Growth",
-        "All current & future sections",
-        "Custom section requests",
-        "Dedicated support"
-      ]
-    },
-    "premium_unlocks": [
-      "Collection Arch Slider",
-      "Instagram Reels Feed",
-      "All current & future sections"
-    ]
   },
   "help": {
     "title": "Helpcentrum & Opgeslagen Secties",
@@ -514,12 +396,11 @@
     "faq_cat_instagram": "Instagram-rollen",
     "faq_cat_performance": "Snelheid en prestaties",
     "faq_cat_saved": "Opgeslagen secties",
-    "faq_cat_billing": "Facturering en abonnementen",
     "faq_items": [
       {
         "cat": "getting-started",
         "q": "Wat is Prime Section Hub?",
-        "a": "Prime Section Hub is een complete Shopify-app die uw winkel toegang geeft tot meer dan 80 hoog-converterende premium Liquid-themasecties, vooraf gebouwde startpaginasjablonen, een AI Studio-inhoudsgenerator en Instagram Reels-feeds - allemaal rechtstreeks aanpasbaar in uw Shopify Theme Editor zonder code te schrijven."
+        "a": "Prime Section Hub is een complete Shopify-app die uw winkel toegang geeft tot meer dan 80 hoog-converterende Liquid-themasecties, kant-en-klare homepage-sjablonen, een AI Studio-tekstgenerator en Instagram Reels-feeds — volledig aanpasbaar zonder code."
       },
       {
         "cat": "getting-started",
@@ -559,7 +440,7 @@
       {
         "cat": "sections",
         "q": "Wat gebeurt er als ik het actieve thema van mijn winkel verander?",
-        "a": "Als je een nieuw Shopify-thema publiceert, ga dan gewoon terug naar Prime Section Hub -> Geïnstalleerde secties of Ontdek secties en klik opnieuw op 'Toevoegen aan thema' om je opgeslagen en geïnstalleerde secties gratis in je nieuwe thema te injecteren."
+        "a": "Als u een nieuw Shopify-thema publiceert, keert u eenvoudig terug naar Prime Section Hub -> Geïnstalleerde secties of Secties verkennen en klikt u opnieuw op 'Toevoegen aan thema' om uw secties in uw nieuwe thema te plaatsen."
       },
       {
         "cat": "templates",
@@ -607,14 +488,14 @@
         "a": "Op een sectiekaart in Secties verkennen of Help en opgeslagen secties klikt u op het hartpictogram (♥) om er een bladwijzer van te maken. De secties waarvan u een bladwijzer heeft gemaakt, verschijnen onmiddellijk op het tabblad 'Opgeslagen secties', zodat u ze op elk gewenst moment snel kunt openen."
       },
       {
-        "cat": "billing",
-        "q": "Is er een gratis abonnement beschikbaar?",
-        "a": "Ja! Prime Section Hub bevat een royale selectie van 100% gratis secties die u voor altijd op uw actieve thema kunt installeren en gebruiken zonder creditcardgegevens in te voeren."
+        "cat": "getting-started",
+        "q": "Zijn er abonnementskosten of sectielimieten?",
+        "a": "Nee — elke themasectie, homepage-sjabloon, AI Studio-tool en Instagram Reels-feed is zonder kosten inbegrepen, met onbeperkte installaties op uw actieve winkel."
       },
       {
-        "cat": "billing",
-        "q": "Hoe werken Pro-abonnementen en eenmalige ontgrendeling?",
-        "a": "Alle facturering wordt veilig en transparant afgehandeld via de officiële Billing API van Shopify. Eenmalige sectie-ontgrendelingen of maandelijkse Pro-abonnementen worden automatisch in rekening gebracht op uw Shopify-factuur."
+        "cat": "sections",
+        "q": "Kan ik een aangepaste sectie aanvragen voor een specifiek ontwerp?",
+        "a": "Ja! Klik op 'Aangepaste sectie aanvragen' bij Secties verkennen of op de Groei-pagina om uw idee met ons team te delen."
       }
     ],
     "tab_saved": "Opgeslagen secties ({{count}})",
@@ -629,8 +510,6 @@
     "location_go_templates": "Ga naar Startpaginasjablonen →",
     "location_go_sections": "Ga naar Secties verkennen →",
     "location_label": "Locatie:",
-    "free_badge": "GRATIS",
-    "pro_badge": "PRO",
     "privacy_sections": [
       {
         "num": "1",
@@ -638,8 +517,7 @@
         "content": [
           "Shopify-winkelgegevens: uw myshopify.com-domein, winkelnaam, e-mailadres van de eigenaar en actieve themadetails.",
           "App-activiteit en sectiegegevens: ID's van geïnstalleerde secties, secties met bladwijzers/opgeslagen secties en geïmporteerde startpaginasjablonen.",
-          "AI Studio-invoer: producttrefwoorden, namen en tekstprompts ingediend in AI Studio (staatloos verwerkt om kopie te genereren).",
-          "Facturerings- en abonnementsgegevens: abonnementsniveau (gratis of pro) en aankoopstatus via de officiële facturerings-API van Shopify."
+          "AI Studio-invoer: producttrefwoorden, namen en tekstprompts ingediend in AI Studio (staatloos verwerkt om kopie te genereren)."
         ]
       },
       {
@@ -649,7 +527,7 @@
           "Om Liquid-themasecties rechtstreeks in uw actieve Shopify-themabestanden te injecteren, installeren en bijwerken via Shopify Admin API's.",
           "Om uw bibliotheek met bladwijzers/opgeslagen secties en aangepaste configuratie-instellingen voor themawijzigingen te behouden.",
           "Om AI-promotiekoppen, productvoordelen en marketingteksten binnen AI Studio te genereren.",
-          "Om uw abonnementsfuncties (gratis versus pro) te beheren en vragen over klantenondersteuning te verwerken."
+          "Om alle secties, sjablonen en AI-functies uit te voeren en supportvragen te beantwoorden."
         ]
       },
       {
@@ -683,8 +561,7 @@
         "title": "Servicebeschrijving en licentieverlening",
         "content": [
           "Prime Section Hub verleent u een niet-exclusieve, niet-overdraagbare, herroepbare licentie voor toegang tot, downloaden en installeren van onze Liquid-themasecties, startpaginasjablonen en AI-tools in de specifieke Shopify-winkel waar de app is geïnstalleerd.",
-          "Gratis secties zijn kosteloos beschikbaar voor alle geïnstalleerde winkels.",
-          "Pro-secties, sjablonen en premium AI-functies worden ontgrendeld via maandelijkse Pro-abonnementen of eenmalige sectieaankopen."
+          "Alle secties, homepage-sjablonen, conversieblokken, Instagram Reels-widgets en AI Studio-tools in Prime Section Hub zijn zonder kosten beschikbaar voor uw actieve Shopify-winkel."
         ]
       },
       {
@@ -698,10 +575,10 @@
       },
       {
         "num": "4",
-        "title": "Shopify Facturering en kosten",
+        "title": "App-toegang & Beschikbaarheid",
         "content": [
-          "Alle financiële transacties, abonnementen en eenmalige sectieontgrendelingen worden veilig en transparant gefactureerd via de officiële Billing API van Shopify.",
-          "De kosten verschijnen direct op uw normale maandelijkse Shopify-factuur."
+          "Alle functies in Prime Section Hub worden aangeboden zonder terugkerende abonnementen, eenmalige kosten of verborgen toeslagen.",
+          "U kunt op elk moment secties rechtstreeks in uw actieve Shopify-thema installeren en aanpassen."
         ]
       },
       {
@@ -712,7 +589,7 @@
       {
         "num": "6",
         "title": "Verwijdering en annulering",
-        "content": "U kunt uw abonnement op elk gewenst moment opzeggen en stoppen met het gebruik van de app door Prime Section Hub te verwijderen via uw Shopify Admin -> Apps-menu. De terugkerende facturering stopt onmiddellijk na het verwijderen."
+        "content": "U kunt op elk moment stoppen met het gebruik van de App door Prime Section Hub te verwijderen via Shopify Admin -> Apps."
       }
     ]
   },
@@ -737,14 +614,12 @@
       "submit_success": "Winkel ingediend voor showcase in de spotlight!"
     },
     "agency": {
-      "brand_placeholder": "Merknaam",
-      "budget_options": "Selecteer Maandelijks budgetbereik"
+      "brand_placeholder": "Merknaam"
     },
     "title": "Groeien en belonen",
     "subtitle": "Ontgrendel beloningen, verwijs andere verkopers door en ontdek groeistrategieën voor uw winkel.",
     "referral_program": "Verwijzingsprogramma",
-    "earn_rewards": "Verdien gratis credits",
-    "tab_free": "Maandelijkse beloning",
+    "tab_free": "Uitgelichte Sectie",
     "tab_speed": "Snelheidsoptimalisatie",
     "tab_roadmap": "Stemmen en routekaart",
     "tab_audit": "AI-paginarecensent",
@@ -1097,13 +972,11 @@
     "subtitle": "Voeg blokken met een hoge conversie toe aan uw productinformatiegebied.",
     "section_store_plus": "Prime Section Hub Plus",
     "tab_blocks": "Conversieblokken",
-    "tab_subscribe": "Abonneer",
     "getting_started_title": "Aan de slag met productblokken",
     "getting_started_desc": "Besteed één keer 10 minuten om uw conversiepercentage voor altijd te verhogen.",
     "watch_guide": "Bekijk de installatiehandleiding",
     "view_demo": "Bekijk demowinkel",
     "included_sections": "INBEGREPEN SECTIES",
-    "upgrade_to_unlock": "Upgrade naar groei om te ontgrendelen",
     "save": "Opslaan",
     "discard": "Gooi",
     "settings_saved": "weg Blokkeer instellingen succesvol opgeslagen in het actieve thema!",
@@ -1122,14 +995,8 @@
     "feat_style_title": "publiceert Kies jouw stijl",
     "feat_style_desc": "Minimaal, vet of redactioneel: jouw keuze",
     "available_blocks": "Beschikbare conversieblokken",
-    "subscribe_unlock": "Abonneer je om te ontgrendelen",
-    "active_plan_free": "Actief abonnement: gratis",
-    "upgrade_banner": "Upgrade om alle premium geanimeerde conversieblokken te ontgrendelen.",
-    "view_plans": "Bekijk abonnementen",
     "loading_video": "Loom-videogids laden...",
-    "opening_demo": "Voorbeeld van demowinkel openen...",
-    "free_plan_label": "Vrij",
-    "growth_plan_label": "Groei"
+    "opening_demo": "Voorbeeld van demowinkel openen..."
   },
   "sections_catalog": {
     "helix-showcase-carousel": {
@@ -1728,35 +1595,30 @@
       "jewelry-template-vogue": {
         "name": "Redactionele Vogue-vlaggenschipsuite",
         "description": "Een ultraluxe redactionele homepagesuite met 9 secties, met een dynamische heldenschuifregelaar, productraster, redactionele spotlight, categorie-hover-showcase, ambachtelijke spotlight, recensiekaart-showcase, blijvend waarderaster, nieuwste verhalen en redactionele voettekst over gevoelens, klaar in 1 klik.",
-        "badge": "Gratis",
         "ribbonBadge": "NIEUW",
         "headerFooterNotice": "Dynamische held + 7 functiesecties + voettekst voor gevoelens inbegrepen"
       },
       "jewelry-template-omniva": {
         "name": "Omniva Luxe Vlaggenschipsuite",
         "description": "Een elite luxe startpaginasuite met 14 secties, met een Prestige-aankondigingsbalk, Omniva Mega Header met vervolgkeuzelijsten over de volledige breedte, Promo Split Banner, Curated Category Mozaïek, Best verkopende showcase, Mix & Match Lookbook en Omniva Luxury Footer, klaar in 1 klik.",
-        "badge": "Gratis",
         "ribbonBadge": "NIEUW",
         "headerFooterNotice": "Aankondigingsbalk + Megakoptekst + Megamenu + Voettekst inbegrepen"
       },
       "jewelry-template-2": {
         "name": "Maison Klassiek Minimaal",
         "description": "Een overzichtelijke lookbookstapel van luxe sieraden en accessoires met 10 secties, met interactief aftellen, hotspots en schuifregelaar voor klantbeoordelingen.",
-        "badge": "Gratis",
         "ribbonBadge": "POPULAIR",
         "headerFooterNotice": "Aankondigingsbalk + koptekst + voettekst inbegrepen"
       },
       "jewelry-template-1": {
         "name": "NOUK Haute Joaillerie-suite",
         "description": "Een ultra-luxe, 15-delige, hoog-converterende sieraden- en redactionele homepagestapel met een dynamisch megamenu, een interactieve slider met glanzende randen en showcases van studioproducten die met één klik klaar zijn.",
-        "badge": "Gratis",
         "ribbonBadge": "NIEUW",
         "headerFooterNotice": "Aankondigingsbalk + koptekst + megamenu + voettekst inbegrepen"
       },
       "clothing-template-1": {
         "name": "Atelier Rustig Ambacht",
         "description": "Een ultraluxe, redactionele kleding- en leerbewerkingsstartpagina met 8 samengestelde secties die met één klik klaar zijn.",
-        "badge": "Gratis",
         "ribbonBadge": "NIEUW",
         "headerFooterNotice": "Geen koptekst en geen voettekst inbegrepen (themaveilige stapel)"
       }

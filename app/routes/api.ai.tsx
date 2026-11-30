@@ -1,6 +1,5 @@
 import type { ActionFunctionArgs } from "react-router";
 import { authenticate, apiVersion } from "../shopify.server";
-import { getShopPlan, planCanAccess } from "../subscription.server";
 
 // Import modular AI handlers
 import { handleBrandScan } from "../services/ai/brandScanner";
@@ -55,18 +54,6 @@ export const action = async ({ request }: ActionFunctionArgs) => {
     const accessToken = session.accessToken as string;
     const formData = await request.formData();
     const actionType = formData.get("actionType") as string;
-
-    // Plan check for expensive AI features (Growth+ required for text-to-liquid and vision-ai)
-    if (actionType === "generate_liquid" || actionType === "image_to_layout") {
-      const shopPlan = await getShopPlan(shop);
-      if (!planCanAccess(shopPlan, "growth")) {
-        return Response.json(
-          { success: false, error: "AI Section Generator and Vision AI require a Growth or All Access plan." },
-          { status: 403 }
-        );
-      }
-    }
-
 
     // ─── 1. AI Brand Scan ───
     if (actionType === "brand_scan") {

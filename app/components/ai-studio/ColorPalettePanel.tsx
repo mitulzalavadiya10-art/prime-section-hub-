@@ -2,7 +2,6 @@ import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
 
 interface ColorPalettePanelProps {
-  hasGrowthAccess: boolean;
   navigate: (path: string) => void;
   colorPaletteResult: any;
   isLoading: boolean;
@@ -19,7 +18,6 @@ interface ColorPalettePanelProps {
 }
 
 export function ColorPalettePanel({
-  hasGrowthAccess,
   navigate,
   colorPaletteResult,
   isLoading,

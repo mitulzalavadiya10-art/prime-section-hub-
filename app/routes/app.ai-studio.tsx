@@ -3,7 +3,7 @@ import { useLoaderData, useFetcher, useRevalidator, useNavigate } from "react-ro
 import { authenticate } from "../shopify.server";
 import { useRef, useCallback, useEffect, useState, lazy, Suspense } from "react";
 import db from "../db.server";
-import { getShopPlan, DEVELOPER_SHOPS } from "../subscription.server";
+import { DEVELOPER_SHOPS } from "../subscription.server";
 import { getCached, setCached, invalidateShopCache } from "../utils/cache.server";
 
 // Import modular AI Studio panel components
@@ -33,7 +33,6 @@ import commentIcon from "../assets/images/comment-alt.svg";
 import globeIcon from "../assets/images/globe.svg";
 import bellIcon from "../assets/images/bell.svg";
 import editIcon from "../assets/images/edit.svg";
-import lockIcon from "../assets/images/lock.svg";
 import paperPlaneIcon from "../assets/images/paper-plane.svg";
 import speechBubbleIcon from "../assets/images/speech-bubble.png";
 import voiceMessageIcon from "../assets/images/voice-message-app.png";
@@ -60,10 +59,9 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
     const adminShopsEnv = process.env.ADMIN_SHOPS ? process.env.ADMIN_SHOPS.split(",") : [];
     const isAdmin = DEVELOPER_SHOPS.includes(shop) || adminShopsEnv.includes(shop);
 
-    // Fetch plan, check push subscriptions, get generated copies, query latest broadcasts,
+    // Fetch push subscriptions, get generated copies, query latest broadcasts,
     // load Shopify products, and perform filesystem reads in parallel using Promise.all.
-    const [plan, pushSub, generatedCopies, rawBroadcast, prodJson, aiSectionsData] = await Promise.all([
-      getShopPlan(shop),
+    const [pushSub, generatedCopies, rawBroadcast, prodJson, aiSectionsData] = await Promise.all([
       (db as any).pushSubscription.findFirst({ where: { shop } }).catch(() => null),
       (db as any).generatedCopy.findMany({ where: { shop }, orderBy: { createdAt: "desc" }, take: 20 }),
       (db as any).latestBroadcast.findFirst({ orderBy: { createdAt: "desc" } }).catch(() => null),
@@ -182,7 +180,7 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
       };
     }
 
-    const resData = { shop, plan, aiSections, totalSizeKB, generatedCopies, storeProducts, isPushSubscribed, latestBroadcast, isAdmin, serverError: null };
+    const resData = { shop, aiSections, totalSizeKB, generatedCopies, storeProducts, isPushSubscribed, latestBroadcast, isAdmin, serverError: null };
     return setCached(cacheKey, resData, 60000);
   } catch (err: any) {
     if (err instanceof Response) {
@@ -190,7 +188,6 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
     }
     return {
       shop: "",
-      plan: "free",
       aiSections: [],
       totalSizeKB: 0,
       generatedCopies: [],
@@ -340,7 +337,7 @@ const BellHeaderIcon = () => (
 
 // --- MAIN PAGE -----------------------------------------------------------------
 // --- AI STUDIO SECTION ---------------------------------------------------------
-function AIStudioSection({ plan, shop, aiSections = [], totalSizeKB = 0, generatedCopies = [], navigate, storeProducts = [], isPushSubscribed = false, latestBroadcast = null, isAdmin = false }: { plan: any; shop: string; aiSections?: any[]; totalSizeKB?: number; generatedCopies?: any[]; navigate: any; storeProducts?: any[]; isPushSubscribed?: boolean; latestBroadcast?: any; isAdmin?: boolean }) {
+function AIStudioSection({ shop, aiSections = [], totalSizeKB = 0, generatedCopies = [], navigate, storeProducts = [], isPushSubscribed = false, latestBroadcast = null, isAdmin = false }: { shop: string; aiSections?: any[]; totalSizeKB?: number; generatedCopies?: any[]; navigate: any; storeProducts?: any[]; isPushSubscribed?: boolean; latestBroadcast?: any; isAdmin?: boolean }) {
   const { t } = useTranslation();
   const fetcher = useFetcher<any>();
   const revalidator = useRevalidator();
@@ -839,7 +836,7 @@ function AIStudioSection({ plan, shop, aiSections = [], totalSizeKB = 0, generat
     fetcher.submit({
       actionType: "store_audit",
       installedSections: installedList,
-      appPlan: plan || "free"
+      appPlan: "Standard"
     }, { method: "POST", action: "/api/ai" });
   };
 
@@ -853,7 +850,6 @@ function AIStudioSection({ plan, shop, aiSections = [], totalSizeKB = 0, generat
     }, { method: "POST", action: "/api/ai" });
   };
 
-  const hasGrowthAccess = true;
   const tabDefs: { id: typeof activeTab; label: string; comingSoon?: boolean }[] = [
     { id: "brand", label: "Brand Scanner" },
     { id: "recommender", label: "Section Recommender" },
@@ -1410,7 +1406,6 @@ function AIStudioSection({ plan, shop, aiSections = [], totalSizeKB = 0, generat
         )}
         {activeTab === "colors" && (
           <ColorPalettePanel
-            hasGrowthAccess={hasGrowthAccess}
             navigate={navigate}
             colorPaletteResult={colorPaletteResult}
             isLoading={isLoading}
@@ -1500,7 +1495,6 @@ function AIStudioSection({ plan, shop, aiSections = [], totalSizeKB = 0, generat
         )}
         {activeTab === "liquid" && (
           <SectionBuilderPanel
-            hasGrowthAccess={hasGrowthAccess}
             isLoading={isLoading}
             activeTab={activeTab}
             liquidPrompt={liquidPrompt}
@@ -1522,7 +1516,6 @@ function AIStudioSection({ plan, shop, aiSections = [], totalSizeKB = 0, generat
         )}
         {activeTab === "vision" && (
           <VisionAiPanel
-            hasGrowthAccess={hasGrowthAccess}
             isLoading={isLoading}
             activeTab={activeTab}
             uploadedImage={uploadedImage}
@@ -1578,7 +1571,7 @@ function AIStudioSection({ plan, shop, aiSections = [], totalSizeKB = 0, generat
 
 
 export default function AIStudioPage() {
-  const { shop, plan, aiSections, totalSizeKB, generatedCopies, storeProducts, isPushSubscribed, latestBroadcast, isAdmin, serverError } = useLoaderData<typeof loader>();
+  const { shop, aiSections, totalSizeKB, generatedCopies, storeProducts, isPushSubscribed, latestBroadcast, isAdmin, serverError } = useLoaderData<typeof loader>();
   const navigate = useNavigate();
   const [mounted, setMounted] = useState(false);
   useEffect(() => {
@@ -1603,7 +1596,7 @@ export default function AIStudioPage() {
       <style dangerouslySetInnerHTML={{ __html: S }} />
 
       <div className="bq-body">
-        <AIStudioSection plan={plan} shop={shop} aiSections={aiSections || []} totalSizeKB={totalSizeKB || 0} generatedCopies={generatedCopies || []} navigate={navigate} storeProducts={storeProducts || []} isPushSubscribed={isPushSubscribed} latestBroadcast={latestBroadcast} isAdmin={isAdmin} />
+        <AIStudioSection shop={shop} aiSections={aiSections || []} totalSizeKB={totalSizeKB || 0} generatedCopies={generatedCopies || []} navigate={navigate} storeProducts={storeProducts || []} isPushSubscribed={isPushSubscribed} latestBroadcast={latestBroadcast} isAdmin={isAdmin} />
 
         {/* CUSTOMER REVIEWS */}
         <div className="bq-section-title"> What merchants are saying</div>
@@ -1881,8 +1874,6 @@ body{margin:0}
 .bq-btn::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.18),transparent);background-size:200% 100%;animation:sh 2.5s infinite}
 .bq-btn:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(0,0,0,.35)}
 .bq-btn img{width:18px;height:18px;filter:brightness(0) invert(1)}
-.bq-trial{font-size:12.5px;color:#666666;margin-top:14px;display:flex;align-items:center;justify-content:center;gap:6px}
-.bq-trial img{width:13px;height:13px;opacity:.6}
 
 /* BUNDLES GRID */
 .bq-bundles-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-bottom:20px;animation:fu .5s ease .1s both}
@@ -2375,45 +2366,6 @@ body{margin:0}
 .ai-warning-icon { font-size: 24px; flex-shrink: 0; }
 .ai-warning-title { font-size: 14.5px; font-weight: 800; color: #111111; margin-bottom: 4px; }
 .ai-warning-text { font-size: 12.5px; color: #555555; line-height: 1.65; }
-
-/* PREMIUM LOCK STYLES */
-.ai-locked-panel { display: flex !important; align-items: center; justify-content: center; min-height: 580px; background: #f8fafc; position: relative; border: 1px solid #e2e8f0; border-radius: 20px; margin: 10px 0; overflow: hidden; }
-.ai-locked-mockup { position: absolute; inset: 0; display: flex; opacity: 0.15; filter: blur(5px); pointer-events: none; user-select: none; }
-.mock-sidebar { width: 200px; background: #ffffff; border-right: 1px solid #e2e8f0; padding: 20px; display: flex; flex-direction: column; gap: 12px; }
-.mock-item { background: #e2e8f0; border-radius: 4px; }
-.skeleton-h { height: 16px; width: 80%; }
-.skeleton-p { height: 8px; width: 100%; }
-.skeleton-btn { height: 32px; width: 100%; background: #cbd5e1; }
-.mock-canvas { flex: 1; background: #f1f5f9; padding: 24px; display: flex; flex-direction: column; gap: 16px; }
-.mock-header { display: flex; justify-content: space-between; align-items: center; background: #ffffff; padding: 12px 16px; border-radius: 8px; }
-.mock-logo { height: 16px; width: 60px; background: #cbd5e1; border-radius: 4px; }
-.mock-menu { display: flex; gap: 8px; }
-.mock-menu-item { height: 12px; width: 40px; background: #e2e8f0; border-radius: 3px; }
-.mock-hero { flex: 1; background: #ffffff; border-radius: 12px; padding: 40px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center; }
-.mock-hero-title { height: 24px; width: 60%; background: #cbd5e1; border-radius: 6px; }
-.mock-hero-desc { height: 10px; width: 80%; background: #e2e8f0; border-radius: 4px; }
-.mock-hero-cta { height: 36px; width: 120px; background: #18181b; border-radius: 6px; }
-.ai-locked-overlay { position: relative; z-index: 10; padding: 40px 24px; width: 100%; max-width: 520px; margin: 0 auto; }
-.ai-locked-card { display: flex; flex-direction: column; align-items: center; gap: 20px; background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.7); box-shadow: 0 20px 50px rgba(0,0,0,0.08), inset 0 1px 0 rgba(255,255,255,1); border-radius: 24px; padding: 36px 30px; animation: fu 0.5s cubic-bezier(0.16, 1, 0.3, 1) both; }
-.ai-locked-badge { display: inline-flex; align-items: center; gap: 6px; background: #f4f4f5; border: 1px solid #e4e4e7; color: #000000; border-radius: 999px; padding: 6px 16px; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; }
-.ai-locked-badge .sparkle { animation: fl 2.5s ease-in-out infinite; }
-.ai-locked-lock-wrap { position: relative; width: 72px; height: 72px; display: flex; align-items: center; justify-content: center; }
-.ai-locked-glow { position: absolute; inset: 0; background: radial-gradient(circle, rgba(0,0,0,0.1) 0%, transparent 70%); filter: blur(4px); animation: fi 2s ease-in-out infinite alternate; }
-.ai-locked-icon { font-size: 38px; z-index: 2; animation: fl 3s ease-in-out infinite; }
-.ai-locked-title { font-size: 26px; font-weight: 900; color: #0f172a; letter-spacing: -0.5px; text-align: center; }
-.ai-locked-desc { font-size: 13.5px; color: #475569; line-height: 1.6; text-align: center; }
-.ai-locked-bullets { display: flex; flex-direction: column; gap: 12px; width: 100%; margin: 10px 0; }
-.ai-locked-bullet { display: flex; align-items: flex-start; gap: 14px; background: rgba(255, 255, 255, 0.6); border: 1px solid rgba(226, 232, 240, 0.8); border-radius: 14px; padding: 12px 16px; transition: all 0.2s; text-align: left; }
-.ai-locked-bullet:hover { background: #ffffff; border-color: #cbd5e1; transform: translateY(-1px); }
-.bullet-icon { font-size: 20px; background: #f4f4f5; border: 1px solid #e4e4e7; border-radius: 10px; width: 38px; height: 38px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-.bullet-title { font-size: 13px; font-weight: 700; color: #0f172a; }
-.bullet-desc { font-size: 11.5px; color: #64748b; margin-top: 2px; line-height: 1.4; }
-.ai-locked-cta-wrap { width: 100%; text-align: center; display: flex; flex-direction: column; gap: 10px; }
-.ai-locked-btn { padding: 15px 32px; border-radius: 14px; font-size: 15px; font-weight: 800; border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; justify-content: center; transition: all 0.25s; background: linear-gradient(135deg, #18181b, #000000); color: #fff; box-shadow: 0 8px 24px rgba(0,0,0,0.15); width: 100%; position: relative; overflow: hidden; }
-.ai-locked-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(0,0,0,0.25); }
-.ai-locked-btn:active { transform: translateY(0); }
-.ai-locked-btn::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent); background-size: 200% 100%; animation: sh 2.5s infinite; }
-.ai-locked-subtext { font-size: 11px; color: #94a3b8; }
 
 /* PREMIUM INTERACTIVE GUIDE & TUTORIAL */
 .bq-premium-guide {
@@ -3242,121 +3194,6 @@ body{margin:0}
   font-size: 12.5px;
   font-weight: 600;
   color: #64748b;
-}
-`;
-
-function PremiumLockScreen({ title, featureName, description, onUpgrade }: { title: string; featureName: string; description: string; onUpgrade: () => void }) {
-  return (
-    <div className="pls-container animate-fade">
-      <div className="pls-card">
-        <div className="pls-badge"> {title}</div>
-        <h2 className="pls-title">Unlock {featureName}</h2>
-        <p className="pls-desc">{description}</p>
-        <div className="pls-price-box">
-          <div className="pls-price">$9<span className="pls-mo">/month</span></div>
-          <p className="pls-price-sub">Includes all premium templates & advanced widgets</p>
-        </div>
-        <button type="button" className="pls-btn" onClick={onUpgrade}>
-           Upgrade to Prime Section Hub Plus
-        </button>
-        <p className="pls-hint">7-day free trial · Cancel anytime</p>
-      </div>
-    </div>
-  );
-}
-
-const PREMIUM_LOCK_CSS = `
-.pls-container {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 80px 24px;
-  min-height: calc(100vh - 120px);
-  background: #f6f6f7;
-}
-.pls-card {
-  background: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(20px);
-  border: 1.5px solid rgba(0, 0, 0, 0.08);
-  border-radius: 28px;
-  padding: 48px 36px;
-  max-width: 480px;
-  width: 100%;
-  text-align: center;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.04);
-  animation: plsFadeIn 0.5s ease;
-}
-@keyframes plsFadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
-.pls-badge {
-  display: inline-flex;
-  padding: 6px 14px;
-  border-radius: 99px;
-  background: #fafafa;
-  color: #18181b;
-  border: 1px solid #d4d4d8;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.5px;
-  margin-bottom: 20px;
-  text-transform: uppercase;
-}
-.pls-title {
-  font-size: 26px;
-  font-weight: 800;
-  color: #121212;
-  margin-bottom: 12px;
-  letter-spacing: -0.6px;
-}
-.pls-desc {
-  font-size: 14px;
-  color: #475569;
-  line-height: 1.65;
-  margin-bottom: 30px;
-}
-.pls-price-box {
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
-  border-radius: 20px;
-  padding: 20px;
-  margin-bottom: 30px;
-}
-.pls-price {
-  font-size: 32px;
-  font-weight: 800;
-  color: #121212;
-}
-.pls-mo {
-  font-size: 14px;
-  font-weight: 500;
-  color: #64748b;
-}
-.pls-price-sub {
-  font-size: 12px;
-  color: #64748b;
-  margin-top: 6px;
-}
-.pls-btn {
-  width: 100%;
-  padding: 14px;
-  border-radius: 12px;
-  background: #202223;
-  color: #ffffff;
-  border: none;
-  font-size: 15px;
-  font-weight: 700;
-  cursor: pointer;
-  box-shadow: 0 4px 14px rgba(32, 34, 35, 0.15);
-  transition: all 0.2s ease;
-}
-.pls-btn:hover {
-  background: #121212;
-  transform: translateY(-1px);
-  box-shadow: 0 6px 20px rgba(32, 34, 35, 0.25);
-}
-.pls-hint {
-  font-size: 12px;
-  color: #64748b;
-  margin-top: 14px;
 }
 `;
 

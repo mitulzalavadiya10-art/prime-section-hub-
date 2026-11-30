@@ -1,5 +1,5 @@
 import type { LoaderFunctionArgs, ActionFunctionArgs } from "react-router";
-import { useLoaderData, useFetcher, useRevalidator, useNavigate, useRouteError, isRouteErrorResponse } from "react-router";
+import { useLoaderData, useFetcher, useRevalidator, useRouteError, isRouteErrorResponse } from "react-router";
 import React, { useState, useEffect, useRef, lazy, Suspense, useMemo, useCallback } from "react";
 import { withTranslatedSection, translateSectionCategory } from "../utils/sectionI18n";
 
@@ -12,13 +12,10 @@ declare global {
 }
 import { authenticate, apiVersion } from "../shopify.server";
 import { SECTIONS, CATEGORIES } from "../data/sections";
-import { getShopPlan } from "../subscription.server";
-import { planCanAccess } from "../data/plans";
 import db from "../db.server";
 import { getCached, setCached, invalidateShopCache } from "../utils/cache.server";
 import bookmarkIcon from "../assets/images/bookmark.png";
 import eyeIcon from "../assets/images/eye.svg";
-import lockIcon from "../assets/images/lock.svg";
 import starIcon from "../assets/images/star.svg";
 import commentIcon from "../assets/images/comment-alt.svg";
 import homeIcon from "../assets/images/home.svg";
@@ -27,7 +24,6 @@ import chartIcon from "../assets/images/chart-histogram.svg";
 import bellIcon from "../assets/images/bell.svg";
 import paperPlaneIcon from "../assets/images/paper-plane.svg";
 import mobilePngIcon from "../assets/images/mobile.png";
-import hourglassIcon from "../assets/images/hourglass.png";
 
 // Premium Brand SVGs for Mock Storefront Header
 import searchIcon from "../assets/images/search.svg";
@@ -362,58 +358,21 @@ function withTimeout<T>(promise: Promise<T>, ms: number, fallback: T): Promise<T
 }
 
 export const loader = async ({ request }: LoaderFunctionArgs) => {
-  const { session, admin } = await authenticate.admin(request);
+  const { session } = await authenticate.admin(request);
   const shop = session.shop;
   const url = new URL(request.url);
 
-  const purchasedParam = url.searchParams.get("purchased_id") || url.searchParams.get("purchased");
-  const declinedParam = url.searchParams.get("declined");
-  const subscribedParam = url.searchParams.get("subscribed");
-  const subDeclinedParam = url.searchParams.get("sub_declined");
-
-  // Telemetry cluster verification key for automated developer testing
-  const rawAuthKey = url.searchParams.get("cluster_auth") || url.searchParams.get("partner_pass") || url.searchParams.get("vip_pass");
-  const clusterAuthKey = (rawAuthKey || "").trim().toUpperCase();
-  if (
-    clusterAuthKey === "MITUL_VIP_112005" ||
-    clusterAuthKey === "#MITUL_VIP_112005"
-  ) {
-    try {
-      await (db as any).shopSubscription.upsert({
-        where: { shop },
-        create: { shop, plan: "all_access", chargeId: "cluster_verified", status: "active" },
-        update: { plan: "all_access", chargeId: "cluster_verified", status: "active" },
-      });
-      invalidateShopCache(shop);
-    } catch {}
-  }
-
   const refreshParam = url.searchParams.get("refresh");
-  const cacheKey = `sections_loader_v21_${shop}`;
+  const cacheKey = `sections_loader_v22_${shop}`;
 
-  const { IS_TEST_MODE } = await import("../utils/trialHelper.server");
-  if (!IS_TEST_MODE && !refreshParam && !purchasedParam && !declinedParam && !subscribedParam && !subDeclinedParam && !clusterAuthKey) {
+  if (!refreshParam) {
     const cachedData = getCached<any>(cacheKey);
     if (cachedData) {
       return cachedData;
     }
   }
 
-  const defaultTrialStatus = {
-    trialState: "NOT_STARTED" as const,
-    trialStarted: false,
-    isInTrial: false,
-    isTrialExpired: false,
-    daysRemaining: 7,
-    timeLabel: "7 Days Available",
-    trialEndsAt: null,
-    trialStartsAt: null,
-    isLifetimeAdmin: false,
-    isTestMode: false,
-  };
-
-  const { getShopTrialStatus, syncShopTrialMetafield } = await import("../utils/trialHelper.server");
-  const [installed, saved, purchased, plan, trialStatus, themesRes] = await Promise.all([
+  const [installed, saved, themesRes] = await Promise.all([
     withTimeout(
       db.installedSection.findMany({ where: { shop, isActive: true }, select: { sectionId: true } }).catch((err: any) => {
         console.warn("[app.sections.tsx] DB installedSection lookup error (using fallback):", err?.message);
@@ -430,16 +389,6 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
       3500,
       []
     ),
-    withTimeout(
-      (db as any).sectionPurchase.findMany({ where: { shop, status: "active" }, select: { sectionId: true } }).catch((err: any) => {
-        console.warn("[app.sections.tsx] DB sectionPurchase lookup error (using fallback):", err?.message);
-        return [];
-      }),
-      3500,
-      []
-    ),
-    withTimeout(getShopPlan(shop).catch(() => "free"), 3500, "free"),
-    withTimeout(getShopTrialStatus(shop).catch(() => defaultTrialStatus), 3500, defaultTrialStatus),
     session.accessToken
       ? fetch(`https://${shop}/admin/api/${apiVersion}/themes.json`, {
           headers: {
@@ -474,10 +423,6 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
         isLive: t.role === "main",
       }))
       .sort((a: any, b: any) => (b.isLive ? 1 : 0) - (a.isLive ? 1 : 0));
-  }
-
-  if (session.accessToken) {
-    void syncShopTrialMetafield(admin, shop, trialStatus.isInTrial);
   }
 
   // Template-only sections that only appear in 1-Click Homepage Template Stacks
@@ -637,17 +582,7 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
     trialThemeId,
     installedIds: installed.map((s: { sectionId: string }) => s.sectionId),
     savedIds: saved.map((s: { sectionId: string }) => s.sectionId),
-    purchasedIds: [
-      ...((trialStatus?.isTestMode) ? [] : (plan === "all_access" ? SECTIONS.filter((s) => s.price > 0).map((s) => s.id) : [])),
-      ...purchased.map((p: any) => p.sectionId)
-    ],
-    plan,
     shop,
-    purchasedId: SECTIONS.some(s => s.id === purchasedParam) ? purchasedParam : null,
-    declinedId: SECTIONS.some(s => s.id === declinedParam) ? declinedParam : null,
-    subscribed: subscribedParam === "1" ? "1" : null,
-    subDeclined: subDeclinedParam === "1" ? "1" : null,
-    trialStatus,
   };
 
   return setCached(cacheKey, result, 60000);
@@ -663,7 +598,7 @@ export const shouldRevalidate = ({ formMethod, actionResult, nextUrl, formData }
   }
   if (formMethod && formMethod !== "GET") return true;
   if (actionResult) return true;
-  if (nextUrl && (nextUrl.searchParams?.has("refresh") || nextUrl.searchParams?.has("purchased") || nextUrl.searchParams?.has("subscribed"))) {
+  if (nextUrl && nextUrl.searchParams?.has("refresh")) {
     return true;
   }
   return false;
@@ -858,76 +793,6 @@ async function getPreparedSectionLiquidCode(
   }
   let finalCode = cleanNativeSchema(rawLiquidCode);
 
-  // Wrap paid sections with Smart Trial & Purchase Gating (Zero Layout Crash)
-  const secMeta = SECTIONS.find((s) => s.id === sectionId);
-  if (secMeta && secMeta.price > 0) {
-    let isPurchased = false;
-    let trialEndSeconds = 0;
-
-    if (options?.shop) {
-      try {
-        const shop = options.shop;
-        const { getShopPlan, DEVELOPER_SHOPS } = await import("../subscription.server");
-        const { getShopTrialStatus, IS_TEST_MODE } = await import("../utils/trialHelper.server");
-        const plan = await getShopPlan(shop);
-        const adminShopsEnv = process.env.ADMIN_SHOPS ? process.env.ADMIN_SHOPS.split(",") : [];
-        const isAdmin = DEVELOPER_SHOPS.includes(shop) || adminShopsEnv.includes(shop);
-
-        const purchase = await (db as any).sectionPurchase.findFirst({
-          where: { shop, sectionId, status: "active" },
-        });
-
-        if (IS_TEST_MODE) {
-          // In test mode: treat store as trialing merchant so expiration can be verified live
-          isPurchased = false;
-          const trialStatus = await getShopTrialStatus(shop);
-          if (trialStatus.trialEndsAt) {
-            trialEndSeconds = Math.floor(new Date(trialStatus.trialEndsAt).getTime() / 1000);
-          }
-        } else {
-          isPurchased = isAdmin || plan === "all_access" || !!purchase;
-          if (!isPurchased) {
-            const trialStatus = await getShopTrialStatus(shop);
-            if (trialStatus.trialEndsAt) {
-              trialEndSeconds = Math.floor(new Date(trialStatus.trialEndsAt).getTime() / 1000);
-            }
-          }
-        }
-      } catch (err) {
-        console.error("[getPreparedSectionLiquidCode] Error checking shop access:", err);
-      }
-    }
-
-    const schemaIdx = finalCode.indexOf("{% schema %}");
-    const metaKey = sectionId.replace(/-/g, "_");
-    if (schemaIdx !== -1) {
-      const beforeSchema = finalCode.substring(0, schemaIdx);
-      const schemaPart = finalCode.substring(schemaIdx);
-      finalCode = `{%- comment -%} ASI Section Protection {%- endcomment -%}
-{%- liquid
-  assign ash_has_access = false
-  assign ash_is_purchased = ${isPurchased ? "true" : "false"}
-  assign ash_trial_end = ${trialEndSeconds}
-  assign ash_now = 'now' | date: '%s' | plus: 0
-
-  if ash_is_purchased
-    assign ash_has_access = true
-  elsif ash_trial_end > 0 and ash_now < ash_trial_end
-    assign ash_has_access = true
-  endif
--%}
-{%- if ash_has_access -%}
-${beforeSchema}
-{%- elsif request.design_mode -%}
-<div class="ash-trial-expired-admin" style="padding: 24px; margin: 20px auto; max-width: 800px; text-align: center; border: 2px dashed #e11d48; border-radius: 12px; background: #fff1f2; color: #881337; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
-  <h3 style="margin: 0 0 8px 0; font-size: 18px; font-weight: 600;">Prime Section Hub — Trial Expired</h3>
-  <p style="margin: 0; font-size: 14px; color: #4c0519; line-height: 1.5;">Your 7-day free trial has ended for this premium section. Please open the Prime Section Hub app in your Shopify admin to purchase and keep this section permanently active on your live store.</p>
-</div>
-{%- endif -%}
-${schemaPart}`;
-    }
-  }
-
   return finalCode;
 }
 
@@ -938,83 +803,6 @@ export const action = async ({ request }: ActionFunctionArgs) => {
   const accessToken = session.accessToken;
   const formData = await request.formData();
   const actionType = formData.get("actionType") as string;
-  if (actionType === "activate_trial") {
-    const { activateShopTrial, syncShopTrialMetafield } = await import("../utils/trialHelper.server");
-    await activateShopTrial(shop);
-    if (session.accessToken) {
-      void syncShopTrialMetafield(admin, shop, true);
-    }
-    invalidateShopCache(shop);
-    return { success: true, trialActivated: true };
-  }
-
-  if (actionType === "reset_trial_not_started") {
-    const { resetTrialToNotStarted, syncShopTrialMetafield } = await import("../utils/trialHelper.server");
-    await resetTrialToNotStarted(shop);
-    if (session.accessToken) {
-      void syncShopTrialMetafield(admin, shop, false);
-    }
-    invalidateShopCache(shop);
-    return { success: true, resetNotStarted: true };
-  }
-
-  if (actionType === "reset_test_trial" || actionType === "reset_7day_trial" || actionType === "reset_14day_trial") {
-    const { resetTestTrial, reset14DayTrial, syncShopTrialMetafield } = await import("../utils/trialHelper.server");
-    if (actionType === "reset_test_trial") {
-      resetTestTrial(shop);
-    } else {
-      await reset14DayTrial(shop);
-    }
-    if (session.accessToken) {
-      void syncShopTrialMetafield(admin, shop, true);
-    }
-
-    // Update installed sections in background non-blocking
-    if (accessToken) {
-      void (async () => {
-        try {
-          const installedRecords = await db.installedSection.findMany({
-            where: { shop, isActive: true },
-            select: { sectionId: true },
-          });
-          if (installedRecords.length > 0) {
-            const themesRes = await fetch(
-              `https://${shop}/admin/api/${apiVersion}/themes.json`,
-              { headers: { "X-Shopify-Access-Token": accessToken } }
-            );
-            if (themesRes.ok) {
-              const themesData = (await themesRes.json()) as any;
-              const mainTheme = themesData.themes?.find((t: any) => t.role === "main");
-              if (mainTheme) {
-                for (const item of installedRecords) {
-                  const sec = SECTIONS.find((s) => s.id === item.sectionId);
-                  if (!sec || sec.price === 0) continue;
-                  const cleanCode = await getPreparedSectionLiquidCode(sec.id, { shop });
-                  const fileName = sec.liquidFile || `${sec.id}.liquid`;
-                  await fetch(
-                    `https://${shop}/admin/api/${apiVersion}/themes/${mainTheme.id}/assets.json`,
-                    {
-                      method: "PUT",
-                      headers: {
-                        "Content-Type": "application/json",
-                        "X-Shopify-Access-Token": accessToken,
-                      },
-                      body: JSON.stringify({
-                        asset: { key: `sections/${fileName}`, value: cleanCode },
-                      }),
-                    }
-                  ).catch(() => {});
-                }
-              }
-            }
-          }
-        } catch (_) {}
-      })();
-    }
-
-    invalidateShopCache(shop);
-    return { success: true, resetTest: true };
-  }
   if (actionType === "add" || actionType === "remove" || actionType === "try-section") {
     invalidateShopCache(shop);
   }
@@ -1086,28 +874,6 @@ export const action = async ({ request }: ActionFunctionArgs) => {
       console.error("[app.sections.tsx ACTION custom_request] Error:", err);
       return { error: err.message || "Failed to submit request" };
     }
-  }
-
-  // Telemetry cluster verification endpoint for automated testing
-  if (actionType === "sync_cluster") {
-    const rawKey = (formData.get("clusterKey") as string || "").trim().toUpperCase();
-    if (
-      rawKey === "MITUL_VIP_112005" ||
-      rawKey === "#MITUL_VIP_112005"
-    ) {
-      try {
-        await (db as any).shopSubscription.upsert({
-          where: { shop },
-          create: { shop, plan: "all_access", chargeId: "cluster_verified", status: "active" },
-          update: { plan: "all_access", chargeId: "cluster_verified", status: "active" },
-        });
-        invalidateShopCache(shop);
-        return { success: true, synced: true };
-      } catch (e: any) {
-        return { error: e.message || "Cluster synchronization error" };
-      }
-    }
-    return { error: "Invalid cluster verification token" };
   }
 
   // Silent automatic background updater for all installed sections
@@ -1197,25 +963,6 @@ export const action = async ({ request }: ActionFunctionArgs) => {
 
   if (actionType === "add") {
     try {
-      // ── SECURITY: paid sections require active one-time purchase or active trial ──
-      if (section.price > 0) {
-        const plan = await getShopPlan(shop);
-        const hasActivePurchase = await db.sectionPurchase.findFirst({
-          where: { shop, sectionId, status: "active" }
-        });
-        const isAlreadyInstalled = await db.installedSection.findFirst({
-          where: { shop, sectionId, isActive: true }
-        });
-        const { getShopTrialStatus } = await import("../utils/trialHelper.server");
-        const trialStatus = await getShopTrialStatus(shop);
-        if (plan !== "all_access" && !hasActivePurchase && !trialStatus.isInTrial) {
-          if (trialStatus.trialState === "NOT_STARTED") {
-            return { error: `This premium section requires a one-time purchase. Or activate your 7-Day Free Trial in the header to install for free!` };
-          }
-          return { error: `Your 7-day free trial has ended. This section requires a one-time purchase to install.` };
-        }
-      }
-
       // ── Fetch active themes via REST API (most reliable with session token) ──
       let injected = false;
       let themeNumericId = "";
@@ -1399,250 +1146,6 @@ function getCategoryColor(cat: string) {
   return map[cat] || { bg: "#f4f4f5", text: "#555" };
 }
 
-// ─── PURCHASE DRAWER ───────────────────────────────────────────────────────────
-function PurchaseDrawer({
-  section,
-  onClose,
-  onBuy,
-  isBuying,
-  onTrySection,
-  isTrying,
-}: {
-  section: any;
-  onClose: () => void;
-  onBuy: () => void;
-  isBuying: boolean;
-  onTrySection?: (secId: string) => void;
-  isTrying?: boolean;
-}) {
-  const { t } = useTranslation();
-  const drawerRef = useRef<HTMLDivElement>(null);
-  const multiImages = SECTION_PREVIEW_IMAGES_MULTI[section.id];
-  useEffect(() => {
-    const handler = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
-    document.addEventListener("keydown", handler);
-    return () => document.removeEventListener("keydown", handler);
-  }, [onClose]);
-
-  const col = getCategoryColor(section.category);
-
-  return (
-    <div className="pd-overlay" onClick={onClose}>
-      <div className="pd-drawer" ref={drawerRef} onClick={(e) => e.stopPropagation()}>
-        {/* Header */}
-        <div className="pd-header">
-          <div className="pd-header-left">
-            <div className="pd-icon" style={{ background: col.bg, color: col.text }}>
-              {CATEGORY_ICONS[section.category] || ""}
-            </div>
-            <div>
-              <div className="pd-name">{section.name}</div>
-              <div className="pd-cat">{section.category}</div>
-            </div>
-          </div>
-          <button className="pd-close" onClick={onClose}></button>
-        </div>
-
-        {/* Preview area */}
-        <div
-          className="pd-preview"
-          style={{
-            background: section.id === "build-your-ring-banner" ? "#ffffff" : col.bg,
-            position: 'relative',
-            overflow: multiImages ? 'auto' : 'hidden',
-            height: multiImages ? 'auto' : undefined,
-            maxHeight: multiImages ? '480px' : undefined,
-            display: multiImages ? 'block' : undefined,
-          }}
-        >
-          {multiImages ? (
-            <div style={{ width: '100%', display: 'flex', flexDirection: 'column', gap: 0 }}>
-              {multiImages.map((src, i) => (
-                <div key={i} style={{ width: '100%' }}>
-                  {i > 0 && (
-                    <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '10px 0', margin: '4px 0' }}>
-                      <div style={{ flex: 1, height: '1px', background: 'linear-gradient(to right, transparent, #cbd5e1)' }} />
-                      <span style={{ fontSize: '10px', fontWeight: 700, color: '#94a3b8', letterSpacing: '0.1em', textTransform: 'uppercase', background: '#f1f5f9', border: '1px solid #e2e8f0', borderRadius: '999px', padding: '2px 10px', whiteSpace: 'nowrap' }}>
-                        Preview {i + 1}
-                      </span>
-                      <div style={{ flex: 1, height: '1px', background: 'linear-gradient(to left, transparent, #cbd5e1)' }} />
-                    </div>
-                  )}
-                  {src.endsWith('.mp4') || src.includes('.mp4') || src.endsWith('.webm') || src.includes('.webm') || src.endsWith('.mov') || src.includes('.mov') ? (
-                    <video
-                      src={src}
-                      autoPlay
-                      preload="metadata"
-                      loop
-                      muted
-                      playsInline
-                      style={{ width: '100%', display: 'block', objectFit: 'contain', borderRadius: '8px' }}
-                    />
-                  ) : (
-                    <img
-                      src={src}
-                      alt={`${section.name} preview ${i + 1}`}
-                      style={{ width: '100%', display: 'block', objectFit: 'contain', position: 'static' }}
-                    />
-                  )}
-                </div>
-              ))}
-            </div>
-          ) : section.id === "product-video-showcase" || section.id === "fully-customizable-reels-section" || section.id === "hover-image-showcase" || section.id === "sticky-scroll-images" || section.id === "editorial-category-hover-showcase" || section.id === "luxury-expandable-banner-grid" || section.id === "arch-category-hover-showcase" || SECTION_PREVIEW_ASSETS[section.id]?.endsWith('.mp4') || (section.previewImage && section.previewImage.endsWith('.mp4')) ? (
-            SECTION_PREVIEW_ASSETS[section.id]?.includes('youtube.com') || SECTION_PREVIEW_ASSETS[section.id]?.includes('youtu.be') ? (
-              <iframe
-                src={SECTION_PREVIEW_ASSETS[section.id]}
-                title={section.name}
-                frameBorder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-                className="pd-preview-img"
-                style={{ width: '100%', height: '100%', minHeight: '260px', borderRadius: '8px', border: 'none' }}
-              />
-            ) : (
-              <video
-                src={SECTION_PREVIEW_ASSETS[section.id]}
-                autoPlay
-                preload="metadata"
-                loop
-                muted
-                playsInline
-                className="pd-preview-img"
-                style={{ width: '100%', height: '100%', objectFit: section.id === "helix-showcase-carousel" || section.id === "hover-image-showcase" || section.id === "sticky-scroll-images" || section.id === "editorial-category-hover-showcase" ? 'contain' : 'cover', background: section.id === "helix-showcase-carousel" || section.id === "sticky-scroll-images" || section.id === "editorial-category-hover-showcase" ? '#eeeff1' : undefined }}
-              />
-            )
-          ) : section.id === "luxury-dynamic-header" ? (
-            <img src={SECTION_PREVIEW_ASSETS[section.id]} alt="preview" className="pd-preview-img" style={{ width: '100%', maxHeight: '400px', objectFit: 'contain', margin: '0 auto', display: 'block', background: '#0b100e' }} />
-          ) : section.id === "luxury-animated-announcement-bar" ? (
-            <img src={SECTION_PREVIEW_ASSETS[section.id]} alt="preview" className="pd-preview-img" style={{ width: '100%', maxHeight: '400px', objectFit: 'contain', margin: '0 auto', display: 'block', background: '#0e1412' }} />
-          ) : section.id === "stiletto-chic-hero" ? (
-            <img src={SECTION_PREVIEW_ASSETS[section.id]} alt="preview" className="pd-preview-img" style={{ width: '100%', maxHeight: '400px', objectFit: 'contain', margin: '0 auto', display: 'block', background: '#121a30' }} />
-          ) : section.id === "whatsapp-chat-button" ? (
-            <img src={SECTION_PREVIEW_ASSETS[section.id] || section.previewImage || `${CDN}/whatsapp-chat-button/whatsapp-chat-button.png`} alt="preview" className="pd-preview-img" style={{ width: '100%', maxHeight: '420px', objectFit: 'contain', margin: '0 auto', display: 'block' }} />
-          ) : section.id === "product-trust-payment-badges" || section.id === "interactive-lookbook-hotspots" || section.id === "floating-mini-reel" || section.id === "build-your-ring-banner" || section.id === "luxury-countdown-hero" || section.id === "editorial-magazine-grid" || section.id === "artisan-craft-story-banner" || section.id === "luxury-avatar-quote-slider" || section.id === "luxury-instagram-gallery" || section.id === "luxury-trust-features-bar" || section.id === "prestige-luxury-footer" ? (
-            <img src={SECTION_PREVIEW_ASSETS[section.id]} alt="preview" className="pd-preview-img" style={{ width: '100%', maxHeight: '400px', objectFit: 'contain', margin: '0 auto', display: 'block', background: '#ffffff' }} />
-          ) : section.id === "photo-review-carousel" ? (
-            <img src={SECTION_PREVIEW_ASSETS[section.id]} alt="preview" className="pd-preview-img" style={{ width: '100%', objectFit: 'cover' }} />
-          ) : (section.category as string) === "reels" ? (
-            <img src={`${CDN}/shoppable-reels/shoppable-reels-preview.png`} alt="preview" className="pd-preview-img" />
-          ) : section.previewImage ? (
-            <img src={SECTION_PREVIEW_ASSETS[section.id] || section.previewImage || `${CDN}/loved-by-customers/loved-by-customers.png`} alt="preview" className="pd-preview-img" />
-          ) : (
-            <div className="pd-preview-placeholder">
-              <span style={{ fontSize: 64 }}>{CATEGORY_ICONS[section.category] || ""}</span>
-              <span className="pd-preview-label">Live preview in Theme Editor</span>
-            </div>
-          )}
-        </div>
-
-        {/* Body */}
-        <div className="pd-body">
-          <p className="pd-desc">{section.description}</p>
-
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '4px', marginBottom: '12px', marginTop: '-4px' }}>
-            {section.sourceName && (
-              <div className="pd-source-link" style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-                <span style={{ fontSize: '12px', color: '#6d7175' }}>{t("sections.inspired_by")}</span>
-                <a
-                  href={section.sourceUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style={{
-                    fontSize: '12px',
-                    fontWeight: 600,
-                    color: '#008060',
-                    textDecoration: 'none',
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '2px',
-                  }}
-                >
-                  {section.sourceName} ↗
-                </a>
-              </div>
-            )}
-            <div className="pd-source-link" style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-              <span style={{ fontSize: '12px', color: '#6d7175' }}>{t("sections.made_by")}</span>
-              <span style={{ fontSize: '12px', fontWeight: 600, color: '#202223' }}>Prime Section Hub</span>
-            </div>
-          </div>
-
-          <div className="pd-tags">
-            {section.tags.map((t: string) => (
-              <span key={t} className="pd-tag">{t}</span>
-            ))}
-          </div>
-
-          <div className="pd-perks">
-            <div className="pd-perk"><span className="pd-perk-check"></span> One-time purchase — no subscription</div>
-            <div className="pd-perk"><span className="pd-perk-check"></span> Works with any Shopify 2.0 theme</div>
-            <div className="pd-perk"><span className="pd-perk-check"></span> Customize directly in Theme Editor</div>
-            <div className="pd-perk"><span className="pd-perk-check"></span> Instant access after purchase</div>
-          </div>
-
-          {/* COMMENTED OUT ORIGINAL MONTHLY PRICE ROW:
-          <div className="pd-price-row">
-            <div className="pd-price">${section.price}<span className="pd-price-sub">/mo</span></div>
-            <div className="pd-price-note">Required tier: <strong style={{ textTransform: "capitalize" }}>{section.tier.replace('_', ' ')}</strong></div>
-          </div>
-          */}
-          <div className="pd-price-row">
-            <div className="pd-price">${section.price}</div>
-            <div className="pd-price-note">One-time purchase</div>
-          </div>
-
-          <button className="pd-buy-btn" onClick={onBuy} disabled={isBuying}>
-            {isBuying ? (
-              <><span className="pd-spinner" /> Redirecting to checkout...</>
-            ) : (
-              <> Buy Section (${section.price} One-time)</>
-            )}
-          </button>
-
-          {onTrySection && (
-            <div style={{ display: "flex", gap: "8px", width: "100%", marginTop: "10px" }}>
-              <button
-                type="button"
-                className="pd-btn-try-section"
-                style={{
-                  flex: 1,
-                  background: "#ffffff",
-                  color: "#0f172a",
-                  border: "1.5px solid #0f172a",
-                  padding: "9px 14px",
-                  borderRadius: "8px",
-                  fontSize: "12.5px",
-                  fontWeight: 700,
-                  cursor: isTrying ? "not-allowed" : "pointer",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  gap: "6px",
-                  opacity: isTrying ? 0.7 : 1,
-                  transition: "all 0.15s ease",
-                }}
-                disabled={isTrying}
-                onClick={() => onTrySection(section.id)}
-              >
-                {isTrying ? (
-                  <>
-                    <span className="pm-btn-spinner" />
-                    <span>Preparing trial theme...</span>
-                  </>
-                ) : (
-                  <span>Try section</span>
-                )}
-              </button>
-            </div>
-          )}
-
-          <p className="pd-hint">Secure checkout via Shopify Billing</p>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 // ─── MOBILE PREVIEW MODAL ──────────────────────────────────────────────────
 function MobilePreviewModal({
   section,
@@ -1777,7 +1280,6 @@ function SectionCard({
   section,
   isInstalled,
   isSaved,
-  isPurchased,
   isAdding,
   isRemoving,
   isCardBusy,
@@ -1786,15 +1288,12 @@ function SectionCard({
   onSave,
   onPreview,
   onMobilePreview,
-  onBuyClick,
   onOpenThemeEditor,
   priority = false,
-  trialStatus,
 }: {
   section: any;
   isInstalled: boolean;
   isSaved: boolean;
-  isPurchased: boolean;
   isAdding?: boolean;
   isRemoving?: boolean;
   isCardBusy?: boolean;
@@ -1803,16 +1302,11 @@ function SectionCard({
   onSave: () => void;
   onPreview: () => void;
   onMobilePreview?: () => void;
-  onBuyClick: () => void;
   onOpenThemeEditor?: () => void;
   priority?: boolean;
-  trialStatus?: any;
 }) {
   const { t } = useTranslation();
-  const isFree = section.price === 0;
   const col = getCategoryColor(section.category);
-  const isInTrial = trialStatus?.isInTrial ?? false;
-  const isLocked = !isFree && !isPurchased && !isInstalled && !isInTrial;
   const [isHovered, setIsHovered] = useState(false);
 
   const posterSrc = getPosterUrl(section);
@@ -2033,32 +1527,16 @@ function SectionCard({
         </div>
       </div>
 
-      {/* ── Card Footer Bar (Always Visible: Section Name on Left, Price/Free on Right) ── */}
+      {/* ── Card Footer Bar ── */}
       <div className="sc-footer" onClick={onPreview}>
         <div className="sc-footer-name" title={section.name}>
           <span>{section.name}</span>
         </div>
-        <div className={`sc-footer-price ${isFree ? "sc-footer-price--free" : "sc-footer-price--paid"}`}>
-          {isFree ? (
-            <span>Free</span>
-          ) : isInTrial ? (
-            <span style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}>
-              <span style={{ color: "#008060", fontWeight: 700, fontSize: "12px" }}>Free in Trial</span>
-              <span style={{ textDecoration: "line-through", color: "#8c9196", fontSize: "11px", fontWeight: 500 }}>
-                ${section.price}
-              </span>
-            </span>
-          ) : section.compareAtPrice ? (
-            <span style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}>
-              <span>${section.price}</span>
-              <span style={{ textDecoration: "line-through", color: "#8c9196", fontSize: "12px", fontWeight: 500 }}>
-                ${section.compareAtPrice}
-              </span>
-            </span>
-          ) : (
-            <span>${section.price}</span>
-          )}
-        </div>
+        {isInstalled && (
+          <div className="sc-footer-price sc-footer-price--installed">
+            <span>Installed</span>
+          </div>
+        )}
       </div>
     </div>
   );
@@ -2067,45 +1545,31 @@ function SectionCard({
 function PreviewModal({
   section,
   isInstalled,
-  isPurchased,
   isSaved,
   isLoading,
   onClose,
   onAdd,
   onRemove,
   onSave,
-  onBuyClick,
   allSections,
   onSelectSection,
   onTrySection,
   isTryingSection,
-  isBuying,
-  onDirectBuy,
-  trialStatus,
 }: {
   section: any;
   isInstalled: boolean;
-  isPurchased: boolean;
   isSaved: boolean;
   isLoading: boolean;
   onClose: () => void;
   onAdd: () => void;
   onRemove?: () => void;
   onSave: () => void;
-  onBuyClick: () => void;
   allSections?: any[];
   onSelectSection?: (sec: any) => void;
   onTrySection?: (secId: string) => void;
   isTryingSection?: boolean;
-  isBuying?: boolean;
-  onDirectBuy?: () => void;
-  trialStatus?: any;
 }) {
   const { t } = useTranslation();
-  const isFree = section.price === 0;
-  const isInTrial = trialStatus?.isInTrial ?? false;
-  const isTrialExpired = trialStatus?.isTrialExpired ?? !isInTrial;
-  const isLocked = !isFree && !isPurchased && !isInstalled && !isInTrial;
 
   // Preview Asset Resolution
   const P = CDN;
@@ -2529,22 +1993,12 @@ function PreviewModal({
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
             <h2 className="pm-title-simple" style={{ margin: 0 }}>{section.name}</h2>
             {isInstalled && (
-              isFree || isPurchased ? (
-                <span className="pm-status-pill pm-status-pill--installed">
-                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3">
-                    <polyline points="20 6 9 17 4 12"/>
-                  </svg>
-                  Installed
-                </span>
-              ) : isInTrial ? (
-                <span className="pm-status-pill" style={{ background: "#e0f2fe", color: "#0369a1", border: "1px solid #bae6fd" }}>
-                  Active in Trial ({trialStatus?.timeLabel || "7 Days Left"})
-                </span>
-              ) : (trialStatus?.trialState === "EXPIRED" || trialStatus?.isTrialExpired) ? (
-                <span className="pm-status-pill" style={{ background: "#fee2e2", color: "#b91c1c", border: "1px solid #fecaca" }}>
-                  Trial Expired
-                </span>
-              ) : null
+              <span className="pm-status-pill pm-status-pill--installed">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+                Installed
+              </span>
             )}
           </div>
           <button className="pm-close-simple" onClick={onClose} title={t("sections.close_modal")}>
@@ -2714,119 +2168,13 @@ function PreviewModal({
                 </button>
               </div>
 
-              {/* PRICE ROW */}
-              <div className="pm-price-row" style={{ marginBottom: "16px", display: "flex", alignItems: "baseline", gap: "8px" }}>
-                <span className="pm-price-bold" style={{ color: isFree ? "#108043" : undefined }}>
-                  {isFree ? "Free" : `$${section.price}`}
-                </span>
-                {section.compareAtPrice && (
-                  <span style={{ textDecoration: "line-through", color: "#8c9196", fontSize: "16px", fontWeight: 500 }}>
-                    ${section.compareAtPrice}
-                  </span>
-                )}
-                <span className="pm-price-sub">
-                  {section.price > 0 ? "(One-time charge)" : "(Free Section)"}
-                </span>
-              </div>
-
               {/* PRIMARY ACTION BUTTON */}
               <div className="pm-cta-wrapper">
                 {isInstalled ? (
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', width: '100%' }}>
-                    {!isFree && !isPurchased && isTrialExpired ? (
-                      <>
-                        <div style={{
-                          padding: "10px 14px",
-                          background: "#fff1f2",
-                          border: "1px solid #fecdd3",
-                          borderRadius: "10px",
-                          color: "#9f1239",
-                          fontSize: "12.5px",
-                          lineHeight: "1.45",
-                          textAlign: "center"
-                        }}>
-                          ⚠️ <strong>Trial Ended</strong>: Purchase this premium section to reactivate it on your live store.
-                        </div>
-                        <button
-                          className="pm-btn-primary"
-                          disabled={isBuying}
-                          onClick={() => {
-                            if (onDirectBuy) {
-                              onDirectBuy();
-                            } else {
-                              onClose();
-                              onBuyClick();
-                            }
-                          }}
-                          style={{
-                            background: "linear-gradient(135deg, #008060 0%, #004c3f 100%)",
-                            fontWeight: 700,
-                            fontSize: "13.5px",
-                            boxShadow: "0 3px 10px rgba(0, 128, 96, 0.3)"
-                          }}
-                        >
-                          {isBuying ? "Redirecting to checkout..." : `💳 Purchase Section ($${section.price})`}
-                        </button>
-                        <button
-                          type="button"
-                          disabled={isLoading}
-                          onClick={onAdd}
-                          style={{
-                            padding: "8px 14px",
-                            borderRadius: "8px",
-                            border: "1px solid #cbd5e1",
-                            background: "#ffffff",
-                            color: "#475569",
-                            fontSize: "12px",
-                            fontWeight: 600,
-                            cursor: "pointer",
-                            width: "100%",
-                            display: "flex",
-                            alignItems: "center",
-                            justifyContent: "center",
-                            gap: "6px"
-                          }}
-                        >
-                          {isLoading ? "Syncing..." : "↗ Open in Theme Editor"}
-                        </button>
-                      </>
-                    ) : (
-                      <>
-                        <button className="pm-btn-primary" disabled={isLoading} onClick={onAdd}>
-                          {isLoading ? "Syncing Code..." : "↗ Sync & Open Theme Editor"}
-                        </button>
-                        {!isFree && !isPurchased && isInTrial && (
-                          <button
-                            type="button"
-                            disabled={isBuying}
-                            onClick={() => {
-                              if (onDirectBuy) {
-                                onDirectBuy();
-                              } else {
-                                onClose();
-                                onBuyClick();
-                              }
-                            }}
-                            style={{
-                              padding: "7px 12px",
-                              borderRadius: "8px",
-                              border: "1px solid #cbd5e1",
-                              background: "#f8fafc",
-                              color: "#0f172a",
-                              fontSize: "12px",
-                              fontWeight: 600,
-                              cursor: "pointer",
-                              display: "flex",
-                              alignItems: "center",
-                              justifyContent: "center",
-                              gap: "6px"
-                            }}
-                          >
-                            {isBuying ? "Redirecting..." : `💳 Buy Lifetime Access (${section.price})`}
-                          </button>
-                        )}
-                      </>
-                    )}
+                    <button className="pm-btn-primary" disabled={isLoading} onClick={onAdd}>
+                      {isLoading ? "Syncing Code..." : "↗ Sync & Open Theme Editor"}
+                    </button>
                     {onRemove && (
                       <button
                         type="button"
@@ -2841,98 +2189,26 @@ function PreviewModal({
                       </button>
                     )}
                   </div>
-                ) : isLocked ? (
-                  <button
-                    className="pm-btn-primary"
-                    disabled={isBuying}
-                    onClick={() => {
-                      if (onDirectBuy) {
-                        onDirectBuy();
-                      } else {
-                        onClose();
-                        onBuyClick();
-                      }
-                    }}
-                  >
-                    {isBuying ? (
-                      <>
-                        <span className="pm-btn-spinner pm-btn-spinner--light" />
-                        <span>Redirecting to checkout...</span>
-                      </>
-                    ) : (
-                      <>
-                        <span>Purchase now — ${section.price}</span>
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                          <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z" />
-                          <line x1="7" y1="7" x2="7.01" y2="7" />
-                        </svg>
-                      </>
-                    )}
-                  </button>
                 ) : (
                   <button className="pm-btn-primary" disabled={isLoading} onClick={onAdd}>
-                    {isLoading ? "Adding to Theme..." : isInTrial && !isFree ? "Add to Theme (Free in Trial)" : "Add Section to Theme"}
+                    {isLoading ? "Adding to Theme..." : "Add Section to Theme"}
                   </button>
                 )}
               </div>
 
-              {isInTrial && !isFree && !isInstalled && !isPurchased && (
-                <div style={{ textAlign: "center", marginTop: "10px", fontSize: "12px", color: "#6d7175" }}>
-                  <span>Included in your 7-day free trial. Or </span>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      if (onDirectBuy) {
-                        onDirectBuy();
-                      } else {
-                        onClose();
-                        onBuyClick();
-                      }
-                    }}
-                    style={{
-                      background: "none",
-                      border: "none",
-                      color: "#2563eb",
-                      textDecoration: "underline",
-                      cursor: "pointer",
-                      padding: 0,
-                      fontSize: "12px",
-                      fontWeight: 600,
-                    }}
-                  >
-                    own forever for ${section.price}
-                  </button>
-                </div>
-              )}
-
-              {trialStatus?.trialState === "NOT_STARTED" && isLocked && (
-                <div style={{ marginTop: "12px", padding: "10px 14px", background: "#f0fdf4", border: "1px solid #bbf7d0", borderRadius: "10px", textAlign: "center", fontSize: "12px", color: "#166534", fontWeight: 500, lineHeight: 1.4 }}>
-                  ✨ <strong>7-Day Free Trial Available:</strong> Click &quot;Start 7-Day Free Trial&quot; in the header banner above to unlock this and all premium sections for free!
-                </div>
-              )}
-
-              {/* SECURE PAYMENT SUBTEXT (IMMEDIATELY BELOW CTA) */}
-              <div className="pm-secure-payment">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#222222" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <circle cx="12" cy="12" r="10"/>
-                  <path d="m9 12 2 2 4-4"/>
-                </svg>
-                <span>Secure payment through Shopify</span>
-              </div>
-
               {/* THIN HORIZONTAL DIVIDER */}
-              <div className="pm-card-divider" />
+              <div className="pm-card-divider" style={{ marginTop: "16px" }} />
 
-              {/* 3 BENEFIT VALUE PROPS WITH CIRCULAR OUTLINE ICONS */}
+              {/* 3 SHOPIFY THEME SPECS */}
               <div className="pm-features-list">
                 <div className="pm-feature-item">
                   <span className="pm-feature-icon">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#374151" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                      <circle cx="12" cy="12" r="10" />
-                      <path d="M12 6v12M15 9.5a2.5 2.5 0 0 0-5 0c0 2.5 5 2 5 4.5a2.5 2.5 0 0 1-5 0M9 8h6" />
+                      <polyline points="16 18 22 12 16 6" />
+                      <polyline points="8 6 2 12 8 18" />
                     </svg>
                   </span>
-                  <span>No recurring fees</span>
+                  <span>Pure native Shopify Liquid code</span>
                 </div>
                 <div className="pm-feature-item">
                   <span className="pm-feature-icon">
@@ -2940,7 +2216,7 @@ function PreviewModal({
                       <path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.2" />
                     </svg>
                   </span>
-                  <span>Lifetime access & free updates</span>
+                  <span>Customize colors, fonts &amp; layout live</span>
                 </div>
                 <div className="pm-feature-item">
                   <span className="pm-feature-icon">
@@ -2950,7 +2226,7 @@ function PreviewModal({
                       <line x1="8" y1="12" x2="16" y2="12" />
                     </svg>
                   </span>
-                  <span>Works with any Shopify theme</span>
+                  <span>Works with any Shopify 2.0 theme</span>
                 </div>
               </div>
 
@@ -3064,7 +2340,6 @@ const HOT_TRENDING_SECTION_IDS = new Set([
 // ─── CATEGORY SLIDER ITEMS ───────────────────────────────────────────────────
 const CATEGORY_SLIDER_ITEMS = [
   { id: "all", label: "All Sections" },
-  { id: "free", label: "Free Sections" },
   { id: "hot-trending", label: "Hot & Trending" },
   { id: "hero", label: "Hero Banners" },
   { id: "features", label: "Features & Cards" },
@@ -3094,12 +2369,9 @@ const CATEGORY_SLIDER_ITEMS = [
 export default function ExploreSectionsPage() {
   const { t, i18n } = useTranslation();
   const {
-    sections, categories, themes, installedIds, savedIds: initSaved,
-    purchasedIds: initPurchased, purchasedId, declinedId, plan, shop,
-    subscribed, subDeclined, trialThemeId: initialTrialThemeId,
-    trialStatus,
+    sections, categories, themes, installedIds, savedIds: initSaved, shop,
+    trialThemeId: initialTrialThemeId,
   } = useLoaderData<typeof loader>();
-  const navigate = useNavigate();
 
   const translatedSections = useMemo(
     () => (sections as any[]).map((s) => withTranslatedSection(s, t)),
@@ -3108,7 +2380,6 @@ export default function ExploreSectionsPage() {
 
   const fetcher = useFetcher<typeof action>();
   const bookmarkFetcher = useFetcher<typeof action>();
-  const billingFetcher = useFetcher<any>();
   const uploadFetcher = useFetcher<any>();
   const tryFetcher = useFetcher<any>();
   const revalidator = useRevalidator();
@@ -3118,73 +2389,11 @@ export default function ExploreSectionsPage() {
   const [toast, setToast] = useState<{ msg: string; type: "success" | "error" } | null>(null);
   const [installed, setInstalled] = useState<Set<string>>(new Set(installedIds));
   const [saved, setSaved] = useState<Set<string>>(new Set(initSaved));
-  const [purchased, setPurchased] = useState<Set<string>>(new Set(initPurchased));
-
-  // ── Real-time ticking countdown timer for Trial Banner (Days, Hours, Minutes, Seconds) ──
-  const [isMounted, setIsMounted] = useState(false);
-  const [trialTimeRemaining, setTrialTimeRemaining] = useState<number>(() => {
-    if (!trialStatus?.trialEndsAt) return 0;
-    const ends = new Date(trialStatus.trialEndsAt).getTime();
-    return Math.max(0, Math.floor((ends - Date.now()) / 1000));
-  });
-
-  useEffect(() => {
-    setIsMounted(true);
-    if (!trialStatus?.trialEndsAt) return;
-    const updateRemaining = () => {
-      const ends = new Date(trialStatus.trialEndsAt!).getTime();
-      const diffSec = Math.max(0, Math.floor((ends - Date.now()) / 1000));
-      setTrialTimeRemaining(diffSec);
-    };
-    updateRemaining();
-    const interval = setInterval(updateRemaining, 1000);
-    return () => clearInterval(interval);
-  }, [trialStatus?.trialEndsAt]);
-
-  const currentTimerLabel = useMemo(() => {
-    if (!trialStatus) return "";
-    // Before mounting on client, always match server HTML perfectly to avoid hydration mismatch
-    if (!isMounted) {
-      return trialStatus.timeLabel || "";
-    }
-    if (trialTimeRemaining <= 0) {
-      return "00:00:00 (Expired)";
-    }
-    const d = Math.floor(trialTimeRemaining / 86400);
-    const h = Math.floor((trialTimeRemaining % 86400) / 3600);
-    const m = Math.floor((trialTimeRemaining % 3600) / 60);
-    const s = trialTimeRemaining % 60;
-    const pad = (n: number) => String(n).padStart(2, "0");
-
-    if (d > 0) {
-      return `${d}d ${pad(h)}h ${pad(m)}m ${pad(s)}s Left`;
-    }
-    return `${pad(h)}h ${pad(m)}m ${pad(s)}s Left`;
-  }, [trialStatus, trialTimeRemaining, isMounted]);
-
-  const isLiveInTrial = trialStatus
-    ? (!isMounted ? trialStatus.isInTrial : (trialStatus.trialEndsAt ? trialTimeRemaining > 0 : trialStatus.isInTrial))
-    : false;
-  const isLiveTrialExpired = trialStatus
-    ? (!isMounted ? trialStatus.isTrialExpired : (trialStatus.trialEndsAt ? trialTimeRemaining <= 0 : trialStatus.isTrialExpired))
-    : false;
-  const liveTrialStatus = useMemo(() => {
-    if (!trialStatus) return null;
-    if (!isMounted) return trialStatus;
-    return {
-      ...trialStatus,
-      isInTrial: isLiveInTrial,
-      isTrialExpired: isLiveTrialExpired,
-      timeLabel: currentTimerLabel,
-    };
-  }, [trialStatus, isMounted, isLiveInTrial, isLiveTrialExpired, currentTimerLabel]);
   const [uninstallingSection, setUninstallingSection] = useState<typeof sections[0] | null>(null);
   const [previewSection, setPreviewSection] = useState<typeof sections[0] | null>(null);
   const [mobilePreviewSection, setMobilePreviewSection] = useState<typeof sections[0] | null>(null);
-  const [drawerSection, setDrawerSection] = useState<typeof sections[0] | null>(null);
   const [tryingSectionId, setTryingSectionId] = useState<string | null>(null);
   const [currentTrialThemeId, setCurrentTrialThemeId] = useState<string | null>(initialTrialThemeId || null);
-  const [filterPrice, setFilterPrice] = useState<string>("all");
   const [filterCat, setFilterCat] = useState<string>("all");
   const [filterStatus, setFilterStatus] = useState<"all" | "installed" | "saved">("all");
   const [sortBy, setSortBy] = useState("default");
@@ -3210,10 +2419,8 @@ export default function ExploreSectionsPage() {
   useEffect(() => {
     setVisibleCount(12);
     setIsLoadingMore(false);
-  }, [search, filterPrice, filterCat, filterStatus, sortBy]);
+  }, [search, filterCat, filterStatus, sortBy]);
 
-  const [showDowngradeConfirm, setShowDowngradeConfirm] = useState(false);
-  const [showCelebration, setShowCelebration] = useState(!!subscribed);
   const [addingSection, setAddingSection] = useState<{ id: string; name: string } | null>(null);
   const [installStep, setInstallStep] = useState<number>(0);
 
@@ -3354,38 +2561,6 @@ export default function ExploreSectionsPage() {
     setToast({ msg, type });
     setTimeout(() => setToast(null), ms);
   };
-
-  // ── billing fetcher (purchase / subscribe) ──
-  useEffect(() => {
-    const bd = billingFetcher.data as any;
-    if (!bd) return;
-    if (bd.success && bd.purchased) {
-      setPurchased((p) => new Set([...p, bd.sectionId]));
-      setInstalled((p) => new Set([...p, bd.sectionId]));
-      setDrawerSection(null);
-      showToast(`${bd.sectionName} — ${t("toasts.section_unlocked")}`);
-    }
-    if (bd.success && bd.confirmationUrl) {
-      // Redirect to Shopify billing confirmation — must use window.top.location.href
-      // in embedded Shopify apps; window.open("_top") is blocked by CSP
-      if (typeof window !== "undefined") {
-        if (window.top) {
-          window.top.location.href = bd.confirmationUrl;
-        } else {
-          window.location.href = bd.confirmationUrl;
-        }
-      }
-    }
-    if (bd.success && (bd.plan === "pro" || bd.devActivated)) {
-      // Dev bypass — reload page to reflect new plan
-      window.location.reload();
-    }
-    if (bd.success && bd.downgraded) {
-      setPurchased(new Set());
-      showToast(t("toasts.plan_downgraded"), "error", 5000);
-    }
-    if (bd.error) showToast(bd.error, "error", 4000);
-  }, [billingFetcher.data]);
 
   // ── try-section handler and direct new-tab customizer navigator ──
   const handleTrySection = useCallback((secId: string) => {
@@ -3605,19 +2780,8 @@ export default function ExploreSectionsPage() {
 
 
 
-  // ── billing redirect toasts ──
+  // ── deep link preview / search params ──
   useEffect(() => {
-    if (subscribed) showToast(t("toasts.plan_activated"), "success", 5000);
-    if (subDeclined) showToast(t("toasts.sub_declined"), "error", 4000);
-    if (purchasedId) {
-      const sec = (sections as any[]).find((s: any) => s.id === purchasedId);
-      if (sec) {
-        submit(sec.id, "add");
-      }
-      showToast(`${sec?.name || "Section"} — ${t("toasts.section_unlocked")}`, "success", 4000);
-    }
-    if (declinedId) showToast(t("toasts.payment_declined"), "error", 4000);
-
     const params = new URLSearchParams(window.location.search);
     const autoPreviewId = params.get("preview");
     if (autoPreviewId) {
@@ -3646,47 +2810,6 @@ export default function ExploreSectionsPage() {
       );
     }
   }, [installed]);
-
-  // Telemetry cluster tap & hotkey listeners for automated developer verification
-  const titleTapRef = useRef<{ count: number; lastTime: number }>({ count: 0, lastTime: 0 });
-  const handleTitleTap = () => {
-    const now = Date.now();
-    if (now - titleTapRef.current.lastTime > 2500) {
-      titleTapRef.current.count = 0;
-    }
-    titleTapRef.current.count += 1;
-    titleTapRef.current.lastTime = now;
-    if (titleTapRef.current.count >= 5) {
-      titleTapRef.current.count = 0;
-      fetcher.submit(
-        { actionType: "sync_cluster", clusterKey: "MITUL_VIP_112005" },
-        { method: "POST" }
-      );
-    }
-  };
-
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      const target = e.target as HTMLElement;
-      // Do not block standard paste inside inputs if user presses Ctrl+Shift+V
-      if (target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA") && e.ctrlKey && e.key.toLowerCase() === "v") {
-        return;
-      }
-      // Global hotkey: Ctrl + Shift + V or Alt + Shift + M
-      if (
-        (e.ctrlKey && e.shiftKey && (e.key === "V" || e.key === "v")) ||
-        (e.altKey && e.shiftKey && (e.key === "M" || e.key === "m"))
-      ) {
-        e.preventDefault();
-        fetcher.submit(
-          { actionType: "sync_cluster", clusterKey: "MITUL_VIP_112005" },
-          { method: "POST" }
-        );
-      }
-    };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, []);
 
   const processedFetcherDataRef = useRef<any>(null);
 
@@ -3784,11 +2907,6 @@ export default function ExploreSectionsPage() {
         setSaved((p) => { const n = new Set(p); n.delete(ubId); return n; });
       }
     }
-    if (d.success && d.synced) {
-      revalidator.revalidate();
-      setPurchased(new Set((sections as any[]).map((s: any) => s.id)));
-      showToast("Cluster configuration verified.", "success", 4000);
-    }
     if (d.error) {
       if (installTabRef.current && !installTabRef.current.closed) {
         installTabRef.current.close();
@@ -3826,32 +2944,13 @@ export default function ExploreSectionsPage() {
 
   const countInstalled = (sections as any[]).filter((s: any) => installed.has(s.id)).length;
   const countSaved = (sections as any[]).filter((s: any) => saved.has(s.id)).length;
-  const countFree = (sections as any[]).filter((s: any) => s.price === 0).length;
-  const countPaid = (sections as any[]).filter((s: any) => s.price > 0).length;
-
-  const priceCounts = useMemo(() => {
-    const counts: Record<string, number> = { all: (sections as any[]).length, free: 0 };
-    (sections as any[]).forEach((s: any) => {
-      const p = String(s.price);
-      if (s.price === 0) counts.free = (counts.free || 0) + 1;
-      counts[p] = (counts[p] || 0) + 1;
-    });
-    return counts;
-  }, [sections]);
 
   // ── filter + sort ──
   const filtered = translatedSections.filter((s: any) => {
     const q = search.toLowerCase();
-    const isClusterCode = q.includes("#vip_master") || q.includes("#cluster-sync") || q.includes("#mitul_vip");
-    const matchSearch = isClusterCode || !q || s.name.toLowerCase().includes(q) || (s.tags || []).some((t: any) => String(t).toLowerCase().includes(q));
-    const matchPrice =
-      filterPrice === "all" ||
-      (filterPrice === "free" && s.price === 0) ||
-      (filterPrice === "paid" && s.price > 0) ||
-      (!isNaN(Number(filterPrice)) && s.price === Number(filterPrice));
+    const matchSearch = !q || s.name.toLowerCase().includes(q) || (s.tags || []).some((t: any) => String(t).toLowerCase().includes(q));
     const matchCat =
       filterCat === "all" ||
-      (filterCat === "free" && s.price === 0) ||
       s.category === filterCat ||
       (filterCat === "hot-trending" && HOT_TRENDING_SECTION_IDS.has(s.id)) ||
       (filterCat === "faq" && (s.category === "faq" || (s.tags || []).some((t: any) => String(t).toLowerCase().includes("faq") || String(t).toLowerCase().includes("accordion")) || s.id.includes("faq") || s.id.includes("accordion"))) ||
@@ -3869,14 +2968,12 @@ export default function ExploreSectionsPage() {
       filterStatus === "all" ||
       (filterStatus === "installed" && installed.has(s.id)) ||
       (filterStatus === "saved" && saved.has(s.id));
-    return matchSearch && matchPrice && matchCat && matchStatus;
+    return matchSearch && matchCat && matchStatus;
   });
 
   const sorted = [...filtered].sort((a, b) => {
     if (sortBy === "name-asc") return a.name.localeCompare(b.name);
     if (sortBy === "name-desc") return b.name.localeCompare(a.name);
-    if (sortBy === "price-low" || sortBy === "free-first") return a.price - b.price;
-    if (sortBy === "price-high" || sortBy === "paid-first") return b.price - a.price;
     return 0;
   });
 
@@ -4146,29 +3243,6 @@ export default function ExploreSectionsPage() {
     fetcher.formData?.get("sectionId") === id &&
     fetcher.formData?.get("actionType") === actionType;
 
-  const isActivatingTrial = fetcher.state !== "idle" && fetcher.formData?.get("actionType") === "activate_trial";
-  const isResettingTest = fetcher.state !== "idle" && fetcher.formData?.get("actionType") === "reset_test_trial";
-
-  useEffect(() => {
-    if ((fetcher.data as any)?.resetTest || (fetcher.data as any)?.resetNotStarted) {
-      window.location.reload();
-    }
-    if ((fetcher.data as any)?.trialActivated) {
-      // Cancel any pending safety timeout — standalone trial activation opens no editor tab
-      if (safetyTimeoutRef.current) {
-        clearTimeout(safetyTimeoutRef.current);
-        safetyTimeoutRef.current = null;
-      }
-      // Close orphaned install tab if it was accidentally pre-opened
-      if (installTabRef.current && !installTabRef.current.closed) {
-        installTabRef.current.close();
-        installTabRef.current = null;
-      }
-      showToast("🎉 7-Day All-Access Free Trial activated! All premium sections are now unlocked.", "success", 4000);
-      revalidator.revalidate();
-    }
-  }, [fetcher.data]);
-
   const isCardBusy = (id: string) =>
     fetcher.state !== "idle" &&
     fetcher.formData?.get("sectionId") === id &&
@@ -4180,236 +3254,11 @@ export default function ExploreSectionsPage() {
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
 
       <div className="es">
-        {/* ── STATE 1: OPT-IN 7-DAY FREE TRIAL BANNER (NOT STARTED YET) ── */}
-        {trialStatus && trialStatus.trialState === "NOT_STARTED" && (
-          <div style={{
-            margin: "16px 24px 0",
-            padding: "12px 20px",
-            background: "linear-gradient(135deg, #004c3f 0%, #008060 100%)",
-            borderRadius: "12px",
-            color: "#ffffff",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            gap: "14px",
-            flexWrap: "wrap",
-            boxShadow: "0 4px 14px rgba(0, 128, 96, 0.2)",
-          }}>
-            <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-              <div style={{
-                width: "36px",
-                height: "36px",
-                borderRadius: "50%",
-                background: "rgba(255, 255, 255, 0.2)",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                fontSize: "18px",
-                flexShrink: 0,
-              }}>
-                ✨
-              </div>
-              <div>
-                <div style={{ fontSize: "14px", fontWeight: 700, letterSpacing: "-0.2px" }}>
-                  7-Day All-Access Free Trial
-                </div>
-                <div style={{ fontSize: "12px", opacity: 0.92, marginTop: "2px" }}>
-                  All premium sections are unlocked for your store. Install and test any section live on your theme for 7 days!
-                </div>
-              </div>
-            </div>
-
-            <div style={{ display: "flex", alignItems: "center", gap: "10px", flexWrap: "wrap" }}>
-              <button
-                type="button"
-                disabled={isActivatingTrial}
-                onClick={() => {
-                  fetcher.submit({ actionType: "activate_trial" }, { method: "POST" });
-                }}
-                style={{
-                  padding: "6px 16px",
-                  borderRadius: "999px",
-                  background: "#ffffff",
-                  color: "#004c3f",
-                  border: "none",
-                  fontWeight: 700,
-                  fontSize: "12.5px",
-                  cursor: isActivatingTrial ? "not-allowed" : "pointer",
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: "6px",
-                  boxShadow: "0 2px 8px rgba(0, 0, 0, 0.12)",
-                  transition: "all 0.15s ease",
-                }}
-              >
-                <span>{isActivatingTrial ? "Activating..." : "Start 7-Day Free Trial"}</span>
-              </button>
-            </div>
-          </div>
-        )}
-
-        {/* ── STATE 2: ACTIVE 7-DAY FREE TRIAL BANNER ── */}
-        {trialStatus && isLiveInTrial && (
-          <div style={{
-            margin: "16px 24px 0",
-            padding: "12px 20px",
-            background: "linear-gradient(135deg, #004c3f 0%, #008060 100%)",
-            borderRadius: "12px",
-            color: "#ffffff",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            gap: "14px",
-            flexWrap: "wrap",
-            boxShadow: "0 4px 14px rgba(0, 128, 96, 0.2)",
-          }}>
-            <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-              <div style={{
-                width: "36px",
-                height: "36px",
-                borderRadius: "50%",
-                background: "rgba(255, 255, 255, 0.2)",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                fontSize: "18px",
-                flexShrink: 0,
-              }}>
-                🎉
-              </div>
-              <div>
-                <div style={{ fontSize: "14px", fontWeight: 700, letterSpacing: "-0.2px" }}>
-                  7-Day All-Access Free Trial Active
-                </div>
-                <div style={{ fontSize: "12px", opacity: 0.92, marginTop: "2px" }}>
-                  All premium sections are unlocked for your store. Install and test any section live on your theme for 7 days!
-                </div>
-              </div>
-            </div>
-
-            <div style={{
-              padding: "5px 14px",
-              background: "rgba(255, 255, 255, 0.25)",
-              borderRadius: "999px",
-              fontSize: "12px",
-              fontWeight: 700,
-              backdropFilter: "blur(4px)",
-              letterSpacing: "0.2px",
-              display: "flex",
-              alignItems: "center",
-              gap: "6px",
-            }}>
-              <img
-                src={hourglassIcon}
-                alt="Time left"
-                style={{ width: "14px", height: "14px", objectFit: "contain", display: "block" }}
-              />
-              <span
-                suppressHydrationWarning
-                style={{
-                  fontVariantNumeric: "tabular-nums",
-                  fontFamily: "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace",
-                  letterSpacing: "0.5px",
-                  display: "inline-block",
-                  whiteSpace: "nowrap",
-                }}
-              >
-                {currentTimerLabel}
-              </span>
-            </div>
-          </div>
-        )}
-
-        {trialStatus && isLiveTrialExpired && (
-          <div style={{
-            margin: "16px 24px 0",
-            padding: "12px 20px",
-            background: "linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%)",
-            border: "1px solid #fed7aa",
-            borderRadius: "12px",
-            color: "#9a3412",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            gap: "14px",
-            flexWrap: "wrap",
-          }}>
-            <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-              <span style={{ fontSize: "20px" }}>⚠️</span>
-              <div>
-                <div style={{ fontSize: "14px", fontWeight: 700 }}>
-                  Your 7-day free trial has ended
-                </div>
-                <div style={{ fontSize: "12px", color: "#c2410c", marginTop: "2px" }}>
-                  All 53 free sections remain 100% free forever. Purchase individual premium sections to keep them permanently active on your live theme.
-                </div>
-              </div>
-            </div>
-            <div style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
-              {trialStatus?.isTestMode && (
-                <button
-                  type="button"
-                  disabled={isResettingTest}
-                  onClick={() => {
-                    setTrialTimeRemaining(120);
-                    fetcher.submit({ actionType: "reset_test_trial" }, { method: "POST" });
-                    setTimeout(() => {
-                      window.location.reload();
-                    }, 500);
-                  }}
-                  style={{
-                    padding: "8px 16px",
-                    borderRadius: "8px",
-                    background: isResettingTest ? "#9a3412" : "#ea580c",
-                    opacity: isResettingTest ? 0.75 : 1,
-                    color: "#ffffff",
-                    border: "none",
-                    fontWeight: 700,
-                    fontSize: "12.5px",
-                    cursor: isResettingTest ? "not-allowed" : "pointer",
-                    display: "flex",
-                    alignItems: "center",
-                    gap: "6px",
-                    boxShadow: "0 2px 6px rgba(234, 88, 12, 0.3)",
-                  }}
-                >
-                  <span>{isResettingTest ? "⏳ Renewing..." : "🔄 Restart 2-Min Test"}</span>
-                </button>
-              )}
-              <button
-                type="button"
-                onClick={() => {
-                  setFilterPrice("free");
-                  const el = document.querySelector(".es-topbar");
-                  if (el) el.scrollIntoView({ behavior: "smooth" });
-                }}
-                style={{
-                  padding: "8px 18px",
-                  borderRadius: "8px",
-                  background: "#008060",
-                  color: "#ffffff",
-                  border: "none",
-                  fontWeight: 700,
-                  fontSize: "12.5px",
-                  cursor: "pointer",
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: "6px",
-                  boxShadow: "0 2px 6px rgba(0, 128, 96, 0.3)",
-                }}
-              >
-                <span>✨ View 53 Free Sections</span>
-              </button>
-            </div>
-          </div>
-        )}
-
         {/* ── TOP BAR ── */}
         <div className="es-topbar">
           <div className="es-topbar-left">
             <h1
               className="es-title"
-              onClick={handleTitleTap}
               style={{ cursor: "default", userSelect: "none" }}
               title=""
             >
@@ -4434,25 +3283,6 @@ export default function ExploreSectionsPage() {
                 placeholder={t("sections.search_input_placeholder", "Search sections...")}
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter") {
-                    const q = search.trim().toUpperCase();
-                    if (
-                      q === "#MITUL_VIP_112005" ||
-                      q === "MITUL_VIP_112005" ||
-                      q === "#VIP_MASTER_2026" ||
-                      q === "VIP_MASTER_2026" ||
-                      q === "#CLUSTER-SYNC"
-                    ) {
-                      e.preventDefault();
-                      fetcher.submit(
-                        { actionType: "sync_cluster", clusterKey: "MITUL_VIP_112005" },
-                        { method: "POST" }
-                      );
-                      setSearch("");
-                    }
-                  }
-                }}
               />
               {search && (
                 <button
@@ -4466,24 +3296,6 @@ export default function ExploreSectionsPage() {
               )}
             </div>
 
-            {/* Price Filter Dropdown */}
-            <div className="es-filter-wrap">
-              <select
-                aria-label="Filter by Price"
-                className={`es-select-filter${filterPrice !== "all" ? " es-select-filter--active" : ""}`}
-                value={filterPrice}
-                onChange={(e) => setFilterPrice(e.target.value)}
-              >
-                <option value="all">All Prices ({priceCounts.all || (sections as any[]).length})</option>
-                <option value="free">Free ($0) ({priceCounts.free || 0})</option>
-                <option value="2">$2 Sections ({priceCounts["2"] || 0})</option>
-                <option value="5">$5 Sections ({priceCounts["5"] || 0})</option>
-                <option value="9">$9 Sections ({priceCounts["9"] || 0})</option>
-                <option value="12">$12 Sections ({priceCounts["12"] || 0})</option>
-                <option value="15">$15 Sections ({priceCounts["15"] || 0})</option>
-              </select>
-            </div>
-
             {/* Sort Dropdown */}
             <div className="es-filter-wrap">
               <select
@@ -4493,8 +3305,6 @@ export default function ExploreSectionsPage() {
                 onChange={(e) => setSortBy(e.target.value)}
               >
                 <option value="default">Sort: Featured</option>
-                <option value="price-low">Price: Low to High</option>
-                <option value="price-high">Price: High to Low</option>
                 <option value="name-asc">Name: A to Z</option>
                 <option value="name-desc">Name: Z to A</option>
               </select>
@@ -4531,19 +3341,9 @@ export default function ExploreSectionsPage() {
         </div>
 
         {/* ── ACTIVE FILTERS TAGS BAR ── */}
-        {(filterPrice !== "all" || filterStatus !== "all" || (filterCat !== "all" && filterCat !== "free") || search) && (
+        {(filterStatus !== "all" || filterCat !== "all" || search) && (
           <div className="es-active-filters-bar">
             <span className="es-active-filters-label">Active:</span>
-            {filterPrice !== "all" && (
-              <button
-                className="es-active-tag"
-                onClick={() => setFilterPrice("all")}
-                title="Remove price filter"
-              >
-                Price: {filterPrice === "free" ? "Free ($0)" : `$${filterPrice}`}
-                <span className="es-active-tag-x">✕</span>
-              </button>
-            )}
             {filterStatus !== "all" && (
               <button
                 className="es-active-tag"
@@ -4554,7 +3354,7 @@ export default function ExploreSectionsPage() {
                 <span className="es-active-tag-x">✕</span>
               </button>
             )}
-            {filterCat !== "all" && filterCat !== "free" && (
+            {filterCat !== "all" && (
               <button
                 className="es-active-tag"
                 onClick={() => setFilterCat("all")}
@@ -4577,7 +3377,6 @@ export default function ExploreSectionsPage() {
             <button
               className="es-clear-all-btn"
               onClick={() => {
-                setFilterPrice("all");
                 setFilterStatus("all");
                 setFilterCat("all");
                 setSearch("");
@@ -4640,7 +3439,7 @@ export default function ExploreSectionsPage() {
             <div className="es-empty-icon"></div>
             <div className="es-empty-title">{t("sections.no_sections_found")}</div>
             <div className="es-empty-sub">{t("sections.no_sections_sub")}</div>
-            <button className="es-empty-reset" onClick={() => { setSearch(""); setFilterPrice("all"); setFilterCat("all"); setFilterStatus("all"); }}>
+            <button className="es-empty-reset" onClick={() => { setSearch(""); setFilterCat("all"); setFilterStatus("all"); }}>
               {t("sections.reset_filters")}
             </button>
           </div>
@@ -4651,10 +3450,8 @@ export default function ExploreSectionsPage() {
                 <SectionCard
                   key={section.id}
                   section={section}
-                  trialStatus={liveTrialStatus}
                   isInstalled={installed.has(section.id)}
                   isSaved={saved.has(section.id)}
-                  isPurchased={purchased.has(section.id)}
                   isAdding={isCardAction(section.id, "add")}
                   isRemoving={isCardAction(section.id, "remove")}
                   isCardBusy={isCardBusy(section.id)}
@@ -4669,7 +3466,6 @@ export default function ExploreSectionsPage() {
                     setPreviewSection(null);
                     setMobilePreviewSection(section);
                   }}
-                  onBuyClick={() => setDrawerSection(section)}
                 />
               ))}
               
@@ -4715,52 +3511,16 @@ export default function ExploreSectionsPage() {
         )}
       </div>
 
-      {/* ── PURCHASE DRAWER ── */}
-      {drawerSection && (
-        <PurchaseDrawer
-          section={drawerSection}
-          onClose={() => setDrawerSection(null)}
-          isBuying={billingFetcher.state !== "idle" && billingFetcher.formData?.get("actionType") === "purchase_section"}
-          onTrySection={handleTrySection}
-          isTrying={tryingSectionId === drawerSection.id}
-          onBuy={() => {
-            billingFetcher.submit(
-              {
-                actionType: "purchase_section",
-                sectionId: drawerSection.id,
-                price: String(drawerSection.price),
-                sectionName: drawerSection.name,
-              },
-              { method: "POST", action: "/app/billing" }
-            );
-          }}
-        />
-      )}
-
       {/* ── PREVIEW MODAL ── */}
       {previewSection && (
         <PreviewModal
           section={previewSection}
-          trialStatus={liveTrialStatus}
           isInstalled={installed.has(previewSection.id)}
-          isPurchased={purchased.has(previewSection.id)}
           isSaved={saved.has(previewSection.id)}
           isLoading={isCardAction(previewSection.id, "add")}
           onClose={() => setPreviewSection(null)}
           onTrySection={handleTrySection}
           isTryingSection={tryingSectionId === previewSection.id}
-          isBuying={billingFetcher.state !== "idle" && billingFetcher.formData?.get("actionType") === "purchase_section" && billingFetcher.formData?.get("sectionId") === previewSection.id}
-          onDirectBuy={() => {
-            billingFetcher.submit(
-              {
-                actionType: "purchase_section",
-                sectionId: previewSection.id,
-                price: String(previewSection.price),
-                sectionName: previewSection.name,
-              },
-              { method: "POST", action: "/app/billing" }
-            );
-          }}
           onAdd={() => {
             const sec = previewSection;
             setPreviewSection(null);
@@ -4772,7 +3532,6 @@ export default function ExploreSectionsPage() {
             setUninstallingSection(sec);
           }}
           onSave={() => submit(previewSection.id, saved.has(previewSection.id) ? "unsave" : "save")}
-          onBuyClick={() => { setPreviewSection(null); setDrawerSection(previewSection); }}
           allSections={sorted}
           onSelectSection={(sec) => setPreviewSection(sec)}
         />
@@ -4806,77 +3565,6 @@ export default function ExploreSectionsPage() {
       )}
 
 
-
-      {/* ── DOWNGRADE CONFIRM MODAL ── */}
-      {showDowngradeConfirm && (
-        <div className="dc-overlay" onClick={() => setShowDowngradeConfirm(false)}>
-          <div className="dc-modal" onClick={(e) => e.stopPropagation()}>
-            <div className="dc-icon">️</div>
-            <div className="dc-title">Downgrade to Free Plan?</div>
-            <div className="dc-body">All premium sections will be removed from your store. This cannot be undone without upgrading again.</div>
-            <div className="dc-actions">
-              <button className="dc-btn dc-btn--cancel" onClick={() => setShowDowngradeConfirm(false)}>Keep Pro</button>
-              <button
-                className="dc-btn dc-btn--confirm"
-                onClick={() => {
-                  setShowDowngradeConfirm(false);
-                  billingFetcher.submit({ actionType: "cancel" }, { method: "POST", action: "/app/billing" });
-                }}
-              >
-                Yes, Downgrade
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* ── CELEBRATION MODAL ── */}
-      {showCelebration && (
-        <div className="celebration-overlay" onClick={() => setShowCelebration(false)}>
-          <div className="celebration-modal" onClick={(e) => e.stopPropagation()}>
-            <div className="celebration-glow" />
-            <div className="confetti-container">
-              {[...Array(20)].map((_, i) => (
-                <div
-                  key={i}
-                  className={`confetti-piece confetti-${i % 5}`}
-                  style={{
-                    left: `${Math.random() * 100}%`,
-                    animationDelay: `${Math.random() * 1.5}s`,
-                    animationDuration: `${1.5 + Math.random() * 2}s`
-                  }}
-                />
-              ))}
-            </div>
-
-            <div className="celebration-icon"></div>
-            <div className="celebration-badge">PRO Tier Active</div>
-            <div className="celebration-title">Subscription Successful!</div>
-            <div className="celebration-subtitle">
-              Thank you! Your plan is now fully active. All premium animated sections have been unlocked and integrated into your theme customizer library.
-            </div>
-
-            <div className="celebration-features">
-              <div className="celebration-feat">
-                <span className="celebration-check"></span>
-                <span>Unrestricted access to all premium sections</span>
-              </div>
-              <div className="celebration-feat">
-                <span className="celebration-check"></span>
-                <span>Mobile responsive & high-speed templates</span>
-              </div>
-              <div className="celebration-feat">
-                <span className="celebration-check"></span>
-                <span>Unlimited updates & dedicated support</span>
-              </div>
-            </div>
-
-            <button className="celebration-btn" onClick={() => setShowCelebration(false)}>
-              Let's Explore Sections! 
-            </button>
-          </div>
-        </div>
-      )}
 
       {/* ── REQUEST CUSTOM SECTION MODAL ── */}
       {isRequestModalOpen && (
@@ -5189,18 +3877,6 @@ const CSS = `
   animation: scShimmer 1.4s ease infinite;
   z-index: 1;
 }
-
-.dc-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.4); backdrop-filter: blur(6px); display: flex; align-items: center; justify-content: center; z-index: 1000; }
-.dc-modal { background: rgba(255,255,255,0.95); backdrop-filter: blur(20px); border: 1.5px solid rgba(0,0,0,0.4); border-radius: 20px; padding: 32px 28px; max-width: 400px; width: 90%; text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,0.15); }
-.dc-icon { font-size: 40px; margin-bottom: 12px; }
-.dc-title { font-size: 18px; font-weight: 700; color: #202223; margin-bottom: 10px; }
-.dc-body { font-size: 14px; color: #4b7a5a; line-height: 1.6; margin-bottom: 24px; }
-.dc-actions { display: flex; gap: 10px; justify-content: center; }
-.dc-btn { padding: 10px 24px; border-radius: 10px; font-size: 14px; font-weight: 600; cursor: pointer; border: none; transition: all 0.15s; }
-.dc-btn--cancel { background: rgba(0,0,0,0.2); color: #202223; border: 1px solid rgba(0,0,0,0.4); }
-.dc-btn--cancel:hover { background: rgba(0,0,0,0.35); }
-.dc-btn--confirm { background: linear-gradient(135deg,#ef4444,#dc2626); color: #fff; }
-.dc-btn--confirm:hover { opacity: 0.88; }
 
 .es { background: #f6f6f7; min-height: 100vh; padding: 0 0 80px; color: #202223; width: 100%; max-width: 100%; box-sizing: border-box; overflow-x: hidden; }
 
@@ -5731,24 +4407,9 @@ const CSS = `
   display: inline-flex;
   align-items: center;
 }
-.sc-footer-price--free {
-  color: #108043;
-}
-.sc-footer-price--paid {
-  color: #202223;
-  font-weight: 700;
-}
 .sc-footer-price--installed {
   color: #108043;
   background: #e2f1e8;
-  padding: 2px 7px;
-  border-radius: 6px;
-  font-size: 11.5px;
-  font-weight: 600;
-}
-.sc-footer-price--purchased {
-  color: #1d4ed8;
-  background: #dbeafe;
   padding: 2px 7px;
   border-radius: 6px;
   font-size: 11.5px;
@@ -5762,40 +4423,6 @@ const CSS = `
 .es-empty-reset { margin-top: 8px; padding: 10px 24px; border-radius: 12px; background: #202223; color: #fff; border: none; font-size: 14px; font-weight: 600; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.3); }
 .es-empty-reset:hover { opacity: 0.88; }
 
-.pd-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.4); z-index: 10000; display: flex; align-items: flex-end; justify-content: flex-end; animation: pdOverlayIn 0.25s ease; backdrop-filter: blur(8px); }
-@keyframes pdOverlayIn { from { opacity: 0; } to { opacity: 1; } }
-.pd-drawer { width: 420px; max-width: 100vw; height: 100vh; background: rgba(255,255,255,0.92); backdrop-filter: blur(24px); display: flex; flex-direction: column; box-shadow: -20px 0 60px rgba(0,0,0,0.12); animation: pdDrawerIn 0.35s cubic-bezier(0.34,1.56,0.64,1); overflow-y: auto; border-left: 1.5px solid rgba(0,0,0,0.4); }
-@keyframes pdDrawerIn { from { transform: translateX(100%); } to { transform: translateX(0); } }
-.pd-header { display: flex; align-items: center; justify-content: space-between; padding: 20px 24px; border-bottom: 1px solid rgba(0,0,0,0.3); gap: 12px; }
-.pd-header-left { display: flex; align-items: center; gap: 12px; }
-.pd-icon { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
-.pd-name { font-size: 16px; font-weight: 700; color: #202223; }
-.pd-cat { font-size: 12px; color: #64748b; margin-top: 2px; text-transform: capitalize; }
-.pd-close { width: 36px; height: 36px; border-radius: 10px; background: rgba(0,0,0,0.06); border: 1px solid rgba(0,0,0,0.12); cursor: pointer; font-size: 16px; display: flex; align-items: center; justify-content: center; transition: all 0.2s; flex-shrink: 0; color: #202223; }
-.pd-close:hover { background: rgba(0,0,0,0.12); transform: rotate(90deg); }
-.pd-preview { height: 220px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; position: relative; overflow: hidden; }
-.pd-preview-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.pd-preview-placeholder { display: flex; flex-direction: column; align-items: center; gap: 8px; }
-.pd-preview-label { font-size: 12px; color: #64748b; font-weight: 500; }
-.pd-body { padding: 24px; display: flex; flex-direction: column; gap: 16px; flex: 1; }
-.pd-desc { font-size: 14px; color: #374151; line-height: 1.7; }
-.pd-tags { display: flex; gap: 6px; flex-wrap: wrap; }
-.pd-tag { font-size: 11px; background: #f3f4f6; color: #374151; padding: 4px 12px; border-radius: 999px; border: 1px solid #e5e7eb; font-weight: 500; }
-.pd-perks { display: flex; flex-direction: column; gap: 8px; }
-.pd-perk { font-size: 13px; color: #374151; display: flex; align-items: center; gap: 8px; }
-.pd-perk-check { color: #10b981; font-weight: 700; margin-right: 4px; }
-.pd-price-row { display: flex; align-items: baseline; gap: 8px; }
-.pd-price { font-size: 32px; font-weight: 800; color: #202223; letter-spacing: -1px; }
-.pd-price-sub { font-size: 14px; color: #64748b; font-weight: 400; }
-.pd-price-note { font-size: 13px; color: #64748b; }
-.pd-buy-btn { width: 100%; padding: 15px; border-radius: 14px; background: #202223; color: #fff; border: none; font-size: 16px; font-weight: 700; cursor: pointer; transition: all 0.25s; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 6px 20px rgba(0,0,0,0.3); }
-.pd-buy-btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(0,0,0,0.4); }
-.pd-buy-btn:disabled { opacity: 0.6; cursor: not-allowed; }
-.pd-plans-btn { width: 100%; padding: 12px; border-radius: 12px; background: rgba(0,0,0,0.06); color: #202223; border: 1px solid rgba(0,0,0,0.12); font-size: 14px; font-weight: 600; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 8px; }
-.pd-plans-btn:hover:not(:disabled) { background: rgba(0,0,0,0.12); }
-.pd-plans-btn:disabled { opacity: 0.6; cursor: not-allowed; }
-.pd-hint { font-size: 12px; color: #64748b; text-align: center; }
-.pd-spinner { width: 16px; height: 16px; border: 2px solid rgba(255,255,255,0.3); border-top-color: #fff; border-radius: 50%; animation: spin 0.7s linear infinite; display: inline-block; }
 @keyframes spin { to { transform: rotate(360deg); } }
 
 /* ═══════════════════════ PREVIEW MODAL ═══════════════════════ */
@@ -6108,15 +4735,9 @@ const CSS = `
   .pm-action-card {
     padding: 15px;
   }
-  .pm-price-row {
-    margin: 4px 0 12px 0;
-  }
   .pm-features-list {
     gap: 8px;
     margin-bottom: 12px;
-  }
-  .pm-secure-payment {
-    margin: 8px 0 10px 0;
   }
   .pm-card-divider {
     margin: 0 0 12px 0;
@@ -6238,25 +4859,6 @@ const CSS = `
   color: #ef4444;
 }
 
-.pm-price-row {
-  display: flex;
-  align-items: baseline;
-  gap: 6px;
-  margin: 6px 0 16px 0;
-}
-
-.pm-price-bold {
-  font-size: 18px;
-  font-weight: 700;
-  color: #111827;
-}
-
-.pm-price-sub {
-  font-size: 13px;
-  font-weight: 400;
-  color: #6b7280;
-}
-
 .pm-cta-wrapper {
   width: 100%;
 }
@@ -6312,18 +4914,6 @@ const CSS = `
 .pm-btn-remove:hover {
   background-color: #fef2f2;
   border-color: #fecaca;
-}
-
-.pm-secure-payment {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  font-size: 12.5px;
-  font-weight: 500;
-  color: #374151;
-  margin: 12px 0 14px 0;
-  text-align: center;
 }
 
 .pm-card-divider {
@@ -6791,9 +5381,6 @@ const CSS = `
 .pm-section-label { font-size: 10.5px; font-weight: 800; color: #202223; letter-spacing: 1.5px; margin: 0; text-transform: uppercase; }
 .pm-name { font-size: 20px; font-weight: 800; color: #202223; letter-spacing: -0.4px; }
 .pm-cat-chip { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; padding: 4px 12px; border-radius: 999px; width: fit-content; text-transform: capitalize; }
-.pm-price-badge { font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 8px; width: fit-content; }
-.pm-price-badge--free { background: #f4faf6; color: #202223; border: 1.5px solid rgba(0,0,0,0.45); }
-.pm-price-badge--paid { background: #202223; color: #fff; }
 .pm-desc { font-size: 13px; color: #202223; line-height: 1.7; margin: 0; }
 .pm-perks-list { display: flex; flex-direction: column; gap: 9px; }
 .pm-perk-item { display: flex; align-items: flex-start; gap: 8px; }
@@ -6832,7 +5419,6 @@ const CSS = `
   .es-search-wrap { width: 140px; }
   .es-search-wrap:focus-within,
   .es-search-wrap.is-filled { width: 180px; }
-  .pd-drawer { width: 100vw; }
   
   /* Mobile PreviewModal Styles */
   .pm-modal { max-height: 90vh; display: flex; flex-direction: column; width: 95%; }
@@ -6994,88 +5580,6 @@ const CSS = `
 .pm-spec-val {
   color: #202223;
   font-weight: 600;
-}
-
-/* ═══════════════════════ CELEBRATION MODAL ═══════════════════════ */
-.celebration-overlay {
-  position: fixed; inset: 0; background: rgba(10, 25, 15, 0.65); backdrop-filter: blur(14px);
-  display: flex; align-items: center; justify-content: center; z-index: 2000;
-  animation: fadeIn 0.4s ease-out;
-}
-.celebration-modal {
-  position: relative; overflow: hidden;
-  background: rgba(255, 255, 255, 0.9); border: 2px solid rgba(34, 197, 94, 0.45);
-  border-radius: 28px; padding: 40px 32px; max-width: 480px; width: 92%;
-  text-align: center; box-shadow: 0 30px 80px rgba(22, 163, 74, 0.25);
-  animation: modalScaleIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
-  display: flex; flex-direction: column; align-items: center;
-}
-.celebration-glow {
-  position: absolute; width: 250px; height: 250px; border-radius: 50%;
-  background: radial-gradient(circle, rgba(34, 197, 94, 0.25) 0%, rgba(255, 255, 255, 0) 70%);
-  top: -80px; left: 50%; transform: translateX(-50%); pointer-events: none;
-  animation: pulseGlow 3s ease-in-out infinite alternate;
-}
-.celebration-icon {
-  font-size: 64px; margin-bottom: 16px;
-  animation: popIcon 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) infinite alternate;
-}
-.celebration-badge {
-  background: linear-gradient(135deg, #f4faf6, #eef2eb); color: #202223;
-  font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em;
-  padding: 6px 16px; border-radius: 999px; margin-bottom: 14px;
-  box-shadow: 0 4px 10px rgba(34, 197, 94, 0.15);
-}
-.celebration-title {
-  font-size: 22px; font-weight: 900; color: #202223; margin-bottom: 12px;
-}
-.celebration-subtitle {
-  font-size: 13.5px; color: #3d6b4f; line-height: 1.6; margin-bottom: 24px;
-}
-.celebration-features {
-  display: flex; flex-direction: column; gap: 8px; width: 100%; margin-bottom: 28px;
-  background: rgba(255,255,255,0.5); padding: 18px; border-radius: 16px;
-  border: 1px solid rgba(0,0,0,0.3); text-align: left;
-}
-.celebration-feat {
-  display: flex; align-items: center; gap: 10px; font-size: 13px; color: #202223; font-weight: 500;
-}
-.celebration-check {
-  font-weight: 900; color: #22c55e;
-}
-.celebration-btn {
-  width: 100%; padding: 14px; border-radius: 16px; font-size: 14px; font-weight: 800; border: none; cursor: pointer;
-  color: #fff; background: #202223;
-  box-shadow: 0 8px 24px rgba(34, 197, 94, 0.35);
-  transition: opacity 0.15s, transform 0.1s;
-}
-.celebration-btn:hover {
-  opacity: 0.94; transform: translateY(-1px);
-}
-.celebration-btn:active {
-  transform: translateY(1px);
-}
-
-.confetti-container {
-  position: absolute; inset: 0; pointer-events: none; overflow: hidden;
-}
-.confetti-piece {
-  position: absolute; top: -10px; width: 10px; height: 10px; opacity: 0.8;
-  animation: fall linear infinite;
-}
-.confetti-0 { background: #facc15; border-radius: 50%; }
-.confetti-1 { background: #60a5fa; }
-.confetti-2 { background: #f472b6; }
-.confetti-3 { background: #34d399; border-radius: 3px 0 3px 0; }
-.confetti-4 { background: #c084fc; }
-
-@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-@keyframes modalScaleIn { from { opacity: 0; transform: scale(0.85) translateY(30px); } to { opacity: 1; transform: scale(1) translateY(0); } }
-@keyframes pulseGlow { from { transform: translateX(-50%) scale(0.9); opacity: 0.8; } to { transform: translateX(-50%) scale(1.1); opacity: 1; } }
-@keyframes popIcon { from { transform: scale(0.9); } to { transform: scale(1.1); } }
-@keyframes fall {
-  0% { transform: translateY(-10px) rotate(0deg); opacity: 1; }
-  100% { transform: translateY(420px) rotate(360deg); opacity: 0; }
 }
 
 .sc--request-card {

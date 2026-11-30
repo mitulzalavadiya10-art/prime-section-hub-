@@ -21,7 +21,6 @@ import {
 import { authenticate } from "../shopify.server";
 import db from "../db.server";
 import { SECTIONS, Section } from "../data/sections";
-import { getShopPlan } from "../subscription.server";
 import { TEMPLATE_CATEGORIES } from "../data/templatesData";
 import { useTranslation } from "react-i18next";
 import { withTranslatedSection } from "../utils/sectionI18n";
@@ -159,15 +158,12 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
     return cachedData;
   }
 
-  const [saved, plan] = await Promise.all([
-    db.savedSection.findMany({
-      where: { shop },
-      orderBy: { savedAt: "desc" },
-    }),
-    getShopPlan(shop),
-  ]);
+  const saved = await db.savedSection.findMany({
+    where: { shop },
+    orderBy: { savedAt: "desc" },
+  });
 
-  const result = { saved, sections: SECTIONS, shop, plan };
+  const result = { saved, sections: SECTIONS, shop };
   return setCached(cacheKey, result, 60000);
 };
 
@@ -257,7 +253,6 @@ const FAQ_CATEGORY_IDS = [
   "instagram",
   "performance",
   "saved",
-  "billing",
 ] as const;
 
 const PRIVACY_SECTIONS: Array<{ num: string; title: string; content: string | string[] }> = [
@@ -268,7 +263,6 @@ const PRIVACY_SECTIONS: Array<{ num: string; title: string; content: string | st
       "Shopify Store Data: Your myshopify.com domain, shop name, owner email, and active theme details.",
       "App Activity & Section Data: Identifiers of installed sections, bookmarked/saved sections, and imported homepage templates.",
       "AI Studio Inputs: Product keywords, names, and text prompts submitted in AI Studio (processed statelessly to generate copy).",
-      "Billing & Subscription Data: Subscription plan tier (Free or Pro) and purchase status via Shopify's official Billing API.",
     ],
   },
   {
@@ -278,7 +272,7 @@ const PRIVACY_SECTIONS: Array<{ num: string; title: string; content: string | st
       "To inject, install, and update Liquid theme sections directly into your active Shopify theme files via Shopify Admin APIs.",
       "To maintain your bookmarked/saved sections library and custom configuration settings across theme changes.",
       "To generate AI promotional headlines, product benefit bullets, and marketing copy inside AI Studio.",
-      "To manage your plan features (Free vs Pro) and process customer support inquiries.",
+      "To deliver reliable merchant support and theme customization guidance.",
     ],
   },
   {
@@ -312,9 +306,8 @@ const TERMS_SECTIONS: Array<{ num: string; title: string; content: string | stri
     num: "2",
     title: "Service Description & License Grant",
     content: [
-      "Prime Section Hub grants you a non-exclusive, non-transferable, revocable license to access, download, and install our Liquid theme sections, homepage templates, and AI tools on the specific Shopify store where the App is installed.",
-      "Free sections are available to all installed stores at no cost.",
-      "Pro sections, templates, and premium AI features are unlocked via monthly Pro subscriptions or one-time section purchases.",
+      "Prime Section Hub grants you a non-exclusive, non-transferable, revocable license to access, download, and install our Liquid theme sections, homepage templates, conversion blocks, Instagram Reels features, and AI tools on the specific Shopify store where the App is installed.",
+      "All sections, templates, and AI tools inside Prime Section Hub are available to your installed Shopify store at no charge.",
     ],
   },
   {
@@ -328,10 +321,10 @@ const TERMS_SECTIONS: Array<{ num: string; title: string; content: string | stri
   },
   {
     num: "4",
-    title: "Shopify Billing & Charges",
+    title: "App Access & Availability",
     content: [
-      "All financial transactions, subscriptions, and one-time section unlocks are billed safely and transparently through Shopify's official Billing API.",
-      "Charges will appear directly on your regular monthly Shopify invoice.",
+      "All features inside Prime Section Hub are provided without monthly subscriptions, one-time charges, or hidden fees.",
+      "We do not process or require any payment or credit card details.",
     ],
   },
   {
@@ -341,8 +334,8 @@ const TERMS_SECTIONS: Array<{ num: string; title: string; content: string | stri
   },
   {
     num: "6",
-    title: "Uninstallation & Cancellation",
-    content: "You can cancel your subscription and stop using the App anytime by uninstalling Prime Section Hub from your Shopify Admin -> Apps menu. Recurring billing stops immediately upon uninstallation.",
+    title: "Uninstallation",
+    content: "You can stop using the App anytime by uninstalling Prime Section Hub from your Shopify Admin -> Apps menu.",
   },
 ];
 
@@ -552,9 +545,6 @@ export default function HelpPage() {
                                     <BlockStack gap="200">
                                       <InlineStack align="space-between" blockAlign="center">
                                         <Badge tone="info">{sec.category}</Badge>
-                                        <Badge tone={sec.tier === "free" ? "success" : "attention"}>
-                                          {sec.tier === "free" ? t("help.free_badge") : t("help.pro_badge")}
-                                        </Badge>
                                       </InlineStack>
 
                                       <h3
@@ -643,7 +633,7 @@ export default function HelpPage() {
 
                       {filteredFaqs.length === 0 ? (
                         <Text as="p" tone="subdued">
-                          {t("billing.no_matching_faq")}
+                          {t("help.no_matching_faq", { defaultValue: "No matching FAQs found." })}
                         </Text>
                       ) : (
                         <BlockStack gap="300">
@@ -801,9 +791,6 @@ export default function HelpPage() {
                     </Text>
                     <InlineStack gap="200">
                       <Badge tone="info">{translatedSection.category}</Badge>
-                      <Badge tone={translatedSection.tier === "free" ? "success" : "attention"}>
-                        {translatedSection.tier === "free" ? t("help.free_badge") : t("help.pro_badge")}
-                      </Badge>
                     </InlineStack>
                   </InlineStack>
 

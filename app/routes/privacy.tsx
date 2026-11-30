@@ -75,7 +75,6 @@ export default function PrivacyPolicy() {
                   <li><strong>Shop Metadata:</strong> Your Shopify shop domain (e.g., <code>your-store.myshopify.com</code>) and store name.</li>
                   <li><strong>Theme Access:</strong> Shopify API access tokens to safely inject Liquid theme sections into your Online Store 2.0 active theme.</li>
                   <li><strong>App Configuration State:</strong> Records of which specific theme sections you have bookmarked, saved, or installed.</li>
-                  <li><strong>Subscription Data:</strong> Your active recurring subscription plan tier (Free, Starter, Growth, or All Access) and related transaction identifiers provided securely by Shopify's Billing API.</li>
                 </ul>
               </section>
 
@@ -87,9 +86,8 @@ export default function PrivacyPolicy() {
                 <p>We use the collected store metadata exclusively to drive app features and deliver support:</p>
                 <ul>
                   <li><strong>Code Injection:</strong> To upload raw Liquid code files dynamically into your theme assets.</li>
-                  <li><strong>Section Management:</strong> To toggle the visibility of specific custom sections using native Shopify App Installation metafields.</li>
-                  <li><strong>Billing Authentication:</strong> To activate, process, or cancel subscriptions through Shopify's secure merchant payment API.</li>
-                  <li><strong>Support & Upgrades:</strong> To respond to your direct feature requests or customize sections according to your preferences.</li>
+                  <li><strong>Section Management:</strong> To track which sections you have added or bookmarked inside the app.</li>
+                  <li><strong>Support & Improvements:</strong> To respond to your direct feature requests or customize sections according to your preferences.</li>
                 </ul>
               </section>
 
@@ -126,10 +124,10 @@ export default function PrivacyPolicy() {
               <section id="data-retention" className="pv-section">
                 <h2>6. Retention & Uninstallation</h2>
                 <p>
-                  When you uninstall Prime Section Hub, we cleanly remove all traces of premium sections from your theme. 
+                  When you uninstall Prime Section Hub, you can manage or remove added section files from your theme anytime, and no recurring billing exists.
                 </p>
                 <p>
-                  Within <strong>48 hours</strong> of uninstallation, our system triggers an automated database deletion that permanently erases your shop session, subscription history, metadata, and configurations.
+                  Within <strong>48 hours</strong> of uninstallation, our system triggers an automated database deletion that permanently erases your shop session, metadata, and configurations.
                 </p>
               </section>
 

@@ -3,9 +3,7 @@ import { useLoaderData, useFetcher, useSearchParams, useNavigate } from "react-r
 import { useState, useEffect, useRef } from "react";
 import { authenticate, apiVersion } from "../shopify.server";
 import db from "../db.server";
-import { getShopPlan } from "../subscription.server";
 import { getCached, setCached, invalidateShopCache } from "../utils/cache.server";
-import { planCanAccess } from "../data/plans";
 import { SECTIONS } from "../data/sections";
 import { getFreeSectionConfig, getSectionDetails } from "../utils/freeSectionHelper.server";
 
@@ -192,7 +190,6 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
 
   try {
     const [
-      dbPlan,
       sub,
       dbIdeas,
       votes,
@@ -203,7 +200,6 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
       dbEnquiries,
       themeJson
     ] = await Promise.all([
-      getShopPlan(shop),
       db.shopSubscription.findUnique({
         where: { shop },
         select: { merchantEmail: true },
@@ -241,7 +237,7 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
       }).then((res) => (res.ok ? res.json() : null)).catch(() => null)
     ]);
 
-    plan = dbPlan;
+    plan = "all_access";
     if (sub?.merchantEmail) {
       email = sub.merchantEmail;
     }
@@ -927,11 +923,9 @@ export default function GrowPage() {
 
   // Custom section states
   const [reqDesc, setReqDesc] = useState("");
-  const [reqBudget, setReqBudget] = useState("$50 - $100");
 
   // Custom store setup states
   const [storeEnquiryDesc, setStoreEnquiryDesc] = useState("");
-  const [storeEnquiryBudget, setStoreEnquiryBudget] = useState("$1000 - $2500");
   const [storeEnquiryEmail, setStoreEnquiryEmail] = useState(email || "");
   const [storeEnquiryImage, setStoreEnquiryImage] = useState<string | null>(null);
 
@@ -1239,10 +1233,10 @@ export default function GrowPage() {
                         <path d="M20 6h-2.18c.11-.31.18-.65.18-1 0-1.66-1.34-3-3-3-1.05 0-1.96.54-2.5 1.35l-.5.67-.5-.68C10.96 2.54 10.05 2 9 2 7.34 2 6 3.34 6 5c0 .35.07.69.18 1H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-5-2c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zM9 4c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm11 15H4v-2h16v2zm0-5H4V8h5.08L7 10.78l1.6 1.2 2.22-2.98.54-.72.54.72 2.24 2.98 1.6-1.2L13.58 8H20v6z"/>
                       </svg>
                     </div>
-                    Claim Your Monthly <span className="green-text">Premium Template</span>
+                    Monthly <span className="green-text">Featured Section</span>
                   </h2>
                   <p className="panel-desc">
-                    Every month, we unlock a <strong>top-rated premium template</strong> completely free for all active merchants. Claim it once, and it's <span className="green-text">yours forever.</span> <span className="green-heart"></span>
+                    Every month, our design team spotlights a <strong>top-performing section layout</strong> for your store. Add it directly to your active theme in one click! <span className="green-heart"></span>
                   </p>
 
                   
@@ -1252,7 +1246,7 @@ export default function GrowPage() {
                       <svg className="timer-clock-icon" viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
                         <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/>
                       </svg>
-                      TIME REMAINING TO CLAIM
+                      NEXT FEATURED SPOTLIGHT IN
                     </span>
                     <div className="timer-countdown-row">
                       <div className="timer-digit-block">
@@ -1281,8 +1275,8 @@ export default function GrowPage() {
                   <div className="claim-action-wrapper">
                     {(hasClaimed || claimFetcher.data?.claimed) ? (
                       <div className="success-claimed-banner">
-                        <div className="success-badge-lbl"> CLAIM SUCCESSFULLY REGISTERED</div>
-                        <p>This premium section is unlocked for your store. It has been injected into your active theme.</p>
+                        <div className="success-badge-lbl">ADDED TO ACTIVE THEME</div>
+                        <p>This featured section has been added to your active theme and is ready to customize.</p>
                         {(claimFetcher.data?.deepLink || deepLink) && (
                           <a
                             href={claimFetcher.data?.deepLink || deepLink}
@@ -1302,7 +1296,7 @@ export default function GrowPage() {
                           className="claim-action-btn claim-action-btn--active"
                           disabled={claimFetcher.state !== "idle"}
                         >
-                          <span>{claimFetcher.state !== "idle" ? t("grow.registering_claim", "Registering Claim...") : `${t("grow.claim_your", "Claim Your")} ${t("grow.tab_free")}`}</span>
+                          <span>{claimFetcher.state !== "idle" ? t("grow.adding_featured", "Adding Section...") : t("grow.add_featured", "Add Featured Section to Theme")}</span>
                           <div className="btn-arrow-circle">
                             <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
                               <path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/>
@@ -1319,13 +1313,13 @@ export default function GrowPage() {
                       <svg className="tag-svg-icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
                         <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3zm-1 12.41l-3.7-3.7 1.41-1.41L11 11.59l4.59-4.59 1.41 1.41-6 6z"/>
                       </svg>
-                      No Hidden Charges
+                      0ms Theme Speed
                     </div>
                     <div className="claim-tag">
                       <svg className="tag-svg-icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
                         <path d="M18.5 7C16.4 7 14.6 8.3 13.5 10c-1.1-1.7-2.9-3-5-3C5 7 2.2 9.5 2 12.5 1.8 15.5 4.1 18 7.5 18c2.1 0 3.9-1.3 5-3 1.1 1.7 2.9 3 5 3 3.5 0 6.3-2.5 6.5-5.5.2-3-2.1-5.5-5.5-5.5zm-11 9c-2.2 0-4-1.8-4-4s1.8-4 4-4 4 1.8 4 4-1.8 4-4 4zm11 0c-2.2 0-4-1.8-4-4s1.8-4 4-4 4 1.8 4 4-1.8 4-4 4z"/>
                       </svg>
-                      Yours Forever
+                      1-Click Install
                     </div>
                   </div>
                 </div>
@@ -1336,7 +1330,7 @@ export default function GrowPage() {
                       <svg className="sparkle-svg" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" style={{ marginRight: "6px", display: "inline-block", verticalAlign: "middle" }}>
                         <path d="M12 2l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4-3.9-3.8 5.4-.8z"/>
                       </svg>
-                      MONTHLY SECTION REWARD
+                      FEATURED SECTION SPOTLIGHT
                     </span>
                   </div>
                   <div className="media-card-shadow">
@@ -1366,7 +1360,7 @@ export default function GrowPage() {
                           <svg viewBox="0 0 24 24" width="10" height="10" fill="currentColor" style={{ marginRight: "4px", display: "inline-block", verticalAlign: "middle" }}>
                             <path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/>
                           </svg>
-                          Premium Theme Section
+                          Native Liquid Section
                         </span>
                       </div>
                       <div style={{ marginTop: "12px" }}>
@@ -1929,7 +1923,7 @@ export default function GrowPage() {
                   Bespoke <span className="green-text">Section Requests</span>
                 </h2>
                 <p className="panel-desc" style={{ marginTop: "12px", marginBottom: "32px" }}>
-                  Have a highly specific custom section requirement or layout reference? Commission our expert liquid designers to build it custom for your theme at developer-friendly pricing.
+                  Have a highly specific custom section requirement or layout reference? Share your idea with our team so we can build it directly for your storefront theme.
                 </p>
               </div>
 
@@ -1957,7 +1951,7 @@ export default function GrowPage() {
                         return (
                           <div key={req.id} className="request-card-item">
                             <div className="header">
-                              <span className="budget">Budget: <strong>{req.budget}</strong></span>
+                              <span className="budget">Custom Section Request</span>
                               <span className={`badge-status ${req.status}`}>{req.status.toUpperCase()}</span>
                             </div>
                             {sectionName && (
@@ -1997,8 +1991,9 @@ export default function GrowPage() {
                     </svg>
                     Request a Custom Block
                   </h3>
-                  <requestFetcher.Form method="POST" className="standard-form" data-save-bar onReset={() => { setReqDesc(""); setReqBudget("$50 - $100"); }}>
+                  <requestFetcher.Form method="POST" className="standard-form" data-save-bar onReset={() => { setReqDesc(""); }}>
                     <input type="hidden" name="actionType" value="request" />
+                    <input type="hidden" name="budget" value="Custom Request" />
                     
                     <div className="field-group">
                       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
@@ -2015,22 +2010,6 @@ export default function GrowPage() {
                         onChange={(e) => setReqDesc(e.target.value)}
                         required
                       />
-                    </div>
-
-                    <div className="field-group">
-                      <label htmlFor="req-budget-id">Target Budget Range</label>
-                      <select
-                        id="req-budget-id"
-                        name="budget"
-                        className="budget-select"
-                        value={reqBudget}
-                        onChange={(e) => setReqBudget(e.target.value)}
-                      >
-                        <option value="$30 - $50">$30 - $50 (Basic layout/accordion)</option>
-                        <option value="$50 - $100">$50 - $100 (Advanced slider/marquee)</option>
-                        <option value="$100 - $200">$100 - $200 (Complex Reels / Video blocks)</option>
-                        <option value="Custom quote">Request custom developer quote</option>
-                      </select>
                     </div>
 
                     <button type="submit" className="submit-btn" disabled={requestFetcher.state !== "idle" || reqDesc.trim() === ""}>
@@ -2084,7 +2063,7 @@ export default function GrowPage() {
                         return (
                           <div key={enq.id} className="request-card-item" style={{ borderLeftColor: "#202223" }}>
                             <div className="header">
-                              <span className="budget">Budget: <strong>{enq.budget}</strong></span>
+                              <span className="budget">Custom Store Setup</span>
                               <span className={`badge-status ${enq.status}`} style={{ background: "#f1f1f1", color: "#202223" }}>{enq.status.toUpperCase()}</span>
                             </div>
                             <p className="desc" style={{ whiteSpace: "pre-wrap", wordBreak: "break-word" }}>{cleanDesc || enq.description}</p>
@@ -2114,8 +2093,9 @@ export default function GrowPage() {
                     </svg>
                     Send Us Your Vision
                   </h3>
-                  <enquiryFetcher.Form method="POST" className="standard-form" data-save-bar onReset={() => { setStoreEnquiryEmail(email || ""); setStoreEnquiryBudget("$1000 - $2500"); setStoreEnquiryDesc(""); setStoreEnquiryImage(null); }}>
+                  <enquiryFetcher.Form method="POST" className="standard-form" data-save-bar onReset={() => { setStoreEnquiryEmail(email || ""); setStoreEnquiryDesc(""); setStoreEnquiryImage(null); }}>
                     <input type="hidden" name="actionType" value="storeEnquiry" />
+                    <input type="hidden" name="budget" value="Custom Store Setup" />
                     
                     <div className="field-group">
                       <label htmlFor="store-email-id">Contact Email</label>
@@ -2128,23 +2108,6 @@ export default function GrowPage() {
                         onChange={(e) => setStoreEnquiryEmail(e.target.value)}
                         required
                       />
-                    </div>
-
-                    <div className="field-group">
-                      <label htmlFor="store-budget-id">Estimated Store Budget</label>
-                      <select
-                        id="store-budget-id"
-                        name="budget"
-                        className="budget-select"
-                        value={storeEnquiryBudget}
-                        onChange={(e) => setStoreEnquiryBudget(e.target.value)}
-                      >
-                        <option value="$500 - $1000">$500 - $1000 (Simple setup / redesign)</option>
-                        <option value="$1000 - $2500">$1000 - $2500 (Custom brand shop)</option>
-                        <option value="$2500 - $5000">$2500 - $5000 (Fully custom design + integrations)</option>
-                        <option value="$5000+">$5000+ (Enterprise headless/heavy setups)</option>
-                        <option value="Custom quote">Let's discuss and customize quotes</option>
-                      </select>
                     </div>
 
                     <div className="field-group">
@@ -2233,9 +2196,9 @@ export default function GrowPage() {
             {activeModal === "claimed" && (
               <div className="modal-celebrate">
                 <span className="modal-emoji"></span>
-                <h2>Template Claimed Successfully!</h2>
-                <p>
-                  The premium <strong style={{ color: "#111827" }}>{monthlyFreeSection.name}</strong> is now registered to your account and the Liquid template code has been added to your theme library.
+                <h2>Featured Section Added!</h2>
+                  <p>
+                  The featured <strong style={{ color: "#111827" }}>{monthlyFreeSection.name}</strong> has been added to your active theme library and is ready to customize.
                 </p>
                 <div className="modal-actions">
                   {(claimFetcher.data?.deepLink || deepLink) && (
@@ -2441,25 +2404,6 @@ export default function GrowPage() {
           margin: 0 0 4px;
           color: rgba(255, 255, 255, 0.8);
           max-width: 650px;
-        }
-        .grow-plan-pill {
-          display: inline-flex;
-          align-items: center;
-          background: rgba(255, 255, 255, 0.1);
-          padding: 6px 14px;
-          border-radius: 50px;
-          font-size: 11px;
-          font-weight: 700;
-          border: 1px solid rgba(255, 255, 255, 0.15);
-        }
-        .lock-icon {
-          color: #fbbf24;
-        }
-        .grow-plan-pill .plan-highlight {
-          color: #ffffff;
-          margin-left: 6px;
-          text-transform: uppercase;
-          letter-spacing: 0.5px;
         }
 
         /* Shopify Polaris Style Sub-Header Tabs */
@@ -2922,163 +2866,8 @@ export default function GrowPage() {
           margin: 0;
           color: #6d7175;
         }
-        .premium-upgrade-card {
-          background: #202223;
-          border-radius: 16px;
-          padding: 24px;
-          color: #ffffff;
-          margin-top: 10px;
-          box-shadow: 0 8px 24px rgba(0,0,0,0.1);
-        }
-        .premium-upgrade-card h4 {
-          font-size: 15px;
-          font-weight: 800;
-          margin: 0 0 8px;
-        }
-        .premium-upgrade-card p {
-          font-size: 13px;
-          line-height: 1.55;
-          margin: 0 0 16px;
-          opacity: 0.9;
-        }
-        .pro-upgrade-btn {
-          background: #ffffff;
-          border: none;
-          color: #202223;
-          padding: 12px 24px;
-          border-radius: 12px;
-          font-size: 13px;
-          font-weight: bold;
-          cursor: pointer;
-          transition: all 0.2s;
-        }
-        .pro-upgrade-btn:hover {
-          transform: translateY(-2px);
-          box-shadow: 0 4px 15px rgba(255,255,255,0.25);
-        }
 
-        /* -- Branding Plan Modal ------------------- */
-        .branding-modal-overlay {
-          position: fixed;
-          inset: 0;
-          background: rgba(0, 0, 0, 0.6);
-          backdrop-filter: blur(4px);
-          z-index: 9999;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          padding: 16px;
-          animation: fadeInOverlay 0.2s ease;
-          overflow-y: auto;
-        }
-        @keyframes fadeInOverlay {
-          from { opacity: 0; }
-          to { opacity: 1; }
-        }
-        .branding-modal-box {
-          background: #ffffff;
-          border-radius: 16px;
-          padding: 22px 24px 20px;
-          max-width: 440px;
-          width: 100%;
-          max-height: 90vh;
-          overflow-y: auto;
-          position: relative;
-          box-shadow: 0 24px 60px rgba(0,0,0,0.22);
-          animation: slideUpModal 0.25s cubic-bezier(0.34,1.56,0.64,1);
-        }
-        @keyframes slideUpModal {
-          from { transform: translateY(24px) scale(0.96); opacity: 0; }
-          to { transform: translateY(0) scale(1); opacity: 1; }
-        }
-        .branding-modal-close {
-          position: absolute;
-          top: 16px; right: 16px;
-          background: #f4f4f5;
-          border: none;
-          border-radius: 50%;
-          width: 32px; height: 32px;
-          cursor: pointer;
-          font-size: 14px;
-          color: #52525b;
-          display: flex; align-items: center; justify-content: center;
-          transition: background 0.15s;
-        }
-        .branding-modal-close:hover { background: #e4e4e7; }
-        .branding-modal-top {
-          text-align: center;
-          padding-bottom: 14px;
-          border-bottom: 1px solid #f4f4f5;
-          margin-bottom: 16px;
-        }
-        .branding-plan-badge {
-          display: inline-block;
-          background: #18181b;
-          color: #ffffff;
-          font-size: 9px;
-          font-weight: 800;
-          letter-spacing: 1.5px;
-          padding: 3px 10px;
-          border-radius: 20px;
-          margin-bottom: 10px;
-        }
-        .branding-plan-price {
-          display: flex;
-          align-items: baseline;
-          justify-content: center;
-          gap: 4px;
-          margin-bottom: 6px;
-        }
-        .branding-price-amount {
-          font-size: 38px;
-          font-weight: 900;
-          color: #18181b;
-          line-height: 1;
-        }
-        .branding-price-period {
-          font-size: 14px;
-          color: #71717a;
-          font-weight: 500;
-        }
-        .branding-plan-tagline {
-          font-size: 12.5px;
-          color: #52525b;
-          line-height: 1.5;
-          margin: 0;
-        }
-        .branding-features-list {
-          display: flex;
-          flex-direction: column;
-          gap: 10px;
-          margin-bottom: 14px;
-        }
-        .branding-feature-item {
-          display: flex;
-          align-items: flex-start;
-          gap: 10px;
-        }
-        .branding-check {
-          width: 18px;
-          height: 18px;
-          border-radius: 50%;
-          background: #18181b;
-          color: #ffffff;
-          font-size: 10px;
-          font-weight: 900;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          flex-shrink: 0;
-          margin-top: 1px;
-        }
-        .branding-feature-item strong {
-          display: block;
-          font-size: 12px;
-          font-weight: 700;
-          color: #18181b;
-          margin-bottom: 1px;
-        }
-        .branding-feature-item p {
+        /* -- Roadmap / Voting Styles --------------- */
           font-size: 11.5px;
           color: #71717a;
           margin: 0;

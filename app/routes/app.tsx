@@ -105,16 +105,6 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
       })();
     }
 
-    // Non-blocking sync of 7-day trial status & metafield
-    void (async () => {
-      try {
-        const { syncShopTrialMetafield } = await import("../utils/trialHelper.server");
-        await syncShopTrialMetafield(admin, shop);
-      } catch (trialErr) {
-        console.error("[app.tsx loader] Failed to sync trial metafield in background:", trialErr);
-      }
-    })();
-
     const { DEVELOPER_SHOPS } = await import("../subscription.server");
     const adminShopsEnv = process.env.ADMIN_SHOPS ? process.env.ADMIN_SHOPS.split(",") : [];
     const isAdmin = DEVELOPER_SHOPS.includes(shop) || adminShopsEnv.includes(shop);

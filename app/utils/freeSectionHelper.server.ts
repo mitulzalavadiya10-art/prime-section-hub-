@@ -150,9 +150,9 @@ export function getSectionDetails(sectionId: string) {
   return {
     id: sectionId,
     name: sectionId.split("-").map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(" "),
-    description: "Elegant premium template section built dynamically.",
-    price: 18,
+    description: "Elegant template section built dynamically.",
+    price: 0,
     category: "gallery" as const,
-    tier: "growth" as const,
+    tier: "free" as const,
   };
 }

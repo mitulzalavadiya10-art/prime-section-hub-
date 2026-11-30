@@ -1,13 +1,13 @@
 # Learn more about configuring your app at https://shopify.dev/docs/apps/tools/cli/configuration
 
-client_id = "39cfda48e4760050f20b3fefbd5b39a8"
+client_id = "0d84a3e6edcc522d07f03a79f72a6aa3"
 name = "Prime Section Hub"
 application_url = "https://prime-section-hub.vercel.app/"
 embedded = true
 
 [build]
 automatically_update_urls_on_dev = true
-dev_store_url = "section-app-store-dgwfwebw.myshopify.com"
+dev_store_url = "prime-section-hub-dev.myshopify.com"
 
 [webhooks]
 api_version = "2026-10"

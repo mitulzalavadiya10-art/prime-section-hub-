@@ -2,7 +2,6 @@ import React from "react";
 import { useTranslation } from "react-i18next";
 
 interface VisionAiPanelProps {
-  hasGrowthAccess: boolean;
   isLoading: boolean;
   activeTab: string;
   uploadedImage: any;
@@ -24,7 +23,6 @@ interface VisionAiPanelProps {
 }
 
 export function VisionAiPanel({
-  hasGrowthAccess,
   isLoading,
   activeTab,
   uploadedImage,

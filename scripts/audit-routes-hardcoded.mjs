@@ -9,7 +9,6 @@ const ROUTES = [
   "routes/app._index.tsx",
   "routes/app.sections.tsx",
   "routes/app.homepage-templates.tsx",
-  "routes/app.billing.tsx",
   "routes/app.conversion-blocks.tsx",
   "routes/app.grow.tsx",
   "routes/app.help.tsx",

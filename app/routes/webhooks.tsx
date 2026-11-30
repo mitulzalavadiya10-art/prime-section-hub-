@@ -1,8 +1,7 @@
 import type { ActionFunctionArgs } from "react-router";
 import { authenticate } from "../shopify.server";
 import db from "../db.server";
-import { upsertSubscription, revokePaidSections, syncSectionMetafieldsForPlan } from "../subscription.server";
-import type { Plan } from "../data/plans";
+import { syncSectionMetafieldsForPlan } from "../subscription.server";
 import { sendUninstallEmail } from "../services/email.server";
 
 async function deleteAllShopData(shop: string) {
@@ -76,34 +75,9 @@ async function processWebhook({
       }
 
       case "APP_SUBSCRIPTIONS_UPDATE": {
-        const sub = payload as any;
-        const chargeId = sub?.app_subscription?.admin_graphql_api_id as string;
-        const status = sub?.app_subscription?.status as string; // ACTIVE | CANCELLED | EXPIRED | DECLINED
-        const name = sub?.app_subscription?.name as string;
-
-        if (status === "ACTIVE") {
-          const existingSub = await (db as any).shopSubscription.findUnique({ where: { shop } });
-          let planToActivate: Plan = (existingSub?.plan as Plan) || "free";
-
-          if (existingSub && existingSub.chargeId === chargeId) {
-            planToActivate = existingSub.plan as Plan;
-          } else if (name) {
-            const lowerName = name.toLowerCase();
-            if (lowerName.includes("starter")) planToActivate = "starter";
-            else if (lowerName.includes("growth")) planToActivate = "growth";
-            else if (lowerName.includes("all access")) planToActivate = "all_access";
-            else planToActivate = (existingSub?.plan as Plan) || "free";
-          }
-
-          await upsertSubscription(shop, planToActivate, chargeId, "active");
-          if (admin) {
-            await syncSectionMetafieldsForPlan(shop, admin, planToActivate);
-          }
-        } else if (status === "CANCELLED" || status === "EXPIRED" || status === "DECLINED") {
-          await upsertSubscription(shop, "free", chargeId, status === "CANCELLED" ? "cancelled" : "expired");
-          if (admin && session?.accessToken) {
-            await revokePaidSections(shop, admin, session.accessToken);
-          }
+        // Prime Section Hub is 100% Free Forever — never revoke installed sections on legacy subscription updates.
+        if (admin) {
+          await syncSectionMetafieldsForPlan(shop, admin, "all_access");
         }
         break;
       }

@@ -18,7 +18,6 @@ import {
 
 import { authenticate, apiVersion } from "../shopify.server";
 import db from "../db.server";
-import { getShopPlan } from "../subscription.server";
 import { getCached, setCached, invalidateShopCache } from "../utils/cache.server";
 import { SECTIONS } from "../data/sections";
 import { TEMPLATE_CATEGORIES, TemplateVariant, NicheCategory, TemplateSectionItem } from "../data/templatesData";
@@ -43,53 +42,24 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
   const { session } = await authenticate.admin(request);
   const shop = session.shop;
 
-  const url = new URL(request.url);
-  const isPurchasedSuccess = url.searchParams.get("purchased") === "1";
-  const purchasedParam = url.searchParams.get("purchased_id");
-  if (isPurchasedSuccess) {
-    invalidateShopCache(shop);
-  }
-
   const cacheKey = `homepage_templates_${shop}`;
-  const cachedData = !isPurchasedSuccess ? getCached<any>(cacheKey) : null;
+  const cachedData = getCached<any>(cacheKey);
   if (cachedData) {
     return cachedData;
   }
 
-  const { DEVELOPER_SHOPS } = await import("../subscription.server");
-  const adminShopsEnv = process.env.ADMIN_SHOPS ? process.env.ADMIN_SHOPS.split(",") : [];
-  const normalizedShop = shop.trim().toLowerCase();
-  const isAdmin =
-    DEVELOPER_SHOPS.some((s) => s.trim().toLowerCase() === normalizedShop || normalizedShop.includes(s.replace(".myshopify.com", ""))) ||
-    adminShopsEnv.some((s) => s.trim().toLowerCase() === normalizedShop || normalizedShop.includes(s.replace(".myshopify.com", "")));
-
-  const [installed, purchased, plan] = await Promise.all([
-    withTimeout(
-      db.installedSection.findMany({
-        where: { shop, isActive: true },
-        select: { sectionId: true },
-      }).catch(() => []),
-      3500,
-      []
-    ),
-    withTimeout(
-      db.sectionPurchase.findMany({
-        where: { shop, status: "active" },
-        select: { sectionId: true },
-      }).catch(() => []),
-      3500,
-      []
-    ),
-    withTimeout(getShopPlan(shop).catch(() => "free"), 3500, "free"),
-  ]);
+  const installed = await withTimeout(
+    db.installedSection.findMany({
+      where: { shop, isActive: true },
+      select: { sectionId: true },
+    }).catch(() => []),
+    3500,
+    []
+  );
 
   const result = {
     installedIds: installed.map((s: { sectionId: string }) => s.sectionId),
-    purchasedIds: purchased.map((p: { sectionId: string }) => p.sectionId),
-    purchasedParam,
-    plan,
     shop,
-    isAdmin,
   };
 
   return setCached(cacheKey, result, 60000);
@@ -347,27 +317,7 @@ export const action = async ({ request }: ActionFunctionArgs) => {
       }
 
       if (targetVariant) {
-        const { DEVELOPER_SHOPS } = await import("../subscription.server");
-        const adminShopsEnv = process.env.ADMIN_SHOPS ? process.env.ADMIN_SHOPS.split(",") : [];
-        const normalizedShop = shop.trim().toLowerCase();
-        const isAdmin =
-          DEVELOPER_SHOPS.some((s) => s.trim().toLowerCase() === normalizedShop || normalizedShop.includes(s.replace(".myshopify.com", ""))) ||
-          adminShopsEnv.some((s) => s.trim().toLowerCase() === normalizedShop || normalizedShop.includes(s.replace(".myshopify.com", "")));
-
-        const isFreeTemplate = !targetVariant.price || targetVariant.price === 0;
-
-        // Security paywall: Non-admin stores MUST have an active one-time purchase in DB for paid templates (unless already installed)
-        const isAlreadyInstalled = await db.installedSection.findFirst({
-          where: { shop, sectionId: templateDbId, isActive: true },
-        });
-        if (!isAdmin && !isFreeTemplate && !isAlreadyInstalled) {
-          const purchaseRecord = await db.sectionPurchase.findFirst({
-            where: { shop, sectionId: templateDbId, status: "active" },
-          });
-          if (!purchaseRecord) {
-            return { error: `Please purchase ${targetVariant.name} ($12) before installing.` };
-          }
-        }
+        // Security paywall: All homepage templates are 100% Free Forever for every store.
 
         const copyrightHeader = `{%- comment -%}
   ============================================================================
@@ -689,40 +639,8 @@ export const action = async ({ request }: ActionFunctionArgs) => {
 
 export default function HomepageTemplatesPage() {
   const { t, i18n } = useTranslation();
-  const { installedIds: initialInstalled, purchasedIds: initialPurchased = [], purchasedParam, plan, isAdmin, shop } = useLoaderData<typeof loader>();
+  const { installedIds: initialInstalled, shop } = useLoaderData<typeof loader>();
   const [selectedTemplateForModal, setSelectedTemplateForModal] = useState<TemplateVariant | null>(null);
-  const [purchasedSet, setPurchasedSet] = useState<Set<string>>(new Set(initialPurchased));
-  const billingFetcher = useFetcher<any>();
-
-  useEffect(() => {
-    if (purchasedParam) {
-      setPurchasedSet((prev) => new Set([...prev, purchasedParam]));
-      setToastMessage(t("toasts.section_unlocked") || "Template unlocked successfully!");
-      setTimeout(() => setToastMessage(null), 4000);
-    }
-  }, [purchasedParam]);
-
-  useEffect(() => {
-    const bd = billingFetcher.data as any;
-    if (!bd) return;
-    if (bd.success && bd.purchased) {
-      setPurchasedSet((p) => new Set([...p, bd.sectionId]));
-      setToastMessage(`${bd.sectionName || "Template"} unlocked successfully!`);
-      setTimeout(() => setToastMessage(null), 3500);
-      if (selectedTemplateForModal && `template_${selectedTemplateForModal.id}` === bd.sectionId) {
-        startBatchInstall(selectedTemplateForModal);
-      }
-    }
-    if (bd.success && bd.confirmationUrl) {
-      if (typeof window !== "undefined") {
-        try {
-          window.open(bd.confirmationUrl, "_top");
-        } catch (_) {
-          window.location.href = bd.confirmationUrl;
-        }
-      }
-    }
-  }, [billingFetcher.data]);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -814,22 +732,6 @@ export default function HomepageTemplatesPage() {
   };
 
   const startBatchInstall = (variant: TemplateVariant) => {
-    const isFree = !variant.price || variant.price === 0;
-    const isUnlocked = isFree || purchasedSet.has(`template_${variant.id}`) || installedSet.has(`template_${variant.id}`) || isAdmin;
-
-    if (!isUnlocked) {
-      billingFetcher.submit(
-        {
-          actionType: "purchase_section",
-          sectionId: `template_${variant.id}`,
-          price: String(variant.price || 12),
-          sectionName: variant.name,
-        },
-        { method: "POST", action: "/app/billing" }
-      );
-      return;
-    }
-
     const sectionsToInstall = variant.sections.map((s: TemplateSectionItem) => s.id);
     setInstallingVariant(variant);
     setInstallProgress({
@@ -1264,21 +1166,6 @@ export default function HomepageTemplatesPage() {
           flex-shrink: 0;
           display: inline-flex;
           align-items: center;
-        }
-        .ht-card-footer-price {
-          font-size: 13.5px;
-          font-weight: 700;
-          letter-spacing: -0.01em;
-          flex-shrink: 0;
-          display: inline-flex;
-          align-items: center;
-        }
-        .ht-card-footer-price--free {
-          color: #108043;
-        }
-        .ht-card-footer-price--paid {
-          color: #202223;
-          font-weight: 700;
         }
         .ht-status-tag {
           font-size: 11px;
@@ -1838,15 +1725,20 @@ export default function HomepageTemplatesPage() {
                           </div>
                         </div>
 
-                        {/* MINIMAL SLEEK FOOTER (MATCHING EXPLORE SECTIONS) */}
                         <div className="ht-card-footer">
                           <h3 className="ht-card-footer-name" title={variant.name}>
                             {variant.name}
                           </h3>
                           <div className="ht-card-footer-meta">
-                            <span className={`ht-card-footer-price ${variant.price && variant.price > 0 ? "ht-card-footer-price--paid" : "ht-card-footer-price--free"}`}>
-                              {variant.price && variant.price > 0 ? `$${variant.price}` : "Free"}
-                            </span>
+                            {isTemplateInstalled ? (
+                              <span className="ht-status-tag" style={{ background: "#e2f1e8", color: "#108043" }}>
+                                Installed
+                              </span>
+                            ) : (
+                              <span style={{ fontSize: "12.5px", fontWeight: 600, color: "#6b7280", whiteSpace: "nowrap" }}>
+                                {variant.sections.length} Sections
+                              </span>
+                            )}
                           </div>
                         </div>
                       </div>
@@ -1996,33 +1888,6 @@ export default function HomepageTemplatesPage() {
                     </button>
                   </div>
 
-                  {/* Pricing Row */}
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', marginBottom: '18px' }}>
-                    <div style={{ display: 'flex', alignItems: 'baseline', gap: '8px', flexWrap: 'wrap' }}>
-                      <span style={{ fontSize: '22px', fontWeight: 800, color: '#111827', letterSpacing: '-0.02em' }}>
-                        {selectedTemplateForModal.price && selectedTemplateForModal.price > 0 ? `$${selectedTemplateForModal.price}` : "Free"}
-                      </span>
-                      <span style={{ fontSize: '15px', color: '#9ca3af', textDecoration: 'line-through', fontWeight: 500 }}>
-                        $49
-                      </span>
-                      <span style={{ fontSize: '13px', color: '#6b7280', fontWeight: 400 }}>
-                        (One-time charge)
-                      </span>
-                    </div>
-                    <span style={{
-                      background: '#dcfce7',
-                      color: '#15803d',
-                      fontSize: '12px',
-                      fontWeight: 700,
-                      padding: '4px 10px',
-                      borderRadius: '6px',
-                      letterSpacing: '0.01em',
-                      whiteSpace: 'nowrap'
-                    }}>
-                      {selectedTemplateForModal.price && selectedTemplateForModal.price > 0 ? '75% off' : '100% off'}
-                    </span>
-                  </div>
-
                   {/* Primary Action Button */}
                   {installedSet.has(`template_${selectedTemplateForModal.id}`) ? (
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
@@ -2088,61 +1953,26 @@ export default function HomepageTemplatesPage() {
                     </div>
                   ) : (
                     <div>
-                      {(() => {
-                        const isFree = !selectedTemplateForModal.price || selectedTemplateForModal.price === 0;
-                        const isUnlocked = isFree || purchasedSet.has(`template_${selectedTemplateForModal.id}`) || isAdmin;
-                        const isBuying = billingFetcher.state !== "idle" && billingFetcher.formData?.get("sectionId") === `template_${selectedTemplateForModal.id}`;
-
-                        if (!isUnlocked) {
-                          return (
-                            <button
-                              type="button"
-                              className="ht-ref-primary-btn"
-                              disabled={isBuying}
-                              onClick={() => {
-                                billingFetcher.submit(
-                                  {
-                                    actionType: "purchase_section",
-                                    sectionId: `template_${selectedTemplateForModal.id}`,
-                                    price: String(selectedTemplateForModal.price || 12),
-                                    sectionName: selectedTemplateForModal.name,
-                                  },
-                                  { method: "POST", action: "/app/billing" }
-                                );
-                              }}
-                            >
-                              <span>{isBuying ? "Processing..." : "Purchase now"}</span>
-                              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                                <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z" />
-                                <line x1="7" y1="7" x2="7.01" y2="7" />
-                              </svg>
-                            </button>
-                          );
-                        }
-
-                        return (
-                          <button
-                            type="button"
-                            className="ht-ref-primary-btn"
-                            onClick={() => {
-                              const variant = selectedTemplateForModal;
-                              setSelectedTemplateForModal(null);
-                              startBatchInstall(variant);
-                            }}
-                          >
-                            <span>Install All {selectedTemplateForModal.sections.length} Sections</span>
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                              <polyline points="7 10 12 15 17 10" />
-                              <line x1="12" y1="15" x2="12" y2="3" />
-                            </svg>
-                          </button>
-                        );
-                      })()}
+                      <button
+                        type="button"
+                        className="ht-ref-primary-btn"
+                        onClick={() => {
+                          const variant = selectedTemplateForModal;
+                          setSelectedTemplateForModal(null);
+                          startBatchInstall(variant);
+                        }}
+                      >
+                        <span>Install All {selectedTemplateForModal.sections.length} Sections</span>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                          <polyline points="7 10 12 15 17 10" />
+                          <line x1="12" y1="15" x2="12" y2="3" />
+                        </svg>
+                      </button>
                     </div>
                   )}
 
-                  {/* Secure payment subtext */}
+                  {/* Direct installation note */}
                   <div style={{
                     display: 'flex',
                     alignItems: 'center',
@@ -2157,27 +1987,27 @@ export default function HomepageTemplatesPage() {
                       <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
                       <polyline points="22 4 12 14.01 9 11.01" />
                     </svg>
-                    <span>Secure payment through Shopify</span>
+                    <span>1-Click Direct Theme Installation</span>
                   </div>
 
                   {/* Thin divider */}
                   <div style={{ borderTop: '1px solid #e5e7eb', margin: '18px 0' }} />
 
-                  {/* 4 Feature Bullets matching screenshot */}
+                  {/* Theme Spec Bullets */}
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#374151" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
-                        <circle cx="12" cy="12" r="10" />
-                        <path d="M12 6v12M15 9.5c0-1.38-1.34-2.5-3-2.5s-3 1-3 2.2c0 2.6 6 1.8 6 4.6 0 1.2-1.34 2.2-3 2.2s-3-1.12-3-2.5" />
+                        <polyline points="16 18 22 12 16 6" />
+                        <polyline points="8 6 2 12 8 18" />
                       </svg>
-                      <span style={{ fontSize: '13.5px', color: '#374151', fontWeight: 500 }}>No recurring fees</span>
+                      <span style={{ fontSize: '13.5px', color: '#374151', fontWeight: 500 }}>Pure native Shopify Liquid code</span>
                     </div>
 
                     <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#374151" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
                         <path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.2" />
                       </svg>
-                      <span style={{ fontSize: '13.5px', color: '#374151', fontWeight: 500 }}>Lifetime access &amp; free updates</span>
+                      <span style={{ fontSize: '13.5px', color: '#374151', fontWeight: 500 }}>Customize colors, fonts &amp; layout live</span>
                     </div>
 
                     <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
@@ -2186,7 +2016,7 @@ export default function HomepageTemplatesPage() {
                         <line x1="12" y1="8" x2="12" y2="16" />
                         <line x1="8" y1="12" x2="16" y2="12" />
                       </svg>
-                      <span style={{ fontSize: '13.5px', color: '#374151', fontWeight: 500 }}>Works with any Shopify theme</span>
+                      <span style={{ fontSize: '13.5px', color: '#374151', fontWeight: 500 }}>Works with any Shopify 2.0 theme</span>
                     </div>
 
                     <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>

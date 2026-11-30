@@ -4,12 +4,8 @@ import { useState, Fragment, useEffect, useRef } from "react";
 import shopify, { authenticate } from "../shopify.server";
 import db from "../db.server";
 import {
-  upsertSubscription,
-  revokePaidSections,
-  syncSectionMetafieldsForPlan,
   DEVELOPER_SHOPS,
 } from "../subscription.server";
-import { PLAN_PRICES, PLAN_LABELS, type Plan } from "../data/plans";
 import { SECTIONS } from "../data/sections";
 import { TEMPLATE_CATEGORIES } from "../data/templatesData";
 import { getCached, setCached, invalidateShopCache } from "../utils/cache.server";
@@ -60,8 +56,6 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
   let generatedCopiesGrouped: any[] = [];
   let pushSubscriptions: any[] = [];
   let broadcastHistory: any[] = [];
-  let trialSettings: any[] = [];
-  let trialMap = new Map<string, any>();
 
   try {
     const [
@@ -77,7 +71,6 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
       dbGeneratedCopiesGrouped,
       dbPushSubscriptions,
       dbBroadcastHistory,
-      dbTrialSettings,
     ] = await withTimeout(
       Promise.all([
         db.session.findMany().catch(() => []),
@@ -95,10 +88,9 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
         (db as any).generatedCopy.groupBy({ by: ["shop"], _count: { _all: true } }).catch(() => []),
         (db as any).pushSubscription.findMany().catch(() => []),
         (db as any).latestBroadcast.findMany({ orderBy: { createdAt: "desc" }, take: 50 }).catch(() => []),
-        db.systemSetting.findMany({ where: { key: { startsWith: "trial_start_" } } }).catch(() => []),
       ]),
       4500,
-      [[], [], [], [], [], [], [], [], [], [], [], [], []]
+      [[], [], [], [], [], [], [], [], [], [], [], []]
     );
 
     sessions = dbSessions || [];
@@ -115,45 +107,6 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
     generatedCopiesGrouped = dbGeneratedCopiesGrouped || [];
     pushSubscriptions = dbPushSubscriptions || [];
     broadcastHistory = dbBroadcastHistory || [];
-    trialSettings = dbTrialSettings || [];
-
-    const TRIAL_DURATION_MS = 7 * 24 * 60 * 60 * 1000;
-    trialMap = new Map<string, {
-      trialState: "NOT_STARTED" | "ACTIVE" | "EXPIRED";
-      startedAt: string | null;
-      endsAt: string | null;
-      timeRemainingLabel: string;
-      daysRemaining: number;
-    }>();
-
-    trialSettings.forEach((setting: any) => {
-      const shopDomain = setting.key.replace("trial_start_", "");
-      const startTime = new Date(setting.value).getTime();
-      if (!isNaN(startTime)) {
-        const endsTime = startTime + TRIAL_DURATION_MS;
-        const now = Date.now();
-        const diffMs = endsTime - now;
-        const totalSeconds = Math.max(0, Math.floor(diffMs / 1000));
-        const d = Math.floor(totalSeconds / 86400);
-        const h = Math.floor((totalSeconds % 86400) / 3600);
-        const m = Math.floor((totalSeconds % 3600) / 60);
-
-        const isExpired = diffMs <= 0;
-        const timeLabel = isExpired
-          ? "Expired"
-          : d > 0
-          ? `${d}d ${h}h Left`
-          : `${h}h ${m}m Left`;
-
-        trialMap.set(shopDomain, {
-          trialState: isExpired ? "EXPIRED" : "ACTIVE",
-          startedAt: new Date(startTime).toISOString(),
-          endsAt: new Date(endsTime).toISOString(),
-          timeRemainingLabel: timeLabel,
-          daysRemaining: d,
-        });
-      }
-    });
 
     // CRITICAL: Gather all unique shops from EVERY single table so no merchant action is ever hidden!
     uniqueShops = Array.from(
@@ -166,7 +119,6 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
         ...customRequests.map((r: any) => r.shop),
         ...storeEnquiries.map((e: any) => e.shop),
         ...showcaseSubmissions.map((sc: any) => sc.shop),
-        ...Array.from(trialMap.keys()),
       ])
     ).filter(Boolean);
   } catch (err) {
@@ -182,7 +134,6 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
         categoryName: cat.name,
         sectionsCount: v.sections?.length || 0,
         previewImage: v.previewImage || "",
-        badge: v.badge || "Free",
       });
     });
   });
@@ -228,18 +179,6 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
       sectionName: sectionDef?.name || ss.sectionName || ss.sectionId,
       category: ss.category || sectionDef?.category || "Design Section",
       savedAt: ss.savedAt,
-    };
-  });
-
-  const allPurchasedList = sectionPurchases.map((sp: any) => {
-    const sectionDef = SECTIONS.find((sec) => sec.id === sp.sectionId);
-    return {
-      id: sp.id,
-      shop: sp.shop,
-      sectionId: sp.sectionId,
-      sectionName: sectionDef?.name || sp.sectionId,
-      amount: sp.amount || 9,
-      purchasedAt: sp.purchasedAt,
     };
   });
 
@@ -321,8 +260,8 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
 
     return {
       shop,
-      plan: (sub?.status === "active" ? sub.plan : "free") as Plan,
-      status: sub?.status || "none",
+      plan: "free",
+      status: sub?.status || "active",
       chargeId: sub?.chargeId || null,
       updatedAt: sub?.updatedAt ? new Date(sub.updatedAt).toLocaleDateString() : "Never",
       email,
@@ -348,10 +287,6 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
       isExpired,
       isUnauthorized,
       latestActivityAt,
-      trialState: trialMap.get(shop)?.trialState || "NOT_STARTED",
-      trialStartedAt: trialMap.get(shop)?.startedAt || null,
-      trialEndsAt: trialMap.get(shop)?.endsAt || null,
-      trialTimeRemaining: trialMap.get(shop)?.timeRemainingLabel || "Not Started",
     };
   });
 
@@ -361,65 +296,21 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
 
   // Calculate metrics
   const totalShops = shopsData.length;
-  let activePaidSubs = 0;
-  let mrr = 0;
-  const planDistribution = {
-    free: 0,
-    starter: 0,
-    growth: 0,
-    all_access: 0,
-  };
-
-  let activeTrials = 0;
-  let expiredTrials = 0;
-  let notStartedTrials = 0;
-
-  shopsData.forEach((s) => {
-    if (s.status === "active" && s.plan !== "free") {
-      activePaidSubs++;
-      mrr += PLAN_PRICES[s.plan as Plan] || 0;
-    }
-    planDistribution[s.plan as Plan] = (planDistribution[s.plan as Plan] || 0) + 1;
-
-    if (s.trialState === "ACTIVE") activeTrials++;
-    else if (s.trialState === "EXPIRED") expiredTrials++;
-    else notStartedTrials++;
-  });
-
-  let purchaseRevenue = 0;
-  sectionPurchases.forEach((p) => {
-    if (p.status === "active") {
-      const sec = SECTIONS.find((sec) => sec.id === p.sectionId);
-      if (sec) {
-        purchaseRevenue += sec.price;
-      }
-    }
-  });
 
   const result = {
     shops: shopsData,
     allInstalledList,
     installedTemplatesList,
     allSavedList,
-    allPurchasedList,
     metrics: {
       totalShops,
-      activePaidSubs,
-      mrr,
-      purchaseRevenue,
-      planDistribution,
       totalInstalledSections: installedSections.length,
       totalInstalledTemplates: installedTemplatesList.length,
       totalRegularSections: allInstalledList.filter((i: any) => !i.isTemplate).length,
       totalSavedSections: savedSections.length,
       pendingCustomRequests: customRequests.filter((r) => r.status === "pending" || r.status === "reviewing").length,
       pendingShowcases: showcaseSubmissions.filter((s) => !s.isApproved).length,
-      totalPurchases: sectionPurchases.length,
       pendingStoreEnquiries: storeEnquiries.filter((e) => e.status === "pending" || e.status === "reviewing").length,
-      activeTrials,
-      expiredTrials,
-      notStartedTrials,
-      totalTrials: activeTrials + expiredTrials,
     },
     customRequests,
     showcaseSubmissions,
@@ -475,56 +366,6 @@ export const action = async ({ request }: ActionFunctionArgs) => {
 
   const formData = await request.formData();
   const actionType = formData.get("actionType") as string;
-
-  if (actionType === "extend_trial") {
-    const targetShop = formData.get("shop") as string;
-    if (!targetShop) return { error: "Missing shop parameter" };
-    const { activateShopTrial } = await import("../utils/trialHelper.server");
-    await activateShopTrial(targetShop);
-    invalidateShopCache(targetShop);
-    return { success: true, message: `Successfully reset 7-day trial for ${targetShop}` };
-  }
-
-  if (actionType === "reset_trial_not_started") {
-    const targetShop = formData.get("shop") as string;
-    if (!targetShop) return { error: "Missing shop parameter" };
-    const { resetTrialToNotStarted } = await import("../utils/trialHelper.server");
-    await resetTrialToNotStarted(targetShop);
-    invalidateShopCache(targetShop);
-    return { success: true, message: `Successfully reset trial to Not Started for ${targetShop}` };
-  }
-
-  if (actionType === "updatePlan") {
-    const targetShop = formData.get("shop") as string;
-    const newPlan = formData.get("plan") as Plan;
-
-    if (!targetShop || !newPlan) {
-      return { error: "Missing required fields" };
-    }
-
-    try {
-      const sessions = await db.session.findMany({ where: { shop: targetShop } });
-      const targetSession = sessions.find((s) => s.accessToken);
-      
-      if (!targetSession) {
-        return { error: "No active session found for this shop" };
-      }
-
-      const { admin } = await shopify.unauthenticated.admin(targetShop);
-
-      if (newPlan === "free") {
-        await upsertSubscription(targetShop, "free", "admin-override", "cancelled");
-        await revokePaidSections(targetShop, admin, targetSession.accessToken);
-      } else {
-        await upsertSubscription(targetShop, newPlan, "admin-override", "active");
-        await syncSectionMetafieldsForPlan(targetShop, admin, newPlan);
-      }
-
-      return { success: true, message: `Successfully updated ${targetShop} to ${newPlan}` };
-    } catch (e: any) {
-      return { error: e.message || "Failed to update subscription" };
-    }
-  }
 
   if (actionType === "uninstallApp") {
     const targetShop = formData.get("shop") as string;
@@ -967,7 +808,6 @@ export default function AdminDashboard() {
     allInstalledList = [],
     installedTemplatesList = [],
     allSavedList = [],
-    allPurchasedList = [],
     metrics,
     customRequests,
     showcaseSubmissions,
@@ -982,7 +822,7 @@ export default function AdminDashboard() {
   const actionData = useActionData<typeof action>();
 
   const [activeTab, setActiveTab] = useState<
-    "installs" | "stores" | "templates" | "saved" | "purchased" | "showcases" | "requests" | "ideas" | "enquiries" | "notifications" | "rewards"
+    "installs" | "stores" | "templates" | "saved" | "showcases" | "requests" | "ideas" | "enquiries" | "notifications" | "rewards"
   >("installs");
   const [expandedShop, setExpandedShop] = useState<string | null>(null);
   const [showProfileModal, setShowProfileModal] = useState(false);
@@ -1002,7 +842,7 @@ export default function AdminDashboard() {
   const [pageInstalls, setPageInstalls] = useState<number>(1);
 
   const [searchQuery, setSearchQuery] = useState("");
-  const [storeFilter, setStoreFilter] = useState<"all" | "active" | "trial" | "free" | "expired" | "push">("all");
+  const [storeFilter, setStoreFilter] = useState<"all" | "expired" | "push">("all");
   const [pageStores, setPageStores] = useState<number>(1);
 
   const [templateSearch, setTemplateSearch] = useState("");
@@ -1011,9 +851,6 @@ export default function AdminDashboard() {
 
   const [savedSearch, setSavedSearch] = useState("");
   const [pageSaved, setPageSaved] = useState<number>(1);
-
-  const [purchasedSearch, setPurchasedSearch] = useState("");
-  const [pagePurchased, setPagePurchased] = useState<number>(1);
 
   const [showcaseSearch, setShowcaseSearch] = useState("");
   const [pageShowcases, setPageShowcases] = useState<number>(1);
@@ -1160,24 +997,6 @@ export default function AdminDashboard() {
   };
 
   // --- ACTION SUBMISSION HANDLERS ---
-  const handleResetTrial = (shop: string) => {
-    if (confirm(`Reset 7-Day Free Trial for ${shop} to start fresh from right now?`)) {
-      submit({ actionType: "extend_trial", shop }, { method: "post" });
-    }
-  };
-
-  const handleResetTrialNotStarted = (shop: string) => {
-    if (confirm(`Reset trial state for ${shop} back to 'Not Started'?`)) {
-      submit({ actionType: "reset_trial_not_started", shop }, { method: "post" });
-    }
-  };
-
-  const handlePlanChange = (shop: string, newPlan: Plan) => {
-    if (confirm(`Are you sure you want to change the plan for ${shop} to ${newPlan}?`)) {
-      submit({ actionType: "updatePlan", shop, plan: newPlan }, { method: "post" });
-    }
-  };
-
   const handleForceUninstall = (shop: string) => {
     if (confirm(`DANGER: Are you sure you want to FORCE UNINSTALL Prime Section Hub from ${shop}?\n\nThis will revoke the OAuth token, trigger Shopify's internal uninstallation process, and purge all data records for this store from our database.\n\nThis action cannot be undone.`)) {
       submit({ actionType: "uninstallApp", shop }, { method: "post" });
@@ -1305,14 +1124,10 @@ export default function AdminDashboard() {
       !q ||
       s.shop.toLowerCase().includes(q) ||
       (s.ownerName && s.ownerName.toLowerCase().includes(q)) ||
-      (s.email && s.email.toLowerCase().includes(q)) ||
-      (s.plan && s.plan.toLowerCase().includes(q));
+      (s.email && s.email.toLowerCase().includes(q));
     if (!matchesSearch) return false;
-    if (storeFilter === "active") return s.status === "active" && s.plan !== "free";
-    if (storeFilter === "free") return s.plan === "free";
     if (storeFilter === "expired") return s.isExpired || s.isUnauthorized;
     if (storeFilter === "push") return s.isPushSubscribed;
-    if (storeFilter === "trial") return s.trialState === "ACTIVE";
     return true;
   });
 
@@ -1405,15 +1220,6 @@ export default function AdminDashboard() {
       item.shop?.toLowerCase().includes(q) ||
       item.sectionName?.toLowerCase().includes(q) ||
       item.category?.toLowerCase().includes(q)
-    );
-  });
-
-  const filteredAllPurchased = (allPurchasedList || []).filter((item: any) => {
-    const q = purchasedSearch.toLowerCase().trim();
-    if (!q) return true;
-    return (
-      item.shop?.toLowerCase().includes(q) ||
-      item.sectionName?.toLowerCase().includes(q)
     );
   });
 
@@ -1542,12 +1348,12 @@ export default function AdminDashboard() {
             </div>
             <div className="header-main-title">
               <h1>Command Dashboard</h1>
-              <p>Monitor installed bases, sync plans, custom designs, and approvals.</p>
+              <p>Monitor installed sections, template suites, custom designs, and merchant requests.</p>
             </div>
           </div>
         </div>
 
-        {/* PROGRESSIVE REMINDER ALERTS FOR MONTHLY FREE SECTION */}
+        {/* PROGRESSIVE REMINDER ALERTS FOR MONTHLY FEATURED SECTION */}
         {(() => {
           if (bannerDismissed) return null;
 
@@ -1567,17 +1373,17 @@ export default function AdminDashboard() {
             bannerBg = "#fef2f2";
             bannerBorder = "#fca5a5";
             bannerColor = "#991b1b";
-            bannerText = "⚠️ Urgent: Current Monthly free section cycle ends in less than 24 hours! Configure next month's reward section.";
+            bannerText = "⚠️ Urgent: Current monthly spotlight cycle ends in less than 24 hours! Configure next month's featured section.";
           } else if (daysLeft <= 3) {
             bannerBg = "#fff7ed";
             bannerBorder = "#fdba74";
             bannerColor = "#c2410c";
-            bannerText = `⚠️ Critical: Only ${daysLeft} days remaining! Please configure next month's free section in the "Monthly Reward Config" tab.`;
+            bannerText = `⚠️ Critical: Only ${daysLeft} days remaining! Please configure next month's featured section in the "Featured Spotlight" tab.`;
           } else if (daysLeft <= 5) {
             bannerBg = "#fefce8";
             bannerBorder = "#fde047";
             bannerColor = "#854d0e";
-            bannerText = `⚠️ Reminder: Only ${daysLeft} days remaining! Remember to configure next month's free section soon.`;
+            bannerText = `⚠️ Reminder: Only ${daysLeft} days remaining! Remember to configure next month's featured section soon.`;
           } else {
             return null;
           }
@@ -1655,7 +1461,7 @@ export default function AdminDashboard() {
               <div className="m-numbers">
                 <span className="m-title">Registered Stores</span>
                 <h3>{metrics.totalShops}</h3>
-                <p>{metrics.activeTrials > 0 ? `${metrics.activeTrials} in active trial · ` : ""}{metrics.totalInstalledSections} sections installed</p>
+                <p>{metrics.totalInstalledSections} sections installed</p>
               </div>
             </div>
           </div>
@@ -1664,9 +1470,9 @@ export default function AdminDashboard() {
           <div className="metric-card-glass featured">
             <div className="m-card-body">
               <div className="m-numbers">
-                <span className="m-title">Est. Monthly Revenue</span>
-                <h3>${metrics.mrr}</h3>
-                <p>{metrics.activePaidSubs} active subscribers · ${metrics.purchaseRevenue} section sales</p>
+                <span className="m-title">Homepage Templates</span>
+                <h3>{metrics.totalInstalledTemplates || 0}</h3>
+                <p>{metrics.totalRegularSections || 0} individual section installs</p>
               </div>
             </div>
           </div>
@@ -1675,20 +1481,9 @@ export default function AdminDashboard() {
           <div className="metric-card-glass">
             <div className="m-card-body">
               <div className="m-numbers">
-                <span className="m-title">Plan Distribution</span>
-                <div className="dist-chips-grid">
-                  <span className="dist-chip free">Free: {metrics.planDistribution.free}</span>
-                  <span className="dist-chip starter">Prime Section Hub Plus: {metrics.planDistribution.starter}</span>
-                  {metrics.activeTrials > 0 && (
-                    <span className="dist-chip" style={{ background: "#f1f5f9", color: "#334155" }}>In Trial: {metrics.activeTrials}</span>
-                  )}
-                  {(metrics.planDistribution.growth > 0 || metrics.planDistribution.all_access > 0) && (
-                    <>
-                      <span className="dist-chip growth">Growth: {metrics.planDistribution.growth}</span>
-                      <span className="dist-chip all">All-Access: {metrics.planDistribution.all_access}</span>
-                    </>
-                  )}
-                </div>
+                <span className="m-title">Pending Queue</span>
+                <h3>{(metrics.pendingStoreEnquiries || 0) + (metrics.pendingShowcases || 0)}</h3>
+                <p>{metrics.pendingStoreEnquiries || 0} enquiries · {metrics.pendingShowcases || 0} showcases</p>
               </div>
             </div>
           </div>
@@ -1708,9 +1503,9 @@ export default function AdminDashboard() {
           <div className="metric-card-glass">
             <div className="m-card-body">
               <div className="m-numbers">
-                <span className="m-title">Saved &amp; Purchases</span>
+                <span className="m-title">Saved &amp; Requests</span>
                 <h3>{metrics.totalSavedSections || 0} Saved</h3>
-                <p>{metrics.totalPurchases || 0} purchased sections · ${metrics.purchaseRevenue} sales</p>
+                <p>{metrics.pendingCustomRequests || 0} custom requests pending</p>
               </div>
             </div>
           </div>
@@ -1748,12 +1543,6 @@ export default function AdminDashboard() {
                 Bookmarked ({allSavedList.length})
               </button>
               <button
-                onClick={() => setActiveTab("purchased")}
-                className={`tab-btn ${activeTab === "purchased" ? "active" : ""}`}
-              >
-                Purchased ({allPurchasedList.length})
-              </button>
-              <button
                 onClick={() => setActiveTab("showcases")}
                 className={`tab-btn ${activeTab === "showcases" ? "active" : ""}`}
               >
@@ -1787,7 +1576,7 @@ export default function AdminDashboard() {
                 onClick={() => setActiveTab("rewards")}
                 className={`tab-btn ${activeTab === "rewards" ? "active" : ""}`}
               >
-                Monthly Reward Config
+                Featured Spotlight
               </button>
             </div>
 
@@ -1849,21 +1638,6 @@ export default function AdminDashboard() {
               </div>
             )}
 
-            {activeTab === "purchased" && (
-              <div style={{ display: "flex", gap: "12px", alignItems: "center", width: "100%", marginTop: "12px" }}>
-                <div className="search-wrapper" style={{ flex: 1 }}>
-                  <img src={searchIcon} className="search-icon-img" alt="search" />
-                  <input
-                    type="text"
-                    placeholder="Search purchased sections by store domain or section ID..."
-                    value={purchasedSearch}
-                    onChange={(e) => { setPurchasedSearch(e.target.value); setPagePurchased(1); }}
-                    className="search-input"
-                  />
-                </div>
-              </div>
-            )}
-
             {activeTab === "templates" && (
               <div style={{ display: "flex", gap: "12px", alignItems: "center", width: "100%", marginTop: "12px" }}>
                 <div className="search-wrapper" style={{ flex: 1 }}>
@@ -1908,14 +1682,14 @@ export default function AdminDashboard() {
                   <img src={searchIcon} className="search-icon-img" alt="search" />
                   <input
                     type="text"
-                    placeholder="Filter stores by domain name, email, or plan..."
+                    placeholder="Filter stores by domain name or email..."
                     value={searchQuery}
                     onChange={(e) => { setSearchQuery(e.target.value); setPageStores(1); }}
                     className="search-input"
                   />
                 </div>
                 <div style={{ display: "flex", gap: "6px" }}>
-                  {(["all", "active", "trial", "free", "expired", "push"] as const).map((filterKey) => (
+                  {(["all", "expired", "push"] as const).map((filterKey) => (
                     <button
                       key={filterKey}
                       type="button"
@@ -1933,12 +1707,6 @@ export default function AdminDashboard() {
                     >
                       {filterKey === "all"
                         ? "All Stores"
-                        : filterKey === "active"
-                        ? "Paid Plus"
-                        : filterKey === "trial"
-                        ? `In Trial (${metrics.activeTrials || 0})`
-                        : filterKey === "free"
-                        ? "Free Tier"
                         : filterKey === "expired"
                         ? "Expired/Invalid"
                         : "Push Subscribed"}
@@ -2228,22 +1996,9 @@ export default function AdminDashboard() {
                               </div>
 
                               <div className="store-row-badges">
-                                <span className={`plan-badge-pill ${s.plan}`}>
-                                  {PLAN_LABELS[s.plan as Plan]}
-                                </span>
                                 <span className={`status-badge-pill ${s.status}`}>
                                   {s.status}
                                 </span>
-                                {s.trialState === "ACTIVE" && (
-                                  <span className="status-badge-pill" style={{ background: "#f0fdf4", color: "#166534", border: "1px solid #dcfce7", fontWeight: "600" }}>
-                                    Trial: {s.trialTimeRemaining}
-                                  </span>
-                                )}
-                                {s.trialState === "EXPIRED" && (
-                                  <span className="status-badge-pill" style={{ background: "#fef2f2", color: "#991b1b", border: "1px solid #fee2e2", fontWeight: "600" }}>
-                                    Trial Expired
-                                  </span>
-                                )}
                                 {s.installedCount > 0 && (
                                   <span className="status-badge-pill" style={{ background: "#eff6ff", color: "#1d4ed8", border: "1px solid #bfdbfe", fontWeight: "700" }}>
                                     {s.installedCount} Section{s.installedCount > 1 ? "s" : ""}
@@ -2274,11 +2029,6 @@ export default function AdminDashboard() {
                                     {s.aiCopiesCount} AI Copies
                                   </span>
                                 )}
-                                {s.claimedCount > 0 && (
-                                  <span className="status-badge-pill" style={{ background: "#e0f2fe", color: "#0369a1", border: "1px solid #bae6fd" }}>
-                                    {s.claimedCount} Purchased Section{s.claimedCount > 1 ? "s" : ""}
-                                  </span>
-                                )}
                                 {s.isExpired && (
                                   <span className="status-badge-pill none" style={{ background: "#fee2e2", color: "#b91c1c", border: "1px solid #fca5a5" }}>
                                     Expired Session
@@ -2289,19 +2039,6 @@ export default function AdminDashboard() {
                                     Invalid Token
                                   </span>
                                 )}
-                              </div>
-
-                              <div className="store-manual-control" onClick={(e) => e.stopPropagation()}>
-                                <span className="lbl">Override:</span>
-                                <select
-                                  value={s.plan}
-                                  onChange={(e) => handlePlanChange(s.shop, e.target.value as Plan)}
-                                  className="override-select"
-                                  disabled={navigation.state !== "idle"}
-                                >
-                                  <option value="free">Free</option>
-                                  <option value="all_access">All Access (Dev Bypass)</option>
-                                </select>
                               </div>
                             </div>
 
@@ -2335,74 +2072,6 @@ export default function AdminDashboard() {
                                       <span className="value">{s.updatedAt}</span>
                                     </div>
                                   </div>
-
-                                  <div className="details-card-mint">
-                                    <h5>7-Day Free Trial</h5>
-                                    <div className="details-list-item">
-                                      <span className="label">Status:</span>
-                                      <span className="value">
-                                        {s.trialState === "ACTIVE" ? (
-                                          <span style={{ color: "#166534", fontWeight: 700 }}>Active ({s.trialTimeRemaining})</span>
-                                        ) : s.trialState === "EXPIRED" ? (
-                                          <span style={{ color: "#991b1b", fontWeight: 700 }}>Expired</span>
-                                        ) : (
-                                          <span style={{ color: "#64748b" }}>Not Started</span>
-                                        )}
-                                      </span>
-                                    </div>
-                                    {s.trialStartedAt && (
-                                      <div className="details-list-item">
-                                        <span className="label">Activated:</span>
-                                        <span className="value">{new Date(s.trialStartedAt).toLocaleDateString()}</span>
-                                      </div>
-                                    )}
-                                    {s.trialEndsAt && (
-                                      <div className="details-list-item">
-                                        <span className="label">Expires:</span>
-                                        <span className="value">{new Date(s.trialEndsAt).toLocaleDateString()}</span>
-                                      </div>
-                                    )}
-                                    <div className="details-list-item">
-                                      <span className="label">Trial Control:</span>
-                                      <span className="value" style={{ display: "inline-flex", gap: "6px" }}>
-                                        <button
-                                          type="button"
-                                          disabled={navigation.state !== "idle"}
-                                          onClick={() => handleResetTrial(s.shop)}
-                                          style={{
-                                            padding: "3px 8px",
-                                            borderRadius: "6px",
-                                            fontSize: "11px",
-                                            fontWeight: 600,
-                                            background: "#111827",
-                                            color: "#ffffff",
-                                            border: "none",
-                                            cursor: "pointer",
-                                          }}
-                                        >
-                                          Reset 7 Days
-                                        </button>
-                                        {s.trialState !== "NOT_STARTED" && (
-                                          <button
-                                            type="button"
-                                            disabled={navigation.state !== "idle"}
-                                            onClick={() => handleResetTrialNotStarted(s.shop)}
-                                            style={{
-                                              padding: "3px 8px",
-                                              borderRadius: "6px",
-                                              fontSize: "11px",
-                                              fontWeight: 600,
-                                              background: "#ffffff",
-                                              color: "#475569",
-                                              border: "1px solid #cbd5e1",
-                                              cursor: "pointer",
-                                            }}
-                                          >
-                                            Clear
-                                          </button>
-                                        )}
-                                      </span>
-                                    </div></div>
 
                                   <div className="details-card-mint" style={{ background: "#f8fafc", border: "1px solid #e2e8f0" }}>
                                     <h5> User Activity &amp; Insights</h5>
@@ -2468,25 +2137,6 @@ export default function AdminDashboard() {
                                             {item.sectionName}
                                           </span>
                                         ))}
-                                      </div>
-                                    )}
-                                  </div>
-
-                                  <div className="details-card-mint">
-                                    <h5> Purchased Sections ({s.claimedCount})</h5>
-                                    {s.claimedRewards.length === 0 ? (
-                                      <p className="no-details-text">No sections purchased yet.</p>
-                                    ) : (
-                                      <div className="sections-tag-list">
-                                        {s.claimedRewards.map((item: any) => {
-                                          const sectionObj = SECTIONS.find((sec) => sec.id === item.sectionId);
-                                          const nameToShow = sectionObj ? sectionObj.name : item.sectionId;
-                                          return (
-                                            <span key={item.id} className="tag-pill install" style={{ background: "#eff6ff", color: "#1d4ed8", borderColor: "#bfdbfe" }}>
-                                              {nameToShow} <span className="cat">({new Date(item.purchasedAt).toLocaleDateString()})</span>
-                                            </span>
-                                          );
-                                        })}
                                       </div>
                                     )}
                                   </div>
@@ -3389,9 +3039,9 @@ export default function AdminDashboard() {
                 <div className="submission-row-card" style={{ borderLeft: '4px solid #3b82f6', background: '#f8fafc' }}>
                   <div className="row-top" style={{ marginBottom: '16px' }}>
                     <div className="title-block">
-                      <h4 style={{ fontSize: '18px', fontWeight: 'bold' }}> Monthly Free Section Reward Configuration</h4>
+                      <h4 style={{ fontSize: '18px', fontWeight: 'bold' }}>Monthly Featured Section Spotlight</h4>
                       <p style={{ fontSize: '13px', color: '#6d7175', marginTop: '4px' }}>
-                        Configure the active free section reward that all merchants can claim during their 30-day cycle.
+                        Configure the active spotlight section featured on the Grow page during the 30-day cycle.
                       </p>
                     </div>
                   </div>
@@ -3400,14 +3050,14 @@ export default function AdminDashboard() {
                     {/* Status Overview */}
                     <div style={{ background: '#fff', border: '1px solid #cbd5e1', borderRadius: '12px', padding: '18px', display: 'flex', flexDirection: 'column', gap: '14px' }}>
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                        <h5 style={{ fontSize: '15px', fontWeight: 'bold', color: '#111827', margin: 0 }}>Current Reward Cycle Status</h5>
+                        <h5 style={{ fontSize: '15px', fontWeight: 'bold', color: '#111827', margin: 0 }}>Current Spotlight Cycle Status</h5>
                         <span style={{ fontSize: '12px', fontWeight: '700', padding: '4px 10px', borderRadius: '20px', background: freeSectionConfig.timeLeftSeconds > 0 ? '#dcfce7' : '#fee2e2', color: freeSectionConfig.timeLeftSeconds > 0 ? '#15803d' : '#b91c1c' }}>
                           {freeSectionConfig.timeLeftSeconds > 0 ? 'Active Cycle' : 'Expired / Rolling Over'}
                         </span>
                       </div>
                       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '16px' }}>
                         <div style={{ background: '#f8fafc', padding: '12px 14px', borderRadius: '8px', border: '1px solid #e2e8f0' }}>
-                          <span style={{ display: 'block', fontSize: '11px', fontWeight: '600', color: '#64748b', textTransform: 'uppercase' }}>Active Free Section</span>
+                          <span style={{ display: 'block', fontSize: '11px', fontWeight: '600', color: '#64748b', textTransform: 'uppercase' }}>Active Spotlight Section</span>
                           <strong style={{ fontSize: '15px', color: '#0f172a', display: 'block', marginTop: '2px' }}>{(freeSectionConfig as any).activeSectionName}</strong>
                           <span style={{ display: 'block', fontSize: '11px', color: '#94a3b8' }}>ID: {freeSectionConfig.currentSectionId}</span>
                         </div>
@@ -3416,7 +3066,7 @@ export default function AdminDashboard() {
                           <strong style={{ fontSize: '15px', color: '#0f172a', display: 'block', marginTop: '2px' }}>
                             {Math.floor(freeSectionConfig.timeLeftSeconds / (3600 * 24))}d {Math.floor((freeSectionConfig.timeLeftSeconds / 3600) % 24)}h {Math.floor((freeSectionConfig.timeLeftSeconds / 60) % 60)}m
                           </strong>
-                          <span style={{ display: 'block', fontSize: '11px', color: '#94a3b8' }}>30-day merchant claim window</span>
+                          <span style={{ display: 'block', fontSize: '11px', color: '#94a3b8' }}>30-day spotlight rotation</span>
                         </div>
                         <div style={{ background: '#f8fafc', padding: '12px 14px', borderRadius: '8px', border: '1px solid #e2e8f0' }}>
                           <span style={{ display: 'block', fontSize: '11px', fontWeight: '600', color: '#64748b', textTransform: 'uppercase' }}>Next Scheduled Section</span>
@@ -3430,13 +3080,13 @@ export default function AdminDashboard() {
 
                     {/* Configuration form */}
                     <div style={{ background: '#fff', border: '1px solid #cbd5e1', borderRadius: '12px', padding: '18px', display: 'flex', flexDirection: 'column', gap: '16px' }}>
-                      <h5 style={{ fontSize: '14px', fontWeight: 'bold', color: '#111827', margin: 0 }}>Configure Sections & Cycle</h5>
+                      <h5 style={{ fontSize: '14px', fontWeight: 'bold', color: '#111827', margin: 0 }}>Configure Sections &amp; Cycle</h5>
 
                       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
                         {/* Current Section Switcher */}
                         <div className="ai-form-group" style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
                           <label style={{ fontSize: '13px', fontWeight: '700', color: '#111827' }}>
-                            Active Free Section (Immediate Change)
+                            Active Spotlight Section (Immediate Change)
                           </label>
                           <select
                             value={currentSectionSelect}
@@ -3455,19 +3105,19 @@ export default function AdminDashboard() {
                           >
                             {SECTIONS.map((sec) => (
                               <option key={sec.id} value={sec.id}>
-                                {sec.name} (${sec.price})
+                                {sec.name}
                               </option>
                             ))}
                           </select>
                           <span style={{ fontSize: '11px', color: '#64748b' }}>
-                            Changing this immediately updates the free reward displayed to all merchants on the Grow page.
+                            Changing this immediately updates the featured section shown on the Grow page.
                           </span>
                         </div>
 
                         {/* Next Month Section */}
                         <div className="ai-form-group" style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
                           <label style={{ fontSize: '13px', fontWeight: '700', color: '#111827' }}>
-                            Next Month's Scheduled Free Section
+                            Next Month's Scheduled Section
                           </label>
                           <select
                             value={nextSectionSelect}
@@ -3486,7 +3136,7 @@ export default function AdminDashboard() {
                             <option value="">-- Auto-Curated Rotation (Default) --</option>
                             {SECTIONS.map((sec) => (
                               <option key={sec.id} value={sec.id}>
-                                {sec.name} (${sec.price})
+                                {sec.name}
                               </option>
                             ))}
                           </select>
@@ -3538,7 +3188,7 @@ export default function AdminDashboard() {
                             boxShadow: '0 2px 8px rgba(0,0,0,0.1)'
                           }}
                         >
-                          {navigation.state !== 'idle' ? 'Saving Config...' : 'Save Free Section Reward Config'}
+                          {navigation.state !== 'idle' ? 'Saving Config...' : 'Save Spotlight Config'}
                         </button>
 
                         <button
@@ -3897,96 +3547,6 @@ export default function AdminDashboard() {
               </div>
             )}
 
-            {/* TAB: PURCHASED SECTIONS */}
-            {activeTab === "purchased" && (
-              <div className="purchased-master-container">
-                {filteredAllPurchased.length === 0 ? (
-                  <div className="empty-state-glass">
-                    <img src={infoIcon} alt="info" />
-                    <p>No section purchases found matching your search.</p>
-                  </div>
-                ) : (
-                  <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
-                    <div style={{
-                      display: "grid",
-                      gridTemplateColumns: "2.5fr 3fr 2fr 2fr 1fr",
-                      padding: "12px 18px",
-                      background: "#f1f5f9",
-                      borderRadius: "10px",
-                      fontWeight: "700",
-                      fontSize: "12px",
-                      color: "#475569",
-                      textTransform: "uppercase",
-                    }}>
-                      <div>Store Domain</div>
-                      <div>Purchased Section</div>
-                      <div>Amount Paid</div>
-                      <div>Purchase Date</div>
-                      <div style={{ textAlign: "right" }}>Store Admin</div>
-                    </div>
-
-                    {filteredAllPurchased
-                      .slice((pagePurchased - 1) * pageSize, pagePurchased * pageSize)
-                      .map((item: any, idx: number) => (
-                        <div
-                          key={`${item.shop}-${item.sectionId}-${idx}`}
-                          style={{
-                            display: "grid",
-                            gridTemplateColumns: "2.5fr 3fr 2fr 2fr 1fr",
-                            alignItems: "center",
-                            padding: "14px 18px",
-                            background: "#ffffff",
-                            border: "1px solid #e2e8f0",
-                            borderRadius: "10px",
-                            fontSize: "13px",
-                            boxShadow: "0 1px 3px rgba(0,0,0,0.02)",
-                          }}
-                        >
-                          <div>
-                            <a
-                              href={`https://${item.shop}/admin`}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              style={{ color: "#2563eb", fontWeight: "700", textDecoration: "none" }}
-                            >
-                              {item.shop} ↗
-                            </a>
-                          </div>
-                          <div>
-                            <strong style={{ color: "#0f172a" }}>{item.sectionName}</strong>
-                            <span style={{ display: "block", fontSize: "11px", color: "#64748b" }}>ID: {item.sectionId}</span>
-                          </div>
-                          <div>
-                            <span style={{ padding: "3px 8px", borderRadius: "6px", background: "#ecfdf5", color: "#047857", fontSize: "12px", fontWeight: "800" }}>
-                              ${item.amount}
-                            </span>
-                          </div>
-                          <div style={{ color: "#64748b", fontSize: "12px" }}>
-                            {new Date(item.purchasedAt).toLocaleDateString()}
-                          </div>
-                          <div style={{ textAlign: "right" }}>
-                            <a
-                              href={`https://${item.shop}/admin`}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              style={{ fontSize: "12px", color: "#2563eb", fontWeight: "600", textDecoration: "none" }}
-                            >
-                              Visit ↗
-                            </a>
-                          </div>
-                        </div>
-                      ))}
-
-                    <PaginationControls
-                      currentPage={pagePurchased}
-                      totalItems={filteredAllPurchased.length}
-                      pageSize={pageSize}
-                      onPageChange={setPagePurchased}
-                    />
-                  </div>
-                )}
-              </div>
-            )}
           </div>
         </div>
       </div>
@@ -4400,23 +3960,6 @@ export default function AdminDashboard() {
           align-items: center;
           gap: 8px;
         }
-
-        /* PLAN PILLS */
-        .plan-badge-pill {
-          font-size: 10.5px;
-          font-weight: 800;
-          text-transform: uppercase;
-          letter-spacing: 0.5px;
-          padding: 4px 12px;
-          border-radius: 99px;
-          background: #f1f5f9;
-          color: #475569;
-          border: 1px solid #cbd5e1;
-        }
-
-        .plan-badge-pill.starter { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
-        .plan-badge-pill.growth { background: #f5f3ff; color: #6d28d9; border-color: #ddd6fe; }
-        .plan-badge-pill.all_access { background: #fff7ed; color: #c2410c; border-color: #fed7aa; }
 
         /* STATUS PILLS */
         .status-badge-pill {

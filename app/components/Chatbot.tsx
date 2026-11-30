@@ -57,7 +57,7 @@ interface Message {
   timestamp: Date;
   hasFeedback?: boolean;
   feedbackGiven?: "positive" | "negative" | null;
-  cardType?: "pricing" | "install_steps" | "rewards" | "quantity_calculator" | "none";
+  cardType?: "install_steps" | "rewards" | "quantity_calculator" | "none";
 }
 
 interface Chip {
@@ -266,77 +266,7 @@ export default function Chatbot() {
     }));
   };
 
-  // 1. Interactive Pricing Card Component (New Brutalist Editorial Black and White)
-  // 1. Interactive Pricing Card
-  const renderPricingCard = () => (
-    <div style={{
-      backgroundColor: "#ffffff",
-      borderRadius: "0px",
-      border: "2px solid #000000",
-      padding: "16px",
-      marginTop: "10px",
-      boxShadow: "4px 4px 0px #000000"
-    }}>
-      <div style={{ fontWeight: 900, fontSize: "14px", color: "#000000", marginBottom: "12px", textTransform: "uppercase", letterSpacing: "0.5px" }}> {t("chatbot.pricing_title")}</div>
-      
-      <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
-        {[
-          { plan: t("chatbot.starter_plan"), cost: "$5/mo", desc: t("chatbot.starter_desc") },
-          { plan: t("chatbot.reels_title"), cost: "$1", desc: t("chatbot.one_time") },
-          { plan: t("chatbot.shape_title"), cost: "$2", desc: t("chatbot.one_time") },
-          { plan: t("chatbot.ig_feed_title"), cost: "$5", desc: t("chatbot.one_time") },
-          { plan: t("chatbot.arch_slider_title"), cost: "$10", desc: t("chatbot.one_time") }
-        ].map((p, idx) => (
-          <div key={idx} style={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            padding: "10px 12px",
-            backgroundColor: "#ffffff",
-            borderRadius: "0px",
-            border: "1.5px solid #000000"
-          }}>
-            <div>
-              <div style={{ fontSize: "12px", fontWeight: 900, color: "#000000" }}>{p.plan}</div>
-              <div style={{ fontSize: "10px", color: "#71717a", marginTop: "2px" }}>{p.desc}</div>
-            </div>
-            <div style={{ fontSize: "12px", fontWeight: 900, color: "#000000" }}>{p.cost}</div>
-          </div>
-        ))}
-      </div>
-
-      <button
-        onClick={() => { setIsOpen(false); navigate("/app/billing"); }}
-        style={{
-          width: "100%",
-          backgroundColor: "#000000",
-          color: "#ffffff",
-          border: "2px solid #000000",
-          borderRadius: "0px",
-          padding: "12px",
-          marginTop: "12px",
-          fontSize: "12px",
-          fontWeight: 900,
-          cursor: "pointer",
-          transition: "all 0.15s",
-          textTransform: "uppercase",
-          letterSpacing: "0.5px"
-        }}
-        onMouseEnter={(e) => {
-          e.currentTarget.style.backgroundColor = "#ffffff";
-          e.currentTarget.style.color = "#000000";
-        }}
-        onMouseLeave={(e) => {
-          e.currentTarget.style.backgroundColor = "#000000";
-          e.currentTarget.style.color = "#ffffff";
-        }}
-      >
-        {t("chatbot.view_pricing_btn")}
-      </button>
-    </div>
-  );
-
-  // 2. Interactive Setup/Install Visual Guide Card (New Brutalist Editorial Black and White)
+  // Visual Guide Card (New Brutalist Editorial Black and White)
   const renderInstallCard = () => (
     <div style={{
       backgroundColor: "#ffffff",
@@ -410,9 +340,7 @@ export default function Chatbot() {
 
   const formatResponseText = (text: string, keywordMatch: string) => {
     let cardType: Message["cardType"] = "none";
-    if (keywordMatch.includes("price") || keywordMatch.includes("billing")) {
-      cardType = "pricing";
-    } else if (keywordMatch.includes("install") || keywordMatch.includes("theme")) {
+    if (keywordMatch.includes("install") || keywordMatch.includes("theme")) {
       cardType = "install_steps";
     }
 
@@ -481,7 +409,8 @@ export default function Chatbot() {
       const systemContent = `You are the official AI Support Assistant for "Prime Section Hub", a premium Shopify app that helps merchants install conversion-boosting theme sections and homepage templates.
 
 STRICT INSTRUCTIONS:
-- You must ONLY answer questions directly related to Prime Section Hub (sections, homepage templates, installation, pricing, theme customization, etc.).
+- You must ONLY answer questions directly related to Prime Section Hub (sections, homepage templates, installation, AI Studio, Conversion Blocks, theme customization, etc.).
+- All sections, homepage templates, AI tools, Conversion Blocks, and Instagram Reels feeds in Prime Section Hub are included for all merchants at no charge.
 - If the user asks about unrelated topics (e.g., weather, general knowledge, cooking, math, programming, news, other apps, etc.), you MUST decline politely and say:
   "I'm sorry, but I can only assist with questions related to Prime Section Hub. Is there anything about Prime Section Hub features or theme customization I can help you with today?"
 - Always respond in friendly, clear, and concise English. Refer to the knowledge base and the example support topics below to solve the merchant's problem exactly, showing detailed step-by-step guidance.
@@ -569,19 +498,6 @@ ${dialogReference}
   };
 
 
-  const handlePricingOption = (userTriggerText: string) => {
-    const text = (
-      <div>
-        <strong>{t("chatbot.pricing_billing_title")}</strong>:
-        <br />
-        {t("chatbot.pricing_free_desc")}
-        <br /><br />
-        {t("chatbot.pricing_paid_desc")}
-      </div>
-    );
-    addBotResponse(userTriggerText, text, "PRICING", "pricing", 1000);
-  };
-
   const handleSupportOption = (userTriggerText: string) => {
     const text = (
       <div>
@@ -601,7 +517,6 @@ ${dialogReference}
         return [
           { label: ` ${t("chatbot.chip_sections")}`, action: () => handleSectionsOption(` ${t("chatbot.chip_sections")}`) },
           { label: ` ${t("chatbot.chip_grow")}`, action: () => handleGrowRewardsOption(` ${t("chatbot.chip_grow")}`) },
-          { label: ` ${t("chatbot.chip_pricing")}`, action: () => handlePricingOption(` ${t("chatbot.chip_pricing")}`) },
           { label: ` ${t("chatbot.chip_support")}`, action: () => handleSupportOption(` ${t("chatbot.chip_support")}`) },
           { label: ` ${t("chatbot.chip_real_person")}`, action: () => {
             if ((window as any).Tawk_API && (window as any).Tawk_API.maximize) {
@@ -621,7 +536,6 @@ ${dialogReference}
           { label: ` ${t("chatbot.chip_back_menu")}`, action: () => goToRoot(` ${t("chatbot.chip_back_menu")}`) },
         ];
       case "SUPPORT":
-      case "PRICING":
       default:
         return [
           { label: ` ${t("chatbot.chip_back_menu")}`, action: () => goToRoot(` ${t("chatbot.chip_back_menu")}`) },
@@ -892,7 +806,7 @@ ${dialogReference}
                   </div>
                   <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
                     {[
-                      { txt: ` ${t("chatbot.home_pricing_link")}`, path: "/app/billing" },
+                      { txt: ` ${t("chatbot.explore_sections")}`, path: "/app/sections" },
                       { txt: ` ${t("chatbot.home_guides_link")}`, path: "/app/help" },
                     ].map((lk, idx) => (
                       <div 
@@ -1014,7 +928,6 @@ ${dialogReference}
                       </div>
 
                       {/* Render Interactive Cards inline in the message log */}
-                      {msg.sender === "bot" && msg.cardType === "pricing" && renderPricingCard()}
                       {msg.sender === "bot" && msg.cardType === "install_steps" && renderInstallCard()}
 
                       {/* Rating Feedback Buttons */}

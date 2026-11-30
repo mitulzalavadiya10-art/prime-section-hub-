@@ -39,9 +39,9 @@ export default function TermsOfService() {
                 <a href="#acceptance" className="pv-toc-link">1. Agreement & Acceptance</a>
                 <a href="#license" className="pv-toc-link">2. Service & License Grant</a>
                 <a href="#intellectual-property" className="pv-toc-link">3. Intellectual Property</a>
-                <a href="#billing" className="pv-toc-link">4. Shopify Billing & Charges</a>
+                <a href="#app-access" className="pv-toc-link">4. App Access & Availability</a>
                 <a href="#performance" className="pv-toc-link">5. Storefront Performance</a>
-                <a href="#uninstallation" className="pv-toc-link">6. Cancellation & Refunds</a>
+                <a href="#uninstallation" className="pv-toc-link">6. Uninstallation</a>
                 <a href="#liability" className="pv-toc-link">7. Limitation of Liability</a>
                 <a href="#contact" className="pv-toc-link">8. Contact Us</a>
               </nav>
@@ -70,11 +70,9 @@ export default function TermsOfService() {
                 <div className="pv-alert pv-alert-info">
                   <strong>Single Store License:</strong> Each installation grants a non-exclusive, non-transferable, revocable license to use installed theme sections exclusively on the verified Shopify store domain where the App is active.
                 </div>
-                <h3>License Tiers:</h3>
+                <h3>License & Access:</h3>
                 <ul>
-                  <li><strong>Free Tier:</strong> Free theme sections are accessible to all verified stores at no cost without time limits.</li>
-                  <li><strong>Paid Tiers & Free Trial:</strong> Growth, Starter, and All-Access tiers grant access to premium sections, templates, and priority features during an active subscription or verified trial.</li>
-                  <li><strong>One-Time Section Unlocks:</strong> Purchased individual sections remain available for the duration of the installation on that store.</li>
+                  <li><strong>Store Access:</strong> All theme sections, homepage templates, AI utilities, and conversion tools inside Prime Section Hub are available to installed Shopify stores at no charge.</li>
                 </ul>
               </section>
 
@@ -100,15 +98,14 @@ export default function TermsOfService() {
               <hr className="pv-divider" />
 
               {/* Section 4 */}
-              <section id="billing" className="pv-section">
-                <h2>4. Shopify Billing & Invoicing</h2>
+              <section id="app-access" className="pv-section">
+                <h2>4. App Access & Availability</h2>
                 <p>
-                  All financial transactions, recurring monthly subscriptions, and one-time purchases are processed securely and transparently through Shopify's official Billing API.
+                  All theme sections, homepage templates, AI utilities, and Instagram Reels tools in Prime Section Hub are provided at no charge.
                 </p>
                 <ul>
-                  <li>All charges appear directly on your official monthly Shopify subscription invoice.</li>
-                  <li>We never request, store, or process your credit card or payment card details directly.</li>
-                  <li>Free trials seamlessly transition to the chosen plan at the end of the promotional period unless cancelled prior to trial expiry.</li>
+                  <li>There are no monthly subscription fees, one-time section charges, or paid tiers.</li>
+                  <li>We never request or collect credit card or payment details.</li>
                 </ul>
               </section>
 
@@ -129,13 +126,12 @@ export default function TermsOfService() {
 
               {/* Section 6 */}
               <section id="uninstallation" className="pv-section">
-                <h2>6. Uninstallation, Cancellation & Refunds</h2>
+                <h2>6. Uninstallation</h2>
                 <p>
-                  You can cancel your subscription and discontinue use of the App at any time by uninstalling Prime Section Hub from your <strong>Shopify Admin &rarr; Apps</strong> menu.
+                  You can discontinue use of the App at any time by uninstalling Prime Section Hub from your <strong>Shopify Admin &rarr; Apps</strong> menu.
                 </p>
                 <ul>
-                  <li>Recurring billing immediately halts upon uninstallation through Shopify's automated app lifecycle webhooks.</li>
-                  <li>Refund requests for subscriptions or purchases are subject to Shopify's standard App Store Billing policies.</li>
+                  <li>All store session tokens and metadata are cleaned up cleanly via Shopify's mandatory lifecycle webhooks upon uninstallation.</li>
                 </ul>
               </section>
 

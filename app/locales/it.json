@@ -22,11 +22,7 @@
     "installed_badge": "Installata nel tema",
     "preview": "Demo dal vivo",
     "view_details": "Visualizza dettagli",
-    "free": "Gratuito",
-    "premium": "Premio",
-    "pro": "Pro",
     "unlimited": "Illimitato",
-    "upgrade": "Aggiorna piano",
     "language": "Lingua",
     "select_language": "Seleziona lingua",
     "close": "Chiudi",
@@ -56,11 +52,6 @@
   },
   "toasts": {
     "asset_submitted": "Richiesta grafica inviata con successo!",
-    "section_unlocked": "Sezione sbloccata! Ora puoi aggiungerla al tuo tema.",
-    "plan_downgraded": "Piano modificato in Gratuito.",
-    "plan_activated": "Piano Pro attivato! Tutte le sezioni premium sono sbloccate.",
-    "sub_declined": "Abbonamento rifiutato.",
-    "payment_declined": "Pagamento rifiutato.",
     "fetching_reels": "Recupero dei Reels Instagram in corso...",
     "enter_valid_username": "Inserisci un nome utente Instagram valido.",
     "enter_step1_first": "Inserisci prima il nome utente al Passaggio 1.",
@@ -90,7 +81,7 @@
     "welcome": "Benvenuto in Prime Section Hub",
     "subtitle": "Crea pagine Shopify ad alta conversione con sezioni Liquid native a 0 ms e strumenti Studio IA.",
     "banner_title": "Novità: Vetrina Routine Botanica, Fisarmonica Beauty, Hotspots Lookbook e Griglia Categoria Lusso",
-    "banner_desc": "Abbiamo appena rilasciato 4 nuove sezioni premium con video di anteprima e impostazioni personalizzabili.",
+    "banner_desc": "Abbiamo appena rilasciato 4 nuove sezioni con video di anteprima e impostazioni Liquid personalizzabili.",
     "banner_btn": "Esplora le nuove sezioni →",
     "setup_guide": "Guida alla Configurazione",
     "setup_guide_sub": "Inizia con Prime Section Hub.",
@@ -99,7 +90,7 @@
     "menu_help_docs": "Guida e Documentazione",
     "menu_dismiss_guide": "Nascondi guida alla configurazione",
     "step_add_title": "Aggiungi la tua prima sezione",
-    "step_add_desc": "Esplora la nostra libreria di oltre {{count}} sezioni Liquid premium e aggiungile al tuo tema attivo con 1 clic.",
+    "step_add_desc": "Esplora la nostra libreria di oltre {{count}} sezioni Liquid native e aggiungile al tuo tema attivo con 1 clic.",
     "step_add_action": "Esplora sezioni",
     "step_customize_title": "Personalizza la tua prima sezione",
     "step_customize_desc": "Apri l'editor del tema e aggiungi la nuova sezione a qualsiasi pagina. Regola font, colori e layout.",
@@ -107,7 +98,7 @@
     "step_ai_title": "Crea contenuti con Studio IA",
     "step_ai_desc": "Utilizza Studio IA per generare titoli di prodotto efficaci, testi per le sezioni e frasi promozionali.",
     "step_ai_action": "Apri Studio IA",
-    "step_grow_title": "Sblocca Crescita e Ricompense",
+    "step_grow_title": "Esplora Crescita e Premi",
     "step_grow_desc": "Scopri strumenti per aumentare le vendite, incrementare le conversioni e guadagnare ricompense.",
     "step_grow_action": "Visualizza Crescita e Ricompense",
     "step_templates_title": "Esplora modelli di homepage",
@@ -138,13 +129,13 @@
     "report_bug_desc": "Hai trovato un errore o un problema di formattazione? Lo risolveremo immediatamente.",
     "report_bug_btn": "Segnala errore →",
     "contact_founder_title": "Contatta il fondatore e il supporto",
-    "contact_founder_desc": "Domande sull'installazione, CSS personalizzato o sul tuo piano? Scrivici direttamente.",
+    "contact_founder_desc": "Hai domande sulla configurazione del tema, sulla personalizzazione o su richieste su misura? Scrivici direttamente.",
     "send_message_btn": "Invia messaggio →",
     "help_docs_title": "Guida e Documentazione",
     "help_docs_desc": "Consulta le guide passo-passo, le FAQ, i video tutorial e le schede tecniche.",
     "view_docs_btn": "Vedi documentazione →",
     "explore_library_card": "Esplora Libreria",
-    "explore_library_desc": "Sfoglia oltre {{count}} sezioni Liquid premium per il tuo negozio.",
+    "explore_library_desc": "Esplora oltre {{count}} sezioni Liquid native per il tuo negozio.",
     "explore_library_btn": "Esplora libreria",
     "templates_card": "Modelli Homepage",
     "templates_card_desc": "{{count}} collezioni editoriali complete per il tuo store.",
@@ -168,7 +159,7 @@
     "modal_msg_received_desc": "Grazie! Il nostro team esaminerà la tua richiesta e risponderà all'email del tuo negozio ({{shop}}).",
     "modal_custom_sub": "Descrivi il design, il layout o le funzionalità di cui hai bisogno.",
     "modal_bug_sub": "Descrivi l'errore riscontrato (nome della sezione, tema o messaggio di errore).",
-    "modal_contact_sub": "Hai domande sull'installazione, CSS personalizzato o sul tuo abbonamento?",
+    "modal_contact_sub": "Hai domande sull'installazione, sul CSS personalizzato o sulla configurazione del tema? Siamo qui per aiutarti.",
     "modal_label_msg": "Il tuo messaggio / Dettagli",
     "modal_ph_custom": "es. Ho bisogno di una sezione hotspot interattiva con video di sfondo...",
     "modal_ph_bug": "es. L'allineamento della sezione Botanical Routine è errato su dispositivi mobili...",
@@ -202,18 +193,12 @@
     "installed_success_title": "Sezione aggiunta con successo al tuo negozio!",
     "installed_success_desc": "Ora puoi personalizzarla nell'editor del tema Shopify.",
     "details_heading": "Dettagli:",
-    "one_time_charge": "Pagamento unico",
-    "free_section": "Sezione Gratuita",
     "saved": "Salvato",
     "save_for_later": "Salva per dopo",
     "opening_editor": "Apertura editor in corso...",
     "open_in_theme_editor": "↗ Apri nell'editor del tema",
-    "purchase_and_add": "Acquista ora e aggiungi",
     "adding_to_theme": "Aggiunta al tema in corso...",
     "add_to_theme": "Aggiungi sezione al tema",
-    "trust_payment": "Pagamento sicuro tramite Shopify",
-    "trust_fees": "Nessun costo ricorrente",
-    "trust_lifetime": "Accesso a vita e aggiornamenti gratuiti",
     "trust_works": "Compatibile con qualsiasi tema Shopify",
     "video_walkthrough": "Dimostrazione video",
     "customizer_controls": "Controlli dell'Editor del Tema",
@@ -224,7 +209,7 @@
     "no_sections_sub": "Prova a modificare i filtri o i termini di ricerca",
     "reset_filters": "Ripristina filtri",
     "request_card_title": "Richiedi una sezione su misura",
-    "request_card_desc": "Hai bisogno di un modello specifico? Dicci cosa cerchi e lo creeremo gratuitamente!",
+    "request_card_desc": "Hai bisogno di un layout o di una funzione specifica? Raccontaci cosa desideri e il nostro team tecnico lo realizzerà per te!",
     "request_card_btn": "Suggerisci un'idea 💡",
     "request_assets_title": "Richiedi immagini o banner",
     "request_assets_desc": "Hai bisogno di banner personalizzati o immagini di prodotto ottimizzate? Descrivi le tue esigenze!",
@@ -241,7 +226,6 @@
     "sort_default": "Ordinamento: Predefinito",
     "sort_name_asc": "Nome A → Z",
     "sort_name_desc": "Nome Z → A",
-    "free_badge": "Tutte le sezioni sono gratuite al momento",
     "inspired_by": "Ispirato da:",
     "made_by": "Creato da:",
     "opening": "Apertura in corso...",
@@ -250,19 +234,10 @@
     "mobile_layout": "Layout vetrina mobile",
     "in_development": "In sviluppo",
     "installed_badge": "Installato",
-    "purchased_badge": "Acquistato",
     "quick_mobile_preview": "Anteprima rapida per dispositivi mobili",
     "quick_preview": "Anteprima rapida",
     "remove_saved": "Rimuovi da salvato",
     "uninstall_title": "Disinstalla",
-    "one_time_purchase": "Acquisto una tantum",
-    "redirecting_checkout": "Reindirizzamento al pagamento...",
-    "buy_section": "Sezione Acquista (${{price}} Una volta)",
-    "secure_checkout": "Pagamento sicuro tramite Shopify Billing",
-    "downgrade_title": "Downgrade al piano gratuito?",
-    "keep_pro": "Mantieni Pro",
-    "pro_tier_active": "Livello PRO attivo",
-    "subscription_success": "Iscrizione riuscita!",
     "installing": "Installazione...",
     "dont_close": "Per favore, non chiudere questa pagina",
     "request_modal_title": "Richiedi una sezione personalizzata",
@@ -278,7 +253,6 @@
       "auto_injected_title": "Suite di modelli inserita!",
       "request_title_label": "Richiedi suite di modelli personalizzati",
       "request_desc_placeholder": "Descrivi la nicchia o l'estetica di cui hai bisogno...",
-      "upgrade_to_growth": "Passa al piano di crescita per sbloccare tutti i modelli",
       "uninstall_confirm": "Sei sicuro di voler disinstallare questa suite di modelli?"
     },
     "title": "Modelli di home page in 1 clic",
@@ -296,7 +270,6 @@
     "all_desc": "Sfoglia e installa stack completi di modelli di home page con 1 clic in ogni nicchia di negozio.",
     "niche_desc": "Seleziona uno stile di modello qui sotto. Passa il mouse sopra l'anteprima del modello per scorrere automaticamente l'intero layout della pagina.",
     "hover_hint": "Passa il mouse per scorrere l'anteprima completa ↓",
-    "growth_required": "Piano di crescita richiesto per questa variante del modello premium.",
     "waiting": "In attesa",
     "included_sections_count": "SEZIONI INCLUSE ({{count}})",
     "installed_badge": "INSTALLATO"
@@ -341,22 +314,17 @@
     "suggestion_1": "Quale sezione aumenta di più le conversioni?",
     "suggestion_2": "Come posso aggiungere sezioni al mio tema?",
     "suggestion_3": "Posso personalizzare i colori senza programmare?",
-    "teaser_1": "Chiedimi informazioni su sezioni, prezzi o layout! 💡",
-    "teaser_2": "Installa slider di collezioni nel tuo tema! 🚀",
+    "teaser_1": "Chiedimi informazioni su sezioni, template o layout! 💡",
+    "teaser_2": "Installa Collection Arch Slider interattivi direttamente nel tuo tema!",
     "teaser_3": "Configura moltiplicatori di punti e programmi fedeltà! ✨",
-    "welcome_msg": "Benvenuto in Prime Section Hub! Sono il tuo assistente per design e conversioni. Chiedimi qualsiasi cosa!",
+    "welcome_msg": "Benvenuto in Prime Section Hub! Sono il tuo assistente per design e conversioni. Chiedimi qualsiasi cosa su sezioni, template, strumenti IA o supporto tecnico!",
     "teaser_tooltip": "Ciao! Come possiamo aiutarti?",
     "feedback_positive": "Grazie per il tuo feedback!",
     "feedback_negative": "Nota ricevuta. Ti colleghiamo alle risorse di aiuto.",
-    "pricing_title": "Sezioni Premium (Acquisto unico)",
-    "starter_plan": "Starter (Brand)",
-    "starter_desc": "Rimuovi il marchio a piè di pagina",
     "reels_title": "Reels Acquistabili",
     "shape_title": "Acquista per Forma",
     "ig_feed_title": "Feed Instagram",
     "arch_slider_title": "Slider ad Arco",
-    "one_time": "Acquisto singolo",
-    "view_pricing_btn": "Vedi sezioni e prezzi",
     "install_guide_title": "Guida visuale: Configurazione",
     "install_step1_title": "Installa sezione",
     "install_step1_desc": "Fai clic su 'Installa' nella libreria sezioni.",
@@ -367,7 +335,7 @@
     "go_to_explore": "Vai alla libreria sezioni",
     "how_else_help": "Come posso aiutarti ancora? Seleziona un'opzione qui sotto:",
     "explore_sections": "Esplora sezioni",
-    "explore_sections_desc": "Prime Section Hub aggiunge sezioni Shopify premium direttamente al tuo tema.",
+    "explore_sections_desc": "Prime Section Hub aggiunge sezioni Shopify native direttamente al tuo tema.",
     "main_capabilities": "Caratteristiche principali:",
     "cap_1": "Slider ad arco e circolari",
     "cap_2": "Banner a griglia e recensioni",
@@ -379,15 +347,11 @@
     "feat_1": "Punti ricompensa per creazione account, acquisti e recensioni",
     "feat_2": "Link di referral dei clienti",
     "feat_3": "Livelli VIP e widget ricompense personalizzabile",
-    "pricing_billing_title": "Prezzi e Fatturazione",
-    "pricing_free_desc": "Offriamo molte sezioni gratuite al 100%.",
-    "pricing_paid_desc": "Le sezioni premium sono disponibili con acquisto singolo a partire da solo $1. Nessun abbonamento mensile: paghi solo una volta ciò che usi.",
     "troubleshoot_title": "Risoluzione problemi e Centro assistenza",
     "troubleshoot_desc": "La maggior parte dei problemi di visualizzazione si risolve verificando che l'App Embed di Shopify sia attivo.",
     "troubleshoot_sub": "Se desideri contattarci o guardare video tutorial, visita la sezione 'Guida e Risorse'.",
     "chip_sections": "Sezioni e Installazione",
     "chip_grow": "Crescita e Ricompense",
-    "chip_pricing": "Prezzi e Fatturazione",
     "chip_support": "Guida e Supporto",
     "chip_real_person": "Parla con una persona reale",
     "chip_how_install": "Come installare le sezioni?",
@@ -399,10 +363,9 @@
     "tab_home": "Panoramica Home",
     "tab_assistant": "Assistente IA",
     "home_hero_title": "Massimizza le conversioni del negozio",
-    "home_hero_desc": "Aumenta il valore medio degli ordini (AOV) grazie a sezioni personalizzabili, bundle sconti e programmi di fidelizzazione.",
+    "home_hero_desc": "Aumenta il valore medio dell'ordine (AOV) usando sezioni personalizzabili, bundle scontati e programmi referral.",
     "home_modules_title": "Moduli dell'app e Configurazione",
     "home_help_title": "Centro assistenza",
-    "home_pricing_link": "Vedi prezzi premium e sezioni",
     "home_guides_link": "Guide all'installazione e risoluzione problemi",
     "talk_real_person": "Parla con un operatore",
     "chat_live_sub": "Chatta dal vivo con il nostro team di supporto",
@@ -412,87 +375,6 @@
     "helpful": "Utile",
     "not_helpful": "Non utile",
     "suggested_questions": "Domande suggerite"
-  },
-  "billing": {
-    "title": "Piani e Prezzi",
-    "subtitle": "Scegli il piano migliore per il tuo negozio. Aumenta le conversioni con installazioni illimitate.",
-    "current_plan": "Piano Attuale",
-    "active": "Attivo",
-    "upgrade": "Aggiorna ora",
-    "downgrade": "Passa a piano inferiore",
-    "monthly": "Fatturazione Mensile",
-    "annual": "Fatturazione Annuale (Risparmia il 20%)",
-    "features": "Caratteristiche del piano",
-    "free_desc": "Perfetto per iniziare con le sezioni base.",
-    "pro_desc": "Ideale per negozi in crescita che desiderano aumentare le conversioni.",
-    "unlimited_desc": "Per brand affermati che necessitano di accesso illimitato e supporto prioritario.",
-    "contact_support": "Serve un piano aziendale su misura? Contatta il supporto.",
-    "plan_free": "Gratuito",
-    "plan_starter": "Antipasto",
-    "plan_growth": "Crescita",
-    "plan_all_access": "Tutti gli accessi",
-    "plan_free_desc": "Sezioni essenziali per iniziare",
-    "plan_starter_desc": "Rimuovi il marchio nel piè di pagina e sblocca le funzionalità di base",
-    "plan_growth_desc": "Animazioni avanzate, feed dei rulli e richieste mensili",
-    "plan_all_access_desc": "Tutte le sezioni premium, richieste personalizzate e supporto dedicato",
-    "cancel_plan_question": "Annullare il tuo piano?",
-    "switch_plan_question": "Passare a {{piano}}?",
-    "downgrade_warning": "Tutte le sezioni premium verranno rimosse dal tuo editor di temi. Puoi eseguire nuovamente l'aggiornamento in qualsiasi momento.",
-    "go_back": "Torna indietro",
-    "processing": "Elaborazione...",
-    "confirm": "Conferma",
-    "confirm_plan_change": "Conferma cambio piano",
-    "always_free": "Sempre gratuito",
-    "per_month": "${{prezzo}}/mese",
-    "most_popular": "I più popolari",
-    "required_for_section": "Obbligatorio per la sezione",
-    "whats_included": "Cosa è incluso",
-    "cancel_plan": "Annulla il piano",
-    "upgrade_to": "Passa a {{piano}}",
-    "switch_to": "Passa a {{piano}}",
-    "footer_note": "Tutti i piani fatturati mensilmente · Annulla in qualsiasi momento · Funziona con qualsiasi tema Shopify 2.0",
-    "back_to_dashboard": "Torna alla dashboard",
-    "your_plan": "Il tuo piano:",
-    "per_month_short": "${{prezzo}}/mese · Annulla in qualsiasi momento",
-    "sections_unlocked_title": "Sezioni sbloccate con il tuo piano",
-    "sections_unlocked_sub": "Fare clic per visualizzare tutte le sezioni sbloccate",
-    "upgrade_unlock_desc": "Sbloccherai nuove sezioni immediatamente dopo il passaggio a {{plan}} (${{price}}/mese).",
-    "downgrade_remove_desc": "Il passaggio a {{plan}} rimuoverà l'accesso alle sezioni di livello superiore.",
-    "plan_updated_toast": "Piano aggiornato a {{plan}}! Sezioni sincronizzate.",
-    "no_matching_faq": "Nessuna domanda corrispondente trovata.",
-    "unlocks": {
-      "free": [
-        "Loved By Customers",
-        "Trust Badges Bar",
-        "FAQ Accordion",
-        "Hero Split Banner",
-        "Newsletter Signup",
-        "Works with any Shopify 2.0 theme"
-      ],
-      "starter": [
-        "Remove footer branding badge",
-        "Everything in Free",
-        "Priority support"
-      ],
-      "growth": [
-        "Everything in Starter",
-        "Collection Arch Slider",
-        "Instagram Reels Feed",
-        "Advanced animations",
-        "Early access to new sections"
-      ],
-      "all_access": [
-        "Everything in Growth",
-        "All current & future sections",
-        "Custom section requests",
-        "Dedicated support"
-      ]
-    },
-    "premium_unlocks": [
-      "Collection Arch Slider",
-      "Instagram Reels Feed",
-      "All current & future sections"
-    ]
   },
   "help": {
     "title": "Centro Assistenza e Sezioni Salvate",
@@ -514,12 +396,11 @@
     "faq_cat_instagram": "Bobine di Instagram",
     "faq_cat_performance": "Velocità e prestazioni",
     "faq_cat_saved": "Sezioni salvate",
-    "faq_cat_billing": "Fatturazione e piani",
     "faq_items": [
       {
         "cat": "getting-started",
         "q": "Cos'è Prime Section Hub?",
-        "a": "Prime Section Hub è un'app Shopify completa che offre al tuo negozio l'accesso a oltre 80 sezioni di temi Liquid premium ad alta conversione, modelli di home page predefiniti, un generatore di contenuti AI Studio e feed Instagram Reels, il tutto personalizzabile direttamente nell'editor di temi Shopify senza scrivere codice."
+        "a": "Prime Section Hub è un'app Shopify completa che offre al tuo negozio l'accesso a oltre 80 sezioni Liquid ad alta conversione, template homepage pronti all'uso, un generatore AI Studio e feed Instagram Reels — tutto personalizzabile senza codice."
       },
       {
         "cat": "getting-started",
@@ -559,7 +440,7 @@
       {
         "cat": "sections",
         "q": "Cosa succede se cambio il tema attivo del mio negozio?",
-        "a": "Se pubblichi un nuovo tema Shopify, torna semplicemente a Prime Section Hub -> Sezioni installate o Esplora sezioni e fai nuovamente clic su \"Aggiungi al tema\" per inserire gratuitamente le sezioni salvate e installate nel nuovo tema."
+        "a": "Se pubblichi un nuovo tema Shopify, torna semplicemente su Prime Section Hub -> Sezioni installate o Esplora sezioni e clicca di nuovo su 'Aggiungi al tema' per inserire le tue sezioni nel nuovo tema."
       },
       {
         "cat": "templates",
@@ -607,14 +488,14 @@
         "a": "Su qualsiasi scheda di sezione in Esplora sezioni o Guida e sezioni salvate, fai clic sull'icona del cuore (♥) per aggiungerla ai segnalibri. Le sezioni con i segnalibri verranno visualizzate immediatamente nella scheda \"Sezioni salvate\" per un accesso rapido in qualsiasi momento."
       },
       {
-        "cat": "billing",
-        "q": "È disponibile un piano gratuito?",
-        "a": "SÌ! Prime Section Hub include una generosa selezione di sezioni gratuite al 100% che puoi installare e utilizzare per sempre sul tuo tema attivo senza inserire i dettagli della carta di credito."
+        "cat": "getting-started",
+        "q": "Ci sono costi di abbonamento o limiti alle sezioni?",
+        "a": "No — ogni sezione del tema, template homepage, strumento AI Studio e feed Instagram Reels è incluso senza costi aggiuntivi, con installazioni illimitate sul tuo negozio attivo."
       },
       {
-        "cat": "billing",
-        "q": "Come funzionano l'abbonamento Pro e la fatturazione con sblocco una tantum?",
-        "a": "Tutta la fatturazione viene gestita in modo sicuro e trasparente tramite l'API di fatturazione ufficiale di Shopify. Gli sblocchi di sezioni una tantum o gli abbonamenti mensili Pro vengono addebitati automaticamente sulla tua fattura Shopify."
+        "cat": "sections",
+        "q": "Posso richiedere una sezione personalizzata per un design specifico?",
+        "a": "Sì! Clicca su 'Richiedi una sezione personalizzata' in Esplora sezioni o nella pagina Crescita per condividere la tua idea con il nostro team."
       }
     ],
     "tab_saved": "Sezioni salvate ({{count}})",
@@ -629,8 +510,6 @@
     "location_go_templates": "Vai a Modelli di home page →",
     "location_go_sections": "Vai a Esplora sezioni →",
     "location_label": "Posizione:",
-    "free_badge": "GRATUITO",
-    "pro_badge": "PRO",
     "privacy_sections": [
       {
         "num": "1",
@@ -638,8 +517,7 @@
         "content": [
           "Dati del negozio Shopify: il tuo dominio myshopify.com, il nome del negozio, l'e-mail del proprietario e i dettagli del tema attivo.",
           "Attività dell'app e dati delle sezioni: identificatori delle sezioni installate, sezioni aggiunte ai segnalibri/salvate e modelli di home page importati.",
-          "Input di AI Studio: parole chiave, nomi e istruzioni di testo dei prodotti inviati ad AI Studio (elaborati senza stato per generare una copia).",
-          "Dati di fatturazione e abbonamento: livello del piano di abbonamento (gratuito o Pro) e stato dell'acquisto tramite l'API di fatturazione ufficiale di Shopify."
+          "Input di AI Studio: parole chiave, nomi e istruzioni di testo dei prodotti inviati ad AI Studio (elaborati senza stato per generare una copia)."
         ]
       },
       {
@@ -649,7 +527,7 @@
           "Per inserire, installare e aggiornare le sezioni del tema Liquid direttamente nei file del tema Shopify attivi tramite le API di amministrazione di Shopify.",
           "Per mantenere la libreria delle sezioni salvate/con segnalibri e le impostazioni di configurazione personalizzate durante le modifiche al tema.",
           "Per generare titoli promozionali AI, elenchi di vantaggi del prodotto e testi di marketing all'interno di AI Studio.",
-          "Per gestire le funzionalità del tuo piano (Gratuito o Pro) ed elaborare le richieste di assistenza clienti."
+          "Per gestire tutte le sezioni, i template e le funzionalità IA e rispondere alle richieste di assistenza."
         ]
       },
       {
@@ -683,8 +561,7 @@
         "title": "Descrizione del servizio e concessione della licenza",
         "content": [
           "Prime Section Hub ti concede una licenza non esclusiva, non trasferibile e revocabile per accedere, scaricare e installare le nostre sezioni a tema Liquid, i modelli di home page e gli strumenti AI sullo specifico negozio Shopify in cui è installata l'app.",
-          "Le sezioni gratuite sono disponibili gratuitamente per tutti i negozi installati.",
-          "Le sezioni Pro, i modelli e le funzionalità AI premium vengono sbloccate tramite abbonamenti Pro mensili o acquisti di sezioni una tantum."
+          "Tutte le sezioni, i template homepage, i blocchi di conversione, i widget Instagram Reels e gli strumenti AI Studio in Prime Section Hub sono disponibili senza costi per il tuo negozio Shopify attivo."
         ]
       },
       {
@@ -698,10 +575,10 @@
       },
       {
         "num": "4",
-        "title": "Fatturazione e addebiti di Shopify",
+        "title": "Accesso e Disponibilità",
         "content": [
-          "Tutte le transazioni finanziarie, gli abbonamenti e gli sblocchi di sezioni una tantum vengono fatturati in modo sicuro e trasparente tramite l'API di fatturazione ufficiale di Shopify.",
-          "Gli addebiti verranno visualizzati direttamente sulla normale fattura mensile Shopify."
+          "Tutte le funzionalità di Prime Section Hub sono fornite senza abbonamenti ricorrenti, addebiti una tantum o costi nascosti.",
+          "Puoi installare e personalizzare le sezioni direttamente nel tuo tema Shopify attivo in qualsiasi momento."
         ]
       },
       {
@@ -712,7 +589,7 @@
       {
         "num": "6",
         "title": "Disinstallazione e cancellazione",
-        "content": "Puoi annullare il tuo abbonamento e smettere di utilizzare l'app in qualsiasi momento disinstallando Prime Section Hub dal menu Amministrazione Shopify -> App. La fatturazione ricorrente si interrompe immediatamente dopo la disinstallazione."
+        "content": "Puoi smettere di usare l'App in qualsiasi momento disinstallando Prime Section Hub dal menu Admin di Shopify -> App."
       }
     ]
   },
@@ -737,14 +614,12 @@
       "submit_success": "Negozio presentato per la vetrina in evidenza!"
     },
     "agency": {
-      "brand_placeholder": "Marchio",
-      "budget_options": "Seleziona l'intervallo di budget mensile"
+      "brand_placeholder": "Marchio"
     },
     "title": "Crescere e premiare",
     "subtitle": "Sblocca premi, invita altri commercianti e scopri strategie di crescita per il tuo negozio.",
     "referral_program": "Programma di riferimento",
-    "earn_rewards": "Guadagna crediti gratuiti",
-    "tab_free": "Premio mensile",
+    "tab_free": "Sezione in Evidenza",
     "tab_speed": "Ottimizzatore di velocità",
     "tab_roadmap": "Votazione e tabella di marcia",
     "tab_audit": "Revisore della pagina AI",
@@ -1097,13 +972,11 @@
     "subtitle": "Aggiungi blocchi ad alta conversione all'area delle informazioni sul prodotto.",
     "section_store_plus": "Prime Section Hub Plus",
     "tab_blocks": "Blocchi di conversione",
-    "tab_subscribe": "Iscriviti",
     "getting_started_title": "Iniziare con i Blocchi prodotto",
     "getting_started_desc": "Dedica 10 minuti una volta per aumentare il tuo tasso di conversione per sempre.",
     "watch_guide": "Guarda la guida alla configurazione",
     "view_demo": "Visualizza il negozio dimostrativo",
     "included_sections": "SEZIONI INCLUSE",
-    "upgrade_to_unlock": "Passa a Crescita per sbloccare",
     "save": "Salva",
     "discard": "Scarta",
     "settings_saved": "Blocca le impostazioni salvate correttamente sul tema attivo!",
@@ -1122,14 +995,8 @@
     "feat_style_title": "Scegli il tuo stile",
     "feat_style_desc": "Minimale, audace o editoriale: a te la scelta",
     "available_blocks": "Blocchi di conversione disponibili",
-    "subscribe_unlock": "Iscriviti per sbloccare",
-    "active_plan_free": "Piano attivo: gratuito",
-    "upgrade_banner": "Esegui l'upgrade per sbloccare tutti i blocchi di conversione animati premium.",
-    "view_plans": "Visualizza i piani di abbonamento",
     "loading_video": "Caricamento della videoguida su Loom...",
-    "opening_demo": "Apertura anteprima del negozio demo...",
-    "free_plan_label": "Gratuito",
-    "growth_plan_label": "Crescita"
+    "opening_demo": "Apertura anteprima del negozio demo..."
   },
   "sections_catalog": {
     "helix-showcase-carousel": {
@@ -1728,35 +1595,30 @@
       "jewelry-template-vogue": {
         "name": "Suite editoriale di punta di Vogue",
         "description": "Una lussuosa suite per home page editoriale in 9 sezioni con slider dinamico dell'eroe, griglia di prodotti, riflettori editoriali, vetrina al passaggio del mouse sulle categorie, riflettori sull'artigianato, vetrina delle schede di recensione, griglia di valori duraturi, ultime storie e piè di pagina editoriale dei sentimenti pronti in 1 clic.",
-        "badge": "Gratuito",
         "ribbonBadge": "NUOVO",
         "headerFooterNotice": "Eroe dinamico + 7 sezioni di funzionalità + piè di pagina dei sentimenti incluso"
       },
       "jewelry-template-omniva": {
         "name": "Suite di punta di lusso Omniva",
         "description": "Una suite di homepage di lusso d'élite di 14 sezioni con barra degli annunci di prestigio, Omniva Mega Header con menu a discesa a larghezza intera, Promo Split Banner, Mosaico di categorie curate, Vetrina dei più venduti, Mix & Match Lookbook e Omniva Luxury Footer pronto in 1 clic.",
-        "badge": "Gratuito",
         "ribbonBadge": "NUOVO",
         "headerFooterNotice": "Barra degli annunci + Mega intestazione + Mega menu + Piè di pagina inclusi"
       },
       "jewelry-template-2": {
         "name": "Maison Classica Minimal",
         "description": "Un pulito elenco di lookbook di gioielli e accessori di lusso in 10 sezioni con conto alla rovescia interattivo, hotspot e dispositivo di scorrimento delle recensioni dei clienti.",
-        "badge": "Gratuito",
         "ribbonBadge": "POPOLARE",
         "headerFooterNotice": "Barra degli annunci + intestazione + piè di pagina inclusi"
       },
       "jewelry-template-1": {
         "name": "NOUK Suite di Alta Gioielleria",
         "description": "Uno stack ultra-lusso di 15 sezioni per gioielli e homepage editoriali ad alta conversione con mega menu dinamico, cursore interattivo con bordi scintillanti e vetrine di prodotti in studio pronti con un clic.",
-        "badge": "Gratuito",
         "ribbonBadge": "NUOVO",
         "headerFooterNotice": "Barra degli annunci + intestazione + menu mega + piè di pagina inclusi"
       },
       "clothing-template-1": {
         "name": "Atelier Mestiere Tranquillo",
         "description": "Una home page editoriale di ultra-lusso per abbigliamento e pelletteria con 8 sezioni curate pronte in un clic.",
-        "badge": "Gratuito",
         "ribbonBadge": "NUOVO",
         "headerFooterNotice": "Nessuna intestazione e nessun piè di pagina inclusi (stack sicuro per i temi)"
       }
